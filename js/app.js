@@ -8832,18 +8832,28 @@ function renderTierraCampaignsCards() {
     }
 
     if (abiertas.length === 0) {
+      abiertasGrid.className = 'grid grid-cols-1 gap-4';
       abiertasGrid.innerHTML = `
         <div class="col-span-full py-8 text-center bg-white border border-stone-200 rounded-3xl p-6">
           <p class="text-stone-500 font-bold text-sm">No hay compras abiertas en este momento para este nodo.</p>
         </div>
       `;
     } else {
+      if (abiertas.length === 1) {
+        abiertasGrid.className = 'grid grid-cols-1 max-w-md mx-auto gap-5';
+      } else if (abiertas.length === 2) {
+        abiertasGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6';
+      } else {
+        abiertasGrid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5';
+      }
+
       abiertasGrid.innerHTML = abiertas.map(camp => {
         if (camp.slug === 'lunar' || camp.tipo === 'lunar') {
+          const cleanNombre = (camp.nombre || 'Compra Lunar').replace(/ - Ciclos Comunitarios$/i, '');
           return `
             <div 
               onclick="selectTierraModalidad('lunar')"
-              class="group relative rounded-3xl overflow-hidden border-2 border-indigo-400/50 hover:border-indigo-400 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between p-5 sm:p-6 bg-gradient-to-br from-[#121320] via-[#1b1a2e] to-[#141221] text-white min-h-[260px] cursor-pointer"
+              class="group relative rounded-3xl overflow-hidden border-2 border-indigo-400/50 hover:border-indigo-400 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between p-5 sm:p-6 bg-gradient-to-br from-[#121320] via-[#1b1a2e] to-[#141221] text-white min-h-[300px] cursor-pointer"
               title="Ingresar a la Compra Lunar - Ciclos Comunitarios"
             >
               <div class="absolute -right-16 -top-16 w-48 h-48 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none group-hover:bg-indigo-500/30 transition-all"></div>
@@ -8860,37 +8870,36 @@ function renderTierraCampaignsCards() {
                   </span>
                 </div>
 
-                <div class="flex items-start gap-4 mt-2">
-                  <div class="shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-[#0c0d14] via-[#161826] to-[#1a1c2e] p-1.5 flex items-center justify-center border border-indigo-500/30 shadow-md group-hover:scale-105 group-hover:border-indigo-400 transition-all text-3xl">
+                <div class="flex items-start gap-3.5 mt-2">
+                  <div class="shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-[#0c0d14] via-[#161826] to-[#1a1c2e] p-1.5 flex items-center justify-center border border-indigo-500/30 shadow-md group-hover:scale-105 group-hover:border-indigo-400 transition-all text-2xl sm:text-3xl">
                     🌕
                   </div>
-                  <div>
-                    <h4 class="text-xl sm:text-2xl font-black text-white font-heading tracking-tight leading-snug group-hover:text-amber-200 transition-colors">
-                      ${escapeHtml(camp.nombre)}
+                  <div class="min-w-0 flex-1">
+                    <h4 class="text-lg sm:text-xl font-black text-white font-heading tracking-tight leading-snug group-hover:text-amber-200 transition-colors">
+                      ${escapeHtml(cleanNombre)}
                     </h4>
-                    <span class="text-xs font-semibold text-indigo-300 block">${escapeHtml(camp.subtitulo || 'Ciclos Comunitarios')}</span>
+                    <span class="text-xs font-semibold text-indigo-300 block truncate">${escapeHtml(camp.subtitulo || 'Ciclos Comunitarios')}</span>
                   </div>
                 </div>
 
-                <p class="text-xs text-stone-300 mt-3 leading-relaxed">
+                <p class="text-xs text-stone-300 mt-3 leading-relaxed line-clamp-3">
                   ${escapeHtml(camp.descripcion || '')}
                 </p>
               </div>
 
-              <div class="mt-4 pt-3 border-t border-white/15 space-y-2 text-xs">
+              <div class="mt-5 pt-3 border-t border-white/15 space-y-2.5 text-xs">
                 <div class="flex items-center gap-2 text-indigo-200 font-medium">
                   <span class="shrink-0 text-sm">🌕</span>
-                  <span>Ciclo: <strong class="text-white font-black">${escapeHtml(camp.cierre || 'Abastecimiento programado')}</strong></span>
+                  <span class="truncate">Ciclo: <strong class="text-white font-black">${escapeHtml(camp.cierre || 'Abastecimiento programado')}</strong></span>
                 </div>
                 <div class="flex items-center gap-2 text-amber-200 font-medium">
                   <span class="shrink-0 text-sm">📍</span>
-                  <span>Retiro: <strong class="text-white font-black">${escapeHtml(camp.entrega || 'Nodo Loma Verde')}</strong></span>
+                  <span class="truncate">Retiro: <strong class="text-white font-black">${escapeHtml(camp.entrega || 'Nodo Loma Verde')}</strong></span>
                 </div>
-                <div class="mt-3 pt-2 flex items-center justify-between">
-                  <span class="text-[11px] font-mono text-indigo-300/80">/${nodeSlug}/tierra/lunar</span>
-                  <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 group-hover:bg-indigo-500 text-white text-xs font-black shadow-md transition-all group-hover:translate-x-1">
+                <div class="pt-2">
+                  <span class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 group-hover:bg-indigo-500 text-white text-xs sm:text-sm font-black shadow-md transition-all flex items-center justify-center gap-2">
                     <span>Ingresar a la Compra Lunar</span>
-                    <span>→</span>
+                    <span class="text-sm transition-transform group-hover:translate-x-1">→</span>
                   </span>
                 </div>
               </div>
@@ -8902,7 +8911,7 @@ function renderTierraCampaignsCards() {
           return `
             <a 
               href="${camp.url || 'frutilla.html'}" 
-              class="group relative rounded-3xl overflow-hidden border-2 border-rose-300 hover:border-rose-500 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between p-5 sm:p-6 bg-[#1a0f12] text-white min-h-[260px] text-decoration-none"
+              class="group relative rounded-3xl overflow-hidden border-2 border-rose-300 hover:border-rose-500 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between p-5 sm:p-6 bg-[#1a0f12] text-white min-h-[300px] text-decoration-none"
               title="Ir a la Compra Comunitaria de Frutillas"
             >
               <div class="absolute inset-0 z-0">
@@ -8916,41 +8925,42 @@ function renderTierraCampaignsCards() {
                 <div class="absolute inset-0 bg-gradient-to-r from-[#140b0d]/90 via-transparent to-transparent"></div>
               </div>
 
-              <div class="relative z-10 flex items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/90 text-white text-[11px] font-black uppercase tracking-wider shadow-sm backdrop-blur-xs">
-                  <span>🍓</span>
-                  <span>${escapeHtml(camp.badge || 'Finca Ecotipa')}</span>
-                </span>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-400/50 text-emerald-300 text-[10px] font-bold">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                  Abierta
-                </span>
-              </div>
-
-              <div class="relative z-10 mt-6">
-                <h4 class="text-xl sm:text-2xl font-black text-white font-heading tracking-tight leading-snug group-hover:text-rose-200 transition-colors">
-                  ${escapeHtml(camp.nombre)}
-                </h4>
-                <p class="text-xs text-stone-300 mt-1 line-clamp-2">
-                  ${escapeHtml(camp.descripcion || '')}
-                </p>
-
-                <div class="mt-4 pt-3 border-t border-white/15 space-y-2 text-xs">
-                  <div class="flex items-center gap-2 text-rose-200 font-medium">
-                    <span class="shrink-0 text-sm">⏰</span>
-                    <span>Cierre compra: <strong class="text-white font-black">${escapeHtml(camp.cierre || 'Consultar')}</strong></span>
-                  </div>
-                  <div class="flex items-center gap-2 text-emerald-200 font-medium">
-                    <span class="shrink-0 text-sm">🚚</span>
-                    <span>Entrega: <strong class="text-white font-black">${escapeHtml(camp.entrega || 'Loma Verde')}</strong></span>
-                  </div>
+              <div class="relative z-10">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/90 text-white text-[11px] font-black uppercase tracking-wider shadow-sm backdrop-blur-xs">
+                    <span>🍓</span>
+                    <span>${escapeHtml(camp.badge || 'Finca Ecotipa')}</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-400/50 text-emerald-300 text-[10px] font-bold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                    Abierta
+                  </span>
                 </div>
 
-                <div class="mt-4 flex items-center justify-between">
-                  <span class="text-[11px] font-mono text-rose-300/80">${camp.url || '/frutilla.html'}</span>
-                  <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 group-hover:bg-rose-500 text-white text-xs font-black shadow-md transition-all group-hover:translate-x-1">
+                <div class="mt-2">
+                  <h4 class="text-lg sm:text-xl font-black text-white font-heading tracking-tight leading-snug group-hover:text-rose-200 transition-colors">
+                    ${escapeHtml(camp.nombre)}
+                  </h4>
+                  <span class="text-xs font-semibold text-rose-300 block truncate">${escapeHtml(camp.subtitulo || 'Finca Ecotipa')}</span>
+                  <p class="text-xs text-stone-300 mt-2 line-clamp-3 leading-relaxed">
+                    ${escapeHtml(camp.descripcion || '')}
+                  </p>
+                </div>
+              </div>
+
+              <div class="relative z-10 mt-5 pt-3 border-t border-white/15 space-y-2.5 text-xs">
+                <div class="flex items-center gap-2 text-rose-200 font-medium">
+                  <span class="shrink-0 text-sm">⏰</span>
+                  <span class="truncate">Cierre compra: <strong class="text-white font-black">${escapeHtml(camp.cierre || 'Consultar')}</strong></span>
+                </div>
+                <div class="flex items-center gap-2 text-emerald-200 font-medium">
+                  <span class="shrink-0 text-sm">🚚</span>
+                  <span class="truncate">Entrega: <strong class="text-white font-black">${escapeHtml(camp.entrega || 'Loma Verde')}</strong></span>
+                </div>
+                <div class="pt-2">
+                  <span class="w-full py-2.5 px-4 rounded-xl bg-rose-600 group-hover:bg-rose-500 text-white text-xs sm:text-sm font-black shadow-md transition-all flex items-center justify-center gap-2">
                     <span>Sumarme al Cajón</span>
-                    <span>→</span>
+                    <span class="text-sm transition-transform group-hover:translate-x-1">→</span>
                   </span>
                 </div>
               </div>
@@ -8961,7 +8971,7 @@ function renderTierraCampaignsCards() {
         return `
           <div 
             onclick="selectTierraModalidad('${camp.slug || 'semanal'}')"
-            class="group relative rounded-3xl overflow-hidden border-2 border-emerald-300 hover:border-emerald-500 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between p-5 sm:p-6 bg-gradient-to-br from-[#0e1d15] via-[#14261d] to-[#0c1811] text-white min-h-[260px] cursor-pointer"
+            class="group relative rounded-3xl overflow-hidden border-2 border-emerald-300 hover:border-emerald-500 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between p-5 sm:p-6 bg-gradient-to-br from-[#0e1d15] via-[#14261d] to-[#0c1811] text-white min-h-[300px] cursor-pointer"
           >
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
@@ -8975,37 +8985,36 @@ function renderTierraCampaignsCards() {
                 </span>
               </div>
 
-              <div class="flex items-start gap-4 mt-2">
-                <div class="shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-emerald-900/60 border border-emerald-500/30 flex items-center justify-center text-3xl shadow-md">
+              <div class="flex items-start gap-3.5 mt-2">
+                <div class="shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-emerald-900/60 border border-emerald-500/30 flex items-center justify-center text-2xl sm:text-3xl shadow-md">
                   ${camp.icono || '🌾'}
                 </div>
-                <div>
-                  <h4 class="text-xl sm:text-2xl font-black text-white font-heading tracking-tight leading-snug group-hover:text-emerald-200 transition-colors">
+                <div class="min-w-0 flex-1">
+                  <h4 class="text-lg sm:text-xl font-black text-white font-heading tracking-tight leading-snug group-hover:text-emerald-200 transition-colors">
                     ${escapeHtml(camp.nombre)}
                   </h4>
-                  <span class="text-xs font-semibold text-emerald-300 block">${escapeHtml(camp.subtitulo || '')}</span>
+                  <span class="text-xs font-semibold text-emerald-300 block truncate">${escapeHtml(camp.subtitulo || '')}</span>
                 </div>
               </div>
 
-              <p class="text-xs text-stone-300 mt-3 leading-relaxed">
+              <p class="text-xs text-stone-300 mt-3 leading-relaxed line-clamp-3">
                 ${escapeHtml(camp.descripcion || '')}
               </p>
             </div>
 
-            <div class="mt-4 pt-3 border-t border-white/15 space-y-2 text-xs">
+            <div class="mt-5 pt-3 border-t border-white/15 space-y-2.5 text-xs">
               <div class="flex items-center gap-2 text-emerald-200 font-medium">
                 <span class="shrink-0 text-sm">⏳</span>
-                <span>Cierre: <strong class="text-white font-black">${escapeHtml(camp.cierre || 'Consultar')}</strong></span>
+                <span class="truncate">Cierre: <strong class="text-white font-black">${escapeHtml(camp.cierre || 'Consultar')}</strong></span>
               </div>
               <div class="flex items-center gap-2 text-emerald-200 font-medium">
                 <span class="shrink-0 text-sm">🚚</span>
-                <span>Entrega: <strong class="text-white font-black">${escapeHtml(camp.entrega || 'Loma Verde')}</strong></span>
+                <span class="truncate">Entrega: <strong class="text-white font-black">${escapeHtml(camp.entrega || 'Loma Verde')}</strong></span>
               </div>
-              <div class="mt-3 pt-2 flex items-center justify-between">
-                <span class="text-[11px] font-mono text-emerald-300/80">/${nodeSlug}/tierra/${camp.slug}</span>
-                <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 group-hover:bg-emerald-500 text-white text-xs font-black shadow-md transition-all group-hover:translate-x-1">
-                  <span>Ver alimentos</span>
-                  <span>→</span>
+              <div class="pt-2">
+                <span class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 group-hover:bg-emerald-500 text-white text-xs sm:text-sm font-black shadow-md transition-all flex items-center justify-center gap-2">
+                  <span>Ver Alimentos</span>
+                  <span class="text-sm transition-transform group-hover:translate-x-1">→</span>
                 </span>
               </div>
             </div>
@@ -9014,6 +9023,7 @@ function renderTierraCampaignsCards() {
       }).join('');
     }
   }
+
 
   // 2. FUTURAS COMPRAS
   const futurasGrid = document.getElementById('tierra-futuras-compras-grid');

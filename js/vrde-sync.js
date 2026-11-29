@@ -27,7 +27,7 @@ const VrdeSync = {
     {
       id: 'camp-lunar',
       slug: 'lunar',
-      nombre: 'Compra Lunar - Ciclos Comunitarios',
+      nombre: 'Compra Lunar',
       subtitulo: 'Ciclos Comunitarios · Almacén al Costo de Red',
       tipo: 'lunar',
       estado: 'abierta', // 'abierta' | 'futura'
@@ -380,6 +380,11 @@ const VrdeSync = {
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed) && parsed.length > 0) {
+          parsed.forEach(c => {
+            if (c.slug === 'lunar' && (c.nombre === 'Compra Lunar - Ciclos Comunitarios' || !c.nombre)) {
+              c.nombre = 'Compra Lunar';
+            }
+          });
           return parsed;
         }
       }
