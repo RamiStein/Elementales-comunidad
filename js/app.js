@@ -1205,12 +1205,13 @@ function renderOrderCatalog() {
           ${isSelected ? `<div class="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse z-10"></div>` : ''}
           
           <!-- Foto del Cajón -->
-          <div class="h-36 w-full relative overflow-hidden bg-stone-100">
-            ${prod.img ? `
-              <img src="${prod.img}" class="w-full h-full object-cover" alt="${escapeHtml(prod.name)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <div class="w-full h-full hidden items-center justify-center text-4xl bg-stone-50">${prod.emoji || '📦'}</div>
+          <div class="h-36 w-full relative overflow-hidden bg-stone-100 flex items-center justify-center">
+            ${prod.img && !prod.img.includes('comunidad_emblem') ? `
+              <img src="${prod.img}" class="w-full h-full object-cover" alt="${escapeHtml(prod.name)}" onerror="this.onerror=null; this.src='public/assets/brand/comunidad_emblem_clean.png'; this.classList.remove('object-cover'); this.classList.add('object-contain', 'p-4', 'bg-[#18392b]');" />
             ` : `
-              <div class="w-full h-full flex items-center justify-center text-4xl bg-stone-50">${prod.emoji || '📦'}</div>
+              <div class="w-full h-full flex items-center justify-center bg-[#18392b] p-3">
+                <img src="public/assets/brand/comunidad_emblem_clean.png" class="max-h-full max-w-full object-contain filter drop-shadow-md" alt="Elementales Comunidad" />
+              </div>
             `}
             <div class="absolute top-2 left-2 flex flex-col gap-1">
               <span class="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 shadow-2xs">
@@ -1301,12 +1302,13 @@ function renderOrderCatalog() {
         ${isSelected ? `<div class="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-[#c0826d] animate-pulse z-10"></div>` : ''}
         
         <!-- Foto / Imagen del Producto -->
-        <div class="h-32 w-full relative overflow-hidden bg-stone-100">
-          ${prod.img ? `
-            <img src="${prod.img}" class="w-full h-full object-cover" alt="${escapeHtml(prod.name)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="w-full h-full hidden items-center justify-center text-4xl bg-stone-50">${prod.emoji || '🌱'}</div>
+        <div class="h-32 w-full relative overflow-hidden bg-stone-100 flex items-center justify-center">
+          ${prod.img && !prod.img.includes('comunidad_emblem') ? `
+            <img src="${prod.img}" class="w-full h-full object-cover" alt="${escapeHtml(prod.name)}" onerror="this.onerror=null; this.src='public/assets/brand/comunidad_emblem_clean.png'; this.classList.remove('object-cover'); this.classList.add('object-contain', 'p-3', 'bg-[#18392b]');" />
           ` : `
-            <div class="w-full h-full flex items-center justify-center text-4xl bg-stone-50">${prod.emoji || '🌱'}</div>
+            <div class="w-full h-full flex items-center justify-center bg-[#18392b] p-3">
+              <img src="public/assets/brand/comunidad_emblem_clean.png" class="max-h-full max-w-full object-contain filter drop-shadow-md" alt="Elementales Comunidad" />
+            </div>
           `}
           <div class="absolute top-2 left-2">
             <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-md shadow-2xs border" style="color: ${elementColor}; border-color: ${elementColor}40;">
@@ -4137,7 +4139,7 @@ function renderNodeGoogleSearchResults(query) {
       <div class="p-3.5 rounded-2xl bg-white border border-stone-200 hover:border-[#8ca15d] shadow-2xs flex items-center justify-between gap-3 transition-all">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-xl bg-stone-100 overflow-hidden shrink-0 border border-stone-200 flex items-center justify-center">
-            ${p.img ? `<img src="${p.img}" class="w-full h-full object-cover" alt="${escapeHtml(p.name)}" onerror="this.src='public/assets/brand/tierra_clean.png'" />` : `<span class="text-xl">${p.emoji || '🥬'}</span>`}
+            ${p.img && !p.img.includes('comunidad_emblem') ? `<img src="${p.img}" class="w-full h-full object-cover" alt="${escapeHtml(p.name)}" onerror="this.onerror=null; this.src='public/assets/brand/comunidad_emblem_clean.png'; this.classList.add('p-1', 'bg-[#18392b]');" />` : `<img src="public/assets/brand/comunidad_emblem_clean.png" class="w-full h-full object-contain p-1 bg-[#18392b]" alt="Elementales" />`}
           </div>
           <div>
             <div class="flex items-center gap-2">
@@ -5416,15 +5418,13 @@ function openFraccionarCajonModal(productId) {
   if (priceKgEl) priceKgEl.textContent = `$${formatMoney(prod.precioPerKg)} / kg`;
 
   if (imgEl && emojiEl) {
-    if (prod.img) {
-      imgEl.src = prod.img;
-      imgEl.classList.remove('hidden');
-      emojiEl.classList.add('hidden');
-    } else {
-      imgEl.classList.add('hidden');
-      emojiEl.classList.remove('hidden');
-      emojiEl.textContent = prod.emoji || '📦';
-    }
+    imgEl.src = prod.img || 'public/assets/brand/comunidad_emblem_clean.png';
+    imgEl.onerror = function() {
+      this.onerror = null;
+      this.src = 'public/assets/brand/comunidad_emblem_clean.png';
+    };
+    imgEl.classList.remove('hidden');
+    emojiEl.classList.add('hidden');
   }
 
   // Generar botones de fracciones exactas: Entero (1/1), Medio (1/2), Tercio (1/3) y Cerrar Restante

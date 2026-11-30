@@ -8111,7 +8111,9 @@
         if (typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS)) {
           STOCK_LOCAL_PRODUCTS.forEach(stockProd => {
             const existing = adminProducts.find(p => p.id === stockProd.id);
-            if (!existing) {
+            if (existing) {
+              if (stockProd.img) existing.img = stockProd.img;
+            } else {
               adminProducts.push({
                 id: stockProd.id,
                 name: stockProd.name,
@@ -8127,7 +8129,7 @@
                 unit: stockProd.unit || 'unidad',
                 unitLabel: stockProd.unit || 'Unidad',
                 emoji: stockProd.emoji || '📦',
-                img: stockProd.img || '',
+                img: stockProd.img || 'public/assets/brand/comunidad_emblem_clean.png',
                 prices: {
                   minorista: stockProd.price,
                   mayorista: stockProd.price,
