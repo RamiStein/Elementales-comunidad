@@ -62,98 +62,173 @@
   <!-- ========================================================================= -->
   <!-- CABECERA PRINCIPAL DE GESTIÓN (MODO CLARO)                                -->
   <!-- ========================================================================= -->
-  <header class="relative z-30 w-full border-b border-stone-200 bg-white/95 backdrop-blur-md sticky top-0 shadow-2xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <!-- ========================================================================= -->
+  <!-- CABECERA PRINCIPAL DE GESTIÓN (SIMPLIFICADA Y CON MENÚ DESPLEGABLE)       -->
+  <!-- ========================================================================= -->
+  <header class="relative z-40 w-full border-b border-stone-200/90 bg-white/95 backdrop-blur-md sticky top-0 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
       
-      <!-- Logo, Título y Navegación de Instancia Previa -->
-      <div class="flex items-center gap-3">
-        <a href="index.html" class="w-10 h-10 rounded-2xl bg-[#fcf4f0] border border-[#eddcd5] p-2 flex items-center justify-center hover:scale-105 transition-transform shadow-xs text-decoration-none" title="Volver al portal público">
-          <img src="public/assets/brand/comunidad_emblem_clean.png" class="w-full h-full object-contain" alt="Elementales" />
-        </a>
-        
-        <div>
-          <div class="flex items-center gap-2">
-            <!-- Botón Volver a Paneles (cuando se está operando dentro de un panel específico) -->
-            <button 
-              type="button" 
-              id="header-btn-back-hub" 
-              onclick="navigateToPanel('hub')" 
-              class="hidden items-center gap-1 text-[11px] font-black text-[#a6634f] bg-[#fcf4f0] hover:bg-[#eddcd5] border border-[#eddcd5] px-2.5 py-0.5 rounded-full transition-all cursor-pointer shadow-2xs"
-              title="Volver a la selección de paneles de gestión"
-            >
-              <span>←</span>
-              <span>Paneles</span>
-            </button>
-
-            <!-- Badge del Panel Activo -->
-            <span id="header-panel-badge" class="text-[10px] font-black uppercase tracking-wider text-[#a6634f] font-mono-code bg-[#fcf4f0] px-2.5 py-0.5 rounded-full border border-[#eddcd5]">
-              🌐 PORTAL DE GESTIÓN
-            </span>
-
-            <span id="node-online-status-badge" class="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              Nodo Abierto
-            </span>
-          </div>
-
-          <h1 id="header-main-title" class="text-base sm:text-lg font-black text-stone-900 leading-tight font-heading">
-            Gestión <span class="text-[#a6634f]">Elemental</span>
-          </h1>
-        </div>
-      </div>
-
-      <!-- Selector de Nodo, Conmutador Rápido de Paneles y Acciones de Usuario (Header Limpio) -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        
-        <!-- Conmutador Rápido de los 3 Paneles en Header (Visible cuando se está en un panel) -->
-        <div id="header-quick-panels-switcher" class="hidden lg:inline-flex items-center bg-stone-100 p-1 rounded-xl border border-stone-200 text-xs font-bold">
-          <button type="button" onclick="navigateToPanel('semanal')" id="switcher-btn-semanal" class="px-2.5 py-1 rounded-lg text-stone-600 hover:text-stone-900 transition-colors flex items-center gap-1 cursor-pointer">
-            <span>🥦</span> <span>Semanal</span>
-          </button>
-          <button type="button" onclick="navigateToPanel('mensual')" id="switcher-btn-mensual" class="px-2.5 py-1 rounded-lg text-stone-600 hover:text-stone-900 transition-colors flex items-center gap-1 cursor-pointer">
-            <span>🌕</span> <span>Mensual</span>
-          </button>
-          <button type="button" onclick="navigateToPanel('nodo')" id="switcher-btn-nodo" class="px-2.5 py-1 rounded-lg text-stone-600 hover:text-stone-900 transition-colors flex items-center gap-1 cursor-pointer">
-            <span>🏪</span> <span>Nodo</span>
-          </button>
-        </div>
-
-        <!-- Selector de Nodo Administrado -->
-        <select 
-          id="admin-active-node-select" 
-          onchange="onAdminNodeChange(this.value)"
-          class="bg-white hover:bg-stone-50 border border-stone-300 text-xs font-bold text-stone-700 rounded-xl px-2.5 py-1.5 outline-none cursor-pointer shadow-2xs transition-colors"
-          title="Filtrar por sede comunitaria"
-        >
-          <option value="todos">🌐 Todos los Nodos</option>
-          <option value="nodo-lomaverde" selected>📍 Loma Verde (Escobar)</option>
-          <option value="nodo-cooperativa">📍 Chasqui Maschwitz</option>
-          <option value="nodo-central">📍 Central Vicente López</option>
-        </select>
-
-        <!-- Ver Tienda Pública -->
-        <a 
-          href="index.html" 
-          class="text-xs font-bold text-stone-600 hover:text-stone-900 px-2.5 py-1.5 rounded-xl hover:bg-stone-100 transition-all flex items-center gap-1 text-decoration-none"
-          title="Ver cómo ve la tienda el vecino"
-        >
-          <span>🛒</span> <span class="hidden sm:inline">Tienda</span>
-        </a>
-
-        <!-- Usuario activo y Botón Salir / Logout -->
-        <div id="admin-user-badge-container" class="hidden items-center gap-1.5">
-          <span id="admin-user-badge" class="text-[11px] font-bold text-stone-700 bg-stone-100 px-2.5 py-1 rounded-xl border border-stone-200">👤 admin</span>
-        </div>
-        
+      <!-- LADO IZQUIERDO: Botón de retorno arriba del Logo y Nombre de Elementales Comunidad -->
+      <div class="flex flex-col items-start gap-1">
+        <!-- Arriba de todo: SOLO el botón para volver a los paneles de gestión -->
         <button 
           type="button" 
-          id="btn-admin-logout"
-          onclick="handleAdminLogout()" 
-          class="hidden text-xs font-bold text-stone-500 hover:text-rose-600 px-2.5 py-1.5 rounded-xl hover:bg-rose-50 transition-colors cursor-pointer"
-          title="Cerrar sesión de administrador"
+          id="header-btn-back-hub" 
+          onclick="navigateToPanel('hub')" 
+          class="hidden items-center gap-1.5 text-[11px] font-black text-[#a6634f] bg-[#fcf4f0] hover:bg-[#eddcd5] border border-[#eddcd5] px-2.5 py-0.5 rounded-full transition-all cursor-pointer shadow-2xs"
+          title="Volver a los paneles de gestión"
         >
-          Cerrar Sesión
+          <span class="text-xs">←</span>
+          <span>Paneles de Gestión</span>
         </button>
+
+        <!-- Logo e Identidad: Elementales Comunidad -->
+        <a href="index.html" class="flex items-center gap-2.5 text-decoration-none group" title="Ir al portal público Elementales Comunidad">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#fcf4f0] border border-[#eddcd5] p-1.5 flex items-center justify-center group-hover:scale-105 transition-transform shadow-xs shrink-0">
+            <img 
+              src="/public/assets/brand/comunidad_emblem_clean.png" 
+              onerror="this.onerror=null;this.src='../public/assets/brand/comunidad_emblem_clean.png';if(!this.src)this.src='public/assets/brand/comunidad_emblem_clean.png'" 
+              class="w-full h-full object-contain" 
+              alt="Elementales" 
+            />
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-black tracking-tight text-stone-900 font-heading leading-tight group-hover:text-[#a6634f] transition-colors">
+              Elementales <span class="text-[#a6634f]">Comunidad</span>
+            </h1>
+          </div>
+        </a>
+      </div>
+
+      <!-- LADO DERECHO: Nombre del Usuario Registrado con Menú Desplegable -->
+      <div class="relative" id="header-user-menu-container">
+        
+        <!-- Botón del Usuario Registrado -->
+        <button 
+          type="button" 
+          id="btn-user-dropdown-toggle"
+          onclick="toggleHeaderUserMenu()"
+          class="flex items-center gap-2 bg-stone-50 hover:bg-stone-100 border border-stone-200/90 rounded-2xl px-3 py-1.5 transition-all cursor-pointer shadow-2xs group"
+          aria-expanded="false"
+          title="Menú de usuario y opciones de gestión"
+        >
+          <div class="w-6 h-6 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 flex items-center justify-center text-xs font-black shrink-0">
+            👤
+          </div>
+          <span id="admin-user-display-name" class="text-xs font-bold text-stone-800 group-hover:text-stone-900 font-mono">
+            ramiro
+          </span>
+          <svg class="w-3.5 h-3.5 text-stone-400 group-hover:text-stone-700 transition-transform duration-200" id="user-menu-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+
+        <!-- Dropdown Desplegable con toda la información y controles -->
+        <div 
+          id="header-user-dropdown" 
+          class="hidden absolute right-0 mt-2 w-72 sm:w-80 bg-white rounded-3xl border border-stone-200 shadow-2xl p-4 z-50 animate-fade-in divide-y divide-stone-100 space-y-3.5"
+        >
+          
+          <!-- 1. Identificación del Usuario -->
+          <div class="pb-3 flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center justify-center text-base font-black shadow-xs shrink-0">
+              👤
+            </div>
+            <div>
+              <span id="dropdown-user-name" class="block font-black text-xs text-stone-900 font-heading">
+                ramiro
+              </span>
+              <span class="block text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded-md font-mono inline-block mt-0.5">
+                ● Administrador del Nodo
+              </span>
+            </div>
+          </div>
+
+          <!-- 2. Ámbitos de Compra (Semanal, Mensual, Nodo) -->
+          <div class="pt-3.5 space-y-1.5">
+            <span class="block text-[10px] font-black uppercase tracking-wider text-stone-400 font-mono">
+              Ámbito de Gestión
+            </span>
+            <div class="grid grid-cols-3 gap-1.5 bg-stone-100/90 p-1 rounded-2xl border border-stone-200">
+              <button 
+                type="button" 
+                onclick="navigateToPanel('semanal'); closeHeaderUserMenu();" 
+                id="menu-btn-semanal"
+                class="px-2 py-1.5 rounded-xl text-center text-xs font-bold transition-all flex flex-col items-center gap-0.5 cursor-pointer text-stone-600 hover:text-stone-900"
+              >
+                <span class="text-sm">🥦</span>
+                <span class="text-[10px] font-black">Semanal</span>
+              </button>
+              <button 
+                type="button" 
+                onclick="navigateToPanel('mensual'); closeHeaderUserMenu();" 
+                id="menu-btn-mensual"
+                class="px-2 py-1.5 rounded-xl text-center text-xs font-bold transition-all flex flex-col items-center gap-0.5 cursor-pointer text-stone-600 hover:text-stone-900"
+              >
+                <span class="text-sm">🌕</span>
+                <span class="text-[10px] font-black">Mensual</span>
+              </button>
+              <button 
+                type="button" 
+                onclick="navigateToPanel('nodo'); closeHeaderUserMenu();" 
+                id="menu-btn-nodo"
+                class="px-2 py-1.5 rounded-xl text-center text-xs font-bold transition-all flex flex-col items-center gap-0.5 cursor-pointer text-stone-600 hover:text-stone-900"
+              >
+                <span class="text-sm">🏪</span>
+                <span class="text-[10px] font-black">Nodo</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Sede del Nodo y Opción de Cambiar -->
+          <div class="pt-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="block text-[10px] font-black uppercase tracking-wider text-stone-400 font-mono">
+                Sede del Nodo
+              </span>
+              <span id="menu-current-node-tag" class="text-[10px] font-bold text-stone-600 font-mono">
+                Loma Verde
+              </span>
+            </div>
+            <select 
+              id="admin-active-node-select" 
+              onchange="onAdminNodeChange(this.value); updateMenuNodeDisplay(this.value);"
+              class="w-full bg-[#fcfaf8] hover:bg-white border border-stone-300 text-xs font-bold text-stone-800 rounded-xl px-3 py-2 outline-none cursor-pointer shadow-2xs transition-colors"
+            >
+              <option value="todos">🌐 Todos los Nodos</option>
+              <option value="nodo-lomaverde" selected>📍 Loma Verde (Escobar)</option>
+              <option value="nodo-cooperativa">📍 Chasqui Maschwitz</option>
+              <option value="nodo-central">📍 Central Vicente López</option>
+            </select>
+          </div>
+
+          <!-- 4. Acciones: Ir a la Tienda & Cerrar Sesión -->
+          <div class="pt-3.5 space-y-2">
+            <a 
+              href="index.html" 
+              class="w-full flex items-center justify-between text-xs font-bold text-stone-700 hover:text-stone-900 bg-stone-50 hover:bg-stone-100 border border-stone-200/90 rounded-xl px-3 py-2 transition-all text-decoration-none group"
+              title="Ir a la tienda pública"
+            >
+              <div class="flex items-center gap-2">
+                <span>🛒</span>
+                <span>Ir a la Tienda</span>
+              </div>
+              <span class="text-[10px] text-stone-400 group-hover:text-stone-600">↗</span>
+            </a>
+
+            <button 
+              type="button" 
+              id="btn-admin-logout"
+              onclick="handleAdminLogout()" 
+              class="w-full flex items-center justify-center gap-2 text-xs font-black text-rose-700 hover:text-white bg-rose-50 hover:bg-rose-600 border border-rose-200 hover:border-rose-600 rounded-xl px-3 py-2 transition-all cursor-pointer shadow-2xs"
+              title="Cerrar sesión de administrador"
+            >
+              <span>🚪</span>
+              <span>Cerrar Sesión</span>
+            </button>
+          </div>
+
+        </div>
 
       </div>
 
@@ -3938,6 +4013,65 @@
     let currentManagementPanel = 'hub'; // 'hub' | 'semanal' | 'mensual' | 'nodo'
     let allTabsExpanded = false;
 
+        // =========================================================================
+    // MENÚ DESPLEGABLE DE USUARIO (HEADER SIMPLIFICADO)
+    // =========================================================================
+    function toggleHeaderUserMenu() {
+      const dropdown = document.getElementById('header-user-dropdown');
+      const chevron = document.getElementById('user-menu-chevron');
+      const toggleBtn = document.getElementById('btn-user-dropdown-toggle');
+      if (!dropdown) return;
+
+      const isHidden = dropdown.classList.contains('hidden');
+      if (isHidden) {
+        dropdown.classList.remove('hidden');
+        if (chevron) chevron.classList.add('rotate-180');
+        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
+      } else {
+        dropdown.classList.add('hidden');
+        if (chevron) chevron.classList.remove('rotate-180');
+        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function closeHeaderUserMenu() {
+      const dropdown = document.getElementById('header-user-dropdown');
+      const chevron = document.getElementById('user-menu-chevron');
+      const toggleBtn = document.getElementById('btn-user-dropdown-toggle');
+      if (dropdown && !dropdown.classList.contains('hidden')) {
+        dropdown.classList.add('hidden');
+        if (chevron) chevron.classList.remove('rotate-180');
+        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function updateMenuNodeDisplay(nodeValue) {
+      const tag = document.getElementById('menu-current-node-tag');
+      if (!tag) return;
+      const names = {
+        'todos': 'Todos los Nodos',
+        'nodo-lomaverde': 'Loma Verde',
+        'nodo-cooperativa': 'Maschwitz',
+        'nodo-central': 'Vicente López'
+      };
+      tag.textContent = names[nodeValue] || 'Loma Verde';
+    }
+
+    // Cerrar al hacer clic fuera del dropdown
+    document.addEventListener('click', function(e) {
+      const container = document.getElementById('header-user-menu-container');
+      if (container && !container.contains(e.target)) {
+        closeHeaderUserMenu();
+      }
+    });
+
+    // Cerrar con Escape
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeHeaderUserMenu();
+      }
+    });
+
     function navigateToPanel(panelName) {
       currentManagementPanel = panelName;
       sessionStorage.setItem('elementales_admin_panel', panelName);
@@ -3950,6 +4084,18 @@
       const title = document.getElementById('header-main-title');
 
       // Actualizar estilo de botones del switcher rápido en header
+            // Actualizar botones de ámbito en el dropdown de usuario
+      ['semanal', 'mensual', 'nodo'].forEach(p => {
+        const menuBtn = document.getElementById(`menu-btn-${p}`);
+        if (menuBtn) {
+          if (p === panelName) {
+            menuBtn.className = 'px-2 py-1.5 rounded-xl text-center text-xs font-black transition-all flex flex-col items-center gap-0.5 cursor-pointer bg-white text-stone-900 shadow-2xs border border-stone-200/90';
+          } else {
+            menuBtn.className = 'px-2 py-1.5 rounded-xl text-center text-xs font-bold transition-all flex flex-col items-center gap-0.5 cursor-pointer text-stone-600 hover:text-stone-900';
+          }
+        }
+      });
+
       ['semanal', 'mensual', 'nodo'].forEach(p => {
         const btn = document.getElementById(`switcher-btn-${p}`);
         if (btn) {
@@ -4208,6 +4354,12 @@
         if (logoutBtn) logoutBtn.classList.remove('hidden');
         const currentUser = sessionStorage.getItem('elementales_admin_user') || localStorage.getItem('elementales_admin_user') || 'admin';
         if (userBadge) userBadge.textContent = `👤 ${currentUser}`;
+        const userDisplay = document.getElementById('admin-user-display-name');
+        const dropdownUserName = document.getElementById('dropdown-user-name');
+        if (userDisplay) userDisplay.textContent = currentUser;
+        if (dropdownUserName) dropdownUserName.textContent = currentUser;
+        const userMenuCont = document.getElementById('header-user-menu-container');
+        if (userMenuCont) userMenuCont.classList.remove('hidden');
         if (userBadgeCont) userBadgeCont.classList.remove('hidden');
         initAdminData();
 
@@ -4226,6 +4378,8 @@
         if (hub) hub.classList.add('hidden');
         if (dash) dash.classList.add('hidden');
         if (logoutBtn) logoutBtn.classList.add('hidden');
+        const userMenuCont = document.getElementById('header-user-menu-container');
+        if (userMenuCont) userMenuCont.classList.add('hidden');
         if (userBadgeCont) userBadgeCont.classList.add('hidden');
         const backBtn = document.getElementById('header-btn-back-hub');
         if (backBtn) backBtn.classList.add('hidden');
