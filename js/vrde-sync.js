@@ -441,12 +441,32 @@ const VrdeSync = {
     return newCamp;
   },
 
-  // Obtener productos activos curados para una modalidad (lunar o semanal)
+  // Obtener productos activos curados para una modalidad (lunar, semanal o local)
   getActiveProductsForMode(mode) {
-    const normalized = (mode === 'luanar' || mode === 'lunar') ? 'lunar' : (mode === 'semanal' ? 'semanal' : mode);
+    const normalized = (mode === 'luanar' || mode === 'lunar' || mode === 'mensual') ? 'lunar' : (mode === 'semanal' ? 'semanal' : mode);
     let prods = [];
     if (normalized === 'semanal' && typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS) && STOCK_LOCAL_PRODUCTS.length > 0) {
-      prods = STOCK_LOCAL_PRODUCTS;
+      prods = STOCK_LOCAL_PRODUCTS.filter(p => {
+        if (!p.stores && !p.mostrarEn && !p.tipoCompra) return true;
+        const stores = p.stores || [(p.tipoCompra || 'semanal').toLowerCase()];
+        const mostrar = (p.mostrarEn || '').toLowerCase();
+        return stores.includes('semanal') || mostrar.includes('semanal') || mostrar.includes('todas');
+      });
+    } else if ((normalized === 'lunar' || normalized === 'mensual') && typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS)) {
+      const camp = this.getCampaign('lunar');
+      const baseProds = (camp && Array.isArray(camp.productos)) ? camp.productos : [];
+      const extraStock = STOCK_LOCAL_PRODUCTS.filter(p => {
+        const stores = p.stores || [(p.tipoCompra || '').toLowerCase()];
+        const mostrar = (p.mostrarEn || '').toLowerCase();
+        return stores.includes('mensual') || mostrar.includes('mensual') || mostrar.includes('todas');
+      });
+      prods = [...baseProds, ...extraStock];
+    } else if ((normalized === 'local' || normalized === 'nodo') && typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS)) {
+      prods = STOCK_LOCAL_PRODUCTS.filter(p => {
+        const stores = p.stores || [(p.tipoCompra || '').toLowerCase()];
+        const mostrar = (p.mostrarEn || '').toLowerCase();
+        return stores.includes('nodo') || stores.includes('local') || mostrar.includes('local') || mostrar.includes('todas');
+      });
     } else {
       const camp = this.getCampaign(normalized);
       if (camp && Array.isArray(camp.productos)) {

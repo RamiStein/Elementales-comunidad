@@ -390,10 +390,51 @@ const ElementalesDB = {
         if (data.shares && Array.isArray(data.shares)) {
           localStorage.setItem(this.KEYS.SHARES, JSON.stringify(data.shares));
         }
+        if (data.catalogo_stock_local && Array.isArray(data.catalogo_stock_local)) {
+          localStorage.setItem('elementales_stock_local_db', JSON.stringify(data.catalogo_stock_local));
+        }
         return true;
       }
     } catch (e) {
       return false;
+    }
+  },
+
+  // -----------------------------------------------------------------------
+  // 5. CATÁLOGO STOCK LOCAL & GESTIÓN DE MODALIDAD (Semanal, Mensual, Local)
+  // -----------------------------------------------------------------------
+  getStockLocalCatalog() {
+    try {
+      const raw = localStorage.getItem('elementales_master_catalog_v2') || localStorage.getItem('elementales_stock_local_db');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch (e) {}
+    if (typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS)) {
+      return STOCK_LOCAL_PRODUCTS;
+    }
+    return [];
+  },
+
+  setProductStoreMode(productId, mode) {
+    // mode: 'semanal' | 'mensual' | 'local' | 'todas'
+    let catalog = this.getStockLocalCatalog();
+    const prod = catalog.find(p => p.id === productId);
+    if (prod) {
+      prod.mostrarEn = mode;
+      prod.tipoCompra = mode;
+      if (mode === 'todas') {
+        prod.stores = ['semanal', 'mensual', 'nodo'];
+      } else {
+        prod.stores = [mode === 'local' ? 'nodo' : mode];
+      }
+      prod.inSemanal = prod.stores.includes('semanal');
+      prod.inMensual = prod.stores.includes('mensual');
+      prod.inNodo = prod.stores.includes('nodo');
+      localStorage.setItem('elementales_master_catalog_v2', JSON.stringify(catalog));
+      localStorage.setItem('elementales_stock_local_db', JSON.stringify(catalog));
+      window.dispatchEvent(new CustomEvent('elementales_catalog_updated', { detail: catalog }));
     }
   },
 

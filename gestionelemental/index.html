@@ -3975,7 +3975,8 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="js/firebase-config.js" onerror="this.onerror=null;this.src='/js/firebase-config.js'"></script>
   <script src="js/firebase-sync.js" onerror="this.onerror=null;this.src='/js/firebase-sync.js'"></script>
-<script src="js/vrde-sync.js"></script>
+  <script src="js/stock-local-data.js"></script>
+  <script src="js/vrde-sync.js"></script>
   <script src="js/db.js"></script>
   <script>
     // =========================================================================
@@ -7890,6 +7891,47 @@
             if (def.practice && p.practice !== def.practice) p.practice = def.practice;
           }
         });
+
+        // Sincronizar productos de Stock Local a la base de datos maestra
+        if (typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS)) {
+          STOCK_LOCAL_PRODUCTS.forEach(stockProd => {
+            const existing = adminProducts.find(p => p.id === stockProd.id);
+            if (!existing) {
+              adminProducts.push({
+                id: stockProd.id,
+                name: stockProd.name,
+                cleanName: stockProd.cleanName || stockProd.name,
+                subtitle: (stockProd.producer ? stockProd.producer + ' · ' : '') + (stockProd.subcat || stockProd.category),
+                categoryId: (stockProd.category || 'almacen').toLowerCase().replace(/\s+/g, '-'),
+                categoryName: stockProd.category || 'Almacén',
+                provider: stockProd.proveedor || stockProd.producer || 'Productor Local',
+                producer: stockProd.producer || 'Productor Local',
+                location: 'Loma Verde / Red Local',
+                practice: 'Agroecológico / Natural',
+                story: 'Producto agroecológico de stock local.',
+                unit: stockProd.unit || 'unidad',
+                unitLabel: stockProd.unit || 'Unidad',
+                emoji: stockProd.emoji || '📦',
+                img: stockProd.img || '',
+                prices: {
+                  minorista: stockProd.price,
+                  mayorista: stockProd.price,
+                  distribuidor: stockProd.price
+                },
+                price: stockProd.price,
+                stock: stockProd.stock || 10,
+                stockNodo: stockProd.stock || 10,
+                stores: stockProd.stores || ['semanal', 'nodo'],
+                inSemanal: (stockProd.stores || ['semanal']).includes('semanal'),
+                inMensual: (stockProd.stores || []).includes('mensual'),
+                inNodo: (stockProd.stores || ['nodo']).includes('nodo'),
+                mostrarEn: stockProd.mostrarEn || 'Semanal',
+                tipoCompra: stockProd.tipoCompra || 'Semanal',
+                enabled: stockProd.enabled !== false
+              });
+            }
+          });
+        }
 
         saveAdminMasterCatalog();
       }

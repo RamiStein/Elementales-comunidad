@@ -23,7 +23,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-alga-kombu-150gr",
@@ -43,7 +52,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-algas-kombu-33gr",
@@ -63,7 +81,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-algas-nori-en-plancha-x-10-unid",
@@ -83,7 +110,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-hongos-shitake-entero-30gr",
@@ -103,7 +139,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-jabon-de-coco-neutro-250gr",
@@ -123,7 +168,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧼",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-jengibre-envasado-al-vacio-50gr",
@@ -143,7 +197,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-loto-envasado-al-vacio-150gr",
@@ -163,7 +226,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-loto-envasado-al-vacio-50gr",
@@ -183,7 +255,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-miso-en-sobre-250gr",
@@ -203,7 +284,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-miso-en-sobre-500gr",
@@ -223,7 +313,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-nabo-soshu-50gr",
@@ -243,7 +342,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-nabo-vinagre-ume-50gr",
@@ -263,7 +371,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-rabanitos-50gr",
@@ -283,7 +400,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-rabanitos-envasados-150gr",
@@ -303,7 +429,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-te-bancha-organico-tostado",
@@ -323,7 +458,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-tekka-80gr",
@@ -343,7 +487,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-umeboshi-al-vacio-100gr",
@@ -363,7 +516,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-umeboshi-pote-200-gr",
@@ -383,7 +545,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-vinagre-de-umeboshi-3-a-os-x-250-ml",
@@ -403,7 +574,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-artemisa",
@@ -423,7 +603,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-boldo",
@@ -443,7 +632,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-carqueja",
@@ -463,7 +661,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cola-de-caballo",
@@ -483,7 +690,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cola-de-caballo-100gr",
@@ -503,7 +719,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-conservas-de-repollo-vnagre",
@@ -523,7 +748,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-diente-de-leon",
@@ -543,7 +777,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-eucaliptus",
@@ -563,7 +806,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-gomasio",
@@ -583,7 +835,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-marcela",
@@ -603,7 +864,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-melisa",
@@ -623,7 +893,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mezcla-para-el-mate",
@@ -643,7 +922,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-vinagre-de-manzana",
@@ -663,7 +951,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍎",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cafe-tostado-molido",
@@ -683,7 +980,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-arroz-yamani-organico",
@@ -703,7 +1009,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍚",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-almendras-peladas-agroecologicas-finca-organica-mendoza",
@@ -723,7 +1038,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-arroz-bomba-org-blanco-pampa-rice",
@@ -743,7 +1067,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍚",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-galletas-de-arroz-integral-organicas-pampa-rice-x-36g",
@@ -763,7 +1096,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍚",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-harina-de-almendra-pelada-s-tacc-10-dto-el-cosaco-x-200g",
@@ -783,7 +1125,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-harina-de-coco-100-natural-promo-35-dto-x-1kg",
@@ -803,7 +1154,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-nuez-pecan-entera-organica-biodinamica-el-pampa-organico-x-1kg",
@@ -823,7 +1183,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pan-rallado-organico-grun-x-500-gr",
@@ -843,7 +1212,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍞",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-semillas-de-girasol-peladas-100-natural-naturaleza-viva-x-1kg",
@@ -863,7 +1241,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌱",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mani-con-cascara-organico-x-kg",
@@ -883,7 +1270,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-arveja-entera-agroecologica-x-kg",
@@ -903,7 +1299,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-garbanzos-agroecologicos-x-kg",
@@ -923,7 +1328,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-lenteja-agro-x-450-gr",
@@ -943,7 +1357,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-lentejas-agroecologicas-x-kg",
@@ -963,7 +1386,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-maiz-pizingalli-agroecologico-x-kg",
@@ -983,7 +1415,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-maiz-pizingallo-x-500-gr",
@@ -1003,7 +1444,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mijo-agroecol-gico-x-470-gr",
@@ -1023,7 +1473,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-poroto-aduki-agroecologico-x-kg",
@@ -1043,7 +1502,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-poroto-mung-agroecologico-x-kg",
@@ -1063,7 +1531,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-poroto-negro-agroecologico-x-kg",
@@ -1083,7 +1560,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cacao-en-polvo-ecuador-dr-cacao",
@@ -1103,7 +1589,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-chocolate-blanco-con-vainilla-natural",
@@ -1123,7 +1618,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-chili-salsa-de-aji-organico-pampa-gourmet-x-200-gr",
@@ -1143,7 +1647,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pesto-organico-pampa-goutrnet-x-170-gr",
@@ -1163,7 +1676,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pasta-crema-de-mani",
@@ -1183,7 +1705,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-chucrut-amarillo-agroecologico-x-350-gr",
@@ -1203,7 +1734,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-chucrut-blanco-agroecologico-x-350-gr",
@@ -1223,7 +1763,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-chucrut-morado-agroecologico-x-350-gr",
@@ -1243,7 +1792,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-kimchi-agroecologico-x-350-gr",
@@ -1263,7 +1821,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-morrones-agridulces-agroecologicos-x240-gr",
@@ -1283,7 +1850,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mostaza-agroecologica-x-220-gr",
@@ -1303,7 +1879,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pasta-girasol-agroeco-x-220-gr",
@@ -1323,7 +1908,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pasta-humus-garbanxo-agro-x-220-gr",
@@ -1343,7 +1937,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pasta-zanahoria-agroeco-x-220-gr",
@@ -1363,7 +1966,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-verduras-en-escabeche-agroecologico-x-240-gr",
@@ -1383,7 +1995,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-sal-de-piedra-agro-ecologica-x-kg",
@@ -1403,7 +2024,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-sal-del-himalaya100-natural-fina-sin-yodo-ni-metales-pesados-x-1kg",
@@ -1423,7 +2053,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-harina-de-arvejas-agroecologica-x-500-gr",
@@ -1443,7 +2082,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-girgolas-agroecologicas-x-kg",
@@ -1463,7 +2111,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-galletas-arroz-con-sal-x-82-gr",
@@ -1483,7 +2140,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍚",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-galletas-arroz-yamani-x-70-gr-con-sal",
@@ -1503,7 +2169,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍚",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-galletas-sarraceno-con-sal-x-82-gr",
@@ -1523,7 +2198,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍞",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-bizcocho-serraceno-garbanzo-sin-tacc-crudencio",
@@ -1543,7 +2227,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-crackers-arvejas-sin-tacc-crudencio",
@@ -1563,7 +2256,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-crackers-tomate-raw-crudencio",
@@ -1583,7 +2285,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-galletas-algarroba-y-nuez-x-150-gr-sylvia",
@@ -1603,7 +2314,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍞",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-galletas-avena-y-almendra-x-200-gr-sylvia",
@@ -1623,7 +2343,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍞",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-galletas-coco-y-azucar-rubia-x-200-gr",
@@ -1643,7 +2372,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍞",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-galletas-pepa-de-chocolate-x-200-gr",
@@ -1663,7 +2401,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍞",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-galletitas-integrales-rectangulares-c-chia-y-sesamo-pittier-pan-x-200g",
@@ -1683,7 +2430,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍞",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-galletitas-integrales-rectangulares-c-amaranto-pittier-pan-x-200g",
@@ -1703,7 +2459,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍞",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-alfajores-surtidos-c-pistacho-brotes",
@@ -1723,7 +2488,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceite-de-coco-organico-de-origen-god-bless-you-x-225ml",
@@ -1743,7 +2517,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫒",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceite-de-coco-puro-neutro-10-dto-x-500ml",
@@ -1763,7 +2546,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫒",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceite-de-girasol-alto-oleico-org-nico-x-500ml",
@@ -1783,7 +2575,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫒",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceite-de-lino-org-nico-sin-tacc-env-vidrio-x-250ml",
@@ -1803,7 +2604,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫒",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceite-de-oliva-intenso-coratina-vidrio-oscuro-x-500ml",
@@ -1823,7 +2633,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫒",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceite-de-oliva-virgen-extra-vidrio-x-500ml-la-riojana",
@@ -1843,7 +2662,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫒",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceite-de-oliva-org-nico-vidrio-oscuro-x-500ml",
@@ -1863,7 +2691,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫒",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceite-de-oliva-frutos-del-norte-x-500ml",
@@ -1883,7 +2720,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫒",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceite-de-oliva-agro-ecologico-lorenzo-cabrera-x-1l",
@@ -1903,7 +2749,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫒",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceite-de-oliva-agro-ecologico-lorenzo-cabrera-x-500-cc",
@@ -1923,7 +2778,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫒",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-nuez-blanca-biodinamica-x-kg",
@@ -1943,7 +2807,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-arroz-largo-fino-blanco-org-nico-x-750g",
@@ -1963,7 +2836,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍚",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-arroz-largo-fino-integral-org-nico-x-750g",
@@ -1983,7 +2865,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍚",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-arroz-largo-fino-organico-x-500-gr",
@@ -2003,7 +2894,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍚",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-arroz-yamani-integral-org-x-500-gr",
@@ -2023,7 +2923,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍚",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-arroz-yaman-integral-org-nico-x-500g",
@@ -2043,7 +2952,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍚",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-avena-arrollada-mediana-sin-agrot-xicos-x-300g",
@@ -2063,7 +2981,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-garbanzo-100-natural-c-dto-x-500g",
@@ -2083,7 +3010,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-lentejas-100-natural-c-dto-x-300g",
@@ -2103,7 +3039,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mijo-agroecol-gico-x-1kg",
@@ -2123,7 +3068,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-nuez-blanca-mariposa-organica-x-kg",
@@ -2143,7 +3097,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-poroto-negro-organico-x-500-gr",
@@ -2163,7 +3126,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-porotos-aduki-org-nicos-x-500g",
@@ -2183,7 +3155,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-porotos-alubia-org-x-500gr",
@@ -2203,7 +3184,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-quinoa-arrollada-agro-triskel-x-500-gr",
@@ -2223,7 +3213,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-semilla-de-lino-dorado-org-nico-env-compostable-x-500g",
@@ -2243,7 +3242,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌱",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-semilla-de-lino-marr-n-org-nica-env-compostable-x-500g",
@@ -2263,7 +3271,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌱",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-sesamo-organico-x-150-gr",
@@ -2283,7 +3300,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-soja-texturizada-org-nica-c-15-dto-promo-x-200g",
@@ -2303,7 +3329,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-texturizado-de-soja-org-nica-gruesa-20-dto-x-1kg",
@@ -2323,7 +3358,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-nuez-pecan-biodinamica-x-100-gr",
@@ -2343,7 +3387,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-nuez-pecan-biodinamica-x-kg",
@@ -2363,7 +3416,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-avena-arrollada-agroecologica-x-kg",
@@ -2383,7 +3445,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-coco-rallado-agro-high-fat-delcoco-x-500-gr",
@@ -2403,7 +3474,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aji-criollo-agroecologico-x-15-gr",
@@ -2423,7 +3503,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-ajo-ahumado-agroecologico-x-20-gr",
@@ -2443,7 +3532,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-arrolladitos-primavera-agroecologicos",
@@ -2463,7 +3561,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceitunas-negras-org-nicas-x-250g",
@@ -2483,7 +3590,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceitunas-negras-org-nicas-x-500g",
@@ -2503,7 +3619,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceitunas-verdes-descarozadas-x-250g",
@@ -2523,7 +3648,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceitunas-verdes-descarozadas-x-500g",
@@ -2543,7 +3677,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceitunas-verdes-gigantes-x-250gr",
@@ -2563,7 +3706,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceitunas-verdes-gigantes-x-500g",
@@ -2583,7 +3735,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aderezo-cesar-org-nico-x-250ml",
@@ -2603,7 +3764,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-esparragos-al-natural-org-nicos-x-300g",
@@ -2623,7 +3793,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-hummus-de-garbanzo-org-nico-vegano-x-180g",
@@ -2643,7 +3822,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-hummus-de-poroto-mung-org-nico-vegano-x-180g",
@@ -2663,7 +3851,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-morrones-en-vinagre-x-250g",
@@ -2683,7 +3880,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pasta-crema-de-man-y-coco-x-200g",
@@ -2703,7 +3909,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pickles-organicos-organicos-x-250-gr",
@@ -2723,7 +3938,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pimiento-morron-org-finca-paru-x-330-gr",
@@ -2743,7 +3967,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pur-de-tomate-org-nico-sin-piel-semillas-x-1l",
@@ -2763,7 +3996,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-salsa-de-tomate-con-albahaca-y-ajo-pampa-gourmet-x-330-g",
@@ -2783,7 +4025,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-tomate-triturado-organico-certificado-anahata-x-910-g",
@@ -2803,7 +4054,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-tomate-triturado-org-nico-certificado-en-vidrio-anahata-x-500ml",
@@ -2823,7 +4083,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-tomate-triturado-org-nico-x-1l",
@@ -2843,7 +4112,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceitunas-negras-org-nicas-gigantes-x-250g",
@@ -2863,7 +4141,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceitunas-negras-org-nicas-gigantes-x-500gr",
@@ -2883,7 +4170,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceitunas-verdes-org-nicas-x-250g",
@@ -2903,7 +4199,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceitunas-verdes-org-nicas-x-500-gr",
@@ -2923,7 +4228,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-azucar-brotes-mascabo-rubia-org-x-600-gr",
@@ -2943,7 +4257,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-dulce-de-membrillo-en-pan-x-600-gr",
@@ -2963,7 +4286,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍞",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-tomate-triturado-organico-sin-tacc-x-500-gr",
@@ -2983,7 +4315,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-tomate-triturado-organico-sin-tacc-x-950-gr",
@@ -3003,7 +4344,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-tomates-secos-al-sol-x-kg",
@@ -3023,7 +4373,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-tomates-secos-s-gluten-x-100-gr",
@@ -3043,7 +4402,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yerba-mate-org-molida-arapegua-x-500-gr",
@@ -3063,7 +4431,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pasas-de-uva-negras-sin-semilas-cassab-ahun-x-kg",
@@ -3083,7 +4460,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-az-car-mascabo-por-kilo",
@@ -3103,7 +4489,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-azucar-rubia-organica-la-esperanza-x-800-g",
@@ -3123,7 +4518,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-azucar-mascabo-x-kg",
@@ -3143,7 +4547,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-az-car-rubia-org-nica-sin-tacc-x-1kg",
@@ -3163,7 +4576,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-azucar-rubia-organica-schatzi-x-500-gr",
@@ -3183,7 +4605,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-harina-de-arroz-integral-x-1-kg",
@@ -3203,7 +4634,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍚",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-rebozador-libre-de-gluten",
@@ -3223,7 +4663,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-harina-blanca-000-org-nica-x-1kg",
@@ -3243,7 +4692,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-harina-blanca-agroecologica-don-paisa-x-1-kg",
@@ -3263,7 +4721,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-harina-de-arroz-blanca-org-nica-sin-tacc-10-dto-x-500g",
@@ -3283,7 +4750,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍚",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-harina-de-ca-amo-1005-natural",
@@ -3303,7 +4779,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-harina-de-garbanzo-org-nico-sin-tacc-x-450g",
@@ -3323,7 +4808,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-harina-de-trigo-espelta-agroecologica-mayal",
@@ -3343,7 +4837,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-harina-integral-agroecologica-don-paisa-x-1kg",
@@ -3363,7 +4866,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-polenta-del-campo-organica-x-500-g",
@@ -3383,7 +4895,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-fecula-de-harina-de-mandioca-agro-x-1-kg",
@@ -3403,7 +4924,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-fecula-de-harina-de-mandioca-agro-x-1-kg-1",
@@ -3423,7 +4953,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-harina-blanca-trigo-org-000-x-1-kg",
@@ -3443,7 +4982,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-harina-centeno-agro-x-1-kg",
@@ -3463,7 +5011,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-harina-integral-fina-org-premum-x-1-kg",
@@ -3483,7 +5040,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-harina-trigo-serraceno-agro-x-1-kg",
@@ -3503,7 +5069,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-harina-de-garbanzo-agroecologia-x-1kg",
@@ -3523,7 +5098,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-harina-integral-de-centeno-x-1-kg",
@@ -3543,7 +5127,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-harina-integral-de-trigo-x-1kg",
@@ -3563,7 +5156,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-medialunas-congeladas-x-docena",
@@ -3583,7 +5185,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-huevos-de-campo-ecologicos-maple",
@@ -3603,7 +5214,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥚",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-dulce-de-naranja-organico-dulces-del-jardin-x-450g",
@@ -3623,7 +5243,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍊",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mermelada-de-arandano-organicas-cuyen-x-225g",
@@ -3643,7 +5272,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mermelada-de-ar-ndanos-sin-az-car-sin-tacc-x-240g",
@@ -3663,7 +5301,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mermelada-de-damasco-arandano-sin-azucar-agreg-las-brisas-x-240g",
@@ -3683,7 +5330,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mermelada-de-frambuesa-organicas-cuyen-x-225g",
@@ -3703,7 +5359,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mermelada-de-frutos-del-bosque-organicas-cuyen-x-225g",
@@ -3723,7 +5388,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mermelada-de-membrillo-organicas-cuyen-x-225g",
@@ -3743,7 +5417,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mermelada-de-moras-organicas-cuyen-x-225g",
@@ -3763,7 +5446,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mermelada-frutilla-organica-x-400-gr",
@@ -3783,7 +5475,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍓",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mermelada-org-ciruela-x-1-kg",
@@ -3803,7 +5504,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mermelada-org-durazno-x-1-kg",
@@ -3823,7 +5533,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mermelada-de-ciruela-x-240-gr",
@@ -3843,7 +5562,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-miel-organica-campo-claro",
@@ -3863,7 +5591,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍯",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-miel-org-nica-cremosa-las-quinas-x-500g",
@@ -3883,7 +5620,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍯",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-miel-organica-x-470-gr",
@@ -3903,7 +5649,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍯",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-miel-organica-elsauce-x-1-kg",
@@ -3923,7 +5678,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍯",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-miel-organica-san-ambrosio-x-500-gr",
@@ -3943,7 +5707,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍯",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-fideos-arroz-blanco-x-300-gr",
@@ -3963,7 +5736,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍚",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-fideos-arroz-integral-tomate",
@@ -3983,7 +5765,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-fideos-cl-sico-fusilli-integral-org-nico-x-400g",
@@ -4003,7 +5794,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-fideos-espinaca-penne-rigatti-org-nico-x-400g",
@@ -4023,7 +5823,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-fideos-tomate-y-ajo-campanelle-integral-x-400g",
@@ -4043,7 +5852,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-fideos-remolacha-campanelle-integral-x-400g",
@@ -4063,7 +5881,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-fideos-kale-campanelle-integral-x-400g",
@@ -4083,7 +5910,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-fideos-harina-integral-nido-x-500g",
@@ -4103,7 +5939,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-fideos-org-nicos-harina-blanca-tallar-n-x-500g",
@@ -4123,7 +5968,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-fideos-org-nicos-harina-integral-codito-x-500g",
@@ -4143,7 +5997,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-fideos-org-nicos-harina-integral-fusilli-x-500g",
@@ -4163,7 +6026,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-fideos-org-nicos-harina-integral-fusilli-tricolor-x-500g",
@@ -4183,7 +6055,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-fideos-org-nicos-harina-integral-munici-n-x-500g",
@@ -4203,7 +6084,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-fideos-tallar-n-org-nicos-x-500g",
@@ -4223,7 +6113,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-fideos-tallar-n-tomate-y-ajo-org-nicos-x-500g",
@@ -4243,7 +6142,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-barrita-de-avena-y-pasas-bandeja-x-6-un-x-200g",
@@ -4263,7 +6171,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-barrita-de-cacao-y-naranja-bandeja-x-6-un-x-200g",
@@ -4283,7 +6200,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍊",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-barrita-de-man-y-coco-bandeja-x-6-un-x-200g",
@@ -4303,7 +6229,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-barrita-laddu-bar-arandanos-con-datil-organico",
@@ -4323,7 +6258,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-barrita-laddu-bar-brownie-c-d-til-org-nico-12-x-30g",
@@ -4343,7 +6287,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-barrita-laddu-bar-coco-y-choco-con-datil-sri-sri-tattva-12-x-30g",
@@ -4363,7 +6316,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-barrita-laddu-bar-frutos-rojos-c-d-til-org-nico-12-x-30g",
@@ -4383,7 +6345,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-barrita-laddu-bar-gold-almendra-cacao-d-til-12-x-30g",
@@ -4403,7 +6374,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-barrita-laddu-bar-menta-granizada-12-x-30g",
@@ -4423,7 +6403,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-barrita-protein-frutos-secos-y-coco",
@@ -4443,7 +6432,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cookie-organic-carrot-cake-premium-20-dto-x-120g",
@@ -4463,7 +6461,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cookie-organic-chocolate-premium-15-dto-x-120g",
@@ -4483,7 +6490,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cookie-organic-coco-y-naranja-premium-20-dto-x-120g",
@@ -4503,7 +6519,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍊",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cookie-organic-lim-n-y-ch-a-premium-20-dto-x-120g",
@@ -4523,7 +6548,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-crackers-integrales-trigo-lino-ch-a-org-nicas",
@@ -4543,7 +6577,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-galletitas-org-nicas-kids-banana-15-dto-x-120g",
@@ -4563,7 +6606,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍞",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-galletitas-org-nicas-kids-cacao-15-dto-x-120g",
@@ -4583,7 +6635,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍞",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-galletitas-org-nicas-kids-frutilla-15-dto-x-120g",
@@ -4603,7 +6664,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍞",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-galletitas-org-nicas-kids-vainilla-x-120g",
@@ -4623,7 +6693,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍞",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-granola-desayuno-integral-org-nica-45-dto-x-400g",
@@ -4643,7 +6722,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-granola-manzana-org-nica-25-dto-x-400g",
@@ -4663,7 +6751,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍎",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-granola-potencia-avena-miel-pasas-35-dto-x-400g",
@@ -4683,7 +6780,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍯",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-grisines-c-chia",
@@ -4703,7 +6809,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-grisines-c-salvado",
@@ -4723,7 +6838,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-grisines-c-queso-integrales-org-nicos-x-140gr",
@@ -4743,7 +6867,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧀",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-grisines-integrales-trigo-lino-ch-a-org-nicos-pack-6",
@@ -4763,7 +6896,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-kale-chip-horneado-a-baja-temp-sin-tacc-x-20g",
@@ -4783,7 +6925,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-kalemesan-triturado-c-semillas-sin-tacc-x-120g",
@@ -4803,7 +6954,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌱",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pepas-integrales-de-frambuesa-organicas-grun",
@@ -4823,7 +6983,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pepas-integrales-de-membrillo-organicas-grun",
@@ -4843,7 +7012,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-rawmesan-queso-vegano-crudencio",
@@ -4863,7 +7041,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧀",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-granola-serraceno-avena-arrope-algarroba",
@@ -4883,7 +7070,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-granola-serraceno-avena-banana-y-vainilla",
@@ -4903,7 +7099,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍌",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-granola-serraceno-avena-mascabo",
@@ -4923,7 +7128,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-granola-gracias-pais-agro-coco-x-250gr",
@@ -4943,7 +7157,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceto-balsamico-anahata-anahata-x-250ml",
@@ -4963,7 +7186,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-vinagre-de-manzana-arytza-x-250ml",
@@ -4983,7 +7215,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍎",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-vinagre-de-manzana-org-nico-pampa-x-250ml",
@@ -5003,7 +7244,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍎",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-vinagre-de-manzana-org-nico-pampa-x-500ml",
@@ -5023,7 +7273,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍎",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-vinagre-de-vino-tinto-org-nico-anahata-x-500ml",
@@ -5043,7 +7302,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍷",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yerba-pampa-organica-x-500-gr",
@@ -5063,7 +7331,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yerba-ivu-organica-x-500-gr",
@@ -5083,7 +7360,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yerba-legado-suave-organica",
@@ -5103,7 +7389,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yerba-organica-molida-x-500-gr",
@@ -5123,7 +7418,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yerba-maravilla-x-500-gr",
@@ -5143,7 +7447,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yerba-orembae-la-nuestra-1kg",
@@ -5163,7 +7476,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yerba-titrayju-x-1-kg",
@@ -5183,7 +7505,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yerbal-viejo-x-1kg",
@@ -5203,7 +7534,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yerba-grapia-paquetes-de-0-5-kg",
@@ -5223,7 +7563,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yerba-grapia-paquetes-de-1-kg",
@@ -5243,7 +7592,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yerba-grapia-paquetes-de-2-kg",
@@ -5263,7 +7621,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yerba-tucangoa-paquetes-de-1-kg",
@@ -5283,7 +7650,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-artemisia-yuyos-secos",
@@ -5303,7 +7679,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-carqueja-yuyos-secos",
@@ -5323,7 +7708,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cedr-n-yuyos-secos",
@@ -5343,7 +7737,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-malva-blanca-yuyos-secos",
@@ -5363,7 +7766,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-milenrama-yuyos-secos",
@@ -5383,7 +7795,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-ra-z-de-c-rcuma-yuyos-secos",
@@ -5403,7 +7824,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-curcuma-deshidratada-en-rodajas-x-25-grs",
@@ -5423,7 +7853,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-moringa-deshidratada-en-hojas-x-20-grs",
@@ -5443,7 +7882,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-stevia-deshidratada-en-hojas-x-25-grs",
@@ -5463,7 +7911,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cuenco",
@@ -5483,7 +7940,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🏺",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-portavela-sacha-o-zorrito",
@@ -5503,7 +7969,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🕯️",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-taza-ceramica-con-asa",
@@ -5523,7 +7998,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🏺",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-vaso-o-mate",
@@ -5543,7 +8027,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mate-hongo",
@@ -5563,7 +8056,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pocillo-cacao",
@@ -5583,7 +8085,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🎨",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pocillo-mate-con-carita-pintada",
@@ -5603,7 +8114,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pocillo-mate-con-carita",
@@ -5623,7 +8143,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-jarra",
@@ -5643,7 +8172,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🎨",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mates-o-vasos",
@@ -5663,7 +8201,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-tacita-con-pajarito",
@@ -5683,7 +8230,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🎨",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-tazones",
@@ -5703,7 +8259,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🎨",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-collares-de-cer-mica-gallinita-osito-zorrito",
@@ -5723,7 +8288,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🎨",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-tazas-250-cc-mac-ceramica",
@@ -5743,7 +8317,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🏺",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mates-individuales-mac-ceramica",
@@ -5763,7 +8346,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cajitas-fungi-mac-ceramica",
@@ -5783,7 +8375,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🏺",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-infusores-c-cuenco-mac-ceramica",
@@ -5803,7 +8404,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aros-bronce",
@@ -5823,7 +8433,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🎨",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-bombillas-de-alpaca-con-animalitos-en-bronce",
@@ -5843,7 +8462,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🎨",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-collares-bronce",
@@ -5863,7 +8491,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🎨",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cuadernos-peque-os",
@@ -5883,7 +8520,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "📚",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-agenda-cosida",
@@ -5903,7 +8549,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🎨",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-agendas-anilladas",
@@ -5923,7 +8578,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🎨",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cuadernos",
@@ -5943,7 +8607,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "📚",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-postales",
@@ -5963,7 +8636,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🎨",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-prints-a4",
@@ -5983,7 +8665,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🎨",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-prints-laminas-a3-las-grandes",
@@ -6003,7 +8694,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🎨",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cuaderno-tapa-dura-a5-grande",
@@ -6023,7 +8723,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "📚",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cuaderno-tapa-dura-peque-o",
@@ -6043,7 +8752,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "📚",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-libretas",
@@ -6063,7 +8781,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🎨",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-remeras-estampadas",
@@ -6083,7 +8810,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🎨",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-velas-cortas-de-colores",
@@ -6103,7 +8839,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🕯️",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-velas-grandes-cera-de-abeja",
@@ -6123,7 +8868,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🕯️",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-colgante-atlante-frecuencial-cobre-regeneraci-n",
@@ -6143,7 +8897,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-colgante-atlante-frecuencial-zinc-equilibrio",
@@ -6163,7 +8926,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-botella-termica-aire-blanco-acero-inox-x-600cc",
@@ -6183,7 +8955,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-botella-termica-aire-roja-acero-inox-x-600cc",
@@ -6203,7 +8984,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cepillo-de-cocina-c-fibra-de-coco-colorado",
@@ -6223,7 +9013,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🎨",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-gaseosa-natural-hibiscus-y-rosas-coloreada-x-354-ml",
@@ -6243,7 +9042,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧃",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-gaseosa-natural-pomelo-y-frambuesa-coloreada-x-354-ml",
@@ -6263,7 +9071,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧃",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-jugo-blend-detox-x-litro",
@@ -6283,7 +9100,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧃",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-jugo-de-ar-ndano-org-nico-sin-az-car-6-x-330ml",
@@ -6303,7 +9129,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧃",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-jugo-de-lim-n-jengibre-y-menta-50-sin-tacc-4-x-330ml",
@@ -6323,7 +9158,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧃",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-jugo-de-naranja-50-sin-tacc-4-x-500ml",
@@ -6343,7 +9187,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧃",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-jugo-de-uva-organico-x-litro",
@@ -6363,7 +9216,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧃",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-jugo-detox-naranja-zanahoria-jengibre-manz-org-las-bri-x-330-ml",
@@ -6383,7 +9245,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧃",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-jugo-lim-nada-jengibre-y-menta-50-sin-tacc-4-x-500ml",
@@ -6403,7 +9274,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧃",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-jugo-manzana-organico-sin-tacc-x-litro",
@@ -6423,7 +9303,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧃",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-jugo-multifruta-50-sintacc-las-brisas",
@@ -6443,7 +9332,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧃",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-jugo-naranja-frutilla-50-sin-tacc-las-brisas",
@@ -6463,7 +9361,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧃",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-kombucha-jengibre-burrito-galange-aloysia-booch-lata-x-354-cc",
@@ -6483,7 +9390,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧃",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-kombucha-lima-jazm-n-reishi-100-natural-pack-12",
@@ -6503,7 +9419,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧃",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-kombucha-mandarina-y-melena-de-le-n-pack-12",
@@ -6523,7 +9448,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧃",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-kombucha-h-melena-de-leon-mango-roibos-lata-coloreada-x-354-ml",
@@ -6543,7 +9477,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧃",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-kombucha-tremella-mandarina-curcuma-lata-coloreada-354-ml",
@@ -6563,7 +9506,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧃",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-kombucha-mundo-libre-manzana-hibiscus",
@@ -6583,7 +9535,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧃",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-kombucha-mundo-libre-jengibre-y-lupulo",
@@ -6603,7 +9564,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧃",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-limon-de-calabria-yerbamate-bergamota",
@@ -6623,7 +9593,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-limonada-c-frutos-del-bosque-4-x-500ml",
@@ -6643,7 +9622,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍊",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-limonada-c-jengibre-4-x-500ml",
@@ -6663,7 +9651,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍊",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-soda-silvestre-sin-az-car-gaseosa-natural-pack-6",
@@ -6683,7 +9680,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧃",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-leche-de-cabra-descremada-en-polvo-x-250-gr",
@@ -6703,7 +9709,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-leche-de-cabra-entera-en-polvo-x-250-gr",
@@ -6723,7 +9738,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-leche-de-cabra-entera-larga-vida-org-nica-x-1l",
@@ -6743,7 +9767,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-leche-de-cabra-x-litro-pateurizada",
@@ -6763,7 +9796,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-leche-de-quinoa-agroecol-gica-c-dto-x-1l",
@@ -6783,7 +9825,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-conos-canela-y-vainilla",
@@ -6803,7 +9854,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🕯️",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-conos-citronellsa-y-naranja",
@@ -6823,7 +9883,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍊",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-conos-pachulli-y-palo-santo",
@@ -6843,7 +9912,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🕯️",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cartera-bellota",
@@ -6863,7 +9941,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cerdito-con-salvavidas",
@@ -6883,7 +9970,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧸",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-llama-juje-a",
@@ -6903,7 +9999,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧸",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-conejita",
@@ -6923,7 +10028,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧸",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-osos-con-morrales",
@@ -6943,7 +10057,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧸",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-dulce-de-leche-agro-x-350gr",
@@ -6963,7 +10086,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-dulce-de-leche-agro-los-cerezos-x-350gr",
@@ -6983,7 +10115,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-dulce-de-leche-tipico-la-delfina-jersey-x-380g",
@@ -7003,7 +10144,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-leche-de-cabara-x-1-litro",
@@ -7023,7 +10173,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-leche-de-cabara-x-500-cc",
@@ -7043,7 +10202,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-ghee-pure-manteca-clarificada-sin-tacc-cow-sri-sri-x-300g",
@@ -7063,7 +10231,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-ghee-pure-manteca-clarificada-sin-tacc-cow-sri-srix-520-g",
@@ -7083,7 +10260,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-manteca-artesanal-bendita-manteca-x-500-gr",
@@ -7103,7 +10289,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-manteca-artesanal-bendita-manteca-x-kg",
@@ -7123,7 +10318,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-ghee-nectar",
@@ -7143,7 +10347,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧀",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-queso-crema-bufala-la-delfinax-145-gr",
@@ -7163,7 +10376,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧀",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-queso-sardo",
@@ -7183,7 +10405,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧀",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-queso-cabra",
@@ -7203,7 +10434,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧀",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-queso-cabra-1",
@@ -7223,7 +10463,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧀",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-queso-oveja",
@@ -7243,7 +10492,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧀",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-queso-vaca",
@@ -7263,7 +10521,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧀",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-queso-cremoso-x-unidad",
@@ -7283,7 +10550,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧀",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-queso-vaca-sardo-fresco-juana-verde",
@@ -7303,7 +10579,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧀",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-queso-vaca-sardo-x-kg",
@@ -7323,7 +10608,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧀",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-queso-vaca-olivera-x-kg",
@@ -7343,7 +10637,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧀",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-queso-cabra-olivera-y-gouda-x-kg",
@@ -7363,7 +10666,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧀",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-queso-crema-cabra-luciernagas-x-210-gr",
@@ -7383,7 +10695,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧀",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-queso-florense-de-bufala-x-210-gr",
@@ -7403,7 +10724,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧀",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-provoleta-de-bufala-con-hierbas-la-delfina-x-140-gr",
@@ -7423,7 +10753,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧀",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-ricota-de-cabra-agro-x-500-gr",
@@ -7443,7 +10782,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧀",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-ricota-de-cabra-agro-x-250-gr",
@@ -7463,7 +10811,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧀",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yogur-batido-con-azucar-la-delfina-bufala-x-600g",
@@ -7483,7 +10840,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yogur-batido-sin-azucar-la-delfina-bufala-x-600g",
@@ -7503,7 +10869,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yogur-ciruela-la-delfina-bufala-x-160g",
@@ -7523,7 +10898,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yogur-deslactosado-la-delfina-bufala-x-160g",
@@ -7543,7 +10927,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yogur-durazno-la-delfina-bufala-x-160g",
@@ -7563,7 +10956,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yogur-durazno-la-delfina-bufala-x-160g-1",
@@ -7583,7 +10985,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yogur-firme-la-delfina-bufala-x-400g",
@@ -7603,7 +11014,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yogur-tomate-la-delfina-bufala-x-160g",
@@ -7623,7 +11043,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yogurt-colchon-de-fruta-arandano-los-cerezos-x-200-ml",
@@ -7643,7 +11072,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yogurt-frutilla-los-cerezos-x-litro",
@@ -7663,7 +11101,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yogurt-frutos-rojos-los-cerezos-x-litro",
@@ -7683,7 +11130,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yogurt-griego-los-cerezos-x-190-gr",
@@ -7703,7 +11159,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yogurt-griego-los-cerezos-x-370-gr",
@@ -7723,7 +11188,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yogurt-natural-s-azucar-los-cerezos-x-litro",
@@ -7743,7 +11217,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yogurt-natural-de-cabra-agroecologico-x-1-l",
@@ -7763,7 +11246,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yogurt-natural-de-cabra-agroecologico-x-500-cc",
@@ -7783,7 +11275,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yogur-griego-con-mermelada-de-frutos-rojos",
@@ -7803,7 +11304,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yogurt-griego-x-350-gr-frasco-peque-o",
@@ -7823,7 +11333,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-yogurt-x-1l",
@@ -7843,7 +11362,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-oraculos-mi-mejor-version-una-luna-cangreja-y-oraculo-del-cosmos",
@@ -7863,7 +11391,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "📚",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-ave-del-paraiso",
@@ -7883,7 +11420,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌱",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cedron",
@@ -7903,7 +11449,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌱",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-kalanchoe",
@@ -7923,7 +11478,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌱",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-filolendro-asiado",
@@ -7943,7 +11507,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌱",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-filolendro-lima",
@@ -7963,7 +11536,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌱",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-fitonia",
@@ -7983,7 +11565,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌱",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceite-de-naranja-dulce-x-10-ml",
@@ -8003,7 +11594,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫒",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceites-esenciales-puros",
@@ -8023,7 +11623,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫒",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-ambientadores-eucalipto",
@@ -8043,7 +11652,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-oleo-33-gotero",
@@ -8063,7 +11681,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-oleo-33-roll-on",
@@ -8083,7 +11710,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-perfumes-uricos",
@@ -8103,7 +11739,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-almohadilla-ojos",
@@ -8123,7 +11768,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-agua-florida-colibre",
@@ -8143,7 +11797,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pasta-dental-5-en-1-x-90-gr-meraki",
@@ -8163,7 +11826,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-shampoo-soligo-hidratante-x-65-gr",
@@ -8183,7 +11855,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-shampoo-soligo-nutritivo-x-65-gr",
@@ -8203,7 +11884,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧼",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cepillo-de-dientes-bamb-mediano-caja-20-dto-x-12-unid",
@@ -8223,7 +11913,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-hilo-dental-biodegradable-x-1-unid",
@@ -8243,7 +11942,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-hisopos-de-bamb-20-dto-x-100-un",
@@ -8263,7 +11971,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-shampoo-100-natural-aloe-ortiga-geranio-x-250-ml",
@@ -8283,7 +12000,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧼",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-sudanta-pasta-dental-extra-fresh-100gr",
@@ -8303,7 +12029,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-sudanta-pasta-dental-ultra-blanqueadora-100-gr",
@@ -8323,7 +12058,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-crema-nutritiva-x-100-gr",
@@ -8343,7 +12087,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧼",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-crema-regenerativa-x-50-gr",
@@ -8363,7 +12116,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧼",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-crema-terapeutica-x-50-gr",
@@ -8383,7 +12145,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-jabon-nutritivo",
@@ -8403,7 +12174,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧼",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-jabon-terapeutico",
@@ -8423,7 +12203,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-labial-mineral-13-gr",
@@ -8443,7 +12232,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-labial-nutritivo-13-gr",
@@ -8463,7 +12261,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-spray-bucal",
@@ -8483,7 +12290,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-unguento-alivia-dolores-x-55-gr",
@@ -8503,7 +12319,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-unguento-descongestivo-x-55-gr",
@@ -8523,7 +12348,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-unguento-propoleo-x-55-gr",
@@ -8543,7 +12377,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cremas-de-rostro",
@@ -8563,7 +12406,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧼",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-desodorantes-naturales-spray",
@@ -8583,7 +12435,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-loci-n-antipiojos",
@@ -8603,7 +12464,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pastas-dentales-110-gramos",
@@ -8623,7 +12493,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌾",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-repelentes",
@@ -8643,7 +12522,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-t-nico-capilar",
@@ -8663,7 +12551,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-ung-entos",
@@ -8683,7 +12580,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceite-de-almendras-x-15ml-bel-lab",
@@ -8703,7 +12609,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫒",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceite-de-manteca-de-karite-x-50-mg-bel-lab",
@@ -8723,7 +12638,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫒",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cepillo-mini-de-bambo-cabello-whole-green",
@@ -8743,7 +12667,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-esponja-manopla-vegetal-miraflores",
@@ -8763,7 +12696,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-tintura-de-propoleo",
@@ -8783,7 +12725,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-antitusivo-mieles-y-hierbas",
@@ -8803,7 +12754,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍯",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-artemisa-tintura-madre",
@@ -8823,7 +12783,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-briophyllum-tintura-madre",
@@ -8843,7 +12812,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cal-ndula-tintura-madre",
@@ -8863,7 +12841,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-diente-de-le-n-tintura-madre",
@@ -8883,7 +12870,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-equin-cea-tintura-madre",
@@ -8903,7 +12899,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-graviola-tintura-madre",
@@ -8923,7 +12928,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-hierbas-amargas-compuesto",
@@ -8943,7 +12957,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-hip-rico-tintura-madre",
@@ -8963,7 +12986,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-melisa-tintura-madre",
@@ -8983,7 +13015,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pasiflora-tintura-madre",
@@ -9003,7 +13044,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-prop-leo-tintura-madre",
@@ -9023,7 +13073,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceite-cbd-10-ml",
@@ -9043,7 +13102,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫒",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-aceite-cbd-30-ml",
@@ -9063,7 +13131,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫒",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-melenas",
@@ -9083,7 +13160,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-tinturas-madres-varias",
@@ -9103,7 +13189,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🌿",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-saquitos-de-te-x2",
@@ -9123,7 +13218,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-toallitas-de-tela-grandes-x-pack-ed-3-se-puede-armar-con-diferentes-tama-os",
@@ -9143,7 +13247,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-toallitas-de-tela-medianas-x-pack-de-3-se-puede-armar-con-diferentes-tama-os",
@@ -9163,7 +13276,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-toallitas-de-tela-nocturnas-x-pack-de-3",
@@ -9183,7 +13305,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-toallitas-de-tela-peque-as-x-pack-de-3-se-puede-armar-con-diferentes-tama-os",
@@ -9203,7 +13334,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-acelga-agroecologica-x-atado",
@@ -9223,7 +13363,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-achicoria-agro-x-atado",
@@ -9243,7 +13392,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-ajo-morado-agroecologico-x-unidad",
@@ -9263,7 +13421,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-albahca-agro-x-atado",
@@ -9283,7 +13450,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-alcaucil-agroeco-x-kg",
@@ -9303,7 +13479,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-apio-agroecologico-x-atado-quintas-el-oso-sergio",
@@ -9323,7 +13508,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-arandanoos-organicos-x-bandeja",
@@ -9343,7 +13537,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-bananas-organico-certificado-1-kg-finca-la-lucrecia",
@@ -9363,7 +13566,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍌",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-batata-morada-arapey-x-1kg-agroecologica",
@@ -9383,7 +13595,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-batatin-beauregard-x-1-kg-agroecologico-finca-verde",
@@ -9403,7 +13624,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-berenjena-agroeco-rallada-x-kg",
@@ -9423,7 +13653,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-berenjena-agroeco-x-kg",
@@ -9443,7 +13682,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-boniato-buena-batata-x-1-kg",
@@ -9463,7 +13711,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-brocoli-agro-ecologico-x-unidad",
@@ -9483,7 +13740,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cerezas-agrocologicas-mercado-x-kg",
@@ -9503,7 +13769,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cebolla-dorada-organica-1-kg-aprox-puente-blanco",
@@ -9523,7 +13798,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cebolla-morada-organica-1-kg-puente-blanco",
@@ -9543,7 +13827,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-choclo-agroeco-x-kg",
@@ -9563,7 +13856,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-ciboulette-agro-eco-x-unidad",
@@ -9583,7 +13885,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-cilantro-agroecologico-x-atado",
@@ -9603,7 +13914,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-coliflor-agroecologico-x-unidad",
@@ -9623,7 +13943,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-curcuma-agroecologica",
@@ -9643,7 +13972,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-durazno-agroecologico-x-kg",
@@ -9663,7 +14001,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-esparragos-agroecologicos-x-atado",
@@ -9683,7 +14030,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-espinaca-agroecologica-x-atado",
@@ -9703,7 +14059,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-frutillas-agroecologicas-x-kg",
@@ -9723,7 +14088,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍓",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-hinojo-agroeco-x-kg",
@@ -9743,7 +14117,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-jengibre-agroecologico-x-kg",
@@ -9763,7 +14146,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-kale-azul-dinosaurio-agro-ecologico-x-atado",
@@ -9783,7 +14175,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-kale-verde-agroecologico-x-atado",
@@ -9803,7 +14204,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-kiwi-agroecologico-plano-med-gde-1-kg-wiki-kiwi",
@@ -9823,7 +14233,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-lechuga-capucina-x-atado",
@@ -9843,7 +14262,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-lechuga-criolla-x-kg",
@@ -9863,7 +14291,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-lechuga-manteca-x-kg",
@@ -9883,7 +14320,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥛",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-limon-genova-agroecologico-1-kg-finca-don-luis",
@@ -9903,7 +14349,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍊",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mandarina-dancing-agroecologico-1-kg-finca-don-luis",
@@ -9923,7 +14378,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍊",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mandarina-ellendale-agroecologico-1-kg-aprox-finca-don-luis",
@@ -9943,7 +14407,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍊",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mandarina-nova-agroecologico-1-kg-aprox-finca-don-luis",
@@ -9963,7 +14436,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍊",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-mandioca-agroecologica-x-kg",
@@ -9983,7 +14465,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-manzana-cripps-pink-organica",
@@ -10003,7 +14494,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍎",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-manzana-fuji-organica-1-kg-finca-pluma-azul",
@@ -10023,7 +14523,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍎",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-manzana-verde-granny-smith-organica-x-1-kg-pluma-azul",
@@ -10043,7 +14552,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍎",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-manzana-verde-organica-1-kg-le-jardinere",
@@ -10063,7 +14581,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍎",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-membrillo-organico-x-1-kg-agro-roca",
@@ -10083,7 +14610,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-melon-agroecologico-rumbo-x-kg",
@@ -10103,7 +14639,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-menta-agroeco-x-atado",
@@ -10123,7 +14668,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-nabo-agroecologico-x-atado",
@@ -10143,7 +14697,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-naranja-salustiana-agroecologico-1-kg-aprox-finca-don-luis",
@@ -10163,7 +14726,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍊",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-naranja-sanguinea-agroecologico-1-kg-aprox-finca-don-luis",
@@ -10183,7 +14755,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🍊",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-palta-hass-agroecologica",
@@ -10203,7 +14784,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥑",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-palta-silvestre-agroecologica",
@@ -10223,7 +14813,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥑",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-papa-blanca-agroecologica-x-kg",
@@ -10243,7 +14842,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥔",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-papa-colorda-rivola-x-kg",
@@ -10263,7 +14871,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥔",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-papines-y-ocas-andinas-x-kg-colanzule-a-iruya",
@@ -10283,7 +14900,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pepino-agro-x-kg",
@@ -10303,7 +14929,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-peras-bosc-organicas-x-1-kg-agroroca",
@@ -10323,7 +14958,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-peras-packams-agroecologico-1kg-aprox-coop-la-jardinere",
@@ -10343,7 +14987,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-perejil-agro-x-atado",
@@ -10363,7 +15016,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pimiento-amarillo-agroecologico-1-kg-roy-corrientes",
@@ -10383,7 +15045,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pimiento-rojo-agroecologico-1-kg-roy-corrientes",
@@ -10403,7 +15074,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pimiento-verde-agroecologico-1-kg-roy-corrientes",
@@ -10423,7 +15103,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-pomelo-rojo-agroecologico-1-kg-finca-ecotipa",
@@ -10443,7 +15132,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-puerro-agro-ecologico-x-ataso",
@@ -10463,7 +15161,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-rabanito-agroecologico-x-1-atado-quintas-agro-primavera",
@@ -10483,7 +15190,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-radicheta-x-atado",
@@ -10503,7 +15219,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-remolacha-agroecologica-x-atado",
@@ -10523,7 +15248,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-repollitos-de-bruselas-agroecologico-x-kg",
@@ -10543,7 +15277,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-repollo-agroecologicox-kg",
@@ -10563,7 +15306,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-rucula-agroecologica-x-atado",
@@ -10583,7 +15335,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-sandia-baby-agroecologica-1-un-finca-don-luis",
@@ -10603,7 +15364,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-tomate-cherry-agroecologico-x-1-kg-quintas-trujillo-josue",
@@ -10623,7 +15393,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-tomate-perita-pinton-agroecologico-1kg-aprox",
@@ -10643,7 +15422,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-tomate-redondo-agroecologico-x-1-kg-roy-corrientes",
@@ -10663,7 +15451,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🧉",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-uva-red-globe-agroecologica-1-kg-buenas-raices",
@@ -10683,7 +15480,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-verdeo-agroecologico-x-atado",
@@ -10703,7 +15509,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-zanahoria-con-hojas-x-atado",
@@ -10723,7 +15538,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥕",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-zanahoria-sin-hojas-mediana-x-kg-finca-pablo",
@@ -10743,7 +15567,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥕",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-zapallito-agroecologico-x-kg",
@@ -10763,7 +15596,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-zapallo-coquena-anco-organico-x-1kg-unidad-puente-blanco",
@@ -10783,7 +15625,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-zapallo-coquena-anco-agro-x-unidad",
@@ -10803,7 +15654,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-zapallo-kabutia-organico-x-1-kg-puente-blanco",
@@ -10823,7 +15683,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🫖",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   },
   {
     "id": "stock-local-zuccini-agro-x-kg",
@@ -10843,7 +15712,16 @@ const STOCK_LOCAL_PRODUCTS = [
     "emoji": "🥬",
     "img": "",
     "enabled": true,
-    "esCajon": false
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal",
+      "nodo"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": true
   }
 ];
 
