@@ -960,6 +960,17 @@
             <span>Excel (CSV)</span>
           </button>
 
+          <!-- Sincronizar Excel / Google Sheets -->
+          <button 
+            type="button" 
+            onclick="openExcelSyncModal()" 
+            class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-black shadow-xs flex items-center gap-1.5 cursor-pointer transition-all active:scale-98"
+            title="Sincronizar pedidos con Excel y Google Sheets"
+          >
+            <span>📊</span>
+            <span>Sincronizar Excel</span>
+          </button>
+
           <!-- Imprimir Lista de Empaque -->
           <button 
             type="button" 
@@ -2343,6 +2354,150 @@
           Confirmar y Archivar
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: SINCRONIZACIÓN EXCEL Y GOOGLE SHEETS                                -->
+  <!-- ========================================================================= -->
+  <div id="modal-excel-sync" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white border border-stone-200 rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col text-stone-900 shadow-2xl overflow-hidden animate-fade-in">
+      
+      <!-- Encabezado del Modal -->
+      <div class="p-5 sm:p-6 border-b border-stone-200 bg-emerald-50/60 flex items-start justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center justify-center text-2xl font-bold shrink-0 shadow-2xs">
+            📊
+          </div>
+          <div>
+            <h3 class="text-lg font-black text-stone-900">Sincronización con Excel & Google Sheets</h3>
+            <p class="text-xs text-stone-600 mt-0.5">Registro automático de pedidos en la hoja <strong class="text-emerald-800">PEDIDOS</strong></p>
+          </div>
+        </div>
+        <button type="button" onclick="closeExcelSyncModal()" class="w-9 h-9 rounded-xl bg-white hover:bg-stone-100 border border-stone-200 text-stone-500 hover:text-stone-800 flex items-center justify-center text-lg font-bold cursor-pointer transition-all shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <!-- Cuerpo del Modal -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-xs text-stone-700">
+        
+        <!-- Tarjeta 1: Excel Local en Escritorio -->
+        <div class="p-4 rounded-2xl bg-[#fcfbf9] border border-stone-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+              <span class="font-black text-sm text-stone-900">Excel Oficial en tu Equipo</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[10px] font-bold">Activo</span>
+          </div>
+          <p class="text-stone-600 leading-relaxed">
+            Los pedidos se registran automáticamente en el archivo <code class="bg-stone-100 px-1.5 py-0.5 rounded font-bold text-stone-800">Copia de Lista Productos Local Actualizada color.xlsx</code> ubicado en tu <strong>Escritorio</strong> y en la raíz del proyecto.
+          </p>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button 
+              type="button" 
+              onclick="triggerLocalExcelSync()" 
+              id="btn-trigger-excel-sync"
+              class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold flex items-center gap-2 shadow-xs cursor-pointer transition-all active:scale-95"
+            >
+              <span>🔄</span>
+              <span>Re-sincronizar todos los pedidos con Excel ahora</span>
+            </button>
+            <span id="excel-sync-result-msg" class="text-[11px] font-bold text-emerald-700 hidden"></span>
+          </div>
+        </div>
+
+        <!-- Tarjeta 2: Google Sheets en la Nube -->
+        <div class="p-4 rounded-2xl bg-[#fcfbf9] border border-stone-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-base">☁️</span>
+              <span class="font-black text-sm text-stone-900">Google Sheets en Vivo (Opcional Webhook)</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-mono text-[10px] font-bold">Cloud</span>
+          </div>
+          <p class="text-stone-600 leading-relaxed">
+            Si deseas que los pedidos también se envíen en tiempo real directamente a tu Google Sheet en la nube (<a href="https://docs.google.com/spreadsheets/d/1YJPR8bAyfuXbjCxFO7vxHFqLHLbPmoMD" target="_blank" class="text-emerald-700 underline font-semibold">Base Oficial</a>), puedes vincular un Webhook de Google Apps Script:
+          </p>
+          <div>
+            <label class="block font-bold text-stone-700 mb-1">URL de Aplicación Web (Apps Script Webhook):</label>
+            <div class="flex gap-2">
+              <input 
+                type="url" 
+                id="input-sheets-webhook-url" 
+                placeholder="https://script.google.com/macros/s/.../exec" 
+                class="flex-1 px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs text-stone-900 focus:outline-none focus:border-emerald-600 font-mono"
+              />
+              <button 
+                type="button" 
+                onclick="saveSheetsWebhookUrl()" 
+                class="px-4 py-2 rounded-xl bg-stone-900 hover:bg-black text-white font-bold cursor-pointer transition-all active:scale-95"
+              >
+                Guardar
+              </button>
+            </div>
+          </div>
+
+          <!-- Instrucciones y código Apps Script -->
+          <div class="pt-2 border-t border-stone-200/80">
+            <details class="cursor-pointer group">
+              <summary class="font-bold text-stone-800 hover:text-emerald-700 flex items-center justify-between select-none">
+                <span>📖 Ver código listo para copiar en Google Sheets (Apps Script)</span>
+                <span class="text-stone-400 group-open:rotate-180 transition-transform">▼</span>
+              </summary>
+              <div class="mt-3 p-3 bg-stone-900 text-stone-100 rounded-xl space-y-2 text-[11px] font-mono overflow-x-auto">
+                <div class="flex items-center justify-between pb-1 border-b border-stone-700 text-stone-400 font-sans text-xs">
+                  <span>Código de Apps Script (15 líneas)</span>
+                  <button type="button" onclick="copyAppsScriptCode()" class="text-emerald-400 hover:text-emerald-300 font-bold underline cursor-pointer">
+                    Copiar Código
+                  </button>
+                </div>
+                <pre id="apps-script-code-block" class="whitespace-pre">function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName("PEDIDOS");
+  if (!sheet) {
+    sheet = ss.insertSheet("PEDIDOS", 0);
+    sheet.appendRow(["ID Pedido", "Fecha", "Hora", "Cliente", "Teléfono", "Canal / Tienda", "Detalle de Alimentos", "Cant. Ítems", "Total ($)", "Forma de Pago", "Estado", "Retiro / Círculo", "Notas"]);
+  }
+  var data = JSON.parse(e.postData.contents);
+  var items = Array.isArray(data.items) ? data.items.map(function(i){ return (i.qty||1) + "x " + (i.name||""); }).join(", ") : (data.items || "");
+  var row = [
+    data.id || ("ORD-" + (data.number || new Date().getTime())),
+    data.dateStr || Utilities.formatDate(new Date(), "GMT-3", "dd/MM/yyyy"),
+    data.timeStr || Utilities.formatDate(new Date(), "GMT-3", "HH:mm"),
+    data.clientName || "Cliente",
+    data.clientPhone || "",
+    data.storeType || data.tipoCompra || "Semanal",
+    items,
+    data.totalItems || (data.items ? data.items.length : 1),
+    Number(data.total || 0),
+    data.paymentMethod || "Efectivo",
+    data.status || "Pendiente",
+    data.circuloNombre || data.nodoNombre || data.deliveryType || "Nodo Loma Verde",
+    data.notes || ""
+  ];
+  sheet.appendRow(row);
+  return ContentService.createTextOutput(JSON.stringify({result: "success"})).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+              </div>
+              <p class="text-[11px] text-stone-500 mt-2">
+                <strong>Pasos:</strong> 1. En tu Google Sheet ve a <em>Extensiones > Apps Script</em>. 2. Pega este código. 3. Haz clic en <em>Implementar > Nueva implementación > Aplicación web</em> (acceso: "Cualquier persona"). 4. Copia la URL generada y pégala arriba.
+              </p>
+            </details>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Pie del Modal -->
+      <div class="p-4 sm:p-5 border-t border-stone-200 bg-stone-50 flex items-center justify-end gap-3 shrink-0">
+        <button type="button" onclick="closeExcelSyncModal()" class="px-5 py-2 rounded-xl bg-stone-900 hover:bg-black text-white font-black text-xs cursor-pointer shadow-xs active:scale-95">
+          Entendido
+        </button>
+      </div>
+
     </div>
   </div>
 
@@ -6892,6 +7047,66 @@
           </tr>
         `;
       }).join('');
+    }
+
+    // =========================================================================
+    // 5.A.2 SINCRONIZACIÓN CON EXCEL LOCAL & GOOGLE SHEETS
+    // =========================================================================
+    function openExcelSyncModal() {
+      const input = document.getElementById('input-sheets-webhook-url');
+      if (input && typeof ElementalesDB !== 'undefined') {
+        input.value = ElementalesDB.getSheetsWebhookUrl();
+      }
+      document.getElementById('modal-excel-sync')?.classList.remove('hidden');
+    }
+
+    function closeExcelSyncModal() {
+      document.getElementById('modal-excel-sync')?.classList.add('hidden');
+    }
+
+    function saveSheetsWebhookUrl() {
+      const input = document.getElementById('input-sheets-webhook-url');
+      if (!input) return;
+      const url = input.value.trim();
+      if (typeof ElementalesDB !== 'undefined') {
+        ElementalesDB.setSheetsWebhookUrl(url);
+      }
+      alert(url ? '✅ Webhook de Google Sheets guardado correctamente.' : 'Webhook eliminado.');
+    }
+
+    function copyAppsScriptCode() {
+      const code = document.getElementById('apps-script-code-block')?.innerText;
+      if (code) {
+        navigator.clipboard.writeText(code).then(() => {
+          alert('📋 ¡Código Apps Script copiado al portapapeles!');
+        }).catch(() => {
+          alert('Por favor selecciona y copia el texto manualmente.');
+        });
+      }
+    }
+
+    async function triggerLocalExcelSync() {
+      const btn = document.getElementById('btn-trigger-excel-sync');
+      const msg = document.getElementById('excel-sync-result-msg');
+      if (btn) btn.disabled = true;
+      if (msg) {
+        msg.textContent = 'Sincronizando con Excel...';
+        msg.classList.remove('hidden');
+      }
+
+      try {
+        const res = await fetch('/api/sync-excel');
+        if (res.ok) {
+          const data = await res.json();
+          if (msg) msg.textContent = `✅ ${data.syncedCount || 0} pedidos sincronizados en el Excel del Escritorio.`;
+        } else {
+          if (msg) msg.textContent = 'ℹ️ Servidor Python en segundo plano no respondió. Los cambios se guardarán al correr server.py';
+        }
+      } catch (e) {
+        if (msg) msg.textContent = 'ℹ️ Sincronización local activa cuando se ejecuta server.py';
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     }
 
 // Exportar a CSV para abrir en Excel (respetando la carpeta seleccionada)

@@ -207,8 +207,15 @@ const ElementalesDB = {
       this.saveSession(sess);
     }
 
-    // Sincronizar en servidor si hay API disponible
+    // Sincronizar en servidor local si hay API disponible (guarda en elementales_db.json y Excel)
     this.syncToServer('orders', order);
+
+    // Sincronizar en tiempo real con Google Sheets Webhook (Apps Script) si está configurado
+    try {
+      this.syncOrderToGoogleSheets(order);
+    } catch (eSheets) {
+      console.warn('Error sincronizando con Google Sheets:', eSheets);
+    }
 
     // Sincronizar en tiempo real con Firebase Firestore
     try {
@@ -231,6 +238,9 @@ const ElementalesDB = {
       localStorage.setItem(this.KEYS.ORDERS, JSON.stringify(orders));
       localStorage.setItem('elementales_orders', JSON.stringify(orders));
     } catch (e) {}
+
+    // Sincronizar borrado en servidor local y Excel
+    this.syncToServer('delete-order', { id: cleanId });
 
     try {
       if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.deleteOrder) {
@@ -436,6 +446,53 @@ const ElementalesDB = {
       localStorage.setItem('elementales_stock_local_db', JSON.stringify(catalog));
       window.dispatchEvent(new CustomEvent('elementales_catalog_updated', { detail: catalog }));
     }
+  },
+
+  // -----------------------------------------------------------------------
+  // 6. SINCRONIZACIÓN CON EXCEL LOCAL Y GOOGLE SHEETS EN LA NUBE
+  // -----------------------------------------------------------------------
+  getSheetsWebhookUrl() {
+    return localStorage.getItem('elementales_sheets_webhook_url') || 
+           (window.ELEMENTALES_CONFIG && window.ELEMENTALES_CONFIG.sheetsWebhookUrl) || 
+           '';
+  },
+
+  setSheetsWebhookUrl(url) {
+    if (!url) {
+      localStorage.removeItem('elementales_sheets_webhook_url');
+    } else {
+      localStorage.setItem('elementales_sheets_webhook_url', url.trim());
+    }
+  },
+
+  async syncOrderToGoogleSheets(order) {
+    const webhookUrl = this.getSheetsWebhookUrl();
+    if (!webhookUrl || !webhookUrl.startsWith('http')) return false;
+
+    try {
+      await fetch(webhookUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(order)
+      });
+      return true;
+    } catch (e) {
+      console.warn('[ElementalesDB] Error enviando a Google Sheets:', e);
+      return false;
+    }
+  },
+
+  async syncExcelLocal() {
+    try {
+      const res = await fetch(`${this.apiBase}/api/sync-excel`);
+      if (res.ok) {
+        return await res.json();
+      }
+    } catch (e) {
+      return { success: false, error: 'Servidor local no disponible' };
+    }
+    return { success: false, error: 'Error de respuesta del servidor' };
   },
 
   // Inicialización y limpieza de datos ficticios antiguos

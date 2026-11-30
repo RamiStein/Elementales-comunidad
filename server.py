@@ -96,6 +96,23 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(response_bytes)
             return
 
+        if self.path.startswith('/api/sync-excel'):
+            db_data = read_db()
+            try:
+                import excel_sync
+                orders = db_data.get('orders', [])
+                excel_sync.rewrite_all_orders(orders)
+                resp = {"success": True, "syncedCount": len(orders), "message": "Pedidos sincronizados con Excel exitosamente"}
+            except Exception as e_excel:
+                resp = {"success": False, "error": str(e_excel)}
+            response_bytes = json.dumps(resp, ensure_ascii=False).encode('utf-8')
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.send_header('Content-Length', str(len(response_bytes)))
+            self.end_headers()
+            self.wfile.write(response_bytes)
+            return
+
         if self.path.startswith('/api/users'):
             db_data = read_db()
             response_bytes = json.dumps(db_data.get('users', []), ensure_ascii=False).encode('utf-8')
@@ -200,6 +217,34 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 else:
                     orders.insert(0, payload)
                 write_db(db_data)
+
+                # Sincronizar automáticamente el pedido en Excel
+                try:
+                    import excel_sync
+                    excel_sync.append_or_update_order(payload)
+                except Exception as e_excel:
+                    print(f"Error sincronizando pedido con Excel: {e_excel}")
+
+            elif endpoint == 'sync-excel':
+                try:
+                    import excel_sync
+                    orders = db_data.get('orders', [])
+                    excel_sync.rewrite_all_orders(orders)
+                    resp = {"success": True, "syncedCount": len(orders)}
+                except Exception as e_excel:
+                    resp = {"success": False, "error": str(e_excel)}
+
+            elif endpoint == 'delete-order':
+                orders = db_data.get('orders', [])
+                order_id = payload.get('id')
+                if order_id:
+                    db_data['orders'] = [o for o in orders if str(o.get('id')) != str(order_id)]
+                    write_db(db_data)
+                    try:
+                        import excel_sync
+                        excel_sync.delete_order_from_excel(order_id)
+                    except Exception as e_excel:
+                        print(f"Error eliminando pedido de Excel: {e_excel}")
 
             elif endpoint == 'shares':
                 shares = db_data.setdefault('shares', [])
