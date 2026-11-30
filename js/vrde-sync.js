@@ -241,85 +241,44 @@ const VrdeSync = {
       id: 'camp-semanal',
       slug: 'semanal',
       nombre: 'Compra semanal',
-      subtitulo: 'Huerta & Frescos · Cosecha Viva de Quinteros',
+      subtitulo: 'Stock Local · Huerta, Almacén y Artesanías',
       tipo: 'semanal',
-      estado: 'futura',
-      origen: 'VRDE Club Central',
-      origenNodo: 'central',
+      estado: 'abierta',
+      origen: 'Nodo Loma Verde',
+      origenNodo: 'nodo-lomaverde',
       esCentral: true,
       icono: '☀️',
-      badge: 'Huerta & Frescos',
-      descripcion: 'Bolsones de verdura fresca de estación, frutas de quinteros y huevos pastoriles de granja.',
-      apertura: 'Sábado 24 de octubre, 12hs',
+      badge: 'Stock Local Semanal',
+      descripcion: '542 alimentos agroecológicos al precio final: almacén, huerta, lácteos, bebidas y artesanías directo de productores.',
+      apertura: 'Abierta ahora',
       cierre: 'Domingo 00hs',
       entrega: 'Miércoles en Punto Nodo',
       habilitadoEnNodo: true,
       url: '/lomaverde/tierra/semanal',
-      productos: [
-        {
-          id: 'vrde-prod-bolson-8k',
-          name: 'Bolsón de Verduras de Huerta Agroecológica (8 kg)',
-          cleanName: 'Bolsón de Verduras Huerta (8 kg)',
-          producer: 'Quintas de Maschwitz & Escobar',
-          category: 'Verduras & Huerta',
-          unit: 'Bolsón 8kg',
-          cajonKg: 8,
-          costVRDE: 9800,
-          priceSocio: 12500,
-          priceRetail: 14500,
-          emoji: '🥬',
-          img: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=400&q=80',
-          enabled: true,
-          esCajon: true
-        },
-        {
-          id: 'vrde-prod-huevos-30',
-          name: 'Huevos de Gallinas Libres Pastoriles (Maple 30u)',
-          cleanName: 'Huevos Pastoriles (Maple 30u)',
-          producer: 'Granja La Providencia',
-          category: 'Granja',
-          unit: 'Maple 30u',
-          costVRDE: 5200,
-          priceSocio: 6800,
-          priceRetail: 7500,
-          emoji: '🥚',
-          img: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=400&q=80',
-          enabled: true,
-          esCajon: false
-        },
-        {
-          id: 'vrde-prod-pan-masa',
-          name: 'Pan de Campo Masa Madre Trigo Orgánico (1 kg)',
-          cleanName: 'Pan de Campo Masa Madre',
-          producer: 'Panadería Comunitaria Raíz',
-          category: 'Panadería',
-          unit: 'Hogaza 1kg',
-          costVRDE: 2800,
-          priceSocio: 3500,
-          priceRetail: 4200,
-          emoji: '🍞',
-          img: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=80',
-          enabled: true,
-          esCajon: false
-        },
-        {
-          id: 'vrde-prod-citricos-4k',
-          name: 'Cítricos de Estación - Naranjas y Mandarinas (4 kg)',
-          cleanName: 'Cítricos de Estación (4 kg)',
-          producer: 'Quinta San Pedro',
-          category: 'Frutas Agroecológicas',
-          unit: 'Bolsa 4kg',
-          cajonKg: 4,
-          costVRDE: 4100,
-          priceSocio: 5200,
-          priceRetail: 6500,
-          emoji: '🍊',
-          img: 'https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?auto=format&fit=crop&w=400&q=80',
-          enabled: true,
-          esCajon: false
-        }
-      ]
+      productos: (typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS)) ? STOCK_LOCAL_PRODUCTS : []
     },
+    
+    {
+      id: 'camp-oliva',
+      slug: 'oliva',
+      nombre: 'Compra comunitaria aceite de oliva',
+      subtitulo: 'Lorenzo Cabrera · La Rioja',
+      tipo: 'especial',
+      estado: 'abierta',
+      origen: 'Lorenzo Cabrera',
+      origenNodo: 'nodo-lomaverde',
+      esCentral: false,
+      icono: '🫒',
+      badge: 'Lorenzo Cabrera',
+      descripcion: 'Aceite extra virgen 1° prensa en frío de olivares centenarios de La Rioja. Escala pequeña, familiar y comunitaria.',
+      apertura: 'Abierta ahora',
+      cierre: 'Abierta ahora',
+      entrega: 'Nodo Loma Verde / Círculos',
+      habilitadoEnNodo: true,
+      url: 'oliva.html',
+      productos: []
+    },
+    
     {
       id: 'camp-verdura-huerta',
       slug: 'verdura-huerta',
@@ -384,7 +343,19 @@ const VrdeSync = {
             if (c.slug === 'lunar' && (c.nombre === 'Compra Lunar - Ciclos Comunitarios' || !c.nombre)) {
               c.nombre = 'Compra Lunar';
             }
+            if (c.slug === 'semanal') {
+              if (typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS) && STOCK_LOCAL_PRODUCTS.length > 0) {
+                c.productos = STOCK_LOCAL_PRODUCTS;
+              }
+              c.estado = 'abierta';
+              c.nombre = 'Compra semanal';
+              c.subtitulo = 'Stock Local · Huerta, Almacén y Artesanías';
+            }
           });
+          if (!parsed.some(c => c.slug === 'oliva' || c.id === 'camp-oliva')) {
+            const olivaCamp = this.DEFAULT_CAMPAIGNS.find(c => c.slug === 'oliva');
+            if (olivaCamp) parsed.push(olivaCamp);
+          }
           return parsed;
         }
       }
@@ -473,34 +444,43 @@ const VrdeSync = {
   // Obtener productos activos curados para una modalidad (lunar o semanal)
   getActiveProductsForMode(mode) {
     const normalized = (mode === 'luanar' || mode === 'lunar') ? 'lunar' : (mode === 'semanal' ? 'semanal' : mode);
-    const camp = this.getCampaign(normalized);
-    if (!camp || !Array.isArray(camp.productos)) return null;
+    let prods = [];
+    if (normalized === 'semanal' && typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS) && STOCK_LOCAL_PRODUCTS.length > 0) {
+      prods = STOCK_LOCAL_PRODUCTS;
+    } else {
+      const camp = this.getCampaign(normalized);
+      if (camp && Array.isArray(camp.productos)) {
+        prods = camp.productos;
+      }
+    }
+    if (!prods || prods.length === 0) return null;
 
     // Retorna productos curados que estén habilitados
-    return camp.productos
+    return prods
       .filter(p => p.enabled !== false)
       .map(p => ({
         id: p.id,
         name: p.name,
         cleanName: p.cleanName || p.name,
         slug: p.id,
-        fullName: p.name + ' (' + (p.producer || 'VRDE Club') + ')',
+        fullName: p.name + (p.producer ? ' (' + p.producer + ')' : ''),
         categoria: p.category || 'Almacén',
         category: p.category || 'Almacén',
+        subcat: p.subcat || '',
         elemento: 'tierra',
         cajonKg: p.cajonKg || 1,
-        costoBase: p.costVRDE || p.costoBase || 1000,
-        precioCajon: p.priceSocio || p.precioCajon || 1200,
-        precioPerKg: p.cajonKg ? Math.round((p.priceSocio || 1200) / p.cajonKg) : (p.priceSocio || 1200),
-        precioLocal: p.priceRetail || Math.round((p.priceSocio || 1200) * 1.15),
-        precioSemanal: p.priceSocio || 1200,
-        precioLunar: (camp.tipo === 'lunar') ? (p.priceSocio || 1200) : Math.round((p.priceSocio || 1200) * 0.9),
-        price: p.priceSocio || 1200,
-        stock: true,
+        costoBase: p.costVRDE || p.costoBase || p.priceSocio || p.price || 1000,
+        precioCajon: p.priceSocio || p.price || 1200,
+        precioPerKg: p.cajonKg ? Math.round((p.priceSocio || p.price || 1200) / p.cajonKg) : (p.priceSocio || p.price || 1200),
+        precioLocal: p.priceRetail || p.priceSocio || p.price,
+        precioSemanal: p.priceSocio || p.price,
+        precioLunar: p.priceSocio || p.price,
+        price: p.priceSocio || p.price,
+        stock: p.stock !== undefined ? p.stock : true,
         unit: p.unit || 'Unidad',
-        emoji: p.emoji || '🌾',
+        emoji: p.emoji || '📦',
         img: p.img || '',
-        producer: p.producer || 'VRDE Club',
+        producer: p.producer || 'Productor Local',
         esCajon: !!p.esCajon,
         nodoId: this.CONFIG.nodeId
       }));

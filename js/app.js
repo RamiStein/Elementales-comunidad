@@ -399,11 +399,15 @@ const AppState = {
   },
 
   getActiveProducts() {
-    if (typeof VrdeSync !== 'undefined' && this.tierraSubMode) {
-      const vrdeProds = VrdeSync.getActiveProductsForMode(this.tierraSubMode);
+    const activeMode = this.tierraSubMode || this.catalogMode;
+    if (typeof VrdeSync !== 'undefined' && activeMode) {
+      const vrdeProds = VrdeSync.getActiveProductsForMode(activeMode);
       if (Array.isArray(vrdeProds) && vrdeProds.length > 0) {
         return vrdeProds;
       }
+    }
+    if ((activeMode === 'semanal') && typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS)) {
+      return STOCK_LOCAL_PRODUCTS;
     }
     return (typeof CAJONES_CENTRAL_COOPERATIVA !== 'undefined') ? CAJONES_CENTRAL_COOPERATIVA : [];
   },
@@ -531,6 +535,10 @@ const AppState = {
 
   // Obtener precio según modalidad de compra activa
   getProductPrice(prod) {
+    if (!prod) return 0;
+    if (prod.id && prod.id.startsWith('stock-local-')) {
+      return prod.price || prod.precioSemanal || prod.priceRetail || 0;
+    }
     if (this.catalogMode === 'semanal') {
       return prod.precioSemanal || Math.round((prod.precioLocal || prod.price) * 0.9);
     }
@@ -541,6 +549,10 @@ const AppState = {
   },
 
   getLocalRetailPrice(prod) {
+    if (!prod) return 0;
+    if (prod.id && prod.id.startsWith('stock-local-')) {
+      return prod.price || prod.precioSemanal || prod.priceRetail || 0;
+    }
     return prod.precioLocal || prod.price || 0;
   },
 
@@ -629,7 +641,9 @@ const AppState = {
     // Productos de catálogo
     const allAvailableProds = this.getActiveProducts();
     for (const [prodId, qty] of Object.entries(this.cart)) {
-      const prod = allAvailableProds.find(p => p.id === prodId) || this.products.find(p => p.id === prodId);
+      const prod = allAvailableProds.find(p => p.id === prodId) || 
+                   this.products.find(p => p.id === prodId) ||
+                   (typeof STOCK_LOCAL_PRODUCTS !== 'undefined' ? STOCK_LOCAL_PRODUCTS.find(p => p.id === prodId) : null);
       if (prod && qty > 0) {
         const itemPrice = this.getProductPrice(prod);
         const itemRetail = this.getLocalRetailPrice(prod);
@@ -1121,11 +1135,25 @@ function renderOrderCatalog() {
       AppState.activeCategory = 'Todos';
     }
 
+    const catIconMap = {
+      'Todos': '🧺 Todos',
+      'Almacén': '🌾 Almacén',
+      'Verdulería': '🥬 Verdulería',
+      'Salud & Cuidado': '🌿 Salud & Cuidado',
+      'Artesanías': '🎨 Artesanías',
+      'Lácteos': '🧀 Lácteos',
+      'Bebidas': '🧃 Bebidas',
+      'Plantas & Huerta': '🌱 Plantas & Huerta',
+      'Juguetes': '🧸 Juguetes',
+      'Inciensos & Aromas': '🕯️ Inciensos',
+      'Librería': '📚 Librería'
+    };
+
     categoriesContainer.innerHTML = activeCategories.map(cat => `
       <button 
         onclick="setFilterCategory('${cat}')" 
         class="pill-filter ${AppState.activeCategory === cat ? 'active' : ''}">
-        ${cat === 'Frutas Agroecológicas' ? '🍊 ' + cat : (cat === 'Verduras & Huerta' ? '🥬 ' + cat : cat)}
+        ${catIconMap[cat] || cat}
       </button>
     `).join('');
   }
@@ -1140,6 +1168,7 @@ function renderOrderCatalog() {
     const matchesSearch = !query || 
       prod.name.toLowerCase().includes(query) || 
       (cat && cat.toLowerCase().includes(query)) ||
+      (prod.subcat && prod.subcat.toLowerCase().includes(query)) ||
       (prod.producer && prod.producer.toLowerCase().includes(query)) ||
       (prod.productorNombre && prod.productorNombre.toLowerCase().includes(query));
     return matchesCategory && matchesSearch;
@@ -1294,12 +1323,17 @@ function renderOrderCatalog() {
         <div class="p-3.5 flex flex-col flex-1 justify-between">
           <div>
             <div class="flex items-start justify-between gap-1 mb-1">
-              <h3 class="font-bold text-sm text-stone-900 leading-snug">
+              <h3 class="font-bold text-sm text-stone-900 leading-snug line-clamp-2">
                 ${escapeHtml(prod.name)}
               </h3>
             </div>
+            ${prod.producer && prod.producer !== '-' ? `
+              <span class="text-[10px] font-semibold text-stone-500 block truncate mb-1">
+                🏷️ ${escapeHtml(prod.producer)}
+              </span>
+            ` : ''}
             <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 inline-block mb-3">
-              ${prod.unit}
+              ${escapeHtml(prod.unit || 'Unidad')}
             </span>
           </div>
 
@@ -1309,8 +1343,8 @@ function renderOrderCatalog() {
                 <span class="text-[10px] text-stone-400 font-bold line-through block leading-tight">$${formatMoney(localPrice)}</span>
                 <span class="text-base font-black text-emerald-700">$${formatMoney(activePrice)}</span>
               ` : `
-                <span class="text-[10px] text-stone-400 font-bold block uppercase leading-tight">Precio</span>
-                <span class="text-base font-black text-[#a6634f]">$${formatMoney(activePrice)}</span>
+                <span class="text-[10px] text-stone-400 font-bold block uppercase leading-tight">Precio Final</span>
+                <span class="text-base font-black text-emerald-800">$${formatMoney(activePrice)}</span>
               `}
             </div>
 
@@ -1330,7 +1364,7 @@ function renderOrderCatalog() {
               
               <button 
                 onclick="AppState.addToCart('${prod.id}', 1)" 
-                class="stepper-btn ${qty > 0 ? 'bg-[#c0826d] text-white hover:bg-[#a6634f]' : 'bg-white hover:bg-[#c0826d] text-stone-800 hover:text-white'}"
+                class="stepper-btn ${qty > 0 ? 'bg-emerald-600 text-white hover:bg-emerald-700' : 'bg-white hover:bg-emerald-600 text-stone-800 hover:text-white'}"
                 title="Sumar">
                 +
               </button>
@@ -8968,6 +9002,125 @@ function renderTierraCampaignsCards() {
           `;
         }
 
+        if (camp.slug === 'oliva' || camp.id === 'camp-oliva') {
+          return `
+            <a 
+              href="${camp.url || 'oliva.html'}" 
+              class="group relative rounded-3xl overflow-hidden border-2 border-emerald-300 hover:border-emerald-500 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between p-5 sm:p-6 bg-[#0f1710] text-white min-h-[300px] text-decoration-none"
+              title="Ir a la Compra Comunitaria de Aceite de Oliva Lorenzo Cabrera"
+            >
+              <div class="absolute inset-0 z-0">
+                <img 
+                  src="public/assets/products/aceite_lorenzo_cabrera.jpg" 
+                  alt="Aceite de Oliva" 
+                  class="w-full h-full object-cover opacity-50 group-hover:scale-105 group-hover:opacity-65 transition-all duration-500 filter brightness-90"
+                  onerror="this.style.display='none'"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0c130d] via-[#0f1710]/80 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-[#0c130d]/90 via-transparent to-transparent"></div>
+              </div>
+
+              <div class="relative z-10">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600/90 text-white text-[11px] font-black uppercase tracking-wider shadow-sm backdrop-blur-xs">
+                    <span>🫒</span>
+                    <span>${escapeHtml(camp.badge || 'Lorenzo Cabrera')}</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-400/50 text-emerald-300 text-[10px] font-bold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                    Abierta
+                  </span>
+                </div>
+
+                <div class="mt-2">
+                  <h4 class="text-lg sm:text-xl font-black text-white font-heading tracking-tight leading-snug group-hover:text-emerald-200 transition-colors">
+                    ${escapeHtml(camp.nombre)}
+                  </h4>
+                  <span class="text-xs font-semibold text-emerald-300 block truncate">${escapeHtml(camp.subtitulo || 'La Rioja')}</span>
+                  <p class="text-xs text-stone-300 mt-2 line-clamp-3 leading-relaxed">
+                    ${escapeHtml(camp.descripcion || '')}
+                  </p>
+                </div>
+              </div>
+
+              <div class="relative z-10 mt-5 pt-3 border-t border-white/15 space-y-2.5 text-xs">
+                <div class="flex items-center gap-2 text-emerald-200 font-medium">
+                  <span class="shrink-0 text-sm">🍶</span>
+                  <span class="truncate">Escalas: <strong class="text-white font-black">Minorista · Mayorista · Distribuidor</strong></span>
+                </div>
+                <div class="flex items-center gap-2 text-amber-200 font-medium">
+                  <span class="shrink-0 text-sm">🚚</span>
+                  <span class="truncate">Retiro: <strong class="text-white font-black">${escapeHtml(camp.entrega || 'Nodo Loma Verde / Círculos')}</strong></span>
+                </div>
+                <div class="pt-2">
+                  <span class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 group-hover:bg-emerald-500 text-white text-xs sm:text-sm font-black shadow-md transition-all flex items-center justify-center gap-2">
+                    <span>Sumarme al Lote</span>
+                    <span class="text-sm transition-transform group-hover:translate-x-1">→</span>
+                  </span>
+                </div>
+              </div>
+            </a>
+          `;
+        }
+
+        if (camp.slug === 'semanal' || camp.id === 'camp-semanal') {
+          return `
+            <div 
+              onclick="selectTierraModalidad('semanal')"
+              class="group relative rounded-3xl overflow-hidden border-2 border-emerald-400/60 hover:border-emerald-400 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between p-5 sm:p-6 bg-gradient-to-br from-[#0b1a12] via-[#12261b] to-[#0d1e15] text-white min-h-[300px] cursor-pointer"
+              title="Ingresar a la Compra Semanal de Stock Local"
+            >
+              <div class="absolute -right-16 -top-16 w-48 h-48 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none group-hover:bg-emerald-500/30 transition-all"></div>
+
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/90 border border-emerald-400/40 text-emerald-300 text-[11px] font-black uppercase tracking-wider shadow-sm">
+                    <span>☀️</span>
+                    <span>${escapeHtml(camp.badge || 'Stock Local Semanal')}</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-400/50 text-emerald-300 text-[10px] font-bold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                    Abierta Ahora
+                  </span>
+                </div>
+
+                <div class="flex items-start gap-3.5 mt-2">
+                  <div class="shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-[#09150e] via-[#12261b] to-[#1a3827] p-1.5 flex items-center justify-center border border-emerald-500/30 shadow-md group-hover:scale-105 group-hover:border-emerald-400 transition-all text-2xl sm:text-3xl">
+                    ☀️
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <h4 class="text-lg sm:text-xl font-black text-white font-heading tracking-tight leading-snug group-hover:text-emerald-200 transition-colors">
+                      ${escapeHtml(camp.nombre)}
+                    </h4>
+                    <span class="text-xs font-semibold text-emerald-300 block truncate">${escapeHtml(camp.subtitulo || 'Stock Local')}</span>
+                  </div>
+                </div>
+
+                <p class="text-xs text-stone-300 mt-3 leading-relaxed line-clamp-3">
+                  ${escapeHtml(camp.descripcion || '')}
+                </p>
+              </div>
+
+              <div class="mt-5 pt-3 border-t border-white/15 space-y-2.5 text-xs">
+                <div class="flex items-center gap-2 text-emerald-200 font-medium">
+                  <span class="shrink-0 text-sm">🏷️</span>
+                  <span class="truncate">Precios: <strong class="text-white font-black">542 Alimentos al Precio Final</strong></span>
+                </div>
+                <div class="flex items-center gap-2 text-amber-200 font-medium">
+                  <span class="shrink-0 text-sm">🚚</span>
+                  <span class="truncate">Retiro: <strong class="text-white font-black">${escapeHtml(camp.entrega || 'Miércoles en Punto Nodo')}</strong></span>
+                </div>
+                <div class="pt-2">
+                  <span class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 group-hover:bg-emerald-500 text-white text-xs sm:text-sm font-black shadow-md transition-all flex items-center justify-center gap-2">
+                    <span>Ver Catálogo Semanal</span>
+                    <span class="text-sm transition-transform group-hover:translate-x-1">→</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
         return `
           <div 
             onclick="selectTierraModalidad('${camp.slug || 'semanal'}')"
@@ -9086,10 +9239,10 @@ function renderTierraCampaignsCards() {
                   <span class="w-5 text-center text-sm">⏳</span>
                   <span>Cierra compra: <strong class="text-amber-900 font-black">${escapeHtml(camp.cierre || 'Domingo 00hs')}</strong></span>
                 </div>
-                <div class="pt-2 flex items-center justify-between text-[11px]">
-                  <span class="text-stone-400 font-mono">/${nodeSlug}/tierra/semanal</span>
-                  <span class="font-bold text-amber-800 group-hover:underline flex items-center gap-1">
-                    Ver productos →
+                <div class="pt-2">
+                  <span class="w-full py-2.5 px-4 rounded-xl bg-amber-500 group-hover:bg-amber-400 text-stone-900 text-xs sm:text-sm font-black shadow-xs transition-all flex items-center justify-center gap-2">
+                    <span>Ver Catálogo Semanal</span>
+                    <span class="text-sm transition-transform group-hover:translate-x-1">→</span>
                   </span>
                 </div>
               </div>
@@ -9140,10 +9293,10 @@ function renderTierraCampaignsCards() {
                 <span class="w-5 text-center text-sm">🌱</span>
                 <span>Entrega: <strong class="text-stone-900 font-black">${escapeHtml(camp.entrega || 'Loma Verde')}</strong></span>
               </div>
-              <div class="pt-2 flex items-center justify-between text-[11px]">
-                <span class="text-stone-400 font-mono">/${nodeSlug}/tierra/${camp.slug}</span>
-                <span class="font-bold text-emerald-800 group-hover:underline flex items-center gap-1">
-                  Sumarme al pedido →
+              <div class="pt-2">
+                <span class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 group-hover:bg-emerald-500 text-white text-xs sm:text-sm font-black shadow-xs transition-all flex items-center justify-center gap-2">
+                  <span>Sumarme al Pedido</span>
+                  <span class="text-sm transition-transform group-hover:translate-x-1">→</span>
                 </span>
               </div>
             </div>

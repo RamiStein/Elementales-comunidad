@@ -1,7 +1,224 @@
 {
   "sessions": [],
   "orders": [],
-  "circulos": [],
+  "circulos": [
+    {
+      "id": "CIR_001",
+      "nombre": "Círculo Cooperativa Loma Verde",
+      "direccion": "Calle Congreve 3450, Loma Verde",
+      "coordinadores": "Ramiro Stein",
+      "telefono": "5491127452476",
+      "aliasRecaudacion": "circulo.lomaverde.mp",
+      "tipoCompra": "Ambas",
+      "idNodoPadre": "ND_LOMAVERDE",
+      "productosCurados": [
+        "ALL"
+      ],
+      "estado": "Activo",
+      "familias": 18
+    },
+    {
+      "id": "CIR_002",
+      "nombre": "Círculo Los Ciruelos",
+      "direccion": "Calle Los Ciruelos y Colectora, Loma Verde",
+      "coordinadores": "VRDE Club",
+      "telefono": "5491127452476",
+      "aliasRecaudacion": "ciruelos.loma.ali",
+      "tipoCompra": "Semanal",
+      "idNodoPadre": "ND_LOMAVERDE",
+      "productosCurados": [
+        "ALL"
+      ],
+      "estado": "Activo",
+      "familias": 12
+    }
+  ],
   "shares": [],
-  "users": []
+  "users": [],
+  "nodos": [
+    {
+      "id": "ND_LOMAVERDE",
+      "slug": "lomaverde",
+      "name": "Nodo Loma Verde",
+      "shortName": "Loma Verde",
+      "address": "Calle Congreve & Arrayanes, Loma Verde (Escobar)",
+      "phone": "5491127452476",
+      "deliveryTime": "Sábados 10:00 a 14:00 hs",
+      "guardian": "Coordinación Loma Verde & VRDE Club",
+      "cover": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80",
+      "fee": 0,
+      "enabled": true
+    }
+  ],
+  "catalogo_chasqui_lomaverde": [
+    {
+      "id": "CHASQ_CAJ_01",
+      "nombre": "Cajón Frutillas Agroecológicas Entero (5 kg)",
+      "categoria": "Frutas y Verduras",
+      "proveedor": "Tienda Chasqui",
+      "productor": "Finca Ecotipa & Chasqui",
+      "presentacion": "Cajón 5 kg",
+      "costoBase": 25000,
+      "margenRegla": 0.4,
+      "precioFinalNodo": 35000,
+      "tipoCompra": "Ambas",
+      "stock": 20
+    },
+    {
+      "id": "CHASQ_CAJ_02",
+      "nombre": "Bolsón de Verduras de Huerta Agroecológica (8 kg)",
+      "categoria": "Frutas y Verduras",
+      "proveedor": "Tienda Chasqui",
+      "productor": "Quintas de Maschwitz & Chasqui",
+      "presentacion": "Bolsón 8 kg",
+      "costoBase": 9000,
+      "margenRegla": 0.4,
+      "precioFinalNodo": 12600,
+      "tipoCompra": "Semanal",
+      "stock": 20
+    },
+    {
+      "id": "CHASQ_CAJ_03",
+      "nombre": "Cajón Tomate Perita Agroecológico (18 kg)",
+      "categoria": "Frutas y Verduras",
+      "proveedor": "Tienda Chasqui",
+      "productor": "Quintas Trujillo & Chasqui",
+      "presentacion": "Cajón 18 kg",
+      "costoBase": 24000,
+      "margenRegla": 0.4,
+      "precioFinalNodo": 33600,
+      "tipoCompra": "Ambas",
+      "stock": 20
+    },
+    {
+      "id": "CHASQ_CAJ_04",
+      "nombre": "Cajón Tomate Redondo Agroecológico (18 kg)",
+      "categoria": "Frutas y Verduras",
+      "proveedor": "Tienda Chasqui",
+      "productor": "Roy Corrientes & Chasqui",
+      "presentacion": "Cajón 18 kg",
+      "costoBase": 24000,
+      "margenRegla": 0.4,
+      "precioFinalNodo": 33600,
+      "tipoCompra": "Ambas",
+      "stock": 20
+    },
+    {
+      "id": "CHASQ_CAJ_05",
+      "nombre": "Cajón Naranja de Jugo Agroecológica (20 kg)",
+      "categoria": "Frutas y Verduras",
+      "proveedor": "Tienda Chasqui",
+      "productor": "Cooperativa Campesina Chasqui",
+      "presentacion": "Cajón 20 kg",
+      "costoBase": 18000,
+      "margenRegla": 0.4,
+      "precioFinalNodo": 25200,
+      "tipoCompra": "Ambas",
+      "stock": 20
+    },
+    {
+      "id": "CHASQ_CAJ_06",
+      "nombre": "Cajón Mandarina de Estación (18 kg)",
+      "categoria": "Frutas y Verduras",
+      "proveedor": "Tienda Chasqui",
+      "productor": "Cooperativa Campesina Chasqui",
+      "presentacion": "Cajón 18 kg",
+      "costoBase": 17000,
+      "margenRegla": 0.4,
+      "precioFinalNodo": 23800,
+      "tipoCompra": "Ambas",
+      "stock": 20
+    },
+    {
+      "id": "CHASQ_CAJ_07",
+      "nombre": "Cajón Limón Cuatro Estaciones (18 kg)",
+      "categoria": "Frutas y Verduras",
+      "proveedor": "Tienda Chasqui",
+      "productor": "Cooperativa Campesina Chasqui",
+      "presentacion": "Cajón 18 kg",
+      "costoBase": 15000,
+      "margenRegla": 0.4,
+      "precioFinalNodo": 21000,
+      "tipoCompra": "Ambas",
+      "stock": 20
+    },
+    {
+      "id": "CHASQ_CAJ_08",
+      "nombre": "Cajón / Bolsa Papa Blanca Agroecológica (20 kg)",
+      "categoria": "Frutas y Verduras",
+      "proveedor": "Tienda Chasqui",
+      "productor": "Quintas Andinas & Chasqui",
+      "presentacion": "Bolsa 20 kg",
+      "costoBase": 16000,
+      "margenRegla": 0.4,
+      "precioFinalNodo": 22400,
+      "tipoCompra": "Ambas",
+      "stock": 20
+    },
+    {
+      "id": "CHASQ_CAJ_09",
+      "nombre": "Cajón Zanahoria con Hoja Agroecológica (18 kg)",
+      "categoria": "Frutas y Verduras",
+      "proveedor": "Tienda Chasqui",
+      "productor": "Finca Pablo & Chasqui",
+      "presentacion": "Cajón 18 kg",
+      "costoBase": 18000,
+      "margenRegla": 0.4,
+      "precioFinalNodo": 25200,
+      "tipoCompra": "Ambas",
+      "stock": 20
+    },
+    {
+      "id": "CHASQ_CAJ_10",
+      "nombre": "Cajón Zapallo Anco / Coquena Orgánico (15 kg)",
+      "categoria": "Frutas y Verduras",
+      "proveedor": "Tienda Chasqui",
+      "productor": "Puente Blanco & Chasqui",
+      "presentacion": "Cajón 15 kg",
+      "costoBase": 14000,
+      "margenRegla": 0.4,
+      "precioFinalNodo": 19600,
+      "tipoCompra": "Lunar",
+      "stock": 20
+    },
+    {
+      "id": "CHASQ_CAJ_11",
+      "nombre": "Cajón Berenjena Agroecológica (12 kg)",
+      "categoria": "Frutas y Verduras",
+      "proveedor": "Tienda Chasqui",
+      "productor": "Quintas El Oso & Chasqui",
+      "presentacion": "Cajón 12 kg",
+      "costoBase": 19000,
+      "margenRegla": 0.4,
+      "precioFinalNodo": 26600,
+      "tipoCompra": "Semanal",
+      "stock": 20
+    },
+    {
+      "id": "CHASQ_CAJ_12",
+      "nombre": "Cajón Zucchini Agroecológico (12 kg)",
+      "categoria": "Frutas y Verduras",
+      "proveedor": "Tienda Chasqui",
+      "productor": "Quintas Campesinas Chasqui",
+      "presentacion": "Cajón 12 kg",
+      "costoBase": 18000,
+      "margenRegla": 0.4,
+      "precioFinalNodo": 25200,
+      "tipoCompra": "Semanal",
+      "stock": 20
+    },
+    {
+      "id": "CHASQ_CAJ_13",
+      "nombre": "Cajón Acelga Agroecológica (10 atados)",
+      "categoria": "Frutas y Verduras",
+      "proveedor": "Tienda Chasqui",
+      "productor": "Quintas Campesinas Chasqui",
+      "presentacion": "Cajón 10 atados",
+      "costoBase": 12000,
+      "margenRegla": 0.4,
+      "precioFinalNodo": 16800,
+      "tipoCompra": "Semanal",
+      "stock": 20
+    }
+  ]
 }

@@ -1101,7 +1101,7 @@
       <!-- ========================================================================= -->
       <!-- COMPRAS ABIERTAS (ESTÉTICA SPOTIFY / NETFLIX)                             -->
       <!-- ========================================================================= -->
-      <div class="max-w-3xl mx-auto">
+      <div class="max-w-4xl mx-auto">
         
         <!-- Título sutil de sección estilo Spotify / Netflix -->
         <div class="flex items-center justify-between mb-3.5 px-1">
@@ -1112,14 +1112,70 @@
             </h3>
           </div>
           <span id="tierra-compras-abiertas-count-badge" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-            ● 3 Campañas Activas
+            ● 4 Campañas Activas
           </span>
         </div>
 
         <!-- Cuadrícula de tarjetas estéticas (Cards cuadradas / modulares) -->
         <div id="tierra-compras-abiertas-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           
-          <!-- 1. COMPRA LUNAR (Ciclos Comunitarios · Almacén al Costo de Red) -->
+          <!-- 1. COMPRA SEMANAL (Stock Local · 542 Alimentos Agroecológicos al Precio Final) -->
+          <div 
+            onclick="selectTierraModalidad('semanal')"
+            class="group relative rounded-3xl overflow-hidden border-2 border-emerald-400/60 hover:border-emerald-400 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between p-5 sm:p-6 bg-gradient-to-br from-[#0b1a12] via-[#12261b] to-[#0d1e15] text-white min-h-[260px] cursor-pointer"
+            title="Ingresar a la Compra Semanal de Stock Local"
+          >
+            <!-- Resplandor esmeralda de fondo -->
+            <div class="absolute -right-16 -top-16 w-48 h-48 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none group-hover:bg-emerald-500/30 transition-all"></div>
+            
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/90 border border-emerald-400/40 text-emerald-300 text-[11px] font-black uppercase tracking-wider shadow-sm">
+                  <span>☀️</span>
+                  <span>Stock Local Semanal</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-400/50 text-emerald-300 text-[10px] font-bold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                  Abierta Ahora
+                </span>
+              </div>
+
+              <div class="flex items-start gap-4 mt-2">
+                <div class="shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-[#09150e] via-[#12261b] to-[#1a3827] p-1.5 flex items-center justify-center border border-emerald-500/30 shadow-md group-hover:scale-105 group-hover:border-emerald-400 transition-all text-3xl">
+                  ☀️
+                </div>
+                <div>
+                  <h4 class="text-xl sm:text-2xl font-black text-white font-heading tracking-tight leading-snug group-hover:text-emerald-200 transition-colors">
+                    Compra semanal
+                  </h4>
+                  <span class="text-xs font-semibold text-emerald-300 block">Stock Local · Huerta, Almacén y Artesanías</span>
+                </div>
+              </div>
+
+              <p class="text-xs text-stone-300 mt-3 leading-relaxed">
+                542 alimentos agroecológicos al precio final: almacén, huerta, lácteos, bebidas y artesanías directo de productores.
+              </p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/15 space-y-2 text-xs">
+              <div class="flex items-center gap-2 text-emerald-200 font-medium">
+                <span class="shrink-0 text-sm">🏷️</span>
+                <span>Precios: <strong class="text-white font-black">542 Productos al Precio Final</strong></span>
+              </div>
+              <div class="flex items-center gap-2 text-amber-200 font-medium">
+                <span class="shrink-0 text-sm">🚚</span>
+                <span>Retiro: <strong class="text-white font-black">Miércoles en Punto Nodo Loma Verde</strong></span>
+              </div>
+              <div class="pt-2">
+                <span class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 group-hover:bg-emerald-500 text-white text-xs sm:text-sm font-black shadow-md transition-all flex items-center justify-center gap-2">
+                  <span>Ver Catálogo Semanal</span>
+                  <span class="text-sm transition-transform group-hover:translate-x-1">→</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. COMPRA LUNAR (Ciclos Comunitarios · Almacén al Costo de Red) -->
           <div 
             onclick="selectTierraModalidad('lunar')"
             class="group relative rounded-3xl overflow-hidden border-2 border-indigo-400/50 hover:border-indigo-400 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between p-5 sm:p-6 bg-gradient-to-br from-[#121320] via-[#1b1a2e] to-[#141221] text-white min-h-[260px] cursor-pointer"
@@ -1334,7 +1390,7 @@
       <!-- ========================================================================= -->
       <!-- FUTURAS COMPRAS (ESTÉTICA SPOTIFY / NETFLIX)                              -->
       <!-- ========================================================================= -->
-      <div class="max-w-3xl mx-auto mt-8 mb-4">
+      <div class="max-w-4xl mx-auto mt-8 mb-4">
         
         <!-- Título sutil de sección estilo Spotify / Netflix -->
         <div class="flex items-center justify-between mb-3.5 px-1">
@@ -1435,10 +1491,10 @@
                 <span class="w-5 text-center text-sm">⏳</span>
                 <span>Cierra compra: <strong class="text-amber-900 font-black">Domingo 00hs</strong></span>
               </div>
-              <div class="pt-2 flex items-center justify-between text-[11px]">
-                <span class="text-stone-400 font-mono" id="tierra-semanal-url-label">/lomaverde/tierra/semanal</span>
-                <span class="font-bold text-amber-800 group-hover:underline flex items-center gap-1">
-                  Ver productos →
+              <div class="pt-2">
+                <span class="w-full py-2.5 px-4 rounded-xl bg-amber-500 group-hover:bg-amber-400 text-stone-900 text-xs sm:text-sm font-black shadow-xs transition-all flex items-center justify-center gap-2">
+                  <span>Ver Catálogo Semanal</span>
+                  <span class="text-sm transition-transform group-hover:translate-x-1">→</span>
                 </span>
               </div>
             </div>
@@ -1487,10 +1543,10 @@
                 <span class="w-5 text-center text-sm">🌱</span>
                 <span>Entrega: <strong class="text-stone-900 font-black">Cosecha fresca del día</strong></span>
               </div>
-              <div class="pt-2 flex items-center justify-between text-[11px]">
-                <span class="text-stone-400 font-mono">Bancales Loma Verde</span>
-                <span class="font-bold text-emerald-800 group-hover:underline flex items-center gap-1">
-                  Sumarme al pedido →
+              <div class="pt-2">
+                <span class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 group-hover:bg-emerald-500 text-white text-xs sm:text-sm font-black shadow-xs transition-all flex items-center justify-center gap-2">
+                  <span>Sumarme al Pedido</span>
+                  <span class="text-sm transition-transform group-hover:translate-x-1">→</span>
                 </span>
               </div>
             </div>
@@ -6003,6 +6059,7 @@
 
   <!-- Scripts -->
   <script src="js/vrde-api.js" charset="UTF-8"></script>
+  <script src="js/stock-local-data.js" charset="UTF-8"></script>
   <script src="js/vrde-sync.js" charset="UTF-8"></script>
   <script src="js/circulos.js" charset="UTF-8"></script>
   <script src="js/products-data.js" charset="UTF-8"></script>
