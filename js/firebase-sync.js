@@ -265,7 +265,112 @@
     },
 
     // -----------------------------------------------------------------------
-    // 8. EVENTOS INTERNOS DEL NAVEGADOR
+    // 8. GESTIÓN DEL CATÁLOGO UNIFICADO DE PRODUCTOS (FIRESTORE)
+    // -----------------------------------------------------------------------
+    async saveProduct(product) {
+      if (!product || !product.id) return { success: false, error: 'Producto inválido' };
+      if (!this.init()) return { success: false, error: 'Firebase no listo' };
+
+      const docId = String(product.id).trim();
+      const payload = this.cleanData({
+        ...product,
+        updatedAt: Date.now()
+      });
+
+      try {
+        await this.db.collection('productos').doc(docId).set(payload, { merge: true });
+        console.log(`[Firebase] Producto ${docId} guardado con éxito en la nube.`);
+        return { success: true, id: docId };
+      } catch (err) {
+        console.error(`[Firebase] Error guardando producto ${docId}:`, err);
+        return { success: false, error: err.message || err };
+      }
+    },
+
+    async saveEntireCatalog(products) {
+      if (!Array.isArray(products) || products.length === 0) return { success: false };
+      if (!this.init()) return { success: false, error: 'Firebase no listo' };
+
+      try {
+        const batch = this.db.batch();
+        products.forEach(p => {
+          if (!p || !p.id) return;
+          const docRef = this.db.collection('productos').doc(String(p.id).trim());
+          const payload = this.cleanData({
+            ...p,
+            updatedAt: Date.now()
+          });
+          batch.set(docRef, payload, { merge: true });
+        });
+        await batch.commit();
+        console.log(`[Firebase] Catálogo unificado respaldado en Firestore (${products.length} productos).`);
+        return { success: true, count: products.length };
+      } catch (err) {
+        console.error('[Firebase] Error guardando catálogo unificado en Firestore:', err);
+        return { success: false, error: err.message || err };
+      }
+    },
+
+    async deleteProduct(productId) {
+      if (!productId) return false;
+      if (!this.init()) return false;
+      try {
+        await this.db.collection('productos').doc(String(productId).trim()).delete();
+        console.log(`[Firebase] Producto ${productId} eliminado de Firestore.`);
+        return true;
+      } catch (err) {
+        console.error(`[Firebase] Error eliminando producto ${productId}:`, err);
+        return false;
+      }
+    },
+
+    async getAllProducts() {
+      if (!this.init()) return [];
+      try {
+        const snap = await this.db.collection('productos').get();
+        const prods = [];
+        snap.forEach(doc => {
+          prods.push({ id: doc.id, ...doc.data() });
+        });
+        return prods;
+      } catch (err) {
+        console.error('[Firebase] Error obteniendo productos:', err);
+        return [];
+      }
+    },
+
+    listenToProducts(onUpdateCallback, onErrorCallback) {
+      if (!this.init()) {
+        setTimeout(() => this.listenToProducts(onUpdateCallback, onErrorCallback), 800);
+        return null;
+      }
+      try {
+        return this.db.collection('productos').onSnapshot(snap => {
+          const prods = [];
+          snap.forEach(doc => {
+            prods.push({ id: doc.id, ...doc.data() });
+          });
+          if (typeof onUpdateCallback === 'function') {
+            onUpdateCallback(prods);
+          }
+        }, err => {
+          console.warn('[Firebase] Error escuchando productos:', err);
+          if (typeof onErrorCallback === 'function') onErrorCallback(err);
+        });
+      } catch (err) {
+        console.error('[Firebase] Excepción al suscribir catálogo:', err);
+        return null;
+      }
+    },
+
+    async syncLocalCatalogToFirebase(localProducts) {
+      if (!Array.isArray(localProducts) || localProducts.length === 0) return { uploaded: 0 };
+      const res = await this.saveEntireCatalog(localProducts);
+      return { uploaded: res.success ? localProducts.length : 0 };
+    },
+
+    // -----------------------------------------------------------------------
+    // 9. EVENTOS INTERNOS DEL NAVEGADOR
     // -----------------------------------------------------------------------
     emitStatusChange(type, detail) {
       if (typeof window === 'undefined' || !window.dispatchEvent) return;
