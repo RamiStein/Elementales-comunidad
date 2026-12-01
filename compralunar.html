@@ -1888,6 +1888,46 @@
       }
     ];
 
+    const DEFAULT_LUNAR_IDS = new Set(DEFAULT_MASTER_CATALOG.map(p => String(p.id || '').toLowerCase()));
+
+    function isProductInLunarStore(p) {
+      if (!p) return false;
+      const id = String(p.id || '').toLowerCase();
+      // Respaldo de transición: si es un producto base de Compra Lunar que aún no fue migrado en Gestión, mostrarlo en Compra Lunar
+      if (p.lunarSyncedV1 !== true && (DEFAULT_LUNAR_IDS.has(id) || id.startsWith('lunar-'))) {
+        return true;
+      }
+      if (Array.isArray(p.stores) && p.stores.length > 0) {
+        return p.stores.includes('mensual');
+      }
+      if (typeof p.inMensual === 'boolean') {
+        return p.inMensual;
+      }
+      return DEFAULT_LUNAR_IDS.has(id) || id.startsWith('lunar-');
+    }
+
+    function normalizeLunarProduct(p) {
+      if (!p) return p;
+      const baseMinorista = Number((p.prices && p.prices.minorista) || p.priceRetail || p.price || 0);
+      const baseMayorista = Number((p.prices && p.prices.mayorista) || p.priceSocio || p.memberPrice || Math.round(baseMinorista * 0.9));
+      const baseDistribuidor = Number((p.prices && p.prices.distribuidor) || p.costVRDE || Math.round(baseMinorista * 0.8));
+      p.prices = {
+        minorista: baseMinorista,
+        mayorista: baseMayorista,
+        distribuidor: baseDistribuidor
+      };
+      if (!p.unit) p.unit = p.unitLabel || 'Unidad';
+      if (!p.unitLabel) p.unitLabel = p.unit;
+      if (!p.subtitle) p.subtitle = p.producer ? `Productor: ${p.producer}` : 'Alimento agroecológico de la red comunitaria';
+      if (!p.img) p.img = 'public/assets/brand/comunidad_emblem_clean.png';
+      if (!p.categoryId) {
+        const rawCat = (p.categoryName || p.category || 'almacen').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        p.categoryId = rawCat || 'almacen';
+      }
+      if (!p.categoryName) p.categoryName = p.category || p.categoryId;
+      return p;
+    }
+
     function loadLunarMasterProducts() {
       let catalog = null;
       try {
@@ -1901,14 +1941,25 @@
       } catch (e) {}
 
       if (!catalog) {
-        catalog = JSON.parse(JSON.stringify(DEFAULT_MASTER_CATALOG));
+        catalog = JSON.parse(JSON.stringify(DEFAULT_MASTER_CATALOG)).map(p => ({
+          ...p,
+          stores: Array.isArray(p.stores) && p.stores.length > 0 ? p.stores : ['mensual'],
+          inMensual: true
+        }));
       } else {
-        // Asegurar que productos nuevos existan sin sobreescribir precios existentes
-        DEFAULT_MASTER_CATALOG.forEach(defProd => {
-          if (!catalog.some(p => p.id === defProd.id)) {
-            catalog.push(JSON.parse(JSON.stringify(defProd)));
-          }
-        });
+        const hasSyncedLunar = catalog.some(p => p && p.lunarSyncedV1 === true);
+        // Asegurar que productos nuevos de Compra Lunar existan si aún no hubo sincronización desde Gestión
+        if (!hasSyncedLunar) {
+          DEFAULT_MASTER_CATALOG.forEach(defProd => {
+            if (!catalog.some(p => p.id === defProd.id)) {
+              catalog.push({
+                ...JSON.parse(JSON.stringify(defProd)),
+                stores: ['mensual'],
+                inMensual: true
+              });
+            }
+          });
+        }
       }
 
       // Migración automática: reemplazar yerba obsoleta o fotos erróneas por Grápia Milenaria
@@ -1969,7 +2020,9 @@
         } catch (e) {}
       }
 
-      return catalog.filter(p => p.enabled !== false);
+      return catalog
+        .filter(p => p && p.enabled !== false && isProductInLunarStore(p))
+        .map(normalizeLunarProduct);
     }
 
     let LUNAR_PRODUCTS = loadLunarMasterProducts();
@@ -2347,7 +2400,22 @@ https://elementales.store/compralunar`;
       const offered = getOfferedProducts();
 
       // Filtrar sólo categorías que tengan productos asignados y ofrecidos
-      const availableCategories = LUNAR_CATEGORIES.filter(cat => {
+      const knownCatIds = new Set(LUNAR_CATEGORIES.map(c => c.id));
+      const dynamicExtraCats = [];
+      offered.forEach(p => {
+        if (p.categoryId && !knownCatIds.has(p.categoryId)) {
+          knownCatIds.add(p.categoryId);
+          dynamicExtraCats.push({
+            id: p.categoryId,
+            name: p.categoryName || p.category || p.categoryId,
+            icon: p.emoji || '🌾',
+            bgStyle: 'linear-gradient(135deg, #2d6a4f 0%, #40916c 55%, #52b788 100%)',
+            textColor: 'text-white'
+          });
+        }
+      });
+
+      const availableCategories = [...LUNAR_CATEGORIES, ...dynamicExtraCats].filter(cat => {
         if (cat.id === 'todos') {
           return offered.length > 0;
         }
@@ -3545,6 +3613,22 @@ Elementales Comunidad · https://elementales.store`
         initialPath = '/compralunar/nodos/' + nodoParam;
       }
       navigateLunarRoute(initialPath, false);
+
+      // Sincronización en tiempo real con el catálogo unificado en Firebase Firestore (gestionado en /gestionelemental)
+      if (typeof ElementalesFirebase !== 'undefined' && typeof ElementalesFirebase.listenToProducts === 'function') {
+        ElementalesFirebase.listenToProducts((cloudProducts) => {
+          if (!Array.isArray(cloudProducts) || cloudProducts.length === 0) return;
+          try {
+            localStorage.setItem('elementales_master_catalog_v2', JSON.stringify(cloudProducts));
+            localStorage.setItem('elementales_products_v1', JSON.stringify(cloudProducts));
+          } catch (e) {}
+          LUNAR_PRODUCTS = loadLunarMasterProducts();
+          renderVrdeCategoryGrid();
+          renderProductsPills();
+          renderActiveProductShowcase();
+          updateFloatingCart();
+        });
+      }
     });
   </script>
 </body>
