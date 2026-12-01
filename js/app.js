@@ -1295,7 +1295,7 @@ function renderOrderCatalog() {
               </div>
 
               <!-- Botones: Pedir Cajón Completo O Dividir -->
-              <div class="grid grid-cols-2 gap-1.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 <button 
                   type="button" 
                   onclick="AppState.addToCart('${prod.id}', 1)" 
@@ -1323,11 +1323,11 @@ function renderOrderCatalog() {
     }
 
     return `
-      <div class="spotify-card flex flex-col justify-between relative overflow-hidden transition-all ${isSelected ? 'border-[#c0826d] bg-[#fdfaf8] ring-2 ring-[#c0826d]/30 shadow-md' : 'border-stone-200' }">
+      <div class="spotify-card flex flex-col justify-between relative overflow-hidden transition-all rounded-2xl ${isSelected ? 'border-[#c0826d] bg-[#fdfaf8] ring-2 ring-[#c0826d]/30 shadow-md' : 'border-stone-200' }">
         ${isSelected ? `<div class="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-[#c0826d] animate-pulse z-10"></div>` : ''}
         
-        <!-- Foto / Imagen del Producto -->
-        <div class="h-32 w-full relative overflow-hidden bg-stone-100 flex items-center justify-center">
+        <!-- Foto / Imagen del Producto (cuadrada en celular estilo marketplace) -->
+        <div class="aspect-square sm:aspect-auto sm:h-36 w-full relative overflow-hidden bg-stone-100 flex items-center justify-center">
           ${hasRealPhoto ? `
             <img src="${prodImgUrl}" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="${escapeHtml(prod.name)}" onerror="this.onerror=null; this.src='${logoUrl}'; this.classList.remove('object-cover'); this.classList.add('object-contain', 'p-3', 'bg-[#18392b]');" />
           ` : `
@@ -1335,22 +1335,22 @@ function renderOrderCatalog() {
               <img src="${logoUrl}" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain filter drop-shadow-md" alt="Elementales Comunidad" />
             </div>
           `}
-          <div class="absolute top-2 left-2">
-            <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-md shadow-2xs border" style="color: ${elementColor}; border-color: ${elementColor}40;">
+          <div class="absolute top-1.5 left-1.5 sm:top-2 sm:left-2">
+            <span class="text-[9px] sm:text-[10px] font-black uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-md shadow-2xs border" style="color: ${elementColor}; border-color: ${elementColor}40;">
               ${prod.categoria || prod.category}
             </span>
           </div>
           ${hasDiscount ? `
-            <div class="absolute bottom-2 left-2 bg-emerald-600 text-white text-[10px] font-black px-2 py-0.5 rounded-md shadow-sm">
-              -${discountPercent}% Ahorro
+            <div class="absolute bottom-1.5 left-1.5 sm:bottom-2 sm:left-2 bg-emerald-600 text-white text-[9px] sm:text-[10px] font-black px-1.5 sm:px-2 py-0.5 rounded-md shadow-sm">
+              -${discountPercent}%
             </div>
           ` : ''}
         </div>
 
-        <div class="p-3.5 flex flex-col flex-1 justify-between">
+        <div class="p-2.5 sm:p-3.5 flex flex-col flex-1 justify-between">
           <div>
             <div class="flex items-start justify-between gap-1 mb-1">
-              <h3 class="font-bold text-sm text-stone-900 leading-snug line-clamp-2">
+              <h3 class="font-bold text-xs sm:text-sm text-stone-900 leading-snug line-clamp-2">
                 ${escapeHtml(prod.name)}
               </h3>
             </div>
@@ -1359,24 +1359,24 @@ function renderOrderCatalog() {
                 🏷️ ${escapeHtml(prod.producer)}
               </span>
             ` : ''}
-            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 inline-block mb-3">
+            <span class="text-[10px] sm:text-[11px] font-semibold px-1.5 sm:px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 inline-block mb-2 sm:mb-3 max-w-full truncate">
               ${escapeHtml(prod.unit || 'Unidad')}
             </span>
           </div>
 
-          <div class="pt-2 border-t border-stone-100 flex items-center justify-between mt-auto">
-            <div>
+          <div class="pt-2 border-t border-stone-100 flex items-center justify-between gap-1 mt-auto">
+            <div class="min-w-0">
               ${hasDiscount ? `
-                <span class="text-[10px] text-stone-400 font-bold line-through block leading-tight">$${formatMoney(localPrice)}</span>
-                <span class="text-base font-black text-emerald-700">$${formatMoney(activePrice)}</span>
+                <span class="text-[9px] sm:text-[10px] text-stone-400 font-bold line-through block leading-tight">$${formatMoney(localPrice)}</span>
+                <span class="text-sm sm:text-base font-black text-emerald-700 leading-tight block truncate">$${formatMoney(activePrice)}</span>
               ` : `
-                <span class="text-[10px] text-stone-400 font-bold block uppercase leading-tight">Precio Final</span>
-                <span class="text-base font-black text-emerald-800">$${formatMoney(activePrice)}</span>
+                <span class="text-[9px] sm:text-[10px] text-stone-400 font-bold block uppercase leading-tight">Precio</span>
+                <span class="text-sm sm:text-base font-black text-emerald-800 leading-tight block truncate">$${formatMoney(activePrice)}</span>
               `}
             </div>
 
             <!-- Controles de Cantidad -->
-            <div class="flex items-center gap-1.5 bg-stone-100/90 p-1 rounded-full border border-stone-200">
+            <div class="flex items-center gap-1 sm:gap-1.5 bg-stone-100/90 p-0.5 sm:p-1 rounded-full border border-stone-200 shrink-0">
               ${qty > 0 ? `
                 <button 
                   onclick="AppState.addToCart('${prod.id}', -1)" 
@@ -1384,7 +1384,7 @@ function renderOrderCatalog() {
                   title="Restar">
                   −
                 </button>
-                <span class="font-black text-xs px-1.5 min-w-[20px] text-center text-stone-900">
+                <span class="font-black text-[11px] sm:text-xs px-0.5 sm:px-1.5 min-w-[16px] sm:min-w-[20px] text-center text-stone-900">
                   ${qty}
                 </span>
               ` : ''}

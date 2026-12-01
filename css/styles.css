@@ -253,6 +253,14 @@ body {
   transform: scale(0.92);
 }
 
+@media (max-width: 640px) {
+  .stepper-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 1rem;
+  }
+}
+
 /* Big Hero Entry Button */
 .btn-enter-node {
   background: linear-gradient(135deg, #c0826d 0%, #df9985 50%, #a6634f 100%);
