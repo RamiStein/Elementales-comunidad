@@ -244,6 +244,20 @@ function closeElementalCard() {
   document.querySelectorAll('.elemental-pill-btn').forEach(btn => btn.classList.remove('active-elemental-pill'));
 }
 
+// Resuelve rutas relativas de assets desde la raíz del sitio para que funcionen en rutas SPA profundas (ej. /lomaverde/tierra/semanal)
+function resolveAssetUrl(path) {
+  if (!path) return '';
+  if (/^(https?:|data:|blob:|\/)/i.test(path)) return path;
+  if (typeof window !== 'undefined' && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
+    const base = window.location.hostname.endsWith('github.io')
+      ? '/' + (window.location.pathname.split('/')[1] || '') + '/'
+      : '/';
+    return base.replace(/\/+/g, '/') + path.replace(/^\/+/, '');
+  }
+  return path;
+}
+if (typeof window !== 'undefined') window.resolveAssetUrl = resolveAssetUrl;
+
 // --- ESTADO PRINCIPAL DE LA APLICACIÓN ---
 const AppState = {
   products: [],
@@ -253,6 +267,8 @@ const AppState = {
   members: [],
   activeCategory: 'Todos',
   searchQuery: '',
+  catalogPageSize: 24,
+  catalogVisibleCount: 24,
   memberSearchQuery: '',
   memberRoleFilter: 'Todos',
   selectedMemberForContact: null,
@@ -1188,7 +1204,12 @@ function renderOrderCatalog() {
     return;
   }
 
-  container.innerHTML = filtered.map(prod => {
+  const logoUrl = resolveAssetUrl('public/assets/brand/comunidad_emblem_clean.png');
+  const visibleCount = Math.min(filtered.length, AppState.catalogVisibleCount || AppState.catalogPageSize || 24);
+  const visibleProds = filtered.slice(0, visibleCount);
+  const remainingCount = filtered.length - visibleProds.length;
+
+  const cardsHtml = visibleProds.map(prod => {
     const qty = AppState.cart[prod.id] || 0;
     const isSelected = qty > 0;
     const activePrice = AppState.getProductPrice(prod);
@@ -1196,6 +1217,8 @@ function renderOrderCatalog() {
     const hasDiscount = AppState.catalogMode !== 'local' && activePrice < localPrice;
     const discountPercent = hasDiscount ? Math.round(((localPrice - activePrice) / localPrice) * 100) : 0;
     const elementColor = prod.elemento === 'agua' ? '#7ca1b5' : (prod.elemento === 'tierra' ? '#8ca15d' : (prod.elemento === 'fuego' ? '#d97757' : '#aab091'));
+    const prodImgUrl = prod.img ? resolveAssetUrl(prod.img) : '';
+    const hasRealPhoto = prodImgUrl && !prodImgUrl.includes('comunidad_emblem');
 
     // RENDERIZADO ESPECIAL PARA CAJONES ENTEROS (CENTRAL COOPERATIVA / CHASQUI)
     if (prod.esCajon) {
@@ -1206,11 +1229,11 @@ function renderOrderCatalog() {
           
           <!-- Foto del Cajón -->
           <div class="h-36 w-full relative overflow-hidden bg-stone-100 flex items-center justify-center">
-            ${prod.img && !prod.img.includes('comunidad_emblem') ? `
-              <img src="${prod.img}" class="w-full h-full object-cover" alt="${escapeHtml(prod.name)}" onerror="this.onerror=null; this.src='public/assets/brand/comunidad_emblem_clean.png'; this.classList.remove('object-cover'); this.classList.add('object-contain', 'p-4', 'bg-[#18392b]');" />
+            ${hasRealPhoto ? `
+              <img src="${prodImgUrl}" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="${escapeHtml(prod.name)}" onerror="this.onerror=null; this.src='${logoUrl}'; this.classList.remove('object-cover'); this.classList.add('object-contain', 'p-4', 'bg-[#18392b]');" />
             ` : `
               <div class="w-full h-full flex items-center justify-center bg-[#18392b] p-3">
-                <img src="public/assets/brand/comunidad_emblem_clean.png" class="max-h-full max-w-full object-contain filter drop-shadow-md" alt="Elementales Comunidad" />
+                <img src="${logoUrl}" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain filter drop-shadow-md" alt="Elementales Comunidad" />
               </div>
             `}
             <div class="absolute top-2 left-2 flex flex-col gap-1">
@@ -1303,11 +1326,11 @@ function renderOrderCatalog() {
         
         <!-- Foto / Imagen del Producto -->
         <div class="h-32 w-full relative overflow-hidden bg-stone-100 flex items-center justify-center">
-          ${prod.img && !prod.img.includes('comunidad_emblem') ? `
-            <img src="${prod.img}" class="w-full h-full object-cover" alt="${escapeHtml(prod.name)}" onerror="this.onerror=null; this.src='public/assets/brand/comunidad_emblem_clean.png'; this.classList.remove('object-cover'); this.classList.add('object-contain', 'p-3', 'bg-[#18392b]');" />
+          ${hasRealPhoto ? `
+            <img src="${prodImgUrl}" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="${escapeHtml(prod.name)}" onerror="this.onerror=null; this.src='${logoUrl}'; this.classList.remove('object-cover'); this.classList.add('object-contain', 'p-3', 'bg-[#18392b]');" />
           ` : `
             <div class="w-full h-full flex items-center justify-center bg-[#18392b] p-3">
-              <img src="public/assets/brand/comunidad_emblem_clean.png" class="max-h-full max-w-full object-contain filter drop-shadow-md" alt="Elementales Comunidad" />
+              <img src="${logoUrl}" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain filter drop-shadow-md" alt="Elementales Comunidad" />
             </div>
           `}
           <div class="absolute top-2 left-2">
@@ -1377,10 +1400,39 @@ function renderOrderCatalog() {
     `;
   }).join('');
 
+  const paginationHtml = remainingCount > 0 ? `
+    <div class="col-span-full flex flex-col items-center justify-center gap-2.5 py-6 mt-2">
+      <p class="text-xs font-semibold text-stone-500">
+        Mostrando <strong class="text-stone-800">${visibleProds.length}</strong> de <strong class="text-stone-800">${filtered.length}</strong> productos
+      </p>
+      <button
+        type="button"
+        onclick="loadMoreCatalogProducts(24)"
+        class="px-6 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-black shadow-sm transition-all active:scale-95 cursor-pointer flex items-center gap-2"
+      >
+        <span>Ver más productos</span>
+        <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px]">+${Math.min(24, remainingCount)}</span>
+      </button>
+    </div>
+  ` : (filtered.length > 24 ? `
+    <div class="col-span-full text-center py-4">
+      <p class="text-xs font-semibold text-stone-400">Mostrando todos los ${filtered.length} productos disponibles</p>
+    </div>
+  ` : '');
+
+  container.innerHTML = cardsHtml + paginationHtml;
+
   if (typeof renderCirculoSharesDashboard === 'function') {
     renderCirculoSharesDashboard();
   }
 }
+
+function loadMoreCatalogProducts(step = 24) {
+  AppState.catalogVisibleCount = (AppState.catalogVisibleCount || AppState.catalogPageSize || 24) + step;
+  if (typeof sounds !== 'undefined' && sounds.playPop) sounds.playPop();
+  renderOrderCatalog();
+}
+if (typeof window !== 'undefined') window.loadMoreCatalogProducts = loadMoreCatalogProducts;
 
 function setCatalogMode(mode) {
   const activeCircleId = typeof CirculosManager !== 'undefined' ? CirculosManager.getActiveCircleId() : null;
@@ -1401,6 +1453,7 @@ function setCatalogMode(mode) {
   }
 
   AppState.catalogMode = mode;
+  AppState.catalogVisibleCount = AppState.catalogPageSize || 24;
   localStorage.setItem('elementales_catalog_mode', mode);
   sounds.playPop();
   renderOrderCatalog();
@@ -1409,12 +1462,14 @@ function setCatalogMode(mode) {
 
 function setFilterCategory(category) {
   AppState.activeCategory = category;
+  AppState.catalogVisibleCount = AppState.catalogPageSize || 24;
   sounds.playPop();
   renderOrderCatalog();
 }
 
 function handleSearchProducts(value) {
   AppState.searchQuery = value;
+  AppState.catalogVisibleCount = AppState.catalogPageSize || 24;
   renderOrderCatalog();
 }
 
@@ -4139,7 +4194,7 @@ function renderNodeGoogleSearchResults(query) {
       <div class="p-3.5 rounded-2xl bg-white border border-stone-200 hover:border-[#8ca15d] shadow-2xs flex items-center justify-between gap-3 transition-all">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-xl bg-stone-100 overflow-hidden shrink-0 border border-stone-200 flex items-center justify-center">
-            ${p.img && !p.img.includes('comunidad_emblem') ? `<img src="${p.img}" class="w-full h-full object-cover" alt="${escapeHtml(p.name)}" onerror="this.onerror=null; this.src='public/assets/brand/comunidad_emblem_clean.png'; this.classList.add('p-1', 'bg-[#18392b]');" />` : `<img src="public/assets/brand/comunidad_emblem_clean.png" class="w-full h-full object-contain p-1 bg-[#18392b]" alt="Elementales" />`}
+            ${p.img && !p.img.includes('comunidad_emblem') ? `<img src="${resolveAssetUrl(p.img)}" loading="lazy" decoding="async" class="w-full h-full object-cover" alt="${escapeHtml(p.name)}" onerror="this.onerror=null; this.src='${resolveAssetUrl('public/assets/brand/comunidad_emblem_clean.png')}'; this.classList.add('p-1', 'bg-[#18392b]');" />` : `<img src="${resolveAssetUrl('public/assets/brand/comunidad_emblem_clean.png')}" loading="lazy" decoding="async" class="w-full h-full object-contain p-1 bg-[#18392b]" alt="Elementales" />`}
           </div>
           <div>
             <div class="flex items-center gap-2">
@@ -5418,10 +5473,11 @@ function openFraccionarCajonModal(productId) {
   if (priceKgEl) priceKgEl.textContent = `$${formatMoney(prod.precioPerKg)} / kg`;
 
   if (imgEl && emojiEl) {
-    imgEl.src = prod.img || 'public/assets/brand/comunidad_emblem_clean.png';
+    const fallbackLogo = resolveAssetUrl('public/assets/brand/comunidad_emblem_clean.png');
+    imgEl.src = prod.img ? resolveAssetUrl(prod.img) : fallbackLogo;
     imgEl.onerror = function() {
       this.onerror = null;
-      this.src = 'public/assets/brand/comunidad_emblem_clean.png';
+      this.src = fallbackLogo;
     };
     imgEl.classList.remove('hidden');
     emojiEl.classList.add('hidden');
