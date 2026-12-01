@@ -1797,6 +1797,10 @@
             </tbody>
           </table>
         </div>
+        <!-- Barra de Paginación del Catálogo -->
+        <div id="admin-products-pagination" class="bg-stone-50/90 border-t border-stone-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-stone-600">
+          <!-- Inyectado dinámicamente -->
+        </div>
       </div>
 
     </div>
@@ -4137,11 +4141,11 @@
     <!-- Firebase Cloud Firestore SDK (Compat v10) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-  <script src="js/firebase-config.js" onerror="this.onerror=null;this.src='/js/firebase-config.js'"></script>
-  <script src="js/firebase-sync.js" onerror="this.onerror=null;this.src='/js/firebase-sync.js'"></script>
-  <script src="js/stock-local-data.js"></script>
-  <script src="js/vrde-sync.js"></script>
-  <script src="js/db.js"></script>
+  <script src="/js/firebase-config.js?v=20261201c"></script>
+  <script src="/js/firebase-sync.js?v=20261201c"></script>
+  <script src="/js/stock-local-data.js?v=20261201c"></script>
+  <script src="/js/vrde-sync.js?v=20261201c"></script>
+  <script src="/js/db.js?v=20261201c"></script>
   <script>
     // =========================================================================
     // 1. GESTIÓN DE ACCESO Y AUTENTICACIÓN (USUARIO Y CONTRASEÑA)
@@ -4853,8 +4857,8 @@
       p.inMensual = stores.includes('mensual');
       p.inNodo = stores.includes('nodo');
 
-      saveAdminMasterCatalog();
-      renderAdminProductsTable();
+      saveAdminMasterCatalog(p);
+      renderAdminProductsTable(true);
       updateHubKPIs();
     }
 
@@ -4863,8 +4867,9 @@
       const p = adminProducts.find(item => item.id === productId);
       if (!p) return;
       p.stockNodo = Math.max(0, (Number(p.stockNodo) || 0) + delta);
-      saveAdminMasterCatalog();
-      renderAdminProductsTable();
+      p.stock = p.stockNodo;
+      saveAdminMasterCatalog(p);
+      renderAdminProductsTable(true);
       updateHubKPIs();
     }
 
@@ -8115,6 +8120,118 @@
       }
     ];
 
+    let adminCatalogCurrentPage = 1;
+    let adminCatalogPageSize = 50; // 50 por página (o 'all' para ver todos)
+
+    function resolveAdminImgPath(img) {
+      if (!img) return '';
+      if (img.startsWith('http://') || img.startsWith('https://') || img.startsWith('data:') || img.startsWith('/')) {
+        return img;
+      }
+      return '/' + img.replace(/^\.?\//, '');
+    }
+
+    function mergeExcelStockLocalProducts(targetList) {
+      if (typeof STOCK_LOCAL_PRODUCTS === 'undefined' || !Array.isArray(STOCK_LOCAL_PRODUCTS)) {
+        return false;
+      }
+      let addedAny = false;
+      const existingMap = new Map(targetList.map(p => [p.id, p]));
+      STOCK_LOCAL_PRODUCTS.forEach(stockProd => {
+        if (!stockProd || !stockProd.id) return;
+        const existing = existingMap.get(stockProd.id);
+        const exactStock = stockProd.stock !== undefined && stockProd.stock !== null ? Number(stockProd.stock) : 0;
+        const minPrice = Number(stockProd.priceRetail || stockProd.price || 0);
+        const mayPrice = Number(stockProd.priceSocio || stockProd.price || minPrice);
+        const distPrice = Number(stockProd.costVRDE || Math.round(minPrice * 0.8));
+
+        if (existing) {
+          if (stockProd.img && (!existing.img || existing.img.includes('unsplash'))) existing.img = stockProd.img;
+          if (!existing.categoryName && stockProd.category) existing.categoryName = stockProd.category;
+          if (!existing.category && stockProd.category) existing.category = stockProd.category;
+          if (existing.stockNodo === undefined) existing.stockNodo = exactStock;
+        } else {
+          const item = {
+            id: stockProd.id,
+            name: stockProd.name,
+            cleanName: stockProd.cleanName || stockProd.name,
+            subtitle: (stockProd.producer ? stockProd.producer + ' · ' : '') + (stockProd.subcat || stockProd.category || 'Almacén'),
+            categoryId: (stockProd.category || 'almacen').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+            categoryName: stockProd.category || 'Almacén',
+            category: stockProd.category || 'Almacén',
+            subcat: stockProd.subcat || '',
+            provider: stockProd.proveedor || stockProd.producer || 'Stock Local Excel',
+            producer: stockProd.producer || 'Productor Local',
+            location: 'Stock Local · Excel',
+            practice: 'Agroecológico / Natural',
+            story: 'Producto incorporado desde la lista oficial de Excel.',
+            unit: stockProd.unit || 'unidad',
+            unitLabel: stockProd.unit || 'Unidad',
+            emoji: stockProd.emoji || '📦',
+            img: stockProd.img || 'public/assets/brand/comunidad_emblem_clean.png',
+            prices: {
+              minorista: minPrice,
+              mayorista: mayPrice,
+              distribuidor: distPrice
+            },
+            price: minPrice,
+            memberPrice: mayPrice,
+            costVRDE: distPrice,
+            stock: exactStock,
+            stockNodo: exactStock,
+            stores: Array.isArray(stockProd.stores) && stockProd.stores.length > 0 ? stockProd.stores : ['semanal', 'nodo'],
+            inSemanal: (stockProd.stores || ['semanal']).includes('semanal'),
+            inMensual: (stockProd.stores || []).includes('mensual'),
+            inNodo: (stockProd.stores || ['nodo']).includes('nodo'),
+            mostrarEn: stockProd.mostrarEn || 'Semanal',
+            tipoCompra: stockProd.tipoCompra || 'Semanal',
+            enabled: stockProd.enabled !== false
+          };
+          targetList.push(item);
+          existingMap.set(item.id, item);
+          addedAny = true;
+        }
+      });
+      return addedAny;
+    }
+
+    function populateCatalogDynamicFilters() {
+      const catSelect = document.getElementById('admin-products-category-filter');
+      const provSelect = document.getElementById('admin-products-provider-filter');
+      const kpiProv = document.getElementById('cat-kpi-providers-count');
+
+      const uniqueCats = new Map();
+      const uniqueProvs = new Set();
+
+      (adminProducts || []).forEach(p => {
+        const catLabel = (p.categoryName || p.category || p.categoryId || '').trim();
+        if (catLabel) {
+          const key = catLabel.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          if (!uniqueCats.has(key)) uniqueCats.set(key, catLabel);
+        }
+        const provLabel = (p.provider || p.producer || '').trim();
+        if (provLabel) uniqueProvs.add(provLabel);
+      });
+
+      if (kpiProv) kpiProv.textContent = uniqueProvs.size;
+
+      if (catSelect) {
+        const prev = catSelect.value || 'todos';
+        const sortedCats = Array.from(uniqueCats.values()).sort((a, b) => a.localeCompare(b, 'es'));
+        catSelect.innerHTML = '<option value="todos">📂 Todas las Categorías (' + sortedCats.length + ')</option>' +
+          sortedCats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        if (Array.from(catSelect.options).some(o => o.value === prev)) catSelect.value = prev;
+      }
+
+      if (provSelect) {
+        const prev = provSelect.value || 'todos';
+        const sortedProvs = Array.from(uniqueProvs).sort((a, b) => a.localeCompare(b, 'es'));
+        provSelect.innerHTML = '<option value="todos">🌐 Todos los Proveedores (' + sortedProvs.length + ')</option>' +
+          sortedProvs.map(pr => `<option value="${escapeHtml(pr)}">${escapeHtml(pr)}</option>`).join('');
+        if (Array.from(provSelect.options).some(o => o.value === prev)) provSelect.value = prev;
+      }
+    }
+
     function initAdminMasterCatalog() {
       try {
         const raw = localStorage.getItem('elementales_master_catalog_v2');
@@ -8127,7 +8244,6 @@
 
       if (!Array.isArray(adminProducts) || adminProducts.length === 0) {
         adminProducts = JSON.parse(JSON.stringify(DEFAULT_MASTER_CATALOG));
-        saveAdminMasterCatalog();
       } else {
         // Preservar los productos y precios modificados por el usuario, agregando solo los nuevos que falten
         DEFAULT_MASTER_CATALOG.forEach(defProd => {
@@ -8177,77 +8293,57 @@
             if (def.practice && p.practice !== def.practice) p.practice = def.practice;
           }
         });
-
-        // Sincronizar productos de Stock Local a la base de datos maestra
-        if (typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS)) {
-          STOCK_LOCAL_PRODUCTS.forEach(stockProd => {
-            const existing = adminProducts.find(p => p.id === stockProd.id);
-            if (existing) {
-              if (stockProd.img) existing.img = stockProd.img;
-            } else {
-              adminProducts.push({
-                id: stockProd.id,
-                name: stockProd.name,
-                cleanName: stockProd.cleanName || stockProd.name,
-                subtitle: (stockProd.producer ? stockProd.producer + ' · ' : '') + (stockProd.subcat || stockProd.category),
-                categoryId: (stockProd.category || 'almacen').toLowerCase().replace(/\s+/g, '-'),
-                categoryName: stockProd.category || 'Almacén',
-                provider: stockProd.proveedor || stockProd.producer || 'Productor Local',
-                producer: stockProd.producer || 'Productor Local',
-                location: 'Loma Verde / Red Local',
-                practice: 'Agroecológico / Natural',
-                story: 'Producto agroecológico de stock local.',
-                unit: stockProd.unit || 'unidad',
-                unitLabel: stockProd.unit || 'Unidad',
-                emoji: stockProd.emoji || '📦',
-                img: stockProd.img || 'public/assets/brand/comunidad_emblem_clean.png',
-                prices: {
-                  minorista: stockProd.price,
-                  mayorista: stockProd.price,
-                  distribuidor: stockProd.price
-                },
-                price: stockProd.price,
-                stock: stockProd.stock || 10,
-                stockNodo: stockProd.stock || 10,
-                stores: stockProd.stores || ['semanal', 'nodo'],
-                inSemanal: (stockProd.stores || ['semanal']).includes('semanal'),
-                inMensual: (stockProd.stores || []).includes('mensual'),
-                inNodo: (stockProd.stores || ['nodo']).includes('nodo'),
-                mostrarEn: stockProd.mostrarEn || 'Semanal',
-                tipoCompra: stockProd.tipoCompra || 'Semanal',
-                enabled: stockProd.enabled !== false
-              });
-            }
-          });
-        }
-
-        saveAdminMasterCatalog();
       }
+
+      // SIEMPRE fusionar los 542 productos del Excel (STOCK_LOCAL_PRODUCTS) en la base unificada
+      mergeExcelStockLocalProducts(adminProducts);
+      populateCatalogDynamicFilters();
+      saveAdminMasterCatalog(null, false);
     }
 
-    function saveAdminMasterCatalog() {
+    function saveAdminMasterCatalog(changedProduct, syncAllToCloud) {
       try {
         localStorage.setItem('elementales_master_catalog_v2', JSON.stringify(adminProducts));
         localStorage.setItem('elementales_products_v1', JSON.stringify(adminProducts));
         window.dispatchEvent(new CustomEvent('elementales_catalog_updated', { detail: adminProducts }));
-        if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.saveEntireCatalog) {
-          ElementalesFirebase.saveEntireCatalog(adminProducts);
+        if (typeof ElementalesFirebase !== 'undefined') {
+          if (changedProduct && changedProduct.id && ElementalesFirebase.saveProduct) {
+            ElementalesFirebase.saveProduct(changedProduct);
+          } else if (syncAllToCloud === true && ElementalesFirebase.saveEntireCatalog) {
+            ElementalesFirebase.saveEntireCatalog(adminProducts);
+          }
         }
       } catch (e) {
         console.error('Error guardando catálogo maestro:', e);
       }
     }
 
-    function renderAdminProductsTable() {
+    function setAdminCatalogPage(page) {
+      adminCatalogCurrentPage = Math.max(1, page);
+      renderAdminProductsTable(true);
+      const tableEl = document.getElementById('admin-products-tbody');
+      if (tableEl) tableEl.closest('div')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function toggleAdminCatalogPageSize() {
+      adminCatalogPageSize = (adminCatalogPageSize === 'all') ? 50 : 'all';
+      adminCatalogCurrentPage = 1;
+      renderAdminProductsTable(true);
+    }
+
+    function renderAdminProductsTable(keepPage) {
       const tbody = document.getElementById('admin-products-tbody');
+      const pagBar = document.getElementById('admin-products-pagination');
       if (!tbody) return;
+
+      if (!keepPage) adminCatalogCurrentPage = 1;
 
       const q = (document.getElementById('admin-products-search')?.value || '').toLowerCase().trim();
       const providerFilter = document.getElementById('admin-products-provider-filter')?.value || 'todos';
       const catFilter = document.getElementById('admin-products-category-filter')?.value || 'todos';
       const statusFilter = document.getElementById('admin-products-status-filter')?.value || 'todos';
 
-      // Actualizar KPIs de publicación
+      // Actualizar KPIs globales
       const totalCount = adminProducts.length;
       const activeCount = adminProducts.filter(p => p.enabled !== false).length;
       const pausedCount = totalCount - activeCount;
@@ -8263,12 +8359,19 @@
 
       // Filtro por proveedor
       if (providerFilter !== 'todos') {
-        list = list.filter(p => (p.provider || '').toLowerCase().includes(providerFilter.toLowerCase()));
+        const pfLow = providerFilter.toLowerCase();
+        list = list.filter(p => (p.provider || p.producer || '').toLowerCase() === pfLow || (p.provider || p.producer || '').toLowerCase().includes(pfLow));
       }
 
       // Filtro por categoría
       if (catFilter !== 'todos') {
-        list = list.filter(p => p.categoryId === catFilter || (p.category || '').toLowerCase().includes(catFilter.toLowerCase()));
+        const cfNorm = catFilter.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        list = list.filter(p => {
+          const c1 = (p.categoryName || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          const c2 = (p.category || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          const c3 = (p.categoryId || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          return c1 === cfNorm || c2 === cfNorm || c3 === cfNorm || c1.includes(cfNorm) || c2.includes(cfNorm);
+        });
       }
 
       // Filtro por estado
@@ -8288,13 +8391,11 @@
 
       // Filtro por búsqueda
       if (q) {
-        list = list.filter(p => 
-          (p.name && p.name.toLowerCase().includes(q)) ||
-          (p.subtitle && p.subtitle.toLowerCase().includes(q)) ||
-          (p.producer && p.producer.toLowerCase().includes(q)) ||
-          (p.provider && p.provider.toLowerCase().includes(q)) ||
-          (p.location && p.location.toLowerCase().includes(q))
-        );
+        const qNorm = q.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        list = list.filter(p => {
+          const haystack = [p.name, p.subtitle, p.producer, p.provider, p.categoryName, p.category, p.subcat, p.location].filter(Boolean).join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          return haystack.includes(qNorm);
+        });
       }
 
       if (list.length === 0) {
@@ -8307,10 +8408,21 @@
             </td>
           </tr>
         `;
+        if (pagBar) pagBar.innerHTML = '<span>0 resultados</span>';
         return;
       }
 
-      tbody.innerHTML = list.map(p => {
+      // Paginación rápida para fluidez con 560+ productos
+      const totalFiltered = list.length;
+      const isShowingAll = adminCatalogPageSize === 'all';
+      const pageSize = isShowingAll ? totalFiltered : adminCatalogPageSize;
+      const totalPages = Math.max(1, Math.ceil(totalFiltered / pageSize));
+      if (adminCatalogCurrentPage > totalPages) adminCatalogCurrentPage = totalPages;
+      const startIdx = (adminCatalogCurrentPage - 1) * pageSize;
+      const endIdx = Math.min(startIdx + pageSize, totalFiltered);
+      const visibleList = list.slice(startIdx, endIdx);
+
+      tbody.innerHTML = visibleList.map(p => {
         const isEnabled = p.enabled !== false;
         const prices = p.prices || {
           minorista: p.price || 0,
@@ -8318,11 +8430,16 @@
           distribuidor: Math.round((p.price || 0) * 0.8)
         };
 
-        const providerBadgeClass = (p.provider || '').includes('VRDE') 
+        const providerName = p.provider || p.producer || 'Red Comunitaria';
+        const providerBadgeClass = providerName.includes('VRDE') 
           ? 'bg-blue-50 text-blue-800 border-blue-200'
-          : ((p.provider || '').includes('Lunar') 
+          : (providerName.includes('Lunar') 
             ? 'bg-amber-50 text-amber-900 border-amber-200' 
             : 'bg-emerald-50 text-emerald-800 border-emerald-200');
+
+        const imgSrc = resolveAdminImgPath(p.img);
+        const catBadge = p.categoryName || p.category || '';
+        const stockVal = p.stockNodo !== undefined ? p.stockNodo : (p.stock !== undefined ? p.stock : (getProductStores(p).includes('nodo') ? 10 : 0));
 
         return `
           <tr class="hover:bg-stone-50/80 transition-colors ${!isEnabled ? 'opacity-60 bg-stone-50/40' : ''}">
@@ -8330,16 +8447,20 @@
             <!-- Producto & Presentación -->
             <td class="py-3 px-4">
               <div class="flex items-center gap-3">
-                <span class="text-2xl shrink-0">${p.emoji || '🌾'}</span>
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="font-black text-stone-900 text-xs sm:text-sm font-heading">${p.name}</span>
+                ${imgSrc ? `
+                  <img src="${imgSrc}" loading="lazy" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" class="w-10 h-10 rounded-xl object-cover border border-stone-200 bg-stone-50 shrink-0" />
+                  <span style="display:none" class="w-10 h-10 rounded-xl bg-stone-100 border border-stone-200 items-center justify-center text-xl shrink-0">${p.emoji || '🌾'}</span>
+                ` : `<span class="w-10 h-10 rounded-xl bg-stone-100 border border-stone-200 flex items-center justify-center text-xl shrink-0">${p.emoji || '🌾'}</span>`}
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="font-black text-stone-900 text-xs sm:text-sm font-heading">${escapeHtml(p.name)}</span>
                     <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 border border-stone-200 shrink-0">
-                      ${p.unitLabel || p.unit || 'Unidad'}
+                      ${escapeHtml(p.unitLabel || p.unit || 'Unidad')}
                     </span>
+                    ${catBadge ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200/80 shrink-0">${escapeHtml(catBadge)}</span>` : ''}
                   </div>
-                  <p class="text-[11px] text-stone-500 mt-0.5 max-w-sm truncate" title="${p.subtitle || ''}">
-                    ${p.subtitle || p.practice || ''}
+                  <p class="text-[11px] text-stone-500 mt-0.5 max-w-sm truncate" title="${escapeHtml(p.subtitle || '')}">
+                    ${escapeHtml(p.subtitle || p.practice || '')}
                   </p>
                 </div>
               </div>
@@ -8348,10 +8469,10 @@
             <!-- Proveedor / Origen -->
             <td class="py-3 px-3">
               <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full border ${providerBadgeClass}">
-                <span>${(p.provider || '').includes('VRDE') ? '🌐' : ((p.provider || '').includes('Lunar') ? '🌕' : '🍓')}</span>
-                <span>${p.provider || 'Red Comunitaria'}</span>
+                <span>${providerName.includes('VRDE') ? '🌐' : (providerName.includes('Lunar') ? '🌕' : '🌿')}</span>
+                <span class="max-w-[130px] truncate">${escapeHtml(providerName)}</span>
               </span>
-              <span class="block text-[10px] text-stone-500 font-mono mt-1">${p.location || p.producer || ''}</span>
+              <span class="block text-[10px] text-stone-500 font-mono mt-1 max-w-[150px] truncate">${escapeHtml(p.subcat || p.location || p.producer || '')}</span>
             </td>
 
             <!-- Precio Minorista -->
@@ -8375,7 +8496,7 @@
               <div class="font-mono font-black text-blue-700 text-xs sm:text-sm">
                 $${Number(prices.distribuidor || 0).toLocaleString('es-AR')}
               </div>
-              <span class="text-[10px] text-blue-600 font-bold">+12 / +20 un.</span>
+              <span class="text-[10px] text-blue-600 font-bold">Costo / Dist.</span>
             </td>
 
             <!-- Tiendas Asignadas (Semanal, Mensual, Nodo) -->
@@ -8417,8 +8538,8 @@
                   class="w-5 h-5 rounded-md bg-stone-200 hover:bg-stone-300 text-stone-700 font-black text-xs flex items-center justify-center cursor-pointer transition-all active:scale-95"
                   title="Disminuir stock en sede"
                 >-</button>
-                <span class="font-mono font-black text-xs min-w-[20px] text-center ${(p.stockNodo !== undefined ? p.stockNodo : (getProductStores(p).includes('nodo') ? 10 : 0)) > 0 ? 'text-stone-900' : 'text-red-500'}">
-                  ${p.stockNodo !== undefined ? p.stockNodo : (getProductStores(p).includes('nodo') ? 10 : 0)}
+                <span class="font-mono font-black text-xs min-w-[20px] text-center ${stockVal > 0 ? 'text-stone-900' : 'text-red-500'}">
+                  ${stockVal}
                 </span>
                 <button 
                   type="button" 
@@ -8469,6 +8590,27 @@
           </tr>
         `;
       }).join('');
+
+      // Renderizar barra de paginación
+      if (pagBar) {
+        pagBar.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span>Mostrando <strong class="text-stone-900 font-mono">${startIdx + 1}–${endIdx}</strong> de <strong class="text-emerald-700 font-mono">${totalFiltered}</strong> productos</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            ${!isShowingAll && totalPages > 1 ? `
+              <button type="button" onclick="setAdminCatalogPage(${adminCatalogCurrentPage - 1})" ${adminCatalogCurrentPage <= 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-white border border-stone-200 hover:bg-stone-100 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed">← Anterior</button>
+              <span class="px-2.5 py-1 font-mono text-stone-800">Pág. ${adminCatalogCurrentPage} / ${totalPages}</span>
+              <button type="button" onclick="setAdminCatalogPage(${adminCatalogCurrentPage + 1})" ${adminCatalogCurrentPage >= totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-white border border-stone-200 hover:bg-stone-100 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed">Siguiente →</button>
+            ` : ''}
+            ${totalFiltered > 50 ? `
+              <button type="button" onclick="toggleAdminCatalogPageSize()" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 cursor-pointer transition-colors">
+                ${isShowingAll ? 'Paginar (50/pág)' : 'Ver todos (' + totalFiltered + ')'}
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }
     }
 
     function toggleProductPublished(id) {
@@ -8476,8 +8618,8 @@
       if (!p) return;
 
       p.enabled = (p.enabled === false) ? true : false;
-      saveAdminMasterCatalog();
-      renderAdminProductsTable();
+      saveAdminMasterCatalog(p);
+      renderAdminProductsTable(true);
     }
 
     function openEditProductModal(id) {
@@ -8571,8 +8713,9 @@
       p.inMensual = updatedStores.includes('mensual');
       p.inNodo = updatedStores.includes('nodo');
       p.stockNodo = parseInt(document.getElementById('edit-prod-stock-nodo')?.value || 0, 10);
+      p.stock = p.stockNodo;
 
-      saveAdminMasterCatalog();
+      saveAdminMasterCatalog(p);
       updateHubKPIs();
       closeEditProductModal();
       renderAdminProductsTable();
@@ -8659,7 +8802,8 @@
       newProd.stockNodo = parseInt(document.getElementById('new-prod-stock-nodo')?.value || 0, 10);
 
       adminProducts.unshift(newProd);
-      saveAdminMasterCatalog();
+      populateCatalogDynamicFilters();
+      saveAdminMasterCatalog(newProd);
       closeNewProductModal();
       renderAdminProductsTable();
     }
@@ -10911,11 +11055,14 @@ Por favor confirmanos recepción del pedido y horario estimado de entrega/cosech
           }
           console.log(`[Firebase Live] ${cloudProducts.length} productos sincronizados del catálogo en la nube`);
           adminProducts = cloudProducts;
+          // Asegurar que cualquier producto nuevo del Excel también esté presente
+          mergeExcelStockLocalProducts(adminProducts);
+          populateCatalogDynamicFilters();
           try {
             localStorage.setItem('elementales_master_catalog_v2', JSON.stringify(adminProducts));
             localStorage.setItem('elementales_products_v1', JSON.stringify(adminProducts));
           } catch (e) {}
-          renderAdminProductsTable();
+          renderAdminProductsTable(true);
           updateHubKPIs();
         });
       }

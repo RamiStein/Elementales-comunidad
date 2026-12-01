@@ -292,19 +292,26 @@
       if (!this.init()) return { success: false, error: 'Firebase no listo' };
 
       try {
-        const batch = this.db.batch();
-        products.forEach(p => {
-          if (!p || !p.id) return;
-          const docRef = this.db.collection('productos').doc(String(p.id).trim());
-          const payload = this.cleanData({
-            ...p,
-            updatedAt: Date.now()
+        // Firestore permite máximo 500 escrituras por batch: dividir en lotes de 400
+        const CHUNK_SIZE = 400;
+        let savedCount = 0;
+        for (let i = 0; i < products.length; i += CHUNK_SIZE) {
+          const chunk = products.slice(i, i + CHUNK_SIZE);
+          const batch = this.db.batch();
+          chunk.forEach(p => {
+            if (!p || !p.id) return;
+            const docRef = this.db.collection('productos').doc(String(p.id).trim());
+            const payload = this.cleanData({
+              ...p,
+              updatedAt: Date.now()
+            });
+            batch.set(docRef, payload, { merge: true });
+            savedCount++;
           });
-          batch.set(docRef, payload, { merge: true });
-        });
-        await batch.commit();
-        console.log(`[Firebase] Catálogo unificado respaldado en Firestore (${products.length} productos).`);
-        return { success: true, count: products.length };
+          await batch.commit();
+        }
+        console.log(`[Firebase] Catálogo unificado respaldado en Firestore (${savedCount} productos).`);
+        return { success: true, count: savedCount };
       } catch (err) {
         console.error('[Firebase] Error guardando catálogo unificado en Firestore:', err);
         return { success: false, error: err.message || err };
