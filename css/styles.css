@@ -619,19 +619,28 @@ body {
   transition: all 0.2s ease;
 }
 
-.google-waffle-btn:hover {
-  background: rgba(192, 130, 109, 0.12);
-  color: #a6634f;
-  transform: rotate(90deg);
+@media (hover: hover) {
+  .google-waffle-btn:hover {
+    background: rgba(192, 130, 109, 0.12);
+    color: #a6634f;
+    transform: rotate(90deg);
+  }
 }
 
-/* Menú Desplegable Waffle (9 Puntos) */
+.google-waffle-btn:active {
+  background: rgba(192, 130, 109, 0.16);
+  color: #a6634f;
+}
+
+/* Menú Desplegable Waffle (9 Puntos) - Directo en <body> para escapar stacking context del header */
 .google-waffle-menu {
-  position: absolute;
-  top: 55px;
-  right: 0;
+  position: fixed;
+  top: 62px;
+  right: max(14px, calc((100vw - 1024px) / 2 + 16px));
   width: 360px;
   max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
   background: #ffffff !important;
   border: 1px solid #e7e5e4;
   border-radius: 24px;
@@ -643,18 +652,19 @@ body {
 
 /* Menú Desplegable Cuenta / Usuario (Google Account) */
 .google-user-menu {
-  position: absolute;
-  top: 55px;
-  right: 0;
+  position: fixed;
+  top: 62px;
+  right: max(14px, calc((100vw - 1024px) / 2 + 16px));
   width: 320px;
   max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
   background: #ffffff !important;
   border: 1px solid #e7e5e4;
   border-radius: 24px;
   box-shadow: 0 16px 40px -4px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.08);
   z-index: 10005 !important;
   animation: waffleFade 0.18s ease-out;
-  overflow: hidden;
 }
 
 /* En desktop el backdrop NO se muestra nunca para que no oscurezca ni desenfoque la pantalla */

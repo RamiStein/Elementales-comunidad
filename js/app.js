@@ -3411,9 +3411,18 @@ function handleAccessWordLogin(e) {
   if (!existingUser && role !== 'gestor') {
     const fallbackNode = localStorage.getItem('elementales_preferred_node') || localStorage.getItem('elementales_active_node') || 'nodo-lomaverde';
     AppState.activeNodeId = fallbackNode;
+    AppState.userName = word;
+    AppState.userCode = word;
+    localStorage.setItem('elementales_user_name', word);
     localStorage.setItem('elementales_active_node', fallbackNode);
     localStorage.setItem('elementales_preferred_node', fallbackNode);
     sessionStorage.setItem('elementales_node_associated', 'true');
+    if (typeof ElementalesDB !== 'undefined' && ElementalesDB.getSession && ElementalesDB.saveSession) {
+      const sess = ElementalesDB.getSession();
+      sess.userName = word;
+      sess.userCode = word;
+      ElementalesDB.saveSession(sess);
+    }
   }
 
   if (feedback) {
@@ -3724,7 +3733,9 @@ let activeBarrioSearchQuery = '';
 let activeOficioCategory = 'todos';
 
 // 1. CONTROL DEL MENÚ WAFFLE DE 9 PUNTOS (GOOGLE SUITE) Y MENÚ DE USUARIO
-function toggleGoogleWaffle() {
+function toggleGoogleWaffle(e) {
+  if (e && e.stopPropagation) e.stopPropagation();
+  if (e && e.preventDefault) e.preventDefault();
   if (typeof sounds !== 'undefined' && sounds.playPop) sounds.playPop();
   closeGoogleUserMenu();
   const menu = document.getElementById('google-waffle-menu');
@@ -3753,7 +3764,9 @@ function closeGoogleWaffle() {
 }
 
 // 1.B CONTROL DEL MENÚ DE USUARIO / GOOGLE ACCOUNT
-function toggleGoogleUserMenu() {
+function toggleGoogleUserMenu(e) {
+  if (e && e.stopPropagation) e.stopPropagation();
+  if (e && e.preventDefault) e.preventDefault();
   if (typeof sounds !== 'undefined' && sounds.playPop) sounds.playPop();
   closeGoogleWaffle();
   const menu = document.getElementById('google-user-menu');
@@ -3784,6 +3797,124 @@ function closeGoogleUserMenu() {
   }
 }
 
+// Avatar personalizado por usuario (iniciales con color orgánico por defecto, foto propia si el usuario la sube)
+function getCleanUserAvatarKey(code, name) {
+  const raw = (code || name || 'default').toString().toLowerCase().replace(/^@/, '').replace(/[^a-z0-9._-]/g, '');
+  return raw || 'default';
+}
+
+function getUserInitials(name, code) {
+  const source = (name && name !== 'Soy una parte Elemental' ? name : (code || 'EC')).replace(/^@/, '').trim();
+  const parts = source.split(/[\s._-]+/).filter(Boolean);
+  if (parts.length >= 2) {
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+  return source.slice(0, 2).toUpperCase() || 'EC';
+}
+
+function getUserAvatarGradient(key) {
+  const palettes = [
+    'from-emerald-600 to-teal-500',
+    'from-[#a6634f] to-[#d99a86]',
+    'from-amber-600 to-orange-500',
+    'from-sky-600 to-cyan-500',
+    'from-indigo-600 to-violet-500',
+    'from-rose-600 to-pink-500',
+    'from-lime-700 to-emerald-600'
+  ];
+  let hash = 0;
+  for (let i = 0; i < key.length; i++) {
+    hash = ((hash << 5) - hash) + key.charCodeAt(i);
+    hash |= 0;
+  }
+  return palettes[Math.abs(hash) % palettes.length];
+}
+
+function updateUserAvatarUI(name, code) {
+  const key = getCleanUserAvatarKey(code, name);
+  const nameLow = (name || '').toLowerCase();
+  const codeLow = (code || '').toLowerCase().replace(/^@/, '');
+
+  // Solo mostrar la foto guardada por ESTE usuario (o la de Rami si la cuenta es explícitamente de Rami)
+  let avatarSrc = '';
+  try {
+    avatarSrc = localStorage.getItem('elementales_user_avatar_' + key) || '';
+  } catch (e) {}
+
+  if (!avatarSrc && (
+    codeLow === 'rami' || codeLow === 'ramiro' || codeLow === 'ramistein' || codeLow === 'rami.stein' ||
+    nameLow === 'rami' || nameLow.startsWith('ramiro')
+  )) {
+    avatarSrc = resolveAssetUrl('public/assets/user_avatar.png');
+  }
+
+  const initials = getUserInitials(name, code);
+  const grad = getUserAvatarGradient(key);
+
+  const targets = [
+    { imgId: 'header-avatar-img', initId: 'header-avatar-initials', sizeCls: 'text-xs' },
+    { imgId: 'user-menu-avatar-img', initId: 'user-menu-avatar-initials', sizeCls: 'text-xl' }
+  ];
+
+  targets.forEach(({ imgId, initId, sizeCls }) => {
+    const imgEl = document.getElementById(imgId);
+    const initEl = document.getElementById(initId);
+    if (avatarSrc && imgEl) {
+      imgEl.src = avatarSrc;
+      imgEl.classList.remove('hidden');
+      imgEl.onerror = function() {
+        this.onerror = null;
+        this.classList.add('hidden');
+        if (initEl) initEl.classList.remove('hidden');
+      };
+      if (initEl) initEl.classList.add('hidden');
+    } else {
+      if (imgEl) {
+        imgEl.classList.add('hidden');
+        imgEl.removeAttribute('src');
+      }
+      if (initEl) {
+        initEl.textContent = initials;
+        initEl.className = `w-full h-full rounded-full bg-gradient-to-tr ${grad} text-white font-black ${sizeCls} flex items-center justify-center select-none`;
+        initEl.classList.remove('hidden');
+      }
+    }
+  });
+}
+
+function handleUserAvatarUpload(event) {
+  const file = event && event.target && event.target.files ? event.target.files[0] : null;
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const img = new Image();
+    img.onload = function() {
+      const size = 160;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const minDim = Math.min(img.width, img.height);
+      const sx = (img.width - minDim) / 2;
+      const sy = (img.height - minDim) / 2;
+      ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+
+      const code = localStorage.getItem('elementales_access_code') || sessionStorage.getItem('elementales_access_word') || '';
+      const name = localStorage.getItem('elementales_user_name') || AppState.userName || '';
+      const key = getCleanUserAvatarKey(code, name);
+      try {
+        localStorage.setItem('elementales_user_avatar_' + key, dataUrl);
+      } catch (e) {}
+      updateUserAvatarUI(name, code);
+      if (typeof sounds !== 'undefined' && sounds.playSuccess) sounds.playSuccess();
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+window.handleUserAvatarUpload = handleUserAvatarUpload;
+
 function updateGoogleUserMenuUI() {
   const nameEl = document.getElementById('user-menu-display-name');
   const codeEl = document.getElementById('user-menu-display-code');
@@ -3799,6 +3930,8 @@ function updateGoogleUserMenuUI() {
   }
   if (!name) name = localStorage.getItem('elementales_user_name') || sessionStorage.getItem('elementales_access_word') || 'Soy una parte Elemental';
   if (!code) code = localStorage.getItem('elementales_access_code') || sessionStorage.getItem('elementales_access_word') || 'miembro.elemental';
+
+  updateUserAvatarUI(name, code);
 
   const nodeObj = (typeof NODOS_COMUNIDAD !== 'undefined' ? NODOS_COMUNIDAD.find(n => n.id === AppState.activeNodeId) : null) || (typeof NODOS_COMUNIDAD !== 'undefined' ? NODOS_COMUNIDAD[0] : { shortName: 'Loma Verde' });
   const hasPreferredNode = Boolean(localStorage.getItem('elementales_preferred_node') || sessionStorage.getItem('elementales_node_associated'));
