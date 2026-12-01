@@ -1593,17 +1593,7 @@
 
 
 
-    <!-- TABS INTERNOS DEL ELEMENTO TIERRA -->
-    <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-4 scrollbar-none border-b border-stone-200/70" id="tierra-subnav-tabs">
-      <button onclick="switchTierraTab('tienda')" id="tierra-tab-btn-tienda" class="element-subtab-btn active-tierra shrink-0">
-        🧺 Tienda de Pedidos
-      </button>
-      <button onclick="switchTierraTab('huerta')" id="tierra-tab-btn-huerta" class="element-subtab-btn shrink-0">
-        🌿 Huerta Comunitaria & Compost Rawson 3450
-      </button>
-    </div>
-
-    <!-- PANEL 1: TIENDA & CATÁLOGO -->
+    <!-- PANEL TIENDA & CATÁLOGO (DIRECTO BAJO EL TÍTULO DE COMPRA SEMANAL) -->
     <div id="tierra-panel-tienda" class="tierra-panel">
 
 
@@ -1650,69 +1640,6 @@
         <!-- Inyectado por JS -->
       </div>
     </div>
-
-    <!-- PANEL 2: HUERTA COMUNITARIA & COMPOST -->
-    <div id="tierra-panel-huerta" class="tierra-panel hidden">
-      <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-emerald-50/70 via-stone-50 to-amber-50/50 border border-emerald-200 mb-6 shadow-xs">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
-          <div class="flex items-center gap-3">
-            <span class="w-12 h-12 rounded-2xl bg-emerald-100 border border-emerald-300 flex items-center justify-center text-2xl shadow-xs">🌿</span>
-            <div>
-              <span class="text-[10px] font-black uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">Soberanía Alimentaria Barrial</span>
-              <h2 class="text-xl sm:text-2xl font-black text-stone-900 mt-0.5">Huerta Urbana & Estación de Compostaje · Rawson 3450</h2>
-            </div>
-          </div>
-          <a 
-            href="https://wa.me/5491123456789?text=Hola!%20Quiero%20sumarme%20al%20voluntariado%20de%20Huerta%20y%20Compost%20en%20Rawson%203450..." 
-            target="_blank" 
-            rel="noopener noreferrer"
-            class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xs shrink-0 flex items-center gap-1.5"
-          >
-            <span>💬</span>
-            <span>Sumarme al Voluntariado</span>
-          </a>
-        </div>
-        <p class="text-xs sm:text-sm text-stone-700 max-w-3xl leading-relaxed">
-          En la sede de Rawson 3450 cultivamos hortalizas de temporada sin agrotóxicos y compostamos los residuos orgánicos de los vecinos de La Lucila. Un espacio vivo para aprender, conectar con la tierra y llevarte abono maduro para tus plantas.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="bg-white p-5 rounded-3xl border border-stone-200 shadow-xs flex flex-col justify-between">
-          <div>
-            <span class="text-2xl mb-2 block">🥬</span>
-            <h3 class="font-black text-stone-900 text-base mb-1">Bancales Agroecológicos</h3>
-            <p class="text-xs text-stone-600 leading-relaxed">
-              Cultivo de acelgas, kale, rúcula, tomates platenses y aromáticas medicinales según el calendario biodinámico.
-            </p>
-          </div>
-          <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full self-start mt-4">Cosecha Abierta</span>
-        </div>
-
-        <div class="bg-white p-5 rounded-3xl border border-stone-200 shadow-xs flex flex-col justify-between">
-          <div>
-            <span class="text-2xl mb-2 block">🪱</span>
-            <h3 class="font-black text-stone-900 text-base mb-1">Compostaje Barrial</h3>
-            <p class="text-xs text-stone-600 leading-relaxed">
-              Traé tus restos orgánicos vegetales secos y húmedos. Los transformamos en humus rico con lombrices californianas.
-            </p>
-          </div>
-          <span class="text-[11px] font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full self-start mt-4">Recepción Mar y Sáb</span>
-        </div>
-
-        <div class="bg-white p-5 rounded-3xl border border-stone-200 shadow-xs flex flex-col justify-between">
-          <div>
-            <span class="text-2xl mb-2 block">🌱</span>
-            <h3 class="font-black text-stone-900 text-base mb-1">Semillero Libre</h3>
-            <p class="text-xs text-stone-600 leading-relaxed">
-              Banco de semillas nativas y criollas para intercambiar con vecinos. Si tenés semillas limpias, sumalas al frasco comunitario.
-            </p>
-          </div>
-          <span class="text-[11px] font-bold text-stone-700 bg-stone-100 px-2.5 py-1 rounded-full self-start mt-4">Intercambio Libre</span>
-        </div>
-      </div>
-    </div>
-    <!-- /#tierra-panel-huerta -->
   </div>
   <!-- /#tierra-catalog-wrapper -->
 </div>
@@ -6071,6 +5998,6 @@
   <script src="js/products-data.js" charset="UTF-8"></script>
   <script src="js/barrio-data.js" charset="UTF-8"></script>
   <script src="js/db.js?v=20261201b" charset="UTF-8"></script>
-  <script src="js/app.js?v=20261201b" charset="UTF-8"></script>
+  <script src="js/app.js?v=20261201c" charset="UTF-8"></script>
 </body>
 </html>

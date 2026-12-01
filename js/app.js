@@ -4456,10 +4456,10 @@ function switchTierraTab(tabName) {
   if (activeBtn) activeBtn.classList.add('active-tierra');
 
   document.querySelectorAll('.tierra-panel').forEach(p => p.classList.add('hidden'));
-  const target = document.getElementById(`tierra-panel-${tabName}`);
+  const target = document.getElementById(`tierra-panel-${tabName}`) || document.getElementById('tierra-panel-tienda');
   if (target) target.classList.remove('hidden');
 
-  if (tabName === 'tienda') {
+  if (!document.getElementById(`tierra-panel-${tabName}`) || tabName === 'tienda') {
     renderOrderCatalog();
     renderFloatingCart();
   }
