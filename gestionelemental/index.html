@@ -83,7 +83,7 @@
         </button>
 
         <!-- Logo e Identidad: Elementales Comunidad -->
-        <a href="index.html" class="flex items-center gap-2.5 text-decoration-none group" title="Ir al portal público Elementales Comunidad">
+        <a href="/" class="flex items-center gap-2.5 text-decoration-none group" title="Ir al portal público Elementales Comunidad">
           <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#fcf4f0] border border-[#eddcd5] p-1.5 flex items-center justify-center group-hover:scale-105 transition-transform shadow-xs shrink-0">
             <img 
               src="/public/assets/brand/comunidad_emblem_clean.png" 
@@ -205,7 +205,7 @@
           <!-- 4. Acciones: Ir a la Tienda & Cerrar Sesión -->
           <div class="pt-3.5 space-y-2">
             <a 
-              href="index.html" 
+              href="/" 
               class="w-full flex items-center justify-between text-xs font-bold text-stone-700 hover:text-stone-900 bg-stone-50 hover:bg-stone-100 border border-stone-200/90 rounded-xl px-3 py-2 transition-all text-decoration-none group"
               title="Ir a la tienda pública"
             >
@@ -316,7 +316,7 @@
 
       <!-- Pie del Card -->
       <div class="mt-6 pt-4 border-t border-stone-100 text-center">
-        <a href="index.html" class="text-xs text-stone-500 hover:text-stone-800 transition-colors">
+        <a href="/" class="text-xs text-stone-500 hover:text-stone-800 transition-colors">
           ← Volver al portal comunitario
         </a>
       </div>
@@ -565,7 +565,7 @@
           <div class="space-y-1.5 mb-6 text-xs font-semibold text-stone-600">
             <div class="flex items-center gap-2">
               <span class="text-stone-800">✓</span>
-              <span>Cargar Nuevo Pedido Mostrador</span>
+              <span>Tomar Pedidos desde la Tienda Web</span>
             </div>
             <div class="flex items-center gap-2">
               <span class="text-stone-800">✓</span>
@@ -691,64 +691,94 @@
     </div>
 
     
-    <!-- BARRA DE PESTAÑAS DEL ADMIN (ESTILO GOOGLE / MODERN WORKSPACE) -->
-    <div class="admin-tabs-nav flex items-center gap-1.5 overflow-x-auto pb-2 mb-6 scrollbar-none border-b border-stone-200 text-xs font-bold">
+    <!-- BARRA DE PESTAÑAS DEL ADMIN (SIMPLIFICADA Y CONTEXTUAL POR PANEL) -->
+    <div class="admin-tabs-nav relative flex flex-wrap items-center gap-2 pb-3 mb-6 border-b border-stone-200 text-xs font-bold">
       <button 
         type="button" 
         id="admin-tab-btn-pedidos"
         onclick="switchAdminTab('pedidos')" 
-        class="admin-tab-btn px-4 py-2.5 rounded-2xl transition-all cursor-pointer bg-white text-stone-900 border border-stone-200/90 shadow-xs shrink-0 flex items-center gap-2 font-black"
+        class="admin-tab-btn px-4 py-2 rounded-2xl transition-all cursor-pointer bg-white text-stone-900 border border-stone-200/90 shadow-xs shrink-0 flex items-center gap-2 font-black"
       >
         <span>📦</span>
-        <span>Pedidos de la Red</span>
+        <span>Pedidos</span>
         <span id="tab-badge-orders-count" class="bg-emerald-600 text-white text-[10px] px-1.5 py-0.2 rounded-full font-mono">0</span>
       </button>
 
-      <!-- PESTAÑA: BASE DE DATOS INTEGRAL -->
       <button 
         type="button" 
-        id="admin-tab-btn-basedatos"
-        onclick="switchAdminTab('basedatos')" 
-        class="admin-tab-btn px-4 py-2.5 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 hover:bg-stone-100 shrink-0 flex items-center gap-2 font-bold"
-        title="Base de datos completa con todos los datos suministrados por los compradores"
+        id="admin-tab-btn-catalogo"
+        onclick="switchAdminTab('catalogo')" 
+        class="admin-tab-btn px-4 py-2 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 hover:bg-stone-100 shrink-0 flex items-center gap-2 font-bold"
       >
-        <span>🗄️</span>
-        <span>Base de Datos de Pedidos</span>
-        <span id="tab-badge-basedatos-count" class="bg-indigo-100 text-indigo-800 border border-indigo-200 text-[10px] px-1.5 py-0.2 rounded-full font-mono font-bold">0</span>
+        <span>🌾</span>
+        <span>Catálogo & Stock</span>
+      </button>
+
+      <button 
+        type="button" 
+        id="admin-tab-btn-oliva"
+        onclick="switchAdminTab('oliva')" 
+        class="admin-tab-btn px-4 py-2 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 hover:bg-stone-100 shrink-0 flex items-center gap-2 font-bold"
+        title="Lotes colectivos de 20L de Aceite de Oliva Lorenzo Cabrera (Compra Mensual)"
+      >
+        <span>🫒</span>
+        <span>Aceite de Oliva</span>
+        <span id="tab-badge-oliva-liters" class="bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px] px-1.5 py-0.2 rounded-full font-mono font-bold">0L</span>
       </button>
 
       <button 
         type="button" 
         id="admin-tab-btn-frutillas"
         onclick="switchAdminTab('frutillas')" 
-        class="admin-tab-btn px-4 py-2.5 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 hover:bg-stone-100 shrink-0 flex items-center gap-2 font-bold"
+        class="admin-tab-btn px-4 py-2 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 hover:bg-stone-100 shrink-0 flex items-center gap-2 font-bold"
+        title="Cajones comunitarios de Frutillas (Compra Mensual)"
       >
         <span>🍓</span>
-        <span>Frutillas & Cajones</span>
+        <span>Frutillas</span>
         <span id="tab-badge-frutilla-count" class="bg-rose-100 text-rose-700 border border-rose-200 text-[10px] px-1.5 py-0.2 rounded-full font-mono font-bold">0</span>
       </button>
 
-      <!-- PESTAÑA: ACEITE DE OLIVA (LOTES BLOCKCHAIN) -->
       <button 
         type="button" 
-        id="admin-tab-btn-oliva"
-        onclick="switchAdminTab('oliva')" 
-        class="admin-tab-btn px-4 py-2.5 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 hover:bg-stone-100 shrink-0 flex items-center gap-2 font-bold"
-        title="Lotes colectivos de 20L y commits de Aceite de Oliva Lorenzo Cabrera"
+        id="admin-tab-btn-basedatos"
+        onclick="switchAdminTab('basedatos')" 
+        class="admin-tab-btn px-4 py-2 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 hover:bg-stone-100 shrink-0 flex items-center gap-2 font-bold"
+        title="Base de datos detallada de pedidos"
       >
-        <span>🫒</span>
-        <span>Aceite de Oliva (Lotes)</span>
-        <span id="tab-badge-oliva-liters" class="bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px] px-1.5 py-0.2 rounded-full font-mono font-bold">0L</span>
+        <span>🗄️</span>
+        <span>Base de Datos</span>
+        <span id="tab-badge-basedatos-count" class="bg-indigo-100 text-indigo-800 border border-indigo-200 text-[10px] px-1.5 py-0.2 rounded-full font-mono font-bold">0</span>
+      </button>
+
+      <button 
+        type="button" 
+        id="admin-tab-btn-finanzas"
+        onclick="switchAdminTab('finanzas')" 
+        class="admin-tab-btn px-4 py-2 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 hover:bg-stone-100 shrink-0 flex items-center gap-2 font-bold"
+      >
+        <span>💰</span>
+        <span>Caja & Finanzas</span>
+      </button>
+
+      <button 
+        type="button" 
+        id="admin-tab-btn-nodos"
+        onclick="switchAdminTab('nodos')" 
+        class="admin-tab-btn px-4 py-2 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 hover:bg-stone-100 shrink-0 flex items-center gap-2 font-bold"
+      >
+        <span>📍</span>
+        <span>Sedes</span>
+        <span id="tab-badge-nodos-count" class="bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10px] px-1.5 py-0.2 rounded-full font-mono font-bold">3</span>
       </button>
 
       <button 
         type="button" 
         id="admin-tab-btn-miembros"
         onclick="switchAdminTab('miembros')" 
-        class="admin-tab-btn px-4 py-2.5 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 hover:bg-stone-100 shrink-0 flex items-center gap-2 font-bold"
+        class="admin-tab-btn px-4 py-2 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 hover:bg-stone-100 shrink-0 flex items-center gap-2 font-bold"
       >
         <span>👥</span>
-        <span>Directorio de Miembros</span>
+        <span>Miembros</span>
         <span id="tab-badge-members-count" class="bg-sky-100 text-sky-700 border border-sky-200 text-[10px] px-1.5 py-0.2 rounded-full font-mono font-bold">0</span>
       </button>
 
@@ -756,76 +786,54 @@
         type="button" 
         id="admin-tab-btn-circulos"
         onclick="switchAdminTab('circulos')" 
-        class="admin-tab-btn px-4 py-2.5 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 hover:bg-stone-100 shrink-0 flex items-center gap-2 font-bold"
+        class="admin-tab-btn px-4 py-2 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 hover:bg-stone-100 shrink-0 flex items-center gap-2 font-bold"
       >
         <span>🌀</span>
-        <span>Círculos Barriales</span>
-      </button>
-
-      <button 
-        type="button" 
-        id="admin-tab-btn-catalogo"
-        onclick="switchAdminTab('catalogo')" 
-        class="admin-tab-btn px-4 py-2.5 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 hover:bg-stone-100 shrink-0 flex items-center gap-2 font-bold"
-      >
-        <span>🌾</span>
-        <span>Catálogo & Precios</span>
-      </button>
-
-      <button 
-        type="button" 
-        id="admin-tab-btn-finanzas"
-        onclick="switchAdminTab('finanzas')" 
-        class="admin-tab-btn px-4 py-2.5 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 hover:bg-stone-100 shrink-0 flex items-center gap-2 font-bold"
-      >
-        <span>💰</span>
-        <span>Caja Chica & Finanzas</span>
-      </button>
-
-      <button 
-        type="button" 
-        id="admin-tab-btn-vrde"
-        onclick="switchAdminTab('vrde')" 
-        class="admin-tab-btn px-4 py-2.5 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 hover:bg-stone-100 shrink-0 flex items-center gap-2 font-bold"
-      >
-        <span>🌐</span>
-        <span>Sincronización VRDE Club</span>
-        <span id="tab-badge-vrde-count" class="bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10px] px-2 py-0.5 rounded-full font-mono font-bold">4</span>
+        <span>Círculos</span>
       </button>
 
       <button 
         type="button" 
         id="admin-tab-btn-recordatorios"
         onclick="switchAdminTab('recordatorios')" 
-        class="admin-tab-btn px-4 py-2.5 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 hover:bg-stone-100 shrink-0 flex items-center gap-2 font-bold"
+        class="admin-tab-btn px-4 py-2 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 hover:bg-stone-100 shrink-0 flex items-center gap-2 font-bold"
       >
         <span>⏰</span>
-        <span>Recordatorios Productores</span>
-        <span id="tab-badge-reminders-count" class="bg-amber-100 text-amber-900 border border-amber-300 text-[10px] px-2 py-0.5 rounded-full font-mono font-bold hidden">0 hoy</span>
+        <span>Recordatorios</span>
+        <span id="tab-badge-reminders-count" class="bg-amber-100 text-amber-900 border border-amber-300 text-[10px] px-1.5 py-0.2 rounded-full font-mono font-bold hidden">0 hoy</span>
       </button>
 
       <button 
         type="button" 
-        id="admin-tab-btn-nodos"
-        onclick="switchAdminTab('nodos')" 
-        class="admin-tab-btn px-4 py-2.5 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 hover:bg-stone-100 shrink-0 flex items-center gap-2 font-bold"
+        id="admin-tab-btn-vrde"
+        onclick="switchAdminTab('vrde')" 
+        class="admin-tab-btn px-4 py-2 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 hover:bg-stone-100 shrink-0 flex items-center gap-2 font-bold"
       >
-        <span>📍</span>
-        <span>Gestión de Nodos</span>
-        <span id="tab-badge-nodos-count" class="bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10px] px-2 py-0.5 rounded-full font-mono font-bold">3</span>
+        <span>🌐</span>
+        <span>VRDE Club</span>
+        <span id="tab-badge-vrde-count" class="bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10px] px-1.5 py-0.2 rounded-full font-mono font-bold">4</span>
       </button>
 
-      <!-- BOTÓN PARA VER / OCULTAR TODAS LAS PESTAÑAS -->
-      <button 
-        type="button" 
-        id="admin-tab-btn-toggle-all"
-        onclick="toggleAllTabsVisibility()" 
-        class="admin-tab-btn px-3 py-2.5 rounded-2xl transition-all cursor-pointer text-stone-400 hover:text-stone-700 hover:bg-stone-100 shrink-0 flex items-center gap-1.5 font-bold text-xs"
-        title="Mostrar u ocultar todas las herramientas disponibles"
-      >
-        <span>⚙️</span>
-        <span id="label-toggle-all-tabs">Más herramientas</span>
-      </button>
+      <!-- MENÚ DESPLEGABLE COMPACTO PARA HERRAMIENTAS SECUNDARIAS DEL PANEL -->
+      <div class="relative ml-auto" id="admin-more-tabs-container">
+        <button 
+          type="button" 
+          id="admin-tab-btn-toggle-all"
+          onclick="toggleMoreTabsDropdown()" 
+          class="px-3.5 py-2 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 bg-stone-50 hover:bg-stone-100 border border-stone-200/80 shrink-0 flex items-center gap-1.5 font-bold text-xs"
+          title="Otras herramientas de este panel"
+        >
+          <span>⋯</span>
+          <span id="label-toggle-all-tabs">Más</span>
+        </button>
+
+        <div 
+          id="admin-more-tabs-dropdown" 
+          class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl border border-stone-200 shadow-xl p-1.5 z-40 animate-fade-in space-y-0.5"
+        >
+          <!-- Opciones secundarias contextuales inyectadas por panel -->
+        </div>
+      </div>
     </div>
 
     <!-- ======================================================================= -->
@@ -1016,15 +1024,17 @@
             <span>Pegar Pedido de WhatsApp</span>
           </button>
 
-          <!-- Nuevo Pedido Manual -->
-          <button 
-            type="button" 
-            onclick="openNewOrderModal()" 
-            class="px-4 py-2 rounded-xl bg-[#1db954] hover:bg-[#16a34a] text-white text-xs font-black shadow-md flex items-center gap-1.5 cursor-pointer transition-all active:scale-98"
+          <!-- Tomar Pedido en Web (Mostrador / Tienda Normal) -->
+          <a 
+            href="/?canal=nodo" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="px-4 py-2 rounded-xl bg-[#1db954] hover:bg-[#16a34a] text-white text-xs font-black shadow-md flex items-center gap-1.5 cursor-pointer transition-all active:scale-98 text-decoration-none"
+            title="Abrir la tienda web normal para seleccionar productos fácilmente y cargar el pedido"
           >
-            <span>+</span>
-            <span>Nuevo Pedido Mostrador</span>
-          </button>
+            <span>🛒</span>
+            <span>Tomar Pedido en Web</span>
+          </a>
 
         </div>
 
@@ -4355,7 +4365,7 @@
         if (contextDesc) contextDesc.textContent = 'Operatoria en el punto de retiro físico: ventas en mostrador, retiros inmediatos en la sede y stock disponible.';
         if (contextActions) {
           contextActions.innerHTML = `
-            <button type="button" onclick="openNewOrderModal();" class="px-4 py-2 rounded-xl bg-[#1db954] hover:bg-[#16a34a] text-white text-xs font-black flex items-center gap-1.5 shadow-md cursor-pointer transition-all active:scale-98"><span>+</span> <span>Nuevo Pedido Mostrador</span></button>
+            <a href="/?canal=nodo" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-[#1db954] hover:bg-[#16a34a] text-white text-xs font-black flex items-center gap-1.5 shadow-md cursor-pointer transition-all active:scale-98 text-decoration-none" title="Abrir la tienda web normal para cargar el pedido seleccionando productos"><span>🛒</span> <span>Tomar Pedido en Web</span></a>
             <button type="button" onclick="switchAdminTab('nodos');" class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 text-xs font-bold flex items-center gap-1.5 shadow-2xs cursor-pointer transition-all active:scale-98"><span>📍</span> <span>Sedes y Horarios</span></button>
             <button type="button" onclick="switchAdminTab('finanzas');" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold flex items-center gap-1.5 shadow-2xs cursor-pointer transition-all active:scale-98"><span>💰</span> <span>Caja de Sede</span></button>
           `;
@@ -4375,49 +4385,104 @@
         'circulos', 'catalogo', 'finanzas', 'vrde', 'recordatorios', 'nodos'
       ];
 
+      // Pestañas principales visibles en la barra (máximo 4-5, sin sobrecarga ni scroll)
+      // Frutillas y Aceite de Oliva quedan EXCLUSIVAMENTE en Compra Mensual / Lunar
       const visibleMap = {
-        'semanal': ['pedidos', 'basedatos', 'catalogo', 'recordatorios', 'circulos'],
-        'mensual': ['oliva', 'frutillas', 'pedidos', 'basedatos', 'vrde'],
-        'nodo': ['pedidos', 'nodos', 'finanzas', 'miembros', 'basedatos']
+        'semanal': ['pedidos', 'catalogo', 'basedatos', 'recordatorios'],
+        'mensual': ['oliva', 'frutillas', 'pedidos', 'catalogo', 'basedatos'],
+        'nodo': ['pedidos', 'catalogo', 'finanzas', 'nodos']
+      };
+
+      // Opciones secundarias dentro del desplegable compacto "⋯ Más" (nunca Frutillas/Oliva fuera de Mensual)
+      const secondaryMap = {
+        'semanal': [
+          { id: 'circulos', icon: '🌀', label: 'Círculos Barriales' },
+          { id: 'miembros', icon: '👥', label: 'Directorio de Miembros' },
+          { id: 'finanzas', icon: '💰', label: 'Caja & Finanzas' }
+        ],
+        'mensual': [
+          { id: 'vrde', icon: '🌐', label: 'Sincronización VRDE Club' },
+          { id: 'recordatorios', icon: '⏰', label: 'Recordatorios Productores' },
+          { id: 'miembros', icon: '👥', label: 'Directorio de Miembros' }
+        ],
+        'nodo': [
+          { id: 'basedatos', icon: '🗄️', label: 'Base de Datos de Pedidos' },
+          { id: 'miembros', icon: '👥', label: 'Directorio de Miembros' }
+        ]
       };
 
       const labelsMap = {
-        'semanal': { 'pedidos': '📦 Pedidos Semanales' },
-        'mensual': { 'pedidos': '📦 Pedidos Mensuales / Lunares' },
-        'nodo': { 'pedidos': '🏪 Mostrador & Retiros en Nodo' }
+        'semanal': { 'pedidos': 'Pedidos Semanales' },
+        'mensual': { 'pedidos': 'Pedidos Mensuales' },
+        'nodo': { 'pedidos': 'Pedidos & Retiros' }
       };
 
-      const allowed = visibleMap[panelName] || allTabs;
+      const allowed = visibleMap[panelName] || visibleMap['semanal'];
 
       allTabs.forEach(t => {
         const btn = document.getElementById(`admin-tab-btn-${t}`);
         if (btn) {
-          if (allTabsExpanded || allowed.includes(t)) {
+          if (allowed.includes(t)) {
+            btn.style.display = 'inline-flex';
             btn.classList.remove('hidden');
           } else {
+            btn.style.display = 'none';
             btn.classList.add('hidden');
           }
         }
       });
 
+      // Poblar menú desplegable "⋯ Más" con herramientas secundarias del panel actual
+      const moreDropdown = document.getElementById('admin-more-tabs-dropdown');
+      const moreContainer = document.getElementById('admin-more-tabs-container');
+      const secondaries = secondaryMap[panelName] || [];
+      if (moreDropdown && moreContainer) {
+        if (secondaries.length === 0) {
+          moreContainer.classList.add('hidden');
+        } else {
+          moreContainer.classList.remove('hidden');
+          moreDropdown.innerHTML = secondaries.map(item => `
+            <button
+              type="button"
+              onclick="switchAdminTab('${item.id}'); closeMoreTabsDropdown();"
+              class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-xs font-bold text-stone-700 hover:text-stone-900 hover:bg-stone-100 transition-colors cursor-pointer ${currentAdminTab === item.id ? 'bg-stone-100 text-stone-900 font-black' : ''}"
+            >
+              <span>${item.icon}</span>
+              <span>${item.label}</span>
+            </button>
+          `).join('');
+        }
+      }
+
       // Actualizar label contextual de pestaña pedidos
       const pedidosBtn = document.getElementById('admin-tab-btn-pedidos');
       if (pedidosBtn) {
         const spanText = pedidosBtn.querySelector('span:nth-child(2)');
-        const badgeSpan = document.getElementById('tab-badge-orders-count');
-        const customLabel = (labelsMap[panelName] && labelsMap[panelName]['pedidos']) || '📦 Pedidos de la Red';
-        if (spanText) spanText.textContent = customLabel.replace(/^[^\s]+\s*/, '');
+        const customLabel = (labelsMap[panelName] && labelsMap[panelName]['pedidos']) || 'Pedidos';
+        if (spanText) spanText.textContent = customLabel;
       }
     }
 
-    function toggleAllTabsVisibility() {
-      allTabsExpanded = !allTabsExpanded;
-      const label = document.getElementById('label-toggle-all-tabs');
-      if (label) {
-        label.textContent = allTabsExpanded ? 'Pestañas principales' : 'Más herramientas';
-      }
-      filterPanelTabs(currentManagementPanel);
+    function toggleMoreTabsDropdown() {
+      const dd = document.getElementById('admin-more-tabs-dropdown');
+      if (dd) dd.classList.toggle('hidden');
     }
+
+    function closeMoreTabsDropdown() {
+      const dd = document.getElementById('admin-more-tabs-dropdown');
+      if (dd && !dd.classList.contains('hidden')) dd.classList.add('hidden');
+    }
+
+    function toggleAllTabsVisibility() {
+      toggleMoreTabsDropdown();
+    }
+
+    document.addEventListener('click', function(e) {
+      const cont = document.getElementById('admin-more-tabs-container');
+      if (cont && !cont.contains(e.target)) {
+        closeMoreTabsDropdown();
+      }
+    });
 
     function updateHubKPIs() {
       const orders = adminOrders || [];
@@ -4664,12 +4729,19 @@
     function switchAdminTab(tabName) {
       currentAdminTab = tabName;
       document.querySelectorAll('.admin-tab-btn').forEach(btn => {
-        btn.className = 'admin-tab-btn px-4 py-2.5 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 hover:bg-stone-100 shrink-0 flex items-center gap-2 font-bold';
+        const isHidden = btn.classList.contains('hidden') || btn.style.display === 'none';
+        btn.className = 'admin-tab-btn px-4 py-2 rounded-2xl transition-all cursor-pointer text-stone-500 hover:text-stone-900 hover:bg-stone-100 shrink-0 flex items-center gap-2 font-bold' + (isHidden ? ' hidden' : '');
       });
 
       const activeBtn = document.getElementById(`admin-tab-btn-${tabName}`);
       if (activeBtn) {
-        activeBtn.className = 'admin-tab-btn px-4 py-2.5 rounded-2xl transition-all cursor-pointer bg-white text-stone-900 border border-stone-200/90 shadow-xs shrink-0 flex items-center gap-2 font-black';
+        const isHidden = activeBtn.classList.contains('hidden') || activeBtn.style.display === 'none';
+        activeBtn.className = 'admin-tab-btn px-4 py-2 rounded-2xl transition-all cursor-pointer bg-white text-stone-900 border border-stone-200/90 shadow-xs shrink-0 flex items-center gap-2 font-black' + (isHidden ? ' hidden' : '');
+      }
+
+      // Actualizar estado visual del botón "Más" si la pestaña activa está dentro de "Más"
+      if (typeof filterPanelTabs === 'function' && currentManagementPanel && currentManagementPanel !== 'hub') {
+        filterPanelTabs(currentManagementPanel);
       }
 
       document.querySelectorAll('.admin-panel-content').forEach(p => {
@@ -9689,7 +9761,21 @@
       const container = document.getElementById('admin-today-reminders-container');
       if (!container) return;
 
-      const dueReminders = adminProducerReminders.filter(r => isReminderDueToday(r));
+      // En el panel Nodo no mostramos banners de cierres mayoristas a productores
+      if (typeof currentManagementPanel !== 'undefined' && currentManagementPanel === 'nodo') {
+        container.innerHTML = '';
+        return;
+      }
+
+      let dueReminders = adminProducerReminders.filter(r => isReminderDueToday(r));
+
+      // Frutillas y Aceite de Oliva corresponden exclusivamente a Compra Mensual / Lunar
+      if (typeof currentManagementPanel !== 'undefined' && currentManagementPanel === 'semanal') {
+        dueReminders = dueReminders.filter(r => {
+          const text = ((r.id || '') + ' ' + (r.productName || '')).toLowerCase();
+          return !text.includes('frutilla') && !text.includes('oliva') && !text.includes('aceite');
+        });
+      }
       const dayName = DAYS_OF_WEEK_NAMES[getEffectiveDayOfWeek()] || 'Hoy';
 
       if (dueReminders.length === 0) {

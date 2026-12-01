@@ -1671,7 +1671,10 @@ function submitOrder(e) {
     deliveryType,
     circuloId: circuloObj ? circuloObj.id : null,
     circuloNombre: circuloObj ? circuloObj.nombre : null,
-    nodoId: AppState.activeNodeId
+    nodoId: AppState.activeNodeId,
+    storeType: (typeof window !== 'undefined' && (new URLSearchParams(window.location.search).get('canal') === 'nodo' || sessionStorage.getItem('elementales_order_canal') === 'nodo')) ? 'nodo' : 'semanal',
+    channel: (typeof window !== 'undefined' && (new URLSearchParams(window.location.search).get('canal') === 'nodo' || sessionStorage.getItem('elementales_order_canal') === 'nodo')) ? 'nodo' : 'web',
+    type: (typeof window !== 'undefined' && (new URLSearchParams(window.location.search).get('canal') === 'nodo' || sessionStorage.getItem('elementales_order_canal') === 'nodo')) ? 'mostrador' : 'semanal'
   };
 
   try {
@@ -9374,8 +9377,32 @@ if (typeof window !== 'undefined') {
     }
   });
 
-  // Render inicial en carga
+  // Render inicial en carga y soporte de Modo Mostrador (?canal=nodo)
   document.addEventListener('DOMContentLoaded', () => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const canal = (params.get('canal') || '').toLowerCase();
+      if (canal === 'nodo' || canal === 'mostrador') {
+        sessionStorage.setItem('elementales_order_canal', 'nodo');
+        if (!document.getElementById('nodo-mostrador-mode-banner')) {
+          const bar = document.createElement('div');
+          bar.id = 'nodo-mostrador-mode-banner';
+          bar.className = 'w-full bg-stone-900 text-white text-xs font-bold px-4 py-2 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-50 shadow-md';
+          bar.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="bg-emerald-500 text-stone-950 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider">🏪 Modo Mostrador · Nodo</span>
+              <span class="text-stone-200">Seleccioná los productos normalmente; al finalizar, el pedido entra en <strong>Tienda Nodo</strong>.</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <a href="/gestionelemental/index.html#nodo" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold transition-colors text-decoration-none">← Volver a Gestión</a>
+              <button type="button" onclick="sessionStorage.removeItem('elementales_order_canal'); document.getElementById('nodo-mostrador-mode-banner')?.remove();" class="px-2 py-1 rounded-lg text-stone-400 hover:text-white text-[11px] cursor-pointer" title="Salir del modo mostrador">✕</button>
+            </div>
+          `;
+          document.body.prepend(bar);
+        }
+      }
+    } catch (e) {}
+
     setTimeout(() => {
       if (typeof renderTierraCampaignsCards === 'function') {
         renderTierraCampaignsCards();
