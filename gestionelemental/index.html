@@ -50,6 +50,10 @@
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f5f0ec; }
     ::-webkit-scrollbar-thumb { background: #d99a86; border-radius: 999px; }
+    .table-scroll-sync::-webkit-scrollbar { height: 10px; width: 8px; }
+    .table-scroll-sync::-webkit-scrollbar-track { background: #f3ede8; border-radius: 999px; }
+    .table-scroll-sync::-webkit-scrollbar-thumb { background: #c0826d; border-radius: 999px; border: 2px solid #f3ede8; }
+    .table-scroll-sync::-webkit-scrollbar-thumb:hover { background: #a6634f; }
   </style>
   <script>window.confetti = function() {};</script>
 </head>
@@ -1224,8 +1228,15 @@
 
       <!-- Tabla Completa de la Base de Datos con Todos los Campos -->
       <div class="bg-white border border-stone-200 rounded-3xl overflow-hidden shadow-xs">
-        <div class="overflow-x-auto max-h-[720px] scrollbar-thin">
-          <table class="w-full text-xs text-left border-collapse min-w-[1280px]">
+        <!-- Barra de desplazamiento horizontal superior sincronizada -->
+        <div id="db-top-scroll-wrap" class="bg-stone-50/90 border-b border-stone-200 px-3 py-1.5 flex items-center gap-2">
+          <span class="text-[10px] font-bold text-stone-400 shrink-0 select-none">↔ Deslizar:</span>
+          <div id="db-top-scroll" class="table-scroll-sync flex-1 overflow-x-auto overflow-y-hidden h-3.5">
+            <div id="db-top-scroll-inner" class="h-px"></div>
+          </div>
+        </div>
+        <div id="db-main-scroll" class="table-scroll-sync overflow-auto max-h-[68vh]">
+          <table id="admin-db-table" class="w-full text-xs text-left border-collapse min-w-[1280px]">
             <thead class="sticky top-0 z-10 bg-stone-100 shadow-2xs">
               <tr class="border-b border-stone-200 text-[10px] font-black uppercase tracking-wider text-stone-600">
                 <th class="py-3 px-3"># ID & Tipo</th>
@@ -1635,7 +1646,7 @@
               🥦 Tienda Semanal
             </button>
             <button type="button" onclick="setCatalogStoreFilter('mensual')" id="pill-catalog-store-mensual" class="px-3 py-1.5 rounded-xl font-bold text-xs text-stone-600 hover:text-stone-900 cursor-pointer transition-colors">
-              🌕 Compra Lunar (Mensual)
+              🌕 Tienda Mensual
             </button>
             <button type="button" onclick="setCatalogStoreFilter('nodo')" id="pill-catalog-store-nodo" class="px-3 py-1.5 rounded-xl font-bold text-xs text-stone-600 hover:text-stone-900 cursor-pointer transition-colors">
               🏪 Tienda Nodo (Stock Sede)
@@ -1777,19 +1788,27 @@
 
       <!-- Tabla Maestra de Productos Publicados -->
       <div class="bg-white border border-stone-200 rounded-3xl overflow-hidden shadow-xs">
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse min-w-[950px]">
-            <thead>
+        <!-- Barra de desplazamiento horizontal superior sincronizada + flechas rápidas -->
+        <div id="catalog-top-scroll-wrap" class="bg-stone-50/95 border-b border-stone-200 px-3 py-1.5 flex items-center gap-2">
+          <button type="button" onclick="nudgeTableScroll('catalog-main-scroll', -280)" class="px-2 py-0.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-[11px] font-black text-stone-600 cursor-pointer shrink-0" title="Desplazar tabla a la izquierda">◀</button>
+          <div id="catalog-top-scroll" class="table-scroll-sync flex-1 overflow-x-auto overflow-y-hidden h-3.5">
+            <div id="catalog-top-scroll-inner" class="h-px"></div>
+          </div>
+          <button type="button" onclick="nudgeTableScroll('catalog-main-scroll', 280)" class="px-2 py-0.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-[11px] font-black text-stone-600 cursor-pointer shrink-0" title="Desplazar tabla a la derecha">▶</button>
+        </div>
+        <div id="catalog-main-scroll" class="table-scroll-sync overflow-auto max-h-[68vh]">
+          <table id="admin-products-table" class="w-full text-xs text-left border-collapse min-w-[1060px]">
+            <thead class="sticky top-0 z-10 bg-stone-50 shadow-2xs">
               <tr class="bg-stone-50 border-b border-stone-200 text-[10px] font-black uppercase tracking-wider text-stone-500">
-                <th class="py-3.5 px-4">Producto & Presentación</th>
-                <th class="py-3.5 px-3">Proveedor / Origen</th>
-                <th class="py-3.5 px-3">Precio Minorista</th>
-                <th class="py-3.5 px-3">Precio Mayorista</th>
-                <th class="py-3.5 px-3">Precio Distribuidor</th>
-                <th class="py-3.5 px-3 text-center">Tiendas Asignadas</th>
-                <th class="py-3.5 px-3 text-center">Stock Nodo</th>
-                <th class="py-3.5 px-3 text-center">Publicado en Web</th>
-                <th class="py-3.5 px-4 text-right">Acciones</th>
+                <th class="py-3 px-3">Producto & Presentación</th>
+                <th class="py-3 px-2.5">Proveedor</th>
+                <th class="py-3 px-2.5">Minorista</th>
+                <th class="py-3 px-2.5">Mayorista</th>
+                <th class="py-3 px-2.5">Costo / Dist.</th>
+                <th class="py-3 px-2.5 text-center">Tiendas</th>
+                <th class="py-3 px-2.5 text-center">Stock Nodo</th>
+                <th class="py-3 px-2.5 text-center">Web</th>
+                <th class="py-3 px-3 text-right">Acciones</th>
               </tr>
             </thead>
             <tbody id="admin-products-tbody" class="divide-y divide-stone-100">
@@ -4757,12 +4776,12 @@
       }
 
       if (tabName === 'pedidos') renderAdminOrdersTable();
-      if (tabName === 'basedatos') renderAdminDatabaseTable();
+      if (tabName === 'basedatos') { renderAdminDatabaseTable(); setTimeout(syncAllDualTableScrollbars, 40); }
       if (tabName === 'frutillas') renderAdminFrutillas();
       if (tabName === 'oliva') renderAdminOliva();
       if (tabName === 'miembros') renderAdminMembersTable();
       if (tabName === 'circulos') renderAdminCirculos();
-      if (tabName === 'catalogo') renderAdminProductsTable();
+      if (tabName === 'catalogo') { renderAdminProductsTable(); setTimeout(syncAllDualTableScrollbars, 40); }
       if (tabName === 'finanzas') renderAdminFinances();
       if (tabName === 'vrde') renderAdminVrdeSync();
       if (tabName === 'recordatorios') renderAdminReminders();
@@ -4791,21 +4810,10 @@
 
       // Clasificación inicial por defecto inteligente si no tiene tiendas asignadas
       const id = String(p.id || '').toLowerCase();
+      const name = String(p.name || '').toLowerCase();
       const prov = String(p.provider || '').toLowerCase();
-      const isDefaultLunarProduct = typeof DEFAULT_MASTER_CATALOG !== 'undefined' &&
-        Array.isArray(DEFAULT_MASTER_CATALOG) &&
-        DEFAULT_MASTER_CATALOG.some(d => String(d.id || '').toLowerCase() === id);
 
-      if (isDefaultLunarProduct || id.startsWith('lunar-') || prov.includes('lunar')) {
-        // Todos los productos de la Compra Lunar pertenecen a Tienda Mensual (Compra Lunar)
-        stores.push('mensual');
-        if (id.includes('lorenzo-1l') || id.includes('lorenzo-2l') || id.includes('lorenzo-5l') || id.includes('yerba') || id.includes('miel') || id.includes('bolson') || id.includes('huevos')) {
-          stores.push('semanal');
-        }
-        if (id.includes('lorenzo-1l') || id.includes('lorenzo-2l') || id.includes('yerba') || id.includes('miel') || id.includes('bolson') || id.includes('huevos')) {
-          stores.push('nodo');
-        }
-      } else if (id.includes('frutilla') || id.includes('lorenzo-5l') || id.includes('harina-integral') || id.includes('arroz-yamani')) {
+      if (id.includes('frutilla') || id.includes('lorenzo-5l') || id.includes('harina-integral') || id.includes('arroz-yamani')) {
         stores.push('mensual');
         if (id.includes('lorenzo-5l')) stores.push('semanal');
       } else if (id.includes('bolson') || id.includes('huevos') || id.includes('verdura') || id.includes('huerta')) {
@@ -4867,7 +4875,6 @@
       p.inSemanal = stores.includes('semanal');
       p.inMensual = stores.includes('mensual');
       p.inNodo = stores.includes('nodo');
-      p.lunarSyncedV1 = true;
 
       saveAdminMasterCatalog(p);
       renderAdminProductsTable(true);
@@ -4910,33 +4917,6 @@
           }
         }
       });
-
-      const bannerTag = document.getElementById('cat-banner-tag');
-      const bannerTitle = document.getElementById('cat-banner-title');
-      const bannerDesc = document.getElementById('cat-banner-desc');
-      const bannerIcon = document.getElementById('cat-banner-icon');
-      if (storeName === 'mensual') {
-        if (bannerIcon) bannerIcon.textContent = '🌕';
-        if (bannerTag) bannerTag.textContent = 'Compra Lunar · Tienda Mensual';
-        if (bannerTitle) bannerTitle.textContent = 'Productos de la Compra Lunar';
-        if (bannerDesc) bannerDesc.innerHTML = 'Estos son los alimentos cargados en la <strong>Compra Lunar</strong> (<a href="/compralunar" target="_blank" class="text-emerald-700 font-bold underline">/compralunar</a>). Todo cambio de precio, publicación o asignación se sincroniza en tiempo real.';
-      } else if (storeName === 'semanal') {
-        if (bannerIcon) bannerIcon.textContent = '🥦';
-        if (bannerTag) bannerTag.textContent = 'Tienda Semanal';
-        if (bannerTitle) bannerTitle.textContent = 'Catálogo de Compra Semanal';
-        if (bannerDesc) bannerDesc.innerHTML = 'Alimentos disponibles para la <strong>Compra Semanal</strong> (feria, canastas y pedidos regulares).';
-      } else if (storeName === 'nodo') {
-        if (bannerIcon) bannerIcon.textContent = '🏪';
-        if (bannerTag) bannerTag.textContent = 'Tienda Nodo (Stock Sede)';
-        if (bannerTitle) bannerTitle.textContent = 'Stock Físico en Nodo';
-        if (bannerDesc) bannerDesc.innerHTML = 'Productos con stock físico disponible para retiro inmediato y mostrador en el <strong>Nodo</strong>.';
-      } else {
-        if (bannerIcon) bannerIcon.textContent = '🌾';
-        if (bannerTag) bannerTag.textContent = 'Base de Datos Unificada';
-        if (bannerTitle) bannerTitle.textContent = 'Catálogo Maestro & Asignación de Tiendas';
-        if (bannerDesc) bannerDesc.innerHTML = 'Definí para cada alimento si entra en la <strong>Compra Semanal</strong> (feria y canastas), <strong>Compra Mensual</strong> (campañas lunares y lotes) o si tiene stock en el <strong>Nodo</strong>.';
-      }
-
       const selectFilter = document.getElementById('admin-products-store-filter');
       if (selectFilter) selectFilter.value = storeName;
       renderAdminProductsTable();
@@ -8271,47 +8251,6 @@
       }
     }
 
-    // Garantiza que todos los productos actuales de Compra Lunar existan y queden
-    // asignados a la sección Compra Lunar (mensual) en Gestión y en Firestore (migración única idempotente)
-    function ensureLunarCatalogProductsSynced(targetList, syncUpdatedToCloud) {
-      if (!Array.isArray(targetList) || typeof DEFAULT_MASTER_CATALOG === 'undefined') return [];
-      const updatedItems = [];
-
-      DEFAULT_MASTER_CATALOG.forEach(defProd => {
-        let item = targetList.find(p => p && p.id === defProd.id);
-        if (!item) {
-          item = JSON.parse(JSON.stringify(defProd));
-          const initialStores = getProductStores(item);
-          if (!initialStores.includes('mensual')) initialStores.push('mensual');
-          item.stores = Array.from(new Set(initialStores));
-          item.inSemanal = item.stores.includes('semanal');
-          item.inMensual = true;
-          item.inNodo = item.stores.includes('nodo');
-          item.lunarSyncedV1 = true;
-          targetList.push(item);
-          updatedItems.push(item);
-        } else if (item.lunarSyncedV1 !== true) {
-          const currentStores = Array.isArray(item.stores) && item.stores.length > 0
-            ? [...item.stores]
-            : getProductStores(item);
-          if (!currentStores.includes('mensual')) currentStores.push('mensual');
-          item.stores = Array.from(new Set(currentStores));
-          item.inSemanal = item.stores.includes('semanal');
-          item.inMensual = true;
-          item.inNodo = item.stores.includes('nodo');
-          item.lunarSyncedV1 = true;
-          updatedItems.push(item);
-        }
-      });
-
-      if (syncUpdatedToCloud && updatedItems.length > 0 && typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.saveProduct) {
-        updatedItems.forEach(prod => {
-          try { ElementalesFirebase.saveProduct(prod); } catch (e) {}
-        });
-      }
-      return updatedItems;
-    }
-
     function initAdminMasterCatalog() {
       try {
         const raw = localStorage.getItem('elementales_master_catalog_v2');
@@ -8375,9 +8314,6 @@
         });
       }
 
-      // Asegurar que todos los productos de Compra Lunar queden guardados en la tienda Mensual (Compra Lunar)
-      ensureLunarCatalogProductsSynced(adminProducts, false);
-
       // SIEMPRE fusionar los 542 productos del Excel (STOCK_LOCAL_PRODUCTS) en la base unificada
       mergeExcelStockLocalProducts(adminProducts);
       populateCatalogDynamicFilters();
@@ -8414,6 +8350,56 @@
       renderAdminProductsTable(true);
     }
 
+    function nudgeTableScroll(containerId, deltaX) {
+      const el = document.getElementById(containerId);
+      if (el) el.scrollBy({ left: deltaX, behavior: 'smooth' });
+    }
+
+    function bindDualHorizontalScroll(topId, innerId, mainId, tableId) {
+      const topEl = document.getElementById(topId);
+      const innerEl = document.getElementById(innerId);
+      const mainEl = document.getElementById(mainId);
+      const tableEl = document.getElementById(tableId);
+      if (!topEl || !innerEl || !mainEl || !tableEl) return;
+
+      const syncWidth = () => {
+        const sw = Math.max(tableEl.scrollWidth, mainEl.scrollWidth);
+        innerEl.style.width = sw + 'px';
+        const wrap = document.getElementById(topId + '-wrap');
+        if (wrap) {
+          // Ocultar la barra superior solo si toda la tabla entra sin desbordar horizontalmente
+          if (sw <= mainEl.clientWidth + 4 && mainEl.clientWidth > 0) {
+            wrap.classList.add('hidden');
+          } else {
+            wrap.classList.remove('hidden');
+          }
+        }
+      };
+
+      if (!topEl.dataset.syncBound) {
+        topEl.dataset.syncBound = '1';
+        let lockTop = false;
+        let lockMain = false;
+        topEl.addEventListener('scroll', () => {
+          if (lockMain) { lockMain = false; return; }
+          lockTop = true;
+          mainEl.scrollLeft = topEl.scrollLeft;
+        });
+        mainEl.addEventListener('scroll', () => {
+          if (lockTop) { lockTop = false; return; }
+          lockMain = true;
+          topEl.scrollLeft = mainEl.scrollLeft;
+        });
+        window.addEventListener('resize', syncWidth);
+      }
+      requestAnimationFrame(syncWidth);
+    }
+
+    function syncAllDualTableScrollbars() {
+      bindDualHorizontalScroll('catalog-top-scroll', 'catalog-top-scroll-inner', 'catalog-main-scroll', 'admin-products-table');
+      bindDualHorizontalScroll('db-top-scroll', 'db-top-scroll-inner', 'db-main-scroll', 'admin-db-table');
+    }
+
     function renderAdminProductsTable(keepPage) {
       const tbody = document.getElementById('admin-products-tbody');
       const pagBar = document.getElementById('admin-products-pagination');
@@ -8426,14 +8412,10 @@
       const catFilter = document.getElementById('admin-products-category-filter')?.value || 'todos';
       const statusFilter = document.getElementById('admin-products-status-filter')?.value || 'todos';
 
-      // Actualizar KPIs según la tienda activa (o globales si está en Base Unificada)
-      const scopedProducts = (typeof currentCatalogStoreFilter !== 'undefined' && currentCatalogStoreFilter !== 'todos')
-        ? adminProducts.filter(p => getProductStores(p).includes(currentCatalogStoreFilter))
-        : adminProducts;
-      const totalCount = scopedProducts.length;
-      const activeCount = scopedProducts.filter(p => p.enabled !== false).length;
+      // Actualizar KPIs globales
+      const totalCount = adminProducts.length;
+      const activeCount = adminProducts.filter(p => p.enabled !== false).length;
       const pausedCount = totalCount - activeCount;
-      const scopedProvs = new Set(scopedProducts.map(p => (p.provider || p.producer || '').trim()).filter(Boolean));
 
       const kpiTotal = document.getElementById('cat-kpi-total');
       if (kpiTotal) kpiTotal.textContent = totalCount;
@@ -8441,8 +8423,6 @@
       if (kpiActive) kpiActive.textContent = activeCount;
       const kpiPaused = document.getElementById('cat-kpi-paused');
       if (kpiPaused) kpiPaused.textContent = pausedCount;
-      const kpiProvCount = document.getElementById('cat-kpi-providers-count');
-      if (kpiProvCount) kpiProvCount.textContent = scopedProvs.size;
 
       let list = [...adminProducts];
 
@@ -8534,8 +8514,8 @@
           <tr class="hover:bg-stone-50/80 transition-colors ${!isEnabled ? 'opacity-60 bg-stone-50/40' : ''}">
             
             <!-- Producto & Presentación -->
-            <td class="py-3 px-4">
-              <div class="flex items-center gap-3">
+            <td class="py-2.5 px-3 max-w-[280px]">
+              <div class="flex items-center gap-2.5">
                 ${imgSrc ? `
                   <img src="${imgSrc}" loading="lazy" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" class="w-10 h-10 rounded-xl object-cover border border-stone-200 bg-stone-50 shrink-0" />
                   <span style="display:none" class="w-10 h-10 rounded-xl bg-stone-100 border border-stone-200 items-center justify-center text-xl shrink-0">${p.emoji || '🌾'}</span>
@@ -8548,7 +8528,7 @@
                     </span>
                     ${catBadge ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200/80 shrink-0">${escapeHtml(catBadge)}</span>` : ''}
                   </div>
-                  <p class="text-[11px] text-stone-500 mt-0.5 max-w-sm truncate" title="${escapeHtml(p.subtitle || '')}">
+                  <p class="text-[11px] text-stone-500 mt-0.5 max-w-[220px] truncate" title="${escapeHtml(p.subtitle || '')}">
                     ${escapeHtml(p.subtitle || p.practice || '')}
                   </p>
                 </div>
@@ -8700,6 +8680,7 @@
           </div>
         `;
       }
+      syncAllDualTableScrollbars();
     }
 
     function toggleProductPublished(id) {
@@ -8801,7 +8782,6 @@
       p.inSemanal = updatedStores.includes('semanal');
       p.inMensual = updatedStores.includes('mensual');
       p.inNodo = updatedStores.includes('nodo');
-      p.lunarSyncedV1 = true;
       p.stockNodo = parseInt(document.getElementById('edit-prod-stock-nodo')?.value || 0, 10);
       p.stock = p.stockNodo;
 
@@ -8820,11 +8800,10 @@
         const menChk = document.getElementById('new-prod-store-mensual');
         const nodoChk = document.getElementById('new-prod-store-nodo');
         const stockInp = document.getElementById('new-prod-stock-nodo');
-        const isMensualContext = (currentCatalogStoreFilter === 'mensual' || currentManagementPanel === 'mensual');
-        if (semChk) semChk.checked = !isMensualContext;
-        if (menChk) menChk.checked = isMensualContext;
-        if (nodoChk) nodoChk.checked = !isMensualContext;
-        if (stockInp) stockInp.value = isMensualContext ? 0 : 10;
+        if (semChk) semChk.checked = true;
+        if (menChk) menChk.checked = false;
+        if (nodoChk) nodoChk.checked = true;
+        if (stockInp) stockInp.value = 10;
         modal.classList.remove('hidden');
       }
     }
@@ -8890,13 +8869,11 @@
       newProd.inSemanal = newStores.includes('semanal');
       newProd.inMensual = newStores.includes('mensual');
       newProd.inNodo = newStores.includes('nodo');
-      newProd.lunarSyncedV1 = true;
       newProd.stockNodo = parseInt(document.getElementById('new-prod-stock-nodo')?.value || 0, 10);
 
       adminProducts.unshift(newProd);
       populateCatalogDynamicFilters();
       saveAdminMasterCatalog(newProd);
-      updateHubKPIs();
       closeNewProductModal();
       renderAdminProductsTable();
     }
@@ -11148,8 +11125,6 @@ Por favor confirmanos recepción del pedido y horario estimado de entrega/cosech
           }
           console.log(`[Firebase Live] ${cloudProducts.length} productos sincronizados del catálogo en la nube`);
           adminProducts = cloudProducts;
-          // Garantizar que todos los productos de Compra Lunar estén presentes y asignados a Mensual (Compra Lunar)
-          ensureLunarCatalogProductsSynced(adminProducts, true);
           // Asegurar que cualquier producto nuevo del Excel también esté presente
           mergeExcelStockLocalProducts(adminProducts);
           populateCatalogDynamicFilters();

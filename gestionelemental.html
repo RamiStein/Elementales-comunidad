@@ -50,6 +50,10 @@
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f5f0ec; }
     ::-webkit-scrollbar-thumb { background: #d99a86; border-radius: 999px; }
+    .table-scroll-sync::-webkit-scrollbar { height: 10px; width: 8px; }
+    .table-scroll-sync::-webkit-scrollbar-track { background: #f3ede8; border-radius: 999px; }
+    .table-scroll-sync::-webkit-scrollbar-thumb { background: #c0826d; border-radius: 999px; border: 2px solid #f3ede8; }
+    .table-scroll-sync::-webkit-scrollbar-thumb:hover { background: #a6634f; }
   </style>
   <script>window.confetti = function() {};</script>
 </head>
@@ -1224,8 +1228,15 @@
 
       <!-- Tabla Completa de la Base de Datos con Todos los Campos -->
       <div class="bg-white border border-stone-200 rounded-3xl overflow-hidden shadow-xs">
-        <div class="overflow-x-auto max-h-[720px] scrollbar-thin">
-          <table class="w-full text-xs text-left border-collapse min-w-[1280px]">
+        <!-- Barra de desplazamiento horizontal superior sincronizada -->
+        <div id="db-top-scroll-wrap" class="bg-stone-50/90 border-b border-stone-200 px-3 py-1.5 flex items-center gap-2">
+          <span class="text-[10px] font-bold text-stone-400 shrink-0 select-none">↔ Deslizar:</span>
+          <div id="db-top-scroll" class="table-scroll-sync flex-1 overflow-x-auto overflow-y-hidden h-3.5">
+            <div id="db-top-scroll-inner" class="h-px"></div>
+          </div>
+        </div>
+        <div id="db-main-scroll" class="table-scroll-sync overflow-auto max-h-[68vh]">
+          <table id="admin-db-table" class="w-full text-xs text-left border-collapse min-w-[1280px]">
             <thead class="sticky top-0 z-10 bg-stone-100 shadow-2xs">
               <tr class="border-b border-stone-200 text-[10px] font-black uppercase tracking-wider text-stone-600">
                 <th class="py-3 px-3"># ID & Tipo</th>
@@ -1777,19 +1788,27 @@
 
       <!-- Tabla Maestra de Productos Publicados -->
       <div class="bg-white border border-stone-200 rounded-3xl overflow-hidden shadow-xs">
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse min-w-[950px]">
-            <thead>
+        <!-- Barra de desplazamiento horizontal superior sincronizada + flechas rápidas -->
+        <div id="catalog-top-scroll-wrap" class="bg-stone-50/95 border-b border-stone-200 px-3 py-1.5 flex items-center gap-2">
+          <button type="button" onclick="nudgeTableScroll('catalog-main-scroll', -280)" class="px-2 py-0.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-[11px] font-black text-stone-600 cursor-pointer shrink-0" title="Desplazar tabla a la izquierda">◀</button>
+          <div id="catalog-top-scroll" class="table-scroll-sync flex-1 overflow-x-auto overflow-y-hidden h-3.5">
+            <div id="catalog-top-scroll-inner" class="h-px"></div>
+          </div>
+          <button type="button" onclick="nudgeTableScroll('catalog-main-scroll', 280)" class="px-2 py-0.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-[11px] font-black text-stone-600 cursor-pointer shrink-0" title="Desplazar tabla a la derecha">▶</button>
+        </div>
+        <div id="catalog-main-scroll" class="table-scroll-sync overflow-auto max-h-[68vh]">
+          <table id="admin-products-table" class="w-full text-xs text-left border-collapse min-w-[1060px]">
+            <thead class="sticky top-0 z-10 bg-stone-50 shadow-2xs">
               <tr class="bg-stone-50 border-b border-stone-200 text-[10px] font-black uppercase tracking-wider text-stone-500">
-                <th class="py-3.5 px-4">Producto & Presentación</th>
-                <th class="py-3.5 px-3">Proveedor / Origen</th>
-                <th class="py-3.5 px-3">Precio Minorista</th>
-                <th class="py-3.5 px-3">Precio Mayorista</th>
-                <th class="py-3.5 px-3">Precio Distribuidor</th>
-                <th class="py-3.5 px-3 text-center">Tiendas Asignadas</th>
-                <th class="py-3.5 px-3 text-center">Stock Nodo</th>
-                <th class="py-3.5 px-3 text-center">Publicado en Web</th>
-                <th class="py-3.5 px-4 text-right">Acciones</th>
+                <th class="py-3 px-3">Producto & Presentación</th>
+                <th class="py-3 px-2.5">Proveedor</th>
+                <th class="py-3 px-2.5">Minorista</th>
+                <th class="py-3 px-2.5">Mayorista</th>
+                <th class="py-3 px-2.5">Costo / Dist.</th>
+                <th class="py-3 px-2.5 text-center">Tiendas</th>
+                <th class="py-3 px-2.5 text-center">Stock Nodo</th>
+                <th class="py-3 px-2.5 text-center">Web</th>
+                <th class="py-3 px-3 text-right">Acciones</th>
               </tr>
             </thead>
             <tbody id="admin-products-tbody" class="divide-y divide-stone-100">
@@ -4757,12 +4776,12 @@
       }
 
       if (tabName === 'pedidos') renderAdminOrdersTable();
-      if (tabName === 'basedatos') renderAdminDatabaseTable();
+      if (tabName === 'basedatos') { renderAdminDatabaseTable(); setTimeout(syncAllDualTableScrollbars, 40); }
       if (tabName === 'frutillas') renderAdminFrutillas();
       if (tabName === 'oliva') renderAdminOliva();
       if (tabName === 'miembros') renderAdminMembersTable();
       if (tabName === 'circulos') renderAdminCirculos();
-      if (tabName === 'catalogo') renderAdminProductsTable();
+      if (tabName === 'catalogo') { renderAdminProductsTable(); setTimeout(syncAllDualTableScrollbars, 40); }
       if (tabName === 'finanzas') renderAdminFinances();
       if (tabName === 'vrde') renderAdminVrdeSync();
       if (tabName === 'recordatorios') renderAdminReminders();
@@ -8331,6 +8350,56 @@
       renderAdminProductsTable(true);
     }
 
+    function nudgeTableScroll(containerId, deltaX) {
+      const el = document.getElementById(containerId);
+      if (el) el.scrollBy({ left: deltaX, behavior: 'smooth' });
+    }
+
+    function bindDualHorizontalScroll(topId, innerId, mainId, tableId) {
+      const topEl = document.getElementById(topId);
+      const innerEl = document.getElementById(innerId);
+      const mainEl = document.getElementById(mainId);
+      const tableEl = document.getElementById(tableId);
+      if (!topEl || !innerEl || !mainEl || !tableEl) return;
+
+      const syncWidth = () => {
+        const sw = Math.max(tableEl.scrollWidth, mainEl.scrollWidth);
+        innerEl.style.width = sw + 'px';
+        const wrap = document.getElementById(topId + '-wrap');
+        if (wrap) {
+          // Ocultar la barra superior solo si toda la tabla entra sin desbordar horizontalmente
+          if (sw <= mainEl.clientWidth + 4 && mainEl.clientWidth > 0) {
+            wrap.classList.add('hidden');
+          } else {
+            wrap.classList.remove('hidden');
+          }
+        }
+      };
+
+      if (!topEl.dataset.syncBound) {
+        topEl.dataset.syncBound = '1';
+        let lockTop = false;
+        let lockMain = false;
+        topEl.addEventListener('scroll', () => {
+          if (lockMain) { lockMain = false; return; }
+          lockTop = true;
+          mainEl.scrollLeft = topEl.scrollLeft;
+        });
+        mainEl.addEventListener('scroll', () => {
+          if (lockTop) { lockTop = false; return; }
+          lockMain = true;
+          topEl.scrollLeft = mainEl.scrollLeft;
+        });
+        window.addEventListener('resize', syncWidth);
+      }
+      requestAnimationFrame(syncWidth);
+    }
+
+    function syncAllDualTableScrollbars() {
+      bindDualHorizontalScroll('catalog-top-scroll', 'catalog-top-scroll-inner', 'catalog-main-scroll', 'admin-products-table');
+      bindDualHorizontalScroll('db-top-scroll', 'db-top-scroll-inner', 'db-main-scroll', 'admin-db-table');
+    }
+
     function renderAdminProductsTable(keepPage) {
       const tbody = document.getElementById('admin-products-tbody');
       const pagBar = document.getElementById('admin-products-pagination');
@@ -8445,8 +8514,8 @@
           <tr class="hover:bg-stone-50/80 transition-colors ${!isEnabled ? 'opacity-60 bg-stone-50/40' : ''}">
             
             <!-- Producto & Presentación -->
-            <td class="py-3 px-4">
-              <div class="flex items-center gap-3">
+            <td class="py-2.5 px-3 max-w-[280px]">
+              <div class="flex items-center gap-2.5">
                 ${imgSrc ? `
                   <img src="${imgSrc}" loading="lazy" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" class="w-10 h-10 rounded-xl object-cover border border-stone-200 bg-stone-50 shrink-0" />
                   <span style="display:none" class="w-10 h-10 rounded-xl bg-stone-100 border border-stone-200 items-center justify-center text-xl shrink-0">${p.emoji || '🌾'}</span>
@@ -8459,7 +8528,7 @@
                     </span>
                     ${catBadge ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200/80 shrink-0">${escapeHtml(catBadge)}</span>` : ''}
                   </div>
-                  <p class="text-[11px] text-stone-500 mt-0.5 max-w-sm truncate" title="${escapeHtml(p.subtitle || '')}">
+                  <p class="text-[11px] text-stone-500 mt-0.5 max-w-[220px] truncate" title="${escapeHtml(p.subtitle || '')}">
                     ${escapeHtml(p.subtitle || p.practice || '')}
                   </p>
                 </div>
@@ -8611,6 +8680,7 @@
           </div>
         `;
       }
+      syncAllDualTableScrollbars();
     }
 
     function toggleProductPublished(id) {
