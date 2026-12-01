@@ -1153,6 +1153,8 @@ function renderOrderCatalog() {
 
     const catIconMap = {
       'Todos': '🧺 Todos',
+      'Frutas': '🍎 Frutas',
+      'Verduras': '🥬 Verduras',
       'Almacén': '🌾 Almacén',
       'Verdulería': '🥬 Verdulería',
       'Salud & Cuidado': '🌿 Salud & Cuidado',
@@ -9295,8 +9297,8 @@ function renderTierraCampaignsCards() {
 
               <div class="mt-5 pt-3 border-t border-white/15 space-y-2.5 text-xs">
                 <div class="flex items-center gap-2 text-emerald-200 font-medium">
-                  <span class="shrink-0 text-sm">🏷️</span>
-                  <span class="truncate">Precios: <strong class="text-white font-black">542 Alimentos al Precio Final</strong></span>
+                  <span class="shrink-0 text-sm">🥬</span>
+                  <span class="truncate">Categorías: <strong class="text-white font-black">Frutas y Verduras de Estación</strong></span>
                 </div>
                 <div class="flex items-center gap-2 text-amber-200 font-medium">
                   <span class="shrink-0 text-sm">🚚</span>

@@ -241,21 +241,23 @@ const VrdeSync = {
       id: 'camp-semanal',
       slug: 'semanal',
       nombre: 'Compra semanal',
-      subtitulo: 'Stock Local · Huerta, Almacén y Artesanías',
+      subtitulo: 'Frutas y Verduras Agroecológicas de Estación',
       tipo: 'semanal',
       estado: 'abierta',
       origen: 'Nodo Loma Verde',
       origenNodo: 'nodo-lomaverde',
       esCentral: true,
       icono: '☀️',
-      badge: 'Stock Local Semanal',
-      descripcion: '542 alimentos agroecológicos al precio final: almacén, huerta, lácteos, bebidas y artesanías directo de productores.',
+      badge: 'Frutas y Verduras',
+      descripcion: '82 variedades de frutas y verduras agroecológicas frescas al precio final directo de quintas y productores.',
       apertura: 'Abierta ahora',
       cierre: 'Domingo 00hs',
       entrega: 'Miércoles en Punto Nodo',
       habilitadoEnNodo: true,
       url: '/lomaverde/tierra/semanal',
-      productos: (typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS)) ? STOCK_LOCAL_PRODUCTS : []
+      productos: (typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS))
+        ? STOCK_LOCAL_PRODUCTS.filter(p => (Array.isArray(p.stores) ? p.stores.includes('semanal') : p.inSemanal === true))
+        : []
     },
     
     {
@@ -345,11 +347,13 @@ const VrdeSync = {
             }
             if (c.slug === 'semanal') {
               if (typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS) && STOCK_LOCAL_PRODUCTS.length > 0) {
-                c.productos = STOCK_LOCAL_PRODUCTS;
+                c.productos = STOCK_LOCAL_PRODUCTS.filter(p => (Array.isArray(p.stores) ? p.stores.includes('semanal') : p.inSemanal === true));
               }
               c.estado = 'abierta';
               c.nombre = 'Compra semanal';
-              c.subtitulo = 'Stock Local · Huerta, Almacén y Artesanías';
+              c.badge = 'Frutas y Verduras';
+              c.subtitulo = 'Frutas y Verduras Agroecológicas de Estación';
+              c.descripcion = '82 variedades de frutas y verduras agroecológicas frescas al precio final directo de quintas y productores.';
             }
           });
           if (!parsed.some(c => c.slug === 'oliva' || c.id === 'camp-oliva')) {

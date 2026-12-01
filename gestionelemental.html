@@ -4161,9 +4161,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="/js/firebase-config.js?v=20261201c"></script>
-  <script src="/js/firebase-sync.js?v=20261201c"></script>
-  <script src="/js/stock-local-data.js?v=20261201c"></script>
-  <script src="/js/vrde-sync.js?v=20261201c"></script>
+  <script src="/js/firebase-sync.js?v=20261201e"></script>
+  <script src="/js/stock-local-data.js?v=20261201e"></script>
+  <script src="/js/vrde-sync.js?v=20261201e"></script>
   <script src="/js/db.js?v=20261201c"></script>
   <script>
     // =========================================================================
@@ -4808,27 +4808,28 @@
         return stores;
       }
 
-      // Clasificación inicial por defecto inteligente si no tiene tiendas asignadas
+      // Clasificación inicial por defecto: todo en Tienda / Local ('nodo'), y solo Frutas y Verduras en 'semanal'
       const id = String(p.id || '').toLowerCase();
-      const name = String(p.name || '').toLowerCase();
-      const prov = String(p.provider || '').toLowerCase();
+      const catNorm = String(p.categoryName || p.category || p.categoryId || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const subNorm = String(p.subcat || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const isFrutaOVerdura = (
+        catNorm.includes('fruta') || catNorm.includes('verdura') || catNorm.includes('verduleria') ||
+        subNorm.includes('fruta') || subNorm.includes('verdura') ||
+        id.includes('bolson') || id.includes('frutilla')
+      );
 
-      if (id.includes('frutilla') || id.includes('lorenzo-5l') || id.includes('harina-integral') || id.includes('arroz-yamani')) {
+      stores.push('nodo');
+      if (isFrutaOVerdura) {
+        stores.push('semanal');
+      }
+      if (id.startsWith('lunar-') || id.includes('lorenzo')) {
         stores.push('mensual');
-        if (id.includes('lorenzo-5l')) stores.push('semanal');
-      } else if (id.includes('bolson') || id.includes('huevos') || id.includes('verdura') || id.includes('huerta')) {
-        stores.push('semanal');
-        stores.push('nodo');
-      } else if (id.includes('lorenzo-1l') || id.includes('lorenzo-2l') || id.includes('yerba') || id.includes('miel')) {
-        stores.push('semanal');
-        stores.push('mensual');
-        stores.push('nodo');
-      } else {
-        stores.push('semanal');
-        stores.push('nodo');
       }
 
       p.stores = stores;
+      p.inSemanal = stores.includes('semanal');
+      p.inMensual = stores.includes('mensual');
+      p.inNodo = stores.includes('nodo');
       if (p.stockNodo === undefined) p.stockNodo = stores.includes('nodo') ? 10 : 0;
       return stores;
     }
@@ -8166,10 +8167,15 @@
 
         if (existing) {
           if (stockProd.img && (!existing.img || existing.img.includes('unsplash'))) existing.img = stockProd.img;
-          if (!existing.categoryName && stockProd.category) existing.categoryName = stockProd.category;
-          if (!existing.category && stockProd.category) existing.category = stockProd.category;
+          if (stockProd.category) {
+            existing.categoryName = stockProd.category;
+            existing.category = stockProd.category;
+            existing.categoryId = stockProd.category.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+          }
+          if (stockProd.subcat) existing.subcat = stockProd.subcat;
           if (existing.stockNodo === undefined) existing.stockNodo = exactStock;
         } else {
+          const itemStores = Array.isArray(stockProd.stores) && stockProd.stores.length > 0 ? [...stockProd.stores] : ['nodo'];
           const item = {
             id: stockProd.id,
             name: stockProd.name,
@@ -8198,12 +8204,12 @@
             costVRDE: distPrice,
             stock: exactStock,
             stockNodo: exactStock,
-            stores: Array.isArray(stockProd.stores) && stockProd.stores.length > 0 ? stockProd.stores : ['semanal', 'nodo'],
-            inSemanal: (stockProd.stores || ['semanal']).includes('semanal'),
-            inMensual: (stockProd.stores || []).includes('mensual'),
-            inNodo: (stockProd.stores || ['nodo']).includes('nodo'),
-            mostrarEn: stockProd.mostrarEn || 'Semanal',
-            tipoCompra: stockProd.tipoCompra || 'Semanal',
+            stores: itemStores,
+            inSemanal: itemStores.includes('semanal'),
+            inMensual: itemStores.includes('mensual'),
+            inNodo: itemStores.includes('nodo'),
+            mostrarEn: stockProd.mostrarEn || (itemStores.includes('semanal') ? 'Semanal / Local' : 'Local'),
+            tipoCompra: stockProd.tipoCompra || (itemStores.includes('semanal') ? 'Semanal' : 'Local'),
             enabled: stockProd.enabled !== false
           };
           targetList.push(item);
@@ -8316,8 +8322,49 @@
 
       // SIEMPRE fusionar los 542 productos del Excel (STOCK_LOCAL_PRODUCTS) en la base unificada
       mergeExcelStockLocalProducts(adminProducts);
+
+      // Migración única v3: pasar todos los productos del panel y compra semanal a Tienda/Local ('nodo')
+      // y dejar en Compra Semanal ('semanal') únicamente las categorías Frutas y Verduras
+      let didStoreMigration = false;
+      try {
+        if (localStorage.getItem('elementales_store_migration_v3_semanal_fv') !== 'done') {
+          adminProducts.forEach(p => {
+            const catNorm = String(p.categoryName || p.category || p.categoryId || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            const subNorm = String(p.subcat || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            const idLow = String(p.id || '').toLowerCase();
+            const isFV = (
+              catNorm === 'frutas' || catNorm === 'verduras' ||
+              catNorm.includes('fruta') || catNorm.includes('verdura') || catNorm.includes('verduleria') ||
+              subNorm === 'frutas' || subNorm === 'verduras' || subNorm.includes('frutas y verduras')
+            );
+            const curStores = Array.isArray(p.stores) ? [...p.stores] : getProductStores(p);
+            const nextStores = new Set(curStores);
+            // Todos los productos pasan a la base de datos de Tienda / Local ('nodo')
+            nextStores.add('nodo');
+            // En Compra Semanal quedan solamente Frutas y Verduras
+            if (isFV) {
+              nextStores.add('semanal');
+            } else {
+              nextStores.delete('semanal');
+            }
+            // Preservar Compra Lunar ('mensual') si correspondía
+            if (idLow.startsWith('lunar-') || idLow.includes('lorenzo')) {
+              nextStores.add('mensual');
+            }
+            p.stores = Array.from(nextStores);
+            p.inSemanal = p.stores.includes('semanal');
+            p.inMensual = p.stores.includes('mensual');
+            p.inNodo = p.stores.includes('nodo');
+            p.mostrarEn = p.inSemanal ? (p.inMensual ? 'Todas' : 'Semanal / Local') : (p.inMensual ? 'Mensual / Local' : 'Local');
+            p.tipoCompra = p.inSemanal ? 'Semanal' : (p.inMensual ? 'Mensual' : 'Local');
+          });
+          localStorage.setItem('elementales_store_migration_v3_semanal_fv', 'done');
+          didStoreMigration = true;
+        }
+      } catch (eMig) {}
+
       populateCatalogDynamicFilters();
-      saveAdminMasterCatalog(null, false);
+      saveAdminMasterCatalog(null, didStoreMigration);
     }
 
     function saveAdminMasterCatalog(changedProduct, syncAllToCloud) {

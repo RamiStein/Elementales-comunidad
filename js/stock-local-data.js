@@ -1,8 +1,8 @@
 // =========================================================================
 // ELEMENTALES COMUNIDAD - STOCK LOCAL Y COMPRA SEMANAL
 // Fuente: Google Sheets "stock local" (gid=1803932054)
-// Total alimentos y productos cargados: 542 productos
-// Fotos verificadas mediante búsqueda por nombre + consenso visual SigLIP2
+// Total productos en Tienda / Local (nodo): 542 productos
+// Compra Semanal (solo Frutas y Verduras): 82 productos (25 Frutas + 57 Verduras)
 // =========================================================================
 
 const STOCK_LOCAL_PRODUCTS = [
@@ -25,13 +25,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-agar-agar-10-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -54,13 +53,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-alga-kombu-150gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -83,13 +81,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-algas-kombu-33gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -112,13 +109,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-algas-nori-en-plancha-x-10-unid.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -141,13 +137,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-hongos-shitake-entero-30gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -170,13 +165,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-jabon-de-coco-neutro-250gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -199,13 +193,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-jengibre-envasado-al-vacio-50gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -228,13 +221,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-loto-envasado-al-vacio-150gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -257,13 +249,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-loto-envasado-al-vacio-150gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -286,13 +277,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-miso-en-sobre-250gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -315,13 +305,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-miso-en-sobre-250gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -344,13 +333,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-nabo-soshu-50gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -373,13 +361,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-nabo-soshu-50gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -402,13 +389,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-rabanitos-50gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -431,13 +417,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-rabanitos-50gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -460,13 +445,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-te-bancha-organico-tostado.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -489,13 +473,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-tekka-80gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -518,13 +501,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-umeboshi-al-vacio-100gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -547,13 +529,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-umeboshi-al-vacio-100gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -576,13 +557,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-vinagre-de-umeboshi-3-a-os-x-250-ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -605,13 +585,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-artemisa.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -634,13 +613,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-boldo.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -663,13 +641,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-carqueja.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -692,13 +669,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cola-de-caballo.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -721,13 +697,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cola-de-caballo.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -750,13 +725,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-conservas-de-repollo-vnagre.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -779,13 +753,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-diente-de-leon.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -808,13 +781,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-eucaliptus.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -837,13 +809,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-gomasio.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -866,13 +837,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-marcela.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -895,13 +865,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-melisa.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -924,13 +893,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-mezcla-para-el-mate.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -953,13 +921,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-vinagre-de-manzana.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -982,13 +949,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cafe-tostado-molido.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1011,13 +977,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-arroz-yamani-organico.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1040,13 +1005,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-almendras-peladas-agroecologicas-finca-organica-mendoza.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1069,13 +1033,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-arroz-bomba-org-blanco-pampa-rice.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1098,13 +1061,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-galletas-de-arroz-integral-organicas-pampa-rice-x-36g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1127,13 +1089,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-harina-de-almendra-pelada-s-tacc-10-dto-el-cosaco-x-200g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1156,13 +1117,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-harina-de-coco-100-natural-promo-35-dto-x-1kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1185,13 +1145,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-nuez-pecan-entera-organica-biodinamica-el-pampa-organico-x-1kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1214,13 +1173,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-pan-rallado-organico-grun-x-500-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1243,13 +1201,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-semillas-de-girasol-peladas-100-natural-naturaleza-viva-x-1kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1272,13 +1229,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-mani-con-cascara-organico-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1301,13 +1257,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-arveja-entera-agroecologica-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1330,13 +1285,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/garbanzos_salve_tierra.jpg",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1359,13 +1313,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/lentejas_salve_tierra.jpg",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1388,13 +1341,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/lentejas_salve_tierra.jpg",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1417,13 +1369,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-maiz-pizingalli-agroecologico-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1446,13 +1397,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-maiz-pizingallo-x-500-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1475,13 +1425,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-mijo-agroecol-gico-x-470-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1504,13 +1453,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-poroto-aduki-agroecologico-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1533,13 +1481,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-poroto-mung-agroecologico-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1562,13 +1509,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-poroto-negro-agroecologico-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1591,13 +1537,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cacao-en-polvo-ecuador-dr-cacao.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1620,13 +1565,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-chocolate-blanco-con-vainilla-natural.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1649,13 +1593,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-chili-salsa-de-aji-organico-pampa-gourmet-x-200-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1678,13 +1621,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-pesto-organico-pampa-goutrnet-x-170-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1707,13 +1649,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-pasta-crema-de-mani.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1736,13 +1677,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-chucrut-amarillo-agroecologico-x-350-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1765,13 +1705,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-chucrut-blanco-agroecologico-x-350-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1794,13 +1733,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-chucrut-morado-agroecologico-x-350-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1823,13 +1761,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-kimchi-agroecologico-x-350-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1852,13 +1789,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-morrones-agridulces-agroecologicos-x240-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1881,13 +1817,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-mostaza-agroecologica-x-220-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1910,13 +1845,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-pasta-girasol-agroeco-x-220-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1939,13 +1873,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-pasta-humus-garbanxo-agro-x-220-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1968,13 +1901,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-pasta-zanahoria-agroeco-x-220-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -1997,13 +1929,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-verduras-en-escabeche-agroecologico-x-240-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2026,13 +1957,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-sal-de-piedra-agro-ecologica-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2055,13 +1985,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-sal-del-himalaya100-natural-fina-sin-yodo-ni-metales-pesados-x-1kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2084,13 +2013,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-harina-de-arvejas-agroecologica-x-500-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2113,13 +2041,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/girgolas.png",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2142,13 +2069,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-galletas-arroz-con-sal-x-82-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2171,13 +2097,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-galletas-arroz-yamani-x-70-gr-con-sal.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2200,13 +2125,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-galletas-sarraceno-con-sal-x-82-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2229,13 +2153,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-bizcocho-serraceno-garbanzo-sin-tacc-crudencio.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2258,13 +2181,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-crackers-arvejas-sin-tacc-crudencio.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2287,13 +2209,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-crackers-tomate-raw-crudencio.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2316,13 +2237,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-galletas-algarroba-y-nuez-x-150-gr-sylvia.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2345,13 +2265,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-galletas-avena-y-almendra-x-200-gr-sylvia.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2374,13 +2293,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-galletas-coco-y-azucar-rubia-x-200-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2403,13 +2321,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-galletas-pepa-de-chocolate-x-200-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2432,13 +2349,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-galletitas-integrales-rectangulares-c-chia-y-sesamo-pittier-pan-x-200g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2461,13 +2377,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-galletitas-integrales-rectangulares-c-amaranto-pittier-pan-x-200g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2490,13 +2405,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-alfajores-surtidos-c-pistacho-brotes.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2519,13 +2433,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceite-de-coco-organico-de-origen-god-bless-you-x-225ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2548,13 +2461,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceite-de-coco-puro-neutro-10-dto-x-500ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2577,13 +2489,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceite-de-girasol-alto-oleico-org-nico-x-500ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2606,13 +2517,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceite-de-lino-org-nico-sin-tacc-env-vidrio-x-250ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2635,13 +2545,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceite-de-oliva-intenso-coratina-vidrio-oscuro-x-500ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2664,13 +2573,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceite-de-oliva-virgen-extra-vidrio-x-500ml-la-riojana.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2693,13 +2601,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceite-de-oliva-org-nico-vidrio-oscuro-x-500ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2722,13 +2629,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceite-de-oliva-frutos-del-norte-x-500ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2751,13 +2657,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/aceite_lorenzo_cabrera.jpg",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2780,13 +2685,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/aceite_lorenzo_cabrera.jpg",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2809,13 +2713,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-nuez-blanca-biodinamica-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2838,13 +2741,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-arroz-largo-fino-blanco-org-nico-x-750g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2867,13 +2769,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-arroz-largo-fino-integral-org-nico-x-750g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2896,13 +2797,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-arroz-largo-fino-organico-x-500-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2925,13 +2825,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-arroz-yamani-integral-org-x-500-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2954,13 +2853,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-arroz-yaman-integral-org-nico-x-500g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -2983,13 +2881,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-avena-arrollada-mediana-sin-agrot-xicos-x-300g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3012,13 +2909,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-garbanzo-100-natural-c-dto-x-500g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3041,13 +2937,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-lentejas-100-natural-c-dto-x-300g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3070,13 +2965,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-mijo-agroecol-gico-x-1kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3099,13 +2993,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-nuez-blanca-mariposa-organica-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3128,13 +3021,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-poroto-negro-organico-x-500-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3157,13 +3049,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-porotos-aduki-org-nicos-x-500g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3186,13 +3077,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-porotos-alubia-org-x-500gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3215,13 +3105,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-quinoa-arrollada-agro-triskel-x-500-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3244,13 +3133,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-semilla-de-lino-dorado-org-nico-env-compostable-x-500g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3273,13 +3161,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-semilla-de-lino-marr-n-org-nica-env-compostable-x-500g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3302,13 +3189,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-sesamo-organico-x-150-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3331,13 +3217,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-soja-texturizada-org-nica-c-15-dto-promo-x-200g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3360,13 +3245,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-texturizado-de-soja-org-nica-gruesa-20-dto-x-1kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3389,13 +3273,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-nuez-pecan-biodinamica-x-100-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3418,13 +3301,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-nuez-pecan-biodinamica-x-100-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3447,13 +3329,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-avena-arrollada-agroecologica-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3476,13 +3357,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-coco-rallado-agro-high-fat-delcoco-x-500-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3505,13 +3385,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aji-criollo-agroecologico-x-15-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3534,13 +3413,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-ajo-ahumado-agroecologico-x-20-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3563,13 +3441,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-arrolladitos-primavera-agroecologicos.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3592,13 +3469,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceitunas-negras-org-nicas-x-250g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3621,13 +3497,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceitunas-negras-org-nicas-x-250g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3650,13 +3525,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceitunas-verdes-descarozadas-x-250g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3679,13 +3553,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceitunas-verdes-descarozadas-x-250g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3708,13 +3581,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceitunas-verdes-gigantes-x-250gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3737,13 +3609,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceitunas-verdes-gigantes-x-250gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3766,13 +3637,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aderezo-cesar-org-nico-x-250ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3795,13 +3665,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-esparragos-al-natural-org-nicos-x-300g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3824,13 +3693,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-hummus-de-garbanzo-org-nico-vegano-x-180g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3853,13 +3721,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-hummus-de-poroto-mung-org-nico-vegano-x-180g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3882,13 +3749,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-morrones-en-vinagre-x-250g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3911,13 +3777,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-pasta-crema-de-man-y-coco-x-200g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3940,13 +3805,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-pickles-organicos-organicos-x-250-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3969,13 +3833,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-pimiento-morron-org-finca-paru-x-330-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -3998,13 +3861,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-pur-de-tomate-org-nico-sin-piel-semillas-x-1l.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4027,13 +3889,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-salsa-de-tomate-con-albahaca-y-ajo-pampa-gourmet-x-330-g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4056,13 +3917,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-tomate-triturado-organico-certificado-anahata-x-910-g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4085,13 +3945,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-tomate-triturado-org-nico-certificado-en-vidrio-anahata-x-500ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4114,13 +3973,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-tomate-triturado-org-nico-x-1l.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4143,13 +4001,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceitunas-negras-org-nicas-gigantes-x-250g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4172,13 +4029,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceitunas-negras-org-nicas-gigantes-x-250g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4201,13 +4057,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceitunas-verdes-org-nicas-x-250g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4230,13 +4085,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceitunas-verdes-org-nicas-x-500-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4259,13 +4113,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-azucar-brotes-mascabo-rubia-org-x-600-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4288,13 +4141,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-dulce-de-membrillo-en-pan-x-600-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4317,13 +4169,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-tomate-triturado-organico-sin-tacc-x-500-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4346,13 +4197,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-tomate-triturado-organico-sin-tacc-x-500-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4375,13 +4225,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-tomates-secos-al-sol-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4404,13 +4253,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-tomates-secos-s-gluten-x-100-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4433,13 +4281,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yerba-mate-org-molida-arapegua-x-500-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4462,13 +4309,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-pasas-de-uva-negras-sin-semilas-cassab-ahun-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4491,13 +4337,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-az-car-mascabo-por-kilo.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4520,13 +4365,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-azucar-rubia-organica-la-esperanza-x-800-g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4549,13 +4393,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-azucar-mascabo-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4578,13 +4421,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-az-car-rubia-org-nica-sin-tacc-x-1kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4607,13 +4449,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-azucar-rubia-organica-schatzi-x-500-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4636,13 +4477,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-harina-de-arroz-integral-x-1-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4665,13 +4505,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-rebozador-libre-de-gluten.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4694,13 +4533,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-harina-blanca-000-org-nica-x-1kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4723,13 +4561,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-harina-blanca-agroecologica-don-paisa-x-1-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4752,13 +4589,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-harina-de-arroz-blanca-org-nica-sin-tacc-10-dto-x-500g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4781,13 +4617,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-harina-de-ca-amo-1005-natural.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4810,13 +4645,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-harina-de-garbanzo-org-nico-sin-tacc-x-450g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4839,13 +4673,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-harina-de-trigo-espelta-agroecologica-mayal.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4868,13 +4701,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-harina-integral-agroecologica-don-paisa-x-1kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4897,13 +4729,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-polenta-del-campo-organica-x-500-g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4926,13 +4757,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-fecula-de-harina-de-mandioca-agro-x-1-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4955,13 +4785,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-fecula-de-harina-de-mandioca-agro-x-1-kg-1.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -4984,13 +4813,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-harina-blanca-trigo-org-000-x-1-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5013,13 +4841,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-harina-centeno-agro-x-1-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5042,13 +4869,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-harina-integral-fina-org-premum-x-1-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5071,13 +4897,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-harina-trigo-serraceno-agro-x-1-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5100,13 +4925,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-harina-de-garbanzo-agroecologia-x-1kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5129,13 +4953,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-harina-integral-de-centeno-x-1-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5158,13 +4981,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-harina-integral-de-trigo-x-1kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5187,13 +5009,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-medialunas-congeladas-x-docena.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5216,13 +5037,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-huevos-de-campo-ecologicos-maple.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5245,13 +5065,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-dulce-de-naranja-organico-dulces-del-jardin-x-450g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5274,13 +5093,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-mermelada-de-arandano-organicas-cuyen-x-225g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5303,13 +5121,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-mermelada-de-ar-ndanos-sin-az-car-sin-tacc-x-240g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5332,13 +5149,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-mermelada-de-damasco-arandano-sin-azucar-agreg-las-brisas-x-240g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5361,13 +5177,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-mermelada-de-frambuesa-organicas-cuyen-x-225g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5390,13 +5205,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-mermelada-de-frutos-del-bosque-organicas-cuyen-x-225g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5419,13 +5233,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-mermelada-de-membrillo-organicas-cuyen-x-225g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5448,13 +5261,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-mermelada-de-moras-organicas-cuyen-x-225g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5477,13 +5289,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-mermelada-frutilla-organica-x-400-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5506,13 +5317,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-mermelada-org-ciruela-x-1-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5535,13 +5345,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-mermelada-org-durazno-x-1-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5564,13 +5373,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-mermelada-de-ciruela-x-240-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5593,13 +5401,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-miel-organica-campo-claro.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5622,13 +5429,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-miel-org-nica-cremosa-las-quinas-x-500g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5651,13 +5457,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-miel-organica-x-470-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5680,13 +5485,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-miel-organica-elsauce-x-1-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5709,13 +5513,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-miel-organica-san-ambrosio-x-500-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5738,13 +5541,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-fideos-arroz-blanco-x-300-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5767,13 +5569,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-fideos-arroz-integral-tomate.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5796,13 +5597,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-fideos-cl-sico-fusilli-integral-org-nico-x-400g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5825,13 +5625,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-fideos-espinaca-penne-rigatti-org-nico-x-400g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5854,13 +5653,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-fideos-tomate-y-ajo-campanelle-integral-x-400g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5883,13 +5681,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-fideos-remolacha-campanelle-integral-x-400g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5912,13 +5709,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-fideos-kale-campanelle-integral-x-400g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5941,13 +5737,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-fideos-harina-integral-nido-x-500g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5970,13 +5765,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-fideos-org-nicos-harina-blanca-tallar-n-x-500g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -5999,13 +5793,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-fideos-org-nicos-harina-integral-codito-x-500g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6028,13 +5821,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-fideos-org-nicos-harina-integral-fusilli-x-500g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6057,13 +5849,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-fideos-org-nicos-harina-integral-fusilli-tricolor-x-500g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6086,13 +5877,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-fideos-org-nicos-harina-integral-munici-n-x-500g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6115,13 +5905,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-fideos-tallar-n-org-nicos-x-500g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6144,13 +5933,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-fideos-tallar-n-tomate-y-ajo-org-nicos-x-500g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6173,13 +5961,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-barrita-de-avena-y-pasas-bandeja-x-6-un-x-200g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6202,13 +5989,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-barrita-de-cacao-y-naranja-bandeja-x-6-un-x-200g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6231,13 +6017,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-barrita-de-man-y-coco-bandeja-x-6-un-x-200g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6260,13 +6045,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-barrita-laddu-bar-arandanos-con-datil-organico.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6289,13 +6073,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-barrita-laddu-bar-brownie-c-d-til-org-nico-12-x-30g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6318,13 +6101,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-barrita-laddu-bar-coco-y-choco-con-datil-sri-sri-tattva-12-x-30g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6347,13 +6129,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-barrita-laddu-bar-frutos-rojos-c-d-til-org-nico-12-x-30g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6376,13 +6157,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-barrita-laddu-bar-gold-almendra-cacao-d-til-12-x-30g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6405,13 +6185,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-barrita-laddu-bar-menta-granizada-12-x-30g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6434,13 +6213,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-barrita-protein-frutos-secos-y-coco.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6463,13 +6241,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cookie-organic-carrot-cake-premium-20-dto-x-120g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6492,13 +6269,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cookie-organic-chocolate-premium-15-dto-x-120g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6521,13 +6297,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cookie-organic-coco-y-naranja-premium-20-dto-x-120g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6550,13 +6325,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cookie-organic-lim-n-y-ch-a-premium-20-dto-x-120g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6579,13 +6353,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-crackers-integrales-trigo-lino-ch-a-org-nicas.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6608,13 +6381,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-galletitas-org-nicas-kids-banana-15-dto-x-120g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6637,13 +6409,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-galletitas-org-nicas-kids-cacao-15-dto-x-120g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6666,13 +6437,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-galletitas-org-nicas-kids-frutilla-15-dto-x-120g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6695,13 +6465,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-galletitas-org-nicas-kids-vainilla-x-120g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6724,13 +6493,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-granola-desayuno-integral-org-nica-45-dto-x-400g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6753,13 +6521,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-granola-manzana-org-nica-25-dto-x-400g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6782,13 +6549,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-granola-potencia-avena-miel-pasas-35-dto-x-400g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6811,13 +6577,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-grisines-c-chia.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6840,13 +6605,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-grisines-c-salvado.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6869,13 +6633,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-grisines-c-queso-integrales-org-nicos-x-140gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6898,13 +6661,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-grisines-integrales-trigo-lino-ch-a-org-nicos-pack-6.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6927,13 +6689,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-kale-chip-horneado-a-baja-temp-sin-tacc-x-20g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6956,13 +6717,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/brand/comunidad_emblem_clean.png",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -6985,13 +6745,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-pepas-integrales-de-frambuesa-organicas-grun.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7014,13 +6773,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-pepas-integrales-de-membrillo-organicas-grun.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7043,13 +6801,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-rawmesan-queso-vegano-crudencio.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7072,13 +6829,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-granola-serraceno-avena-arrope-algarroba.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7101,13 +6857,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-granola-serraceno-avena-banana-y-vainilla.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7130,13 +6885,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-granola-serraceno-avena-mascabo.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7159,13 +6913,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-granola-gracias-pais-agro-coco-x-250gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7188,13 +6941,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceto-balsamico-anahata-anahata-x-250ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7217,13 +6969,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-vinagre-de-manzana-arytza-x-250ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7246,13 +6997,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-vinagre-de-manzana-org-nico-pampa-x-250ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7275,13 +7025,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-vinagre-de-manzana-org-nico-pampa-x-250ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7304,13 +7053,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-vinagre-de-vino-tinto-org-nico-anahata-x-500ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7333,13 +7081,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yerba-pampa-organica-x-500-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7362,13 +7109,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yerba-ivu-organica-x-500-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7391,13 +7137,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yerba-legado-suave-organica.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7420,13 +7165,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yerba-organica-molida-x-500-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7449,13 +7193,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yerba-maravilla-x-500-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7478,13 +7221,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yerba-orembae-la-nuestra-1kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7507,13 +7249,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yerba-titrayju-x-1-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7536,13 +7277,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yerbal-viejo-x-1kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7565,13 +7305,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/yerba_grapia_500g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7594,13 +7333,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/yerba_grapia_1kg.jpg",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7623,13 +7361,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/yerba_grapia_2kg.jpg",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7652,13 +7389,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yerba-tucangoa-paquetes-de-1-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7681,13 +7417,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-artemisia-yuyos-secos.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7710,13 +7445,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-carqueja.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7739,13 +7473,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cedr-n-yuyos-secos.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7768,13 +7501,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-malva-blanca-yuyos-secos.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7797,13 +7529,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-milenrama-yuyos-secos.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7826,13 +7557,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-ra-z-de-c-rcuma-yuyos-secos.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7855,13 +7585,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-curcuma-deshidratada-en-rodajas-x-25-grs.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7884,13 +7613,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-moringa-deshidratada-en-hojas-x-20-grs.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7913,13 +7641,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-stevia-deshidratada-en-hojas-x-25-grs.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7942,13 +7669,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cuenco.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -7971,13 +7697,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-portavela-sacha-o-zorrito.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8000,13 +7725,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-taza-ceramica-con-asa.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8029,13 +7753,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-vaso-o-mate.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8058,13 +7781,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-mate-hongo.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8087,13 +7809,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-pocillo-cacao.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8116,13 +7837,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-pocillo-mate-con-carita-pintada.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8145,13 +7865,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-pocillo-mate-con-carita.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8174,13 +7893,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-jarra.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8203,13 +7921,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-mates-o-vasos.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8232,13 +7949,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-tacita-con-pajarito.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8261,13 +7977,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-tazones.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8290,13 +8005,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/brand/comunidad_emblem_clean.png",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8319,13 +8033,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-tazas-250-cc-mac-ceramica.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8348,13 +8061,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-mates-individuales-mac-ceramica.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8377,13 +8089,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cajitas-fungi-mac-ceramica.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8406,13 +8117,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-infusores-c-cuenco-mac-ceramica.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8435,13 +8145,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/brand/comunidad_emblem_clean.png",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8464,13 +8173,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-bombillas-de-alpaca-con-animalitos-en-bronce.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8493,13 +8201,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-collares-bronce.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8522,13 +8229,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cuadernos-peque-os.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8551,13 +8257,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-agenda-cosida.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8580,13 +8285,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-agendas-anilladas.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8609,13 +8313,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cuadernos.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8638,13 +8341,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-postales.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8667,13 +8369,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-prints-a4.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8696,13 +8397,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/brand/comunidad_emblem_clean.png",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8725,13 +8425,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cuaderno-tapa-dura-a5-grande.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8754,13 +8453,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cuaderno-tapa-dura-peque-o.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8783,13 +8481,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-libretas.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8812,13 +8509,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-remeras-estampadas.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8841,13 +8537,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-velas-cortas-de-colores.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8870,13 +8565,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-velas-grandes-cera-de-abeja.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8899,13 +8593,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-colgante-atlante-frecuencial-cobre-regeneraci-n.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8928,13 +8621,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-colgante-atlante-frecuencial-zinc-equilibrio.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8957,13 +8649,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-botella-termica-aire-blanco-acero-inox-x-600cc.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -8986,13 +8677,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-botella-termica-aire-roja-acero-inox-x-600cc.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9015,13 +8705,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cepillo-de-cocina-c-fibra-de-coco-colorado.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9044,13 +8733,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-gaseosa-natural-hibiscus-y-rosas-coloreada-x-354-ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9073,13 +8761,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-gaseosa-natural-pomelo-y-frambuesa-coloreada-x-354-ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9102,13 +8789,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-jugo-blend-detox-x-litro.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9131,13 +8817,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-jugo-de-ar-ndano-org-nico-sin-az-car-6-x-330ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9160,13 +8845,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-jugo-de-lim-n-jengibre-y-menta-50-sin-tacc-4-x-330ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9189,13 +8873,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-jugo-de-naranja-50-sin-tacc-4-x-500ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9218,13 +8901,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-jugo-de-uva-organico-x-litro.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9247,13 +8929,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-jugo-detox-naranja-zanahoria-jengibre-manz-org-las-bri-x-330-ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9276,13 +8957,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-jugo-lim-nada-jengibre-y-menta-50-sin-tacc-4-x-500ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9305,13 +8985,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-jugo-manzana-organico-sin-tacc-x-litro.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9334,13 +9013,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-jugo-multifruta-50-sintacc-las-brisas.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9363,13 +9041,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-jugo-naranja-frutilla-50-sin-tacc-las-brisas.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9392,13 +9069,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-kombucha-jengibre-burrito-galange-aloysia-booch-lata-x-354-cc.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9421,13 +9097,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-kombucha-lima-jazm-n-reishi-100-natural-pack-12.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9450,13 +9125,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-kombucha-mandarina-y-melena-de-le-n-pack-12.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9479,13 +9153,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-kombucha-h-melena-de-leon-mango-roibos-lata-coloreada-x-354-ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9508,13 +9181,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-kombucha-tremella-mandarina-curcuma-lata-coloreada-354-ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9537,13 +9209,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-kombucha-mundo-libre-manzana-hibiscus.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9566,13 +9237,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-kombucha-mundo-libre-jengibre-y-lupulo.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9595,13 +9265,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-limon-de-calabria-yerbamate-bergamota.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9624,13 +9293,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-limonada-c-frutos-del-bosque-4-x-500ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9653,13 +9321,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-limonada-c-jengibre-4-x-500ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9682,13 +9349,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-soda-silvestre-sin-az-car-gaseosa-natural-pack-6.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9711,13 +9377,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-leche-de-cabra-descremada-en-polvo-x-250-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9740,13 +9405,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-leche-de-cabra-entera-en-polvo-x-250-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9769,13 +9433,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-leche-de-cabra-entera-larga-vida-org-nica-x-1l.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9798,13 +9461,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-leche-de-cabra-x-litro-pateurizada.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9827,13 +9489,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-leche-de-quinoa-agroecol-gica-c-dto-x-1l.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9856,13 +9517,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-conos-canela-y-vainilla.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9885,13 +9545,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-conos-citronellsa-y-naranja.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9914,13 +9573,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-conos-pachulli-y-palo-santo.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9943,13 +9601,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cartera-bellota.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -9972,13 +9629,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cerdito-con-salvavidas.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10001,13 +9657,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-llama-juje-a.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10030,13 +9685,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-conejita.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10059,13 +9713,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-osos-con-morrales.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10088,13 +9741,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-dulce-de-leche-agro-x-350gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10117,13 +9769,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-dulce-de-leche-agro-los-cerezos-x-350gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10146,13 +9797,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-dulce-de-leche-tipico-la-delfina-jersey-x-380g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10175,13 +9825,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-leche-de-cabara-x-1-litro.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10204,13 +9853,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-leche-de-cabara-x-1-litro.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10233,13 +9881,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-ghee-pure-manteca-clarificada-sin-tacc-cow-sri-sri-x-300g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10262,13 +9909,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-ghee-pure-manteca-clarificada-sin-tacc-cow-sri-sri-x-300g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10291,13 +9937,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-manteca-artesanal-bendita-manteca-x-500-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10320,13 +9965,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-manteca-artesanal-bendita-manteca-x-500-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10349,13 +9993,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-ghee-nectar.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10378,13 +10021,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-queso-crema-bufala-la-delfinax-145-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10407,13 +10049,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-queso-sardo.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10436,13 +10077,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-queso-cabra.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10465,13 +10105,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-queso-cabra.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10494,13 +10133,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-queso-oveja.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10523,13 +10161,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-queso-vaca.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10552,13 +10189,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-queso-cremoso-x-unidad.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10581,13 +10217,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-queso-vaca-sardo-fresco-juana-verde.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10610,13 +10245,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-queso-vaca-sardo-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10639,13 +10273,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-queso-vaca-olivera-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10668,13 +10301,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-queso-cabra-olivera-y-gouda-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10697,13 +10329,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-queso-crema-cabra-luciernagas-x-210-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10726,13 +10357,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-queso-florense-de-bufala-x-210-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10755,13 +10385,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-provoleta-de-bufala-con-hierbas-la-delfina-x-140-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10784,13 +10413,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-ricota-de-cabra-agro-x-500-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10813,13 +10441,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-ricota-de-cabra-agro-x-500-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10842,13 +10469,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yogur-batido-con-azucar-la-delfina-bufala-x-600g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10871,13 +10497,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yogur-batido-sin-azucar-la-delfina-bufala-x-600g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10900,13 +10525,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yogur-ciruela-la-delfina-bufala-x-160g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10929,13 +10553,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yogur-deslactosado-la-delfina-bufala-x-160g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10958,13 +10581,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yogur-durazno-la-delfina-bufala-x-160g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -10987,13 +10609,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yogur-durazno-la-delfina-bufala-x-160g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11016,13 +10637,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yogur-firme-la-delfina-bufala-x-400g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11045,13 +10665,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yogur-tomate-la-delfina-bufala-x-160g.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11074,13 +10693,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yogurt-colchon-de-fruta-arandano-los-cerezos-x-200-ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11103,13 +10721,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yogurt-frutilla-los-cerezos-x-litro.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11132,13 +10749,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yogurt-frutos-rojos-los-cerezos-x-litro.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11161,13 +10777,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yogurt-griego-los-cerezos-x-190-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11190,13 +10805,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yogurt-griego-los-cerezos-x-190-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11219,13 +10833,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yogurt-natural-s-azucar-los-cerezos-x-litro.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11248,13 +10861,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yogurt-natural-de-cabra-agroecologico-x-1-l.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11277,13 +10889,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yogurt-natural-de-cabra-agroecologico-x-1-l.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11306,13 +10917,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yogur-griego-con-mermelada-de-frutos-rojos.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11335,13 +10945,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yogurt-griego-x-350-gr-frasco-peque-o.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11364,13 +10973,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-yogurt-x-1l.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11393,13 +11001,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-oraculos-mi-mejor-version-una-luna-cangreja-y-oraculo-del-cosmos.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11422,13 +11029,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-ave-del-paraiso.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11451,13 +11057,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cedron.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11480,13 +11085,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-kalanchoe.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11509,13 +11113,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-filolendro-asiado.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11538,13 +11141,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-filolendro-lima.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11567,13 +11169,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-fitonia.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11596,13 +11197,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceite-de-naranja-dulce-x-10-ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11625,13 +11225,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceites-esenciales-puros.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11654,13 +11253,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-ambientadores-eucalipto.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11683,13 +11281,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-oleo-33-gotero.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11712,13 +11309,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-oleo-33-roll-on.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11741,13 +11337,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-perfumes-uricos.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11770,13 +11365,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-almohadilla-ojos.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11799,13 +11393,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-agua-florida-colibre.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11828,13 +11421,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-pasta-dental-5-en-1-x-90-gr-meraki.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11857,13 +11449,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-shampoo-soligo-hidratante-x-65-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11886,13 +11477,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-shampoo-soligo-nutritivo-x-65-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11915,13 +11505,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cepillo-de-dientes-bamb-mediano-caja-20-dto-x-12-unid.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11944,13 +11533,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-hilo-dental-biodegradable-x-1-unid.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -11973,13 +11561,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-hisopos-de-bamb-20-dto-x-100-un.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12002,13 +11589,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-shampoo-100-natural-aloe-ortiga-geranio-x-250-ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12031,13 +11617,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-sudanta-pasta-dental-extra-fresh-100gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12060,13 +11645,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-sudanta-pasta-dental-ultra-blanqueadora-100-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12089,13 +11673,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-crema-nutritiva-x-100-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12118,13 +11701,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-crema-regenerativa-x-50-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12147,13 +11729,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-crema-terapeutica-x-50-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12176,13 +11757,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-jabon-nutritivo.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12205,13 +11785,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-jabon-terapeutico.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12234,13 +11813,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-labial-mineral-13-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12263,13 +11841,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-labial-nutritivo-13-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12292,13 +11869,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-spray-bucal.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12321,13 +11897,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-unguento-alivia-dolores-x-55-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12350,13 +11925,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-unguento-descongestivo-x-55-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12379,13 +11953,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-unguento-propoleo-x-55-gr.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12408,13 +11981,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cremas-de-rostro.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12437,13 +12009,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-desodorantes-naturales-spray.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12466,13 +12037,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-loci-n-antipiojos.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12495,13 +12065,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-pastas-dentales-110-gramos.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12524,13 +12093,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-repelentes.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12553,13 +12121,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-t-nico-capilar.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12582,13 +12149,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-ung-entos.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12611,13 +12177,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceite-de-almendras-x-15ml-bel-lab.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12640,13 +12205,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceite-de-manteca-de-karite-x-50-mg-bel-lab.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12669,13 +12233,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cepillo-mini-de-bambo-cabello-whole-green.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12698,13 +12261,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-esponja-manopla-vegetal-miraflores.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12727,13 +12289,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-tintura-de-propoleo.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12756,13 +12317,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/brand/comunidad_emblem_clean.png",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12785,13 +12345,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-artemisa-tintura-madre.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12814,13 +12373,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-briophyllum-tintura-madre.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12843,13 +12401,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cal-ndula-tintura-madre.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12872,13 +12429,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-diente-de-le-n-tintura-madre.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12901,13 +12457,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-equin-cea-tintura-madre.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12930,13 +12485,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-graviola-tintura-madre.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12959,13 +12513,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/brand/comunidad_emblem_clean.png",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -12988,13 +12541,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-hip-rico-tintura-madre.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -13017,13 +12569,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-melisa-tintura-madre.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -13046,13 +12597,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-pasiflora-tintura-madre.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -13075,13 +12625,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-tintura-de-propoleo.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -13104,13 +12653,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceite-cbd-10-ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -13133,13 +12681,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-aceite-cbd-10-ml.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -13162,13 +12709,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-melenas.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -13191,13 +12737,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-tinturas-madres-varias.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -13220,13 +12765,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-saquitos-de-te-x2.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -13249,13 +12793,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-toallitas-de-tela-grandes-x-pack-ed-3-se-puede-armar-con-diferentes-tama-os.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -13278,13 +12821,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-toallitas-de-tela-grandes-x-pack-ed-3-se-puede-armar-con-diferentes-tama-os.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -13307,13 +12849,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-toallitas-de-tela-grandes-x-pack-ed-3-se-puede-armar-con-diferentes-tama-os.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -13336,13 +12877,12 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-toallitas-de-tela-grandes-x-pack-ed-3-se-puede-armar-con-diferentes-tama-os.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
-    "tipoCompra": "Semanal",
+    "mostrarEn": "Local",
+    "tipoCompra": "Local",
     "stores": [
-      "semanal",
       "nodo"
     ],
-    "inSemanal": true,
+    "inSemanal": false,
     "inMensual": false,
     "inNodo": true
   },
@@ -13351,8 +12891,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Acelga Agroecologica X Atado",
     "cleanName": "Acelga Agroecologica X Atado",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "Atado",
     "costVRDE": 1700,
     "priceSocio": 3060,
@@ -13365,7 +12905,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-acelga-agroecologica-x-atado.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -13380,8 +12920,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Achicoria agro x atado",
     "cleanName": "Achicoria agro x atado",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "atado",
     "costVRDE": 1350,
     "priceSocio": 2430,
@@ -13394,7 +12934,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-achicoria-agro-x-atado.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -13409,8 +12949,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Ajo Morado Agroecologico x Unidad",
     "cleanName": "Ajo Morado Agroecologico x Unidad",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "Unidad",
     "costVRDE": 500,
     "priceSocio": 900,
@@ -13423,7 +12963,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-ajo-morado-agroecologico-x-unidad.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -13438,8 +12978,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Albahca Agro X Atado",
     "cleanName": "Albahca Agro X Atado",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "Atado",
     "costVRDE": 1610,
     "priceSocio": 2898,
@@ -13452,7 +12992,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-albahca-agro-x-atado.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -13467,8 +13007,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Alcaucil Agroeco. x Kg",
     "cleanName": "Alcaucil Agroeco. x Kg",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 kg",
     "costVRDE": 14000,
     "priceSocio": 25200,
@@ -13481,7 +13021,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-alcaucil-agroeco-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -13496,8 +13036,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Apio Agroecologico X Atado (Quintas El Oso-Sergio",
     "cleanName": "Apio Agroecologico X Atado (Quintas El Oso-Sergio",
     "producer": "Rumbo",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "Atado",
     "costVRDE": 2200,
     "priceSocio": 3960,
@@ -13510,7 +13050,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-apio-agroecologico-x-atado-quintas-el-oso-sergio.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -13525,8 +13065,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Arandanoos Organicos x Bandeja",
     "cleanName": "Arandanoos Organicos x Bandeja",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "Unidad",
     "costVRDE": 2900,
     "priceSocio": 5220,
@@ -13535,11 +13075,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 5220,
     "precioLocal": 5220,
     "stock": 10,
-    "emoji": "🥬",
+    "emoji": "🍎",
     "img": "public/assets/products/catalog/stock-local-arandanoos-organicos-x-bandeja.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -13554,8 +13094,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Bananas Organico Certificado 1 Kg (Finca La Lucrecia)",
     "cleanName": "Bananas Organico Certificado 1 Kg (Finca La Lucrecia)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "1 Kg",
     "costVRDE": 2500,
     "priceSocio": 4000,
@@ -13564,11 +13104,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 4000,
     "precioLocal": 4000,
     "stock": 10,
-    "emoji": "🍌",
+    "emoji": "🍎",
     "img": "public/assets/products/catalog/stock-local-bananas-organico-certificado-1-kg-finca-la-lucrecia.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -13583,8 +13123,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Batata Morada Arapey X 1Kg Agroecologica",
     "cleanName": "Batata Morada Arapey X 1Kg Agroecologica",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1Kg",
     "costVRDE": 1450,
     "priceSocio": 2610,
@@ -13597,7 +13137,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-batata-morada-arapey-x-1kg-agroecologica.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -13612,8 +13152,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Batatin Beauregard X 1 Kg Agroecologico (Finca Verde)",
     "cleanName": "Batatin Beauregard X 1 Kg Agroecologico (Finca Verde)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 Kg",
     "costVRDE": 1200,
     "priceSocio": 2160,
@@ -13626,7 +13166,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-batatin-beauregard-x-1-kg-agroecologico-finca-verde.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -13641,8 +13181,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Berenjena Agroeco rallada X Kg",
     "cleanName": "Berenjena Agroeco rallada X Kg",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 kg",
     "costVRDE": 4200,
     "priceSocio": 7560,
@@ -13655,7 +13195,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-berenjena-agroeco-rallada-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -13670,8 +13210,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Berenjena Agroeco X Kg",
     "cleanName": "Berenjena Agroeco X Kg",
     "producer": "Rumbo",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 kg",
     "costVRDE": 4200,
     "priceSocio": 7560,
@@ -13684,7 +13224,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-berenjena-agroeco-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -13699,8 +13239,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Boniato Buena Batata X 1 Kg",
     "cleanName": "Boniato Buena Batata X 1 Kg",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 Kg",
     "costVRDE": 2000,
     "priceSocio": 3600,
@@ -13713,7 +13253,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-boniato-buena-batata-x-1-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -13728,8 +13268,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Brocoli Agro ecologico x Unidad",
     "cleanName": "Brocoli Agro ecologico x Unidad",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "Unidad",
     "costVRDE": 2250,
     "priceSocio": 4050,
@@ -13742,7 +13282,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-brocoli-agro-ecologico-x-unidad.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -13757,8 +13297,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Cerezas Agrocologicas Mercado x Kg",
     "cleanName": "Cerezas Agrocologicas Mercado x Kg",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "1 kg",
     "costVRDE": 11500,
     "priceSocio": 20700,
@@ -13767,11 +13307,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 20700,
     "precioLocal": 20700,
     "stock": 10,
-    "emoji": "🥬",
+    "emoji": "🍎",
     "img": "public/assets/products/catalog/stock-local-cerezas-agrocologicas-mercado-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -13786,8 +13326,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Cebolla Dorada Organica 1 Kg Aprox (Puente Blanco)",
     "cleanName": "Cebolla Dorada Organica 1 Kg Aprox (Puente Blanco)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 Kg",
     "costVRDE": 1300,
     "priceSocio": 2340,
@@ -13796,11 +13336,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 2340,
     "precioLocal": 2340,
     "stock": 10,
-    "emoji": "🫖",
+    "emoji": "🥬",
     "img": "public/assets/products/catalog/stock-local-cebolla-dorada-organica-1-kg-aprox-puente-blanco.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -13815,8 +13355,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Cebolla Morada Organica 1 Kg (Puente Blanco)",
     "cleanName": "Cebolla Morada Organica 1 Kg (Puente Blanco)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 Kg",
     "costVRDE": 1300,
     "priceSocio": 2340,
@@ -13825,11 +13365,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 2340,
     "precioLocal": 2340,
     "stock": 10,
-    "emoji": "🫖",
+    "emoji": "🥬",
     "img": "public/assets/products/catalog/stock-local-cebolla-morada-organica-1-kg-puente-blanco.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -13844,8 +13384,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Choclo Agroeco X Kg",
     "cleanName": "Choclo Agroeco X Kg",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 kg",
     "costVRDE": 1400,
     "priceSocio": 2520,
@@ -13858,7 +13398,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-choclo-agroeco-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -13873,8 +13413,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Ciboulette Agro Eco x Unidad",
     "cleanName": "Ciboulette Agro Eco x Unidad",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "Unidad",
     "costVRDE": 2000,
     "priceSocio": 3600,
@@ -13883,11 +13423,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 3600,
     "precioLocal": 3600,
     "stock": 10,
-    "emoji": "🫖",
+    "emoji": "🥬",
     "img": "public/assets/products/catalog/stock-local-ciboulette-agro-eco-x-unidad.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -13902,8 +13442,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Cilantro Agroecologico x atado",
     "cleanName": "Cilantro Agroecologico x atado",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "atado",
     "costVRDE": 1170,
     "priceSocio": 2106,
@@ -13916,7 +13456,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-cilantro-agroecologico-x-atado.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -13931,8 +13471,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Coliflor Agroecologico x Unidad",
     "cleanName": "Coliflor Agroecologico x Unidad",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "Unidad",
     "costVRDE": 2250,
     "priceSocio": 4050,
@@ -13945,7 +13485,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-coliflor-agroecologico-x-unidad.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -13960,8 +13500,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Curcuma Agroecologica",
     "cleanName": "Curcuma Agroecologica",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "Unidad",
     "costVRDE": 6630,
     "priceSocio": 11934,
@@ -13974,7 +13514,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-curcuma-agroecologica.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -13989,8 +13529,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Durazno Agroecologico x Kg",
     "cleanName": "Durazno Agroecologico x Kg",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "1 kg",
     "costVRDE": 4300,
     "priceSocio": 7740,
@@ -13999,11 +13539,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 7740,
     "precioLocal": 7740,
     "stock": 10,
-    "emoji": "🥬",
+    "emoji": "🍎",
     "img": "public/assets/products/catalog/stock-local-durazno-agroecologico-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14018,8 +13558,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Esparragos Agroecologicos X Atado",
     "cleanName": "Esparragos Agroecologicos X Atado",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "Atado",
     "costVRDE": 4700,
     "priceSocio": 8460,
@@ -14032,7 +13572,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-esparragos-agroecologicos-x-atado.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14047,8 +13587,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Espinaca Agroecologica X Atado",
     "cleanName": "Espinaca Agroecologica X Atado",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "Atado",
     "costVRDE": 1600,
     "priceSocio": 2880,
@@ -14061,7 +13601,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-espinaca-agroecologica-x-atado.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14076,8 +13616,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Frutillas Agroecologicas x Kg",
     "cleanName": "Frutillas Agroecologicas x Kg",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "1 kg",
     "costVRDE": 6000,
     "priceSocio": 12000,
@@ -14086,11 +13626,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 12000,
     "precioLocal": 12000,
     "stock": 10,
-    "emoji": "🍓",
+    "emoji": "🍎",
     "img": "public/assets/frutillas_ecotipa.jpg",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14105,8 +13645,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Hinojo Agroeco X Kg",
     "cleanName": "Hinojo Agroeco X Kg",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 kg",
     "costVRDE": 1500,
     "priceSocio": 2700,
@@ -14119,7 +13659,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-hinojo-agroeco-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14134,8 +13674,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Jengibre Agroecologico X Kg",
     "cleanName": "Jengibre Agroecologico X Kg",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 kg",
     "costVRDE": 7000,
     "priceSocio": 12600,
@@ -14148,7 +13688,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-jengibre-agroecologico-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14163,8 +13703,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Kale Azul Dinosaurio Agro Ecologico X Atado",
     "cleanName": "Kale Azul Dinosaurio Agro Ecologico X Atado",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "Atado",
     "costVRDE": 1170,
     "priceSocio": 2106,
@@ -14177,7 +13717,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-kale-azul-dinosaurio-agro-ecologico-x-atado.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14192,8 +13732,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Kale Verde Agroecologico x atado",
     "cleanName": "Kale Verde Agroecologico x atado",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "atado",
     "costVRDE": 1300,
     "priceSocio": 2340,
@@ -14206,7 +13746,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-kale-verde-agroecologico-x-atado.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14221,8 +13761,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Kiwi Agroecologico Plano Med/ Gde 1 Kg (Wiki Kiwi)",
     "cleanName": "Kiwi Agroecologico Plano Med/ Gde 1 Kg (Wiki Kiwi)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "1 Kg",
     "costVRDE": 5500,
     "priceSocio": 9900,
@@ -14231,11 +13771,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 9900,
     "precioLocal": 9900,
     "stock": 10,
-    "emoji": "🥬",
+    "emoji": "🍎",
     "img": "public/assets/products/catalog/stock-local-kiwi-agroecologico-plano-med-gde-1-kg-wiki-kiwi.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14250,8 +13790,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Lechuga Capucina X Atado",
     "cleanName": "Lechuga Capucina X Atado",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "Atado",
     "costVRDE": 1200,
     "priceSocio": 2160,
@@ -14264,7 +13804,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-lechuga-capucina-x-atado.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14279,8 +13819,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Lechuga Criolla X Kg",
     "cleanName": "Lechuga Criolla X Kg",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 kg",
     "costVRDE": 2100,
     "priceSocio": 3780,
@@ -14293,7 +13833,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-lechuga-criolla-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14308,8 +13848,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Lechuga Manteca X Kg",
     "cleanName": "Lechuga Manteca X Kg",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 kg",
     "costVRDE": 2100,
     "priceSocio": 3780,
@@ -14318,11 +13858,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 3780,
     "precioLocal": 3780,
     "stock": 10,
-    "emoji": "🥛",
+    "emoji": "🥬",
     "img": "public/assets/products/catalog/stock-local-lechuga-manteca-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14337,8 +13877,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Limon Genova Agroecologico 1 Kg (Finca Don Luis)",
     "cleanName": "Limon Genova Agroecologico 1 Kg (Finca Don Luis)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "1 Kg",
     "costVRDE": 1400,
     "priceSocio": 2520,
@@ -14347,11 +13887,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 2520,
     "precioLocal": 2520,
     "stock": 10,
-    "emoji": "🍊",
+    "emoji": "🍎",
     "img": "public/assets/products/catalog/stock-local-limon-genova-agroecologico-1-kg-finca-don-luis.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14366,8 +13906,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Mandarina Dancing Agroecologico 1 Kg (Finca Don Luis)",
     "cleanName": "Mandarina Dancing Agroecologico 1 Kg (Finca Don Luis)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "1 Kg",
     "costVRDE": 1370,
     "priceSocio": 2466,
@@ -14376,11 +13916,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 2466,
     "precioLocal": 2466,
     "stock": 10,
-    "emoji": "🍊",
+    "emoji": "🍎",
     "img": "public/assets/products/catalog/stock-local-mandarina-dancing-agroecologico-1-kg-finca-don-luis.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14395,8 +13935,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Mandarina Ellendale Agroecologico 1 Kg Aprox (Finca Don Luis)",
     "cleanName": "Mandarina Ellendale Agroecologico 1 Kg Aprox (Finca Don Luis)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "1 Kg",
     "costVRDE": 1250,
     "priceSocio": 2250,
@@ -14405,11 +13945,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 2250,
     "precioLocal": 2250,
     "stock": 10,
-    "emoji": "🍊",
+    "emoji": "🍎",
     "img": "public/assets/products/catalog/stock-local-mandarina-ellendale-agroecologico-1-kg-aprox-finca-don-luis.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14424,8 +13964,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Mandarina Nova Agroecologico 1 Kg Aprox (Finca Don Luis)",
     "cleanName": "Mandarina Nova Agroecologico 1 Kg Aprox (Finca Don Luis)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "1 Kg",
     "costVRDE": 1290,
     "priceSocio": 2322,
@@ -14434,11 +13974,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 2322,
     "precioLocal": 2322,
     "stock": 10,
-    "emoji": "🍊",
+    "emoji": "🍎",
     "img": "public/assets/products/catalog/stock-local-mandarina-nova-agroecologico-1-kg-aprox-finca-don-luis.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14453,8 +13993,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Mandioca Agroecologica X Kg",
     "cleanName": "Mandioca Agroecologica X Kg",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 kg",
     "costVRDE": 2350,
     "priceSocio": 4230,
@@ -14467,7 +14007,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-mandioca-agroecologica-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14482,8 +14022,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Manzana Cripps Pink Organica",
     "cleanName": "Manzana Cripps Pink Organica",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "Unidad",
     "costVRDE": 2600,
     "priceSocio": 4680,
@@ -14496,7 +14036,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-manzana-cripps-pink-organica.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14511,8 +14051,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Manzana Fuji Organica 1 Kg (Finca Pluma Azul)",
     "cleanName": "Manzana Fuji Organica 1 Kg (Finca Pluma Azul)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "1 Kg",
     "costVRDE": 2620,
     "priceSocio": 4716,
@@ -14525,7 +14065,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-manzana-fuji-organica-1-kg-finca-pluma-azul.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14540,8 +14080,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Manzana Verde Granny Smith Organica X 1 Kg (Pluma Azul)",
     "cleanName": "Manzana Verde Granny Smith Organica X 1 Kg (Pluma Azul)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "1 Kg",
     "costVRDE": 2300,
     "priceSocio": 4140,
@@ -14554,7 +14094,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-manzana-verde-granny-smith-organica-x-1-kg-pluma-azul.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14569,8 +14109,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Manzana Verde Organica 1 Kg (Le Jardinere)",
     "cleanName": "Manzana Verde Organica 1 Kg (Le Jardinere)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "1 Kg",
     "costVRDE": 2300,
     "priceSocio": 4140,
@@ -14583,7 +14123,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-manzana-verde-organica-1-kg-le-jardinere.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14598,8 +14138,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Membrillo Organico X 1 Kg (Agro Roca)",
     "cleanName": "Membrillo Organico X 1 Kg (Agro Roca)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "1 Kg",
     "costVRDE": 2480,
     "priceSocio": 4464,
@@ -14608,11 +14148,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 4464,
     "precioLocal": 4464,
     "stock": 10,
-    "emoji": "🥬",
+    "emoji": "🍎",
     "img": "public/assets/products/catalog/stock-local-membrillo-organico-x-1-kg-agro-roca.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14627,8 +14167,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Melon Agroecologico Rumbo x kg",
     "cleanName": "Melon Agroecologico Rumbo x kg",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "1 kg",
     "costVRDE": 7800,
     "priceSocio": 12480,
@@ -14637,11 +14177,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 12480,
     "precioLocal": 12480,
     "stock": 10,
-    "emoji": "🥬",
+    "emoji": "🍎",
     "img": "public/assets/products/catalog/stock-local-melon-agroecologico-rumbo-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14656,8 +14196,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Menta Agroeco X Atado",
     "cleanName": "Menta Agroeco X Atado",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "Atado",
     "costVRDE": 1740,
     "priceSocio": 3132,
@@ -14670,7 +14210,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-menta-agroeco-x-atado.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14685,8 +14225,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Nabo Agroecologico x Atado",
     "cleanName": "Nabo Agroecologico x Atado",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "Atado",
     "costVRDE": 1960,
     "priceSocio": 3528,
@@ -14699,7 +14239,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-nabo-agroecologico-x-atado.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14714,8 +14254,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Naranja Salustiana Agroecologico 1 Kg Aprox (Finca Don Luis)",
     "cleanName": "Naranja Salustiana Agroecologico 1 Kg Aprox (Finca Don Luis)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "1 Kg",
     "costVRDE": 1200,
     "priceSocio": 2400,
@@ -14724,11 +14264,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 2400,
     "precioLocal": 2400,
     "stock": 10,
-    "emoji": "🍊",
+    "emoji": "🍎",
     "img": "public/assets/products/catalog/stock-local-naranja-salustiana-agroecologico-1-kg-aprox-finca-don-luis.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14743,8 +14283,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Naranja sanguinea Agroecologico 1 Kg Aprox (Finca Don Luis)",
     "cleanName": "Naranja sanguinea Agroecologico 1 Kg Aprox (Finca Don Luis)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "1 Kg",
     "costVRDE": 2160,
     "priceSocio": 3888,
@@ -14753,11 +14293,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 3888,
     "precioLocal": 3888,
     "stock": 10,
-    "emoji": "🍊",
+    "emoji": "🍎",
     "img": "public/assets/products/catalog/stock-local-naranja-sanguinea-agroecologico-1-kg-aprox-finca-don-luis.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14772,8 +14312,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Palta Hass Agroecologica",
     "cleanName": "Palta Hass Agroecologica",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "Unidad",
     "costVRDE": 5800,
     "priceSocio": 10440,
@@ -14782,11 +14322,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 10440,
     "precioLocal": 10440,
     "stock": 10,
-    "emoji": "🥑",
+    "emoji": "🍎",
     "img": "public/assets/products/catalog/stock-local-palta-hass-agroecologica.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14801,8 +14341,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Palta Silvestre Agroecologica",
     "cleanName": "Palta Silvestre Agroecologica",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "Unidad",
     "costVRDE": 4110,
     "priceSocio": 7398,
@@ -14811,11 +14351,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 7398,
     "precioLocal": 7398,
     "stock": 10,
-    "emoji": "🥑",
+    "emoji": "🍎",
     "img": "public/assets/products/catalog/stock-local-palta-silvestre-agroecologica.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14830,8 +14370,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Papa Blanca Agroecologica x Kg",
     "cleanName": "Papa Blanca Agroecologica x Kg",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 kg",
     "costVRDE": 1700,
     "priceSocio": 3060,
@@ -14840,11 +14380,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 3060,
     "precioLocal": 3060,
     "stock": 10,
-    "emoji": "🥔",
+    "emoji": "🥬",
     "img": "public/assets/products/catalog/stock-local-papa-blanca-agroecologica-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14859,8 +14399,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Papa colorda Rivola x kg",
     "cleanName": "Papa colorda Rivola x kg",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 kg",
     "costVRDE": 1830,
     "priceSocio": 3294,
@@ -14869,11 +14409,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 3294,
     "precioLocal": 3294,
     "stock": 10,
-    "emoji": "🥔",
+    "emoji": "🥬",
     "img": "public/assets/products/catalog/stock-local-papa-colorda-rivola-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14888,8 +14428,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Papines Y Ocas Andinas X Kg (Colanzuleña Iruya)",
     "cleanName": "Papines Y Ocas Andinas X Kg (Colanzuleña Iruya)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 kg",
     "costVRDE": 3700,
     "priceSocio": 6660,
@@ -14902,7 +14442,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-papines-y-ocas-andinas-x-kg-colanzule-a-iruya.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14917,8 +14457,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Pepino agro x kg",
     "cleanName": "Pepino agro x kg",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 kg",
     "costVRDE": 2300,
     "priceSocio": 4140,
@@ -14931,7 +14471,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-pepino-agro-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14946,8 +14486,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Peras Bosc Organicas X 1 Kg (Agroroca)",
     "cleanName": "Peras Bosc Organicas X 1 Kg (Agroroca)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "1 Kg",
     "costVRDE": 2320,
     "priceSocio": 4176,
@@ -14956,11 +14496,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 4176,
     "precioLocal": 4176,
     "stock": 10,
-    "emoji": "🥬",
+    "emoji": "🍎",
     "img": "public/assets/products/catalog/stock-local-peras-bosc-organicas-x-1-kg-agroroca.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -14975,8 +14515,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Peras Packams Agroecologico 1Kg Aprox (Coop. La Jardinere )",
     "cleanName": "Peras Packams Agroecologico 1Kg Aprox (Coop. La Jardinere )",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "1Kg",
     "costVRDE": 2500,
     "priceSocio": 4500,
@@ -14985,11 +14525,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 4500,
     "precioLocal": 4500,
     "stock": 10,
-    "emoji": "🥬",
+    "emoji": "🍎",
     "img": "public/assets/products/catalog/stock-local-peras-packams-agroecologico-1kg-aprox-coop-la-jardinere.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15004,8 +14544,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Perejil Agro x atado",
     "cleanName": "Perejil Agro x atado",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "atado",
     "costVRDE": 1000,
     "priceSocio": 1800,
@@ -15018,7 +14558,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-perejil-agro-x-atado.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15033,8 +14573,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Pimiento Amarillo Agroecologico 1 Kg (Roy Corrientes)",
     "cleanName": "Pimiento Amarillo Agroecologico 1 Kg (Roy Corrientes)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 Kg",
     "costVRDE": 6000,
     "priceSocio": 10800,
@@ -15043,11 +14583,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 10800,
     "precioLocal": 10800,
     "stock": 10,
-    "emoji": "🫖",
+    "emoji": "🥬",
     "img": "public/assets/products/catalog/stock-local-pimiento-amarillo-agroecologico-1-kg-roy-corrientes.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15062,8 +14602,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Pimiento Rojo Agroecologico 1 Kg (Roy Corrientes)",
     "cleanName": "Pimiento Rojo Agroecologico 1 Kg (Roy Corrientes)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 Kg",
     "costVRDE": 4700,
     "priceSocio": 8460,
@@ -15072,11 +14612,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 8460,
     "precioLocal": 8460,
     "stock": 10,
-    "emoji": "🫖",
+    "emoji": "🥬",
     "img": "public/assets/products/catalog/stock-local-pimiento-rojo-agroecologico-1-kg-roy-corrientes.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15091,8 +14631,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Pimiento Verde Agroecologico 1 Kg (Roy Corrientes)",
     "cleanName": "Pimiento Verde Agroecologico 1 Kg (Roy Corrientes)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 Kg",
     "costVRDE": 3600,
     "priceSocio": 6480,
@@ -15101,11 +14641,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 6480,
     "precioLocal": 6480,
     "stock": 10,
-    "emoji": "🫖",
+    "emoji": "🥬",
     "img": "public/assets/products/catalog/stock-local-pimiento-verde-agroecologico-1-kg-roy-corrientes.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15120,8 +14660,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Pomelo Rojo Agroecologico 1 Kg (Finca Ecotipa)",
     "cleanName": "Pomelo Rojo Agroecologico 1 Kg (Finca Ecotipa)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "1 Kg",
     "costVRDE": 1500,
     "priceSocio": 2700,
@@ -15130,11 +14670,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 2700,
     "precioLocal": 2700,
     "stock": 10,
-    "emoji": "🥬",
+    "emoji": "🍎",
     "img": "public/assets/products/catalog/stock-local-pomelo-rojo-agroecologico-1-kg-finca-ecotipa.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15149,8 +14689,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Puerro Agro Ecologico X ataso",
     "cleanName": "Puerro Agro Ecologico X ataso",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "Unidad",
     "costVRDE": 1600,
     "priceSocio": 2880,
@@ -15163,7 +14703,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-puerro-agro-ecologico-x-ataso.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15178,8 +14718,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Rabanito Agroecologico X 1 Atado (Quintas Agro Primavera)",
     "cleanName": "Rabanito Agroecologico X 1 Atado (Quintas Agro Primavera)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "Atado",
     "costVRDE": 1900,
     "priceSocio": 3420,
@@ -15192,7 +14732,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-rabanito-agroecologico-x-1-atado-quintas-agro-primavera.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15207,8 +14747,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Radicheta X Atado",
     "cleanName": "Radicheta X Atado",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "Atado",
     "costVRDE": 900,
     "priceSocio": 1620,
@@ -15221,7 +14761,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-radicheta-x-atado.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15236,8 +14776,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Remolacha Agroecologica X Atado",
     "cleanName": "Remolacha Agroecologica X Atado",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "Atado",
     "costVRDE": 2200,
     "priceSocio": 3960,
@@ -15250,7 +14790,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-remolacha-agroecologica-x-atado.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15265,8 +14805,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Repollitos de Bruselas Agroecologico x kg",
     "cleanName": "Repollitos de Bruselas Agroecologico x kg",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 kg",
     "costVRDE": 6500,
     "priceSocio": 11700,
@@ -15279,7 +14819,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-repollitos-de-bruselas-agroecologico-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15294,8 +14834,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Repollo AgroecologicoX Kg",
     "cleanName": "Repollo AgroecologicoX Kg",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "Unidad",
     "costVRDE": 1600,
     "priceSocio": 2880,
@@ -15308,7 +14848,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-repollo-agroecologicox-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15323,8 +14863,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Rucula Agroecologica X Atado",
     "cleanName": "Rucula Agroecologica X Atado",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "Atado",
     "costVRDE": 1000,
     "priceSocio": 1800,
@@ -15337,7 +14877,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-rucula-agroecologica-x-atado.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15352,8 +14892,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Sandia Baby Agroecologica 1 Un (Finca Don Luis)",
     "cleanName": "Sandia Baby Agroecologica 1 Un (Finca Don Luis)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "Unidad",
     "costVRDE": 3230,
     "priceSocio": 5814,
@@ -15362,11 +14902,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 5814,
     "precioLocal": 5814,
     "stock": 10,
-    "emoji": "🥬",
+    "emoji": "🍎",
     "img": "public/assets/products/catalog/stock-local-sandia-baby-agroecologica-1-un-finca-don-luis.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15381,8 +14921,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Tomate Cherry Agroecologico X 1 Kg (Quintas Trujillo - Josue)",
     "cleanName": "Tomate Cherry Agroecologico X 1 Kg (Quintas Trujillo - Josue)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 Kg",
     "costVRDE": 4300,
     "priceSocio": 7740,
@@ -15391,11 +14931,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 7740,
     "precioLocal": 7740,
     "stock": 10,
-    "emoji": "🧉",
+    "emoji": "🥬",
     "img": "public/assets/products/catalog/stock-local-tomate-cherry-agroecologico-x-1-kg-quintas-trujillo-josue.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15410,8 +14950,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Tomate Perita Pinton Agroecologico 1Kg Aprox )",
     "cleanName": "Tomate Perita Pinton Agroecologico 1Kg Aprox )",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1Kg",
     "costVRDE": 2200,
     "priceSocio": 3960,
@@ -15420,11 +14960,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 3960,
     "precioLocal": 3960,
     "stock": 10,
-    "emoji": "🧉",
+    "emoji": "🥬",
     "img": "public/assets/products/catalog/stock-local-tomate-perita-pinton-agroecologico-1kg-aprox.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15439,8 +14979,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Tomate Redondo Agroecologico X 1 Kg (Roy-Corrientes)",
     "cleanName": "Tomate Redondo Agroecologico X 1 Kg (Roy-Corrientes)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 Kg",
     "costVRDE": 2200,
     "priceSocio": 3960,
@@ -15449,11 +14989,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 3960,
     "precioLocal": 3960,
     "stock": 10,
-    "emoji": "🧉",
+    "emoji": "🥬",
     "img": "public/assets/products/catalog/stock-local-tomate-redondo-agroecologico-x-1-kg-roy-corrientes.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15468,8 +15008,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Uva Red Globe Agroecologica 1 Kg (Buenas Raices)",
     "cleanName": "Uva Red Globe Agroecologica 1 Kg (Buenas Raices)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Frutas",
+    "subcat": "Frutas",
     "unit": "1 Kg",
     "costVRDE": 2910,
     "priceSocio": 5238,
@@ -15478,11 +15018,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 5238,
     "precioLocal": 5238,
     "stock": 10,
-    "emoji": "🥬",
+    "emoji": "🍎",
     "img": "public/assets/products/catalog/stock-local-uva-red-globe-agroecologica-1-kg-buenas-raices.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15497,8 +15037,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Verdeo Agroecologico X atado",
     "cleanName": "Verdeo Agroecologico X atado",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "atado",
     "costVRDE": 1700,
     "priceSocio": 3060,
@@ -15511,7 +15051,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-verdeo-agroecologico-x-atado.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15526,8 +15066,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Zanahoria con hojas x Atado",
     "cleanName": "Zanahoria con hojas x Atado",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "Atado",
     "costVRDE": 2300,
     "priceSocio": 4140,
@@ -15536,11 +15076,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 4140,
     "precioLocal": 4140,
     "stock": 10,
-    "emoji": "🥕",
+    "emoji": "🥬",
     "img": "public/assets/products/catalog/stock-local-zanahoria-con-hojas-x-atado.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15555,8 +15095,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Zanahoria sin Hojas Mediana X Kg (Finca Pablo)",
     "cleanName": "Zanahoria sin Hojas Mediana X Kg (Finca Pablo)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 kg",
     "costVRDE": 1700,
     "priceSocio": 3060,
@@ -15565,11 +15105,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 3060,
     "precioLocal": 3060,
     "stock": 10,
-    "emoji": "🥕",
+    "emoji": "🥬",
     "img": "public/assets/products/catalog/stock-local-zanahoria-sin-hojas-mediana-x-kg-finca-pablo.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15584,8 +15124,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Zapallito Agroecologico x Kg",
     "cleanName": "Zapallito Agroecologico x Kg",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 kg",
     "costVRDE": 3000,
     "priceSocio": 5400,
@@ -15598,7 +15138,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-zapallito-agroecologico-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15613,8 +15153,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Zapallo Coquena / Anco Organico X 1Kg Unidad (Puente Blanco)",
     "cleanName": "Zapallo Coquena / Anco Organico X 1Kg Unidad (Puente Blanco)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1Kg",
     "costVRDE": 1900,
     "priceSocio": 3420,
@@ -15623,11 +15163,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 3420,
     "precioLocal": 3420,
     "stock": 10,
-    "emoji": "🫖",
+    "emoji": "🥬",
     "img": "public/assets/products/catalog/stock-local-zapallo-coquena-anco-organico-x-1kg-unidad-puente-blanco.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15642,8 +15182,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Zapallo Coquena Anco Agro. X Unidad",
     "cleanName": "Zapallo Coquena Anco Agro. X Unidad",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "Unidad",
     "costVRDE": 2280,
     "priceSocio": 4104,
@@ -15656,7 +15196,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-zapallo-coquena-anco-agro-x-unidad.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15671,8 +15211,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Zapallo Kabutia Organico X 1 Kg (Puente Blanco)",
     "cleanName": "Zapallo Kabutia Organico X 1 Kg (Puente Blanco)",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 Kg",
     "costVRDE": 2000,
     "priceSocio": 3600,
@@ -15681,11 +15221,11 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioSemanal": 3600,
     "precioLocal": 3600,
     "stock": 10,
-    "emoji": "🫖",
+    "emoji": "🥬",
     "img": "public/assets/products/catalog/stock-local-zapallo-kabutia-organico-x-1-kg-puente-blanco.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
@@ -15700,8 +15240,8 @@ const STOCK_LOCAL_PRODUCTS = [
     "name": "Zuccini Agro x Kg",
     "cleanName": "Zuccini Agro x Kg",
     "producer": "Mercado Central",
-    "category": "Verdulería",
-    "subcat": "Frutas y Verduras",
+    "category": "Verduras",
+    "subcat": "Verduras",
     "unit": "1 kg",
     "costVRDE": 2800,
     "priceSocio": 5040,
@@ -15714,7 +15254,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "img": "public/assets/products/catalog/stock-local-zuccini-agro-x-kg.webp",
     "enabled": true,
     "esCajon": false,
-    "mostrarEn": "Semanal",
+    "mostrarEn": "Semanal / Local",
     "tipoCompra": "Semanal",
     "stores": [
       "semanal",
