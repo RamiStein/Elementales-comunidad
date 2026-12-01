@@ -59,6 +59,12 @@
         return;
       }
 
+      if (first === 'tienda' || first === 'local' || first === 'tiendalocal') {
+        localStorage.setItem('elementales_active_node', 'nodo-lomaverde');
+        window.location.replace('/?nodo=lomaverde&view=tierra&modo=local' + queryJoin + (hash || ''));
+        return;
+      }
+
       // 2. Landings Exclusivas de Gestión, Miembro Elemental y Prosumidores
       if (first === 'gestionelemental' || first === 'gestionelemental.html') {
         window.location.replace('/gestionelemental.html' + (search || '') + (hash || ''));
@@ -142,7 +148,8 @@
         'talleres', 'oliva', 'aceite', 'eventos', 'salud', 'carlos', 
         'frutilla', 'compralunar', 'gestionelemental', 'miembroelemental', 
         'prosumidores', 'lomaverde', 'lucila', 'cooperativa', 'chasqui',
-        'barrio', 'landing', 'login', 'tierra', 'agua', 'fuego', 'aire', 'eter'
+        'barrio', 'landing', 'login', 'tierra', 'agua', 'fuego', 'aire', 'eter',
+        'tienda', 'local', 'tiendalocal'
       ];
 
       // Círculo directo autogestionado (ej: /los-robles)

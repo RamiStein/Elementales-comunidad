@@ -585,14 +585,25 @@
           </div>
         </div>
 
-        <button 
-          type="button" 
-          onclick="navigateToPanel('nodo')"
-          class="w-full bg-stone-900 hover:bg-stone-800 text-white font-black text-sm py-3.5 px-4 rounded-2xl shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-98"
-        >
-          <span>Abrir Gestión de Nodo</span>
-          <span class="transition-transform group-hover:translate-x-1">→</span>
-        </button>
+        <div class="space-y-2">
+          <button 
+            type="button" 
+            onclick="navigateToPanel('nodo')"
+            class="w-full bg-stone-900 hover:bg-stone-800 text-white font-black text-sm py-3.5 px-4 rounded-2xl shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-98"
+          >
+            <span>Abrir Gestión de Nodo</span>
+            <span class="transition-transform group-hover:translate-x-1">→</span>
+          </button>
+          <a 
+            href="/lomaverde/tierra/local" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="w-full bg-[#fcf4f0] hover:bg-[#f7e7df] text-[#a6634f] border border-[#eddcd5] font-black text-xs py-2.5 px-4 rounded-2xl flex items-center justify-center gap-1.5 transition-all"
+          >
+            <span>🏪</span>
+            <span>Ver Tienda del Local en vivo ↗</span>
+          </a>
+        </div>
       </div>
 
     </div>
@@ -1686,6 +1697,30 @@
               Definí para cada alimento si entra en la <strong>Compra Semanal</strong> (feria y canastas), <strong>Compra Mensual</strong> (campañas lunares y lotes) o si tiene stock en el <strong>Nodo</strong>.
             </p>
           </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a 
+            href="/lomaverde/tierra/local" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-2xl bg-[#a6634f] hover:bg-[#8d5240] text-white text-xs font-black shadow-sm flex items-center gap-2 transition-all active:scale-95"
+            title="Abrir la Tienda del Local pública con todos los productos asignados al Nodo"
+          >
+            <span>🏪</span>
+            <span>Abrir Tienda del Local</span>
+            <span>↗</span>
+          </a>
+          <a 
+            href="/lomaverde/tierra/semanal" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="px-3.5 py-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-black shadow-sm flex items-center gap-1.5 transition-all active:scale-95"
+            title="Abrir la Compra Semanal (Frutas y Verduras)"
+          >
+            <span>🥬</span>
+            <span>Compra Semanal</span>
+            <span>↗</span>
+          </a>
         </div>
       </div>
 
@@ -4161,9 +4196,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="/js/firebase-config.js?v=20261201c"></script>
-  <script src="/js/firebase-sync.js?v=20261201e"></script>
-  <script src="/js/stock-local-data.js?v=20261201e"></script>
-  <script src="/js/vrde-sync.js?v=20261201e"></script>
+  <script src="/js/firebase-sync.js?v=20261201g"></script>
+  <script src="/js/stock-local-data.js?v=20261201g"></script>
+  <script src="/js/vrde-sync.js?v=20261201g"></script>
   <script src="/js/db.js?v=20261201c"></script>
   <script>
     // =========================================================================

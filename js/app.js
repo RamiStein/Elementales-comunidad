@@ -732,7 +732,11 @@ const AppState = {
 // --- MODALIDADES DE COMPRA DEL ELEMENTO TIERRA (LUNAR vs SEMANAL) ---
 function selectTierraModalidad(mode, updateUrl = true) {
   if (typeof sounds !== 'undefined' && sounds.playPop) sounds.playPop();
-  const normalizedMode = (mode === 'luanar' || mode === 'lunar') ? 'lunar' : ((mode === 'semanal') ? 'semanal' : mode);
+  const normalizedMode = (mode === 'luanar' || mode === 'lunar')
+    ? 'lunar'
+    : ((mode === 'local' || mode === 'nodo' || mode === 'tienda' || mode === 'tiendalocal')
+      ? 'local'
+      : ((mode === 'semanal') ? 'semanal' : mode));
 
   if (normalizedMode === 'lunar') {
     const nodeSlug = (AppState.activeNodeId || 'nodo-lomaverde').replace(/^nodo-/, '');
@@ -741,7 +745,12 @@ function selectTierraModalidad(mode, updateUrl = true) {
   }
 
   AppState.tierraSubMode = normalizedMode;
-  AppState.catalogMode = (normalizedMode === 'lunar') ? 'lunar' : 'semanal';
+  AppState.catalogMode = (normalizedMode === 'local') ? 'local' : ((normalizedMode === 'lunar') ? 'lunar' : 'semanal');
+  AppState.activeCategory = 'Todos';
+  AppState.searchQuery = '';
+  AppState.catalogVisibleCount = AppState.catalogPageSize || 24;
+  const searchInput = document.getElementById('catalog-search-input');
+  if (searchInput) searchInput.value = '';
 
   // Ocultar selector y revelar catálogo
   const selector = document.getElementById('tierra-selector-screen');
@@ -755,7 +764,11 @@ function selectTierraModalidad(mode, updateUrl = true) {
   const descEl = document.getElementById('tierra-active-mode-desc');
 
   let camp = (typeof VrdeSync !== 'undefined') ? VrdeSync.getCampaign(normalizedMode) : null;
-  if (camp) {
+  if (normalizedMode === 'local') {
+    if (iconEl) iconEl.innerHTML = '🏪';
+    if (titleEl) titleEl.innerText = 'Tienda del Local · Stock en el Nodo';
+    if (descEl) descEl.innerText = 'Almacén agroecológico, lácteos, bebidas, cosmética natural, artesanías y frescos disponibles para retiro directo en el local.';
+  } else if (camp) {
     if (iconEl) iconEl.innerHTML = camp.icono || (normalizedMode === 'lunar' ? '🌕' : '☀️');
     if (titleEl) titleEl.innerText = camp.nombre;
     if (descEl) descEl.innerText = camp.descripcion || 'Difundí la compra a tus familiares y amigos';
@@ -765,7 +778,7 @@ function selectTierraModalidad(mode, updateUrl = true) {
     if (descEl) descEl.innerText = 'Difundí la compra a tus familiares y amigos';
   } else {
     if (iconEl) iconEl.innerHTML = '☀️';
-    if (titleEl) titleEl.innerText = 'Compra Semanal - Huerta y Cosecha Viva';
+    if (titleEl) titleEl.innerText = 'Compra Semanal - Frutas y Verduras Agroecológicas';
     if (descEl) descEl.innerText = 'Difundí la compra a tus familiares y amigos';
   }
 
@@ -776,7 +789,7 @@ function selectTierraModalidad(mode, updateUrl = true) {
 
   // Sincronizar URL limpia
   const nodeSlug = (AppState.activeNodeId || 'nodo-lomaverde').replace(/^nodo-/, '');
-  const urlSub = (normalizedMode === 'lunar') ? 'lunar' : 'semanal';
+  const urlSub = (normalizedMode === 'lunar') ? 'lunar' : ((normalizedMode === 'local') ? 'local' : 'semanal');
   const targetPath = '/' + nodeSlug + '/tierra/' + urlSub;
 
   if (updateUrl && window.history) {
@@ -942,6 +955,9 @@ function navigateTo(viewName, updateHistory = true) {
           if (AppState.tierraSubMode === 'lunar') {
             targetPath = '/' + nodeSlug + '/tierra/lunar';
             stateObj = { view: 'tierra', tierraMode: 'lunar', nodeId: AppState.activeNodeId, circuloId: null };
+          } else if (AppState.tierraSubMode === 'local') {
+            targetPath = '/' + nodeSlug + '/tierra/local';
+            stateObj = { view: 'tierra', tierraMode: 'local', nodeId: AppState.activeNodeId, circuloId: null };
           } else if (AppState.tierraSubMode === 'semanal') {
             targetPath = '/' + nodeSlug + '/tierra/semanal';
             stateObj = { view: 'tierra', tierraMode: 'semanal', nodeId: AppState.activeNodeId, circuloId: null };
@@ -7014,6 +7030,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const nodeSlug = (AppState.activeNodeId || 'nodo-lomaverde').replace(/^nodo-/, '');
         window.location.replace('/compralunar/nodos/' + nodeSlug);
         return;
+      } else if (requestedTierraMode === 'local' || requestedTierraMode === 'nodo' || requestedTierraMode === 'tienda') {
+        selectTierraModalidad('local', true);
       } else if (requestedTierraMode === 'semanal') {
         selectTierraModalidad('semanal', true);
       } else {
@@ -7143,6 +7161,8 @@ window.addEventListener('popstate', (e) => {
       if (parts[2] === 'luanar' || parts[2] === 'lunar') {
         window.location.replace('/compralunar/nodos/' + parts[0].replace(/^nodo-/, ''));
         return;
+      } else if (parts[2] === 'local' || parts[2] === 'tienda') {
+        selectTierraModalidad('local', false);
       } else if (parts[2] === 'semanal') {
         selectTierraModalidad('semanal', false);
       } else {
@@ -9254,6 +9274,65 @@ function renderTierraCampaignsCards() {
                 </div>
               </div>
             </a>
+          `;
+        }
+
+        if (camp.slug === 'local' || camp.id === 'camp-local') {
+          const localCount = (typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS)) ? STOCK_LOCAL_PRODUCTS.length : 542;
+          return `
+            <div 
+              onclick="selectTierraModalidad('local')"
+              class="group relative rounded-3xl overflow-hidden border-2 border-[#c0826d]/70 hover:border-[#d99a86] shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between p-5 sm:p-6 bg-gradient-to-br from-[#231712] via-[#312018] to-[#1c130f] text-white min-h-[300px] cursor-pointer"
+              title="Ingresar a la Tienda del Local"
+            >
+              <div class="absolute -right-16 -top-16 w-48 h-48 bg-[#c0826d]/25 rounded-full blur-3xl pointer-events-none group-hover:bg-[#c0826d]/35 transition-all"></div>
+
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-950/90 border border-[#c0826d]/50 text-[#f3c6b5] text-[11px] font-black uppercase tracking-wider shadow-sm">
+                    <span>🏪</span>
+                    <span>${escapeHtml(camp.badge || 'Stock en el Local')}</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-400/50 text-emerald-300 text-[10px] font-bold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                    Abierta Ahora
+                  </span>
+                </div>
+
+                <div class="flex items-start gap-3.5 mt-2">
+                  <div class="shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-[#3b251c] via-[#4f3124] to-[#2c1b14] p-1.5 flex items-center justify-center border border-[#c0826d]/40 shadow-md group-hover:scale-105 group-hover:border-[#d99a86] transition-all text-2xl sm:text-3xl">
+                    🏪
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <h4 class="text-lg sm:text-xl font-black text-white font-heading tracking-tight leading-snug group-hover:text-[#f3c6b5] transition-colors">
+                      ${escapeHtml(camp.nombre || 'Tienda del Local')}
+                    </h4>
+                    <span class="text-xs font-semibold text-[#e6b3a1] block truncate">${escapeHtml(camp.subtitulo || 'Almacén, Lácteos, Bebidas y Artesanías')}</span>
+                  </div>
+                </div>
+
+                <p class="text-xs text-stone-300 mt-3 leading-relaxed line-clamp-3">
+                  ${escapeHtml(camp.descripcion || 'Todo el stock disponible en el local físico del nodo.')}
+                </p>
+              </div>
+
+              <div class="mt-5 pt-3 border-t border-white/15 space-y-2.5 text-xs">
+                <div class="flex items-center gap-2 text-[#f3c6b5] font-medium">
+                  <span class="shrink-0 text-sm">📦</span>
+                  <span class="truncate">Catálogo: <strong class="text-white font-black">${localCount} Productos en Stock</strong></span>
+                </div>
+                <div class="flex items-center gap-2 text-amber-200 font-medium">
+                  <span class="shrink-0 text-sm">📍</span>
+                  <span class="truncate">Retiro: <strong class="text-white font-black">${escapeHtml(camp.entrega || 'Retiro directo en el Local')}</strong></span>
+                </div>
+                <div class="pt-2">
+                  <span class="w-full py-2.5 px-4 rounded-xl bg-[#c0826d] group-hover:bg-[#a6634f] text-white text-xs sm:text-sm font-black shadow-md transition-all flex items-center justify-center gap-2">
+                    <span>Ingresar a la Tienda del Local</span>
+                    <span class="text-sm transition-transform group-hover:translate-x-1">→</span>
+                  </span>
+                </div>
+              </div>
+            </div>
           `;
         }
 

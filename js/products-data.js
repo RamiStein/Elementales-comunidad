@@ -31,7 +31,7 @@ const NODOS_COMUNIDAD = [
     modalidades: ['semanal', 'lunar'],
     features: {
       showTienda: true,
-      showLocal: false,
+      showLocal: true,
       showSemanal: true,
       showLunar: true,
       showCirculos: true,
@@ -61,7 +61,7 @@ const NODOS_COMUNIDAD = [
     modalidades: ['semanal', 'lunar'],
     features: {
       showTienda: true,
-      showLocal: false,
+      showLocal: true,
       showSemanal: true,
       showLunar: true,
       showCirculos: true,
@@ -91,7 +91,7 @@ const NODOS_COMUNIDAD = [
     modalidades: ['semanal', 'lunar'],
     features: {
       showTienda: true,
-      showLocal: false,
+      showLocal: true,
       showSemanal: true,
       showLunar: true,
       showCirculos: true,
@@ -121,7 +121,7 @@ const NODOS_COMUNIDAD = [
     modalidades: ['semanal', 'lunar'],
     features: {
       showTienda: true,
-      showLocal: false,
+      showLocal: true,
       showSemanal: true,
       showLunar: true,
       showCirculos: true,

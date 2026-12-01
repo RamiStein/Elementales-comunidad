@@ -238,6 +238,28 @@ const VrdeSync = {
       ]
     },
     {
+      id: 'camp-local',
+      slug: 'local',
+      nombre: 'Tienda del Local',
+      subtitulo: 'Almacén, Lácteos, Bebidas, Artesanías y Salud',
+      tipo: 'local',
+      estado: 'abierta',
+      origen: 'Nodo Loma Verde',
+      origenNodo: 'nodo-lomaverde',
+      esCentral: true,
+      icono: '🏪',
+      badge: 'Stock en el Local',
+      descripcion: 'Todo el stock disponible en el local físico del nodo: almacén agroecológico, lácteos, bebidas, cosmética natural, artesanías y más.',
+      apertura: 'Abierta ahora',
+      cierre: 'Stock permanente',
+      entrega: 'Retiro directo en el Local · Loma Verde',
+      habilitadoEnNodo: true,
+      url: '/lomaverde/tierra/local',
+      productos: (typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS))
+        ? STOCK_LOCAL_PRODUCTS.filter(p => (Array.isArray(p.stores) ? (p.stores.includes('nodo') || p.stores.includes('local')) : p.inNodo !== false))
+        : []
+    },
+    {
       id: 'camp-semanal',
       slug: 'semanal',
       nombre: 'Compra semanal',
@@ -345,6 +367,15 @@ const VrdeSync = {
             if (c.slug === 'lunar' && (c.nombre === 'Compra Lunar - Ciclos Comunitarios' || !c.nombre)) {
               c.nombre = 'Compra Lunar';
             }
+            if (c.slug === 'local' || c.id === 'camp-local') {
+              if (typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS) && STOCK_LOCAL_PRODUCTS.length > 0) {
+                c.productos = STOCK_LOCAL_PRODUCTS.filter(p => (Array.isArray(p.stores) ? (p.stores.includes('nodo') || p.stores.includes('local')) : p.inNodo !== false));
+              }
+              c.estado = 'abierta';
+              c.nombre = 'Tienda del Local';
+              c.badge = 'Stock en el Local';
+              c.subtitulo = 'Almacén, Lácteos, Bebidas, Artesanías y Salud';
+            }
             if (c.slug === 'semanal') {
               if (typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS) && STOCK_LOCAL_PRODUCTS.length > 0) {
                 c.productos = STOCK_LOCAL_PRODUCTS.filter(p => (Array.isArray(p.stores) ? p.stores.includes('semanal') : p.inSemanal === true));
@@ -356,6 +387,10 @@ const VrdeSync = {
               c.descripcion = '82 variedades de frutas y verduras agroecológicas frescas al precio final directo de quintas y productores.';
             }
           });
+          if (!parsed.some(c => c.slug === 'local' || c.id === 'camp-local')) {
+            const localCamp = this.DEFAULT_CAMPAIGNS.find(c => c.slug === 'local');
+            if (localCamp) parsed.unshift(localCamp);
+          }
           if (!parsed.some(c => c.slug === 'oliva' || c.id === 'camp-oliva')) {
             const olivaCamp = this.DEFAULT_CAMPAIGNS.find(c => c.slug === 'oliva');
             if (olivaCamp) parsed.push(olivaCamp);
@@ -466,10 +501,22 @@ const VrdeSync = {
       });
       prods = [...baseProds, ...extraStock];
     } else if ((normalized === 'local' || normalized === 'nodo') && typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS)) {
-      prods = STOCK_LOCAL_PRODUCTS.filter(p => {
-        const stores = p.stores || [(p.tipoCompra || '').toLowerCase()];
+      // Combinar con cambios del panel de gestión en localStorage si existen
+      let sourceList = STOCK_LOCAL_PRODUCTS;
+      try {
+        const rawMaster = localStorage.getItem('elementales_master_catalog_v2');
+        if (rawMaster) {
+          const parsedMaster = JSON.parse(rawMaster);
+          if (Array.isArray(parsedMaster) && parsedMaster.length >= STOCK_LOCAL_PRODUCTS.length) {
+            sourceList = parsedMaster;
+          }
+        }
+      } catch (eM) {}
+      prods = sourceList.filter(p => {
+        if (p.enabled === false) return false;
+        const stores = Array.isArray(p.stores) && p.stores.length > 0 ? p.stores : [(p.tipoCompra || 'local').toLowerCase()];
         const mostrar = (p.mostrarEn || '').toLowerCase();
-        return stores.includes('nodo') || stores.includes('local') || mostrar.includes('local') || mostrar.includes('todas');
+        return stores.includes('nodo') || stores.includes('local') || p.inNodo === true || mostrar.includes('local') || mostrar.includes('todas');
       });
     } else {
       const camp = this.getCampaign(normalized);
@@ -482,32 +529,37 @@ const VrdeSync = {
     // Retorna productos curados que estén habilitados
     return prods
       .filter(p => p.enabled !== false)
-      .map(p => ({
-        id: p.id,
-        name: p.name,
-        cleanName: p.cleanName || p.name,
-        slug: p.id,
-        fullName: p.name + (p.producer ? ' (' + p.producer + ')' : ''),
-        categoria: p.category || 'Almacén',
-        category: p.category || 'Almacén',
-        subcat: p.subcat || '',
-        elemento: 'tierra',
-        cajonKg: p.cajonKg || 1,
-        costoBase: p.costVRDE || p.costoBase || p.priceSocio || p.price || 1000,
-        precioCajon: p.priceSocio || p.price || 1200,
-        precioPerKg: p.cajonKg ? Math.round((p.priceSocio || p.price || 1200) / p.cajonKg) : (p.priceSocio || p.price || 1200),
-        precioLocal: p.priceRetail || p.priceSocio || p.price,
-        precioSemanal: p.priceSocio || p.price,
-        precioLunar: p.priceSocio || p.price,
-        price: p.priceSocio || p.price,
-        stock: p.stock !== undefined ? p.stock : true,
-        unit: p.unit || 'Unidad',
-        emoji: p.emoji || '📦',
-        img: p.img || '',
-        producer: p.producer || 'Productor Local',
-        esCajon: !!p.esCajon,
-        nodoId: this.CONFIG.nodeId
-      }));
+      .map(p => {
+        const finalPrice = Number(p.priceRetail || (p.prices && p.prices.minorista) || p.priceSocio || p.price || 0);
+        const socioPrice = Number(p.priceSocio || (p.prices && p.prices.mayorista) || finalPrice);
+        const catLabel = p.categoryName || p.category || 'Almacén';
+        return {
+          id: p.id,
+          name: p.name,
+          cleanName: p.cleanName || p.name,
+          slug: p.id,
+          fullName: p.name + (p.producer ? ' (' + p.producer + ')' : ''),
+          categoria: catLabel,
+          category: catLabel,
+          subcat: p.subcat || '',
+          elemento: 'tierra',
+          cajonKg: p.cajonKg || 1,
+          costoBase: p.costVRDE || p.costoBase || socioPrice || 1000,
+          precioCajon: socioPrice || 1200,
+          precioPerKg: p.cajonKg ? Math.round((socioPrice || 1200) / p.cajonKg) : (socioPrice || 1200),
+          precioLocal: finalPrice,
+          precioSemanal: socioPrice,
+          precioLunar: socioPrice,
+          price: finalPrice,
+          stock: p.stockNodo !== undefined ? p.stockNodo : (p.stock !== undefined ? p.stock : true),
+          unit: p.unitLabel || p.unit || 'Unidad',
+          emoji: p.emoji || '📦',
+          img: p.img || '',
+          producer: p.producer || p.provider || 'Productor Local',
+          esCajon: !!p.esCajon,
+          nodoId: this.CONFIG.nodeId
+        };
+      });
   },
 
   // Simular o conectar con VRDE Club
