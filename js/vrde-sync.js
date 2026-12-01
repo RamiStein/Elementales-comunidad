@@ -324,7 +324,7 @@ const VrdeSync = {
           priceSocio: 1900,
           priceRetail: 2400,
           emoji: '🌿',
-          img: 'https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&w=400&q=80',
+          img: 'public/assets/products/catalog/stock-local-albahca-agro-x-atado.webp',
           enabled: true,
           esCajon: false
         }
