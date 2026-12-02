@@ -72,36 +72,52 @@
   <header class="relative z-40 w-full border-b border-stone-200/90 bg-white/95 backdrop-blur-md sticky top-0 shadow-2xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
       
-      <!-- LADO IZQUIERDO: Botón de retorno arriba del Logo y Nombre de Elementales Comunidad -->
-      <div class="flex flex-col items-start gap-1">
-        <!-- Arriba de todo: SOLO el botón para volver a los paneles de gestión -->
+      <!-- LADO IZQUIERDO: Botón Menú independiente arriba + Logo y Nombre de Elementales Comunidad -->
+      <div class="flex items-center gap-3">
+        <!-- Botón Menú Lateral (bien arriba, independiente del sector activo) -->
         <button 
           type="button" 
-          id="header-btn-back-hub" 
-          onclick="navigateToPanel('hub')" 
-          class="hidden items-center gap-1.5 text-[11px] font-black text-[#a6634f] bg-[#fcf4f0] hover:bg-[#eddcd5] border border-[#eddcd5] px-2.5 py-0.5 rounded-full transition-all cursor-pointer shadow-2xs"
-          title="Volver a los paneles de gestión"
+          id="btn-open-left-sidebar"
+          onclick="toggleAdminLeftSidebar()" 
+          class="hidden items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-black shadow-sm cursor-pointer transition-all active:scale-98 shrink-0"
+          title="Abrir menú lateral de gestión"
         >
-          <span class="text-xs">←</span>
-          <span>Paneles de Gestión</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <span>Menú</span>
         </button>
 
-        <!-- Logo e Identidad: Elementales Comunidad -->
-        <a href="/" class="flex items-center gap-2.5 text-decoration-none group" title="Ir al portal público Elementales Comunidad">
-          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#fcf4f0] border border-[#eddcd5] p-1.5 flex items-center justify-center group-hover:scale-105 transition-transform shadow-xs shrink-0">
-            <img 
-              src="/public/assets/brand/comunidad_emblem_clean.png" 
-              onerror="this.onerror=null;this.src='../public/assets/brand/comunidad_emblem_clean.png';if(!this.src)this.src='public/assets/brand/comunidad_emblem_clean.png'" 
-              class="w-full h-full object-contain" 
-              alt="Elementales" 
-            />
-          </div>
-          <div>
-            <h1 class="text-base sm:text-lg font-black tracking-tight text-stone-900 font-heading leading-tight group-hover:text-[#a6634f] transition-colors">
-              Elementales <span class="text-[#a6634f]">Comunidad</span>
-            </h1>
-          </div>
-        </a>
+        <div class="flex flex-col items-start gap-1">
+          <!-- Arriba del logo: SOLO el botón para volver a los paneles de gestión -->
+          <button 
+            type="button" 
+            id="header-btn-back-hub" 
+            onclick="navigateToPanel('hub')" 
+            class="hidden items-center gap-1.5 text-[11px] font-black text-[#a6634f] bg-[#fcf4f0] hover:bg-[#eddcd5] border border-[#eddcd5] px-2.5 py-0.5 rounded-full transition-all cursor-pointer shadow-2xs"
+            title="Volver a los paneles de gestión"
+          >
+            <span class="text-xs">←</span>
+            <span>Paneles de Gestión</span>
+          </button>
+
+          <!-- Logo e Identidad: Elementales Comunidad -->
+          <a href="/" class="flex items-center gap-2.5 text-decoration-none group" title="Ir al portal público Elementales Comunidad">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#fcf4f0] border border-[#eddcd5] p-1.5 flex items-center justify-center group-hover:scale-105 transition-transform shadow-xs shrink-0">
+              <img 
+                src="/public/assets/brand/comunidad_emblem_clean.png" 
+                onerror="this.onerror=null;this.src='../public/assets/brand/comunidad_emblem_clean.png';if(!this.src)this.src='public/assets/brand/comunidad_emblem_clean.png'" 
+                class="w-full h-full object-contain" 
+                alt="Elementales" 
+              />
+            </div>
+            <div>
+              <h1 class="text-base sm:text-lg font-black tracking-tight text-stone-900 font-heading leading-tight group-hover:text-[#a6634f] transition-colors">
+                Elementales <span class="text-[#a6634f]">Comunidad</span>
+              </h1>
+            </div>
+          </a>
+        </div>
       </div>
 
       <!-- LADO DERECHO: Nombre del Usuario Registrado con Menú Desplegable -->
@@ -762,20 +778,6 @@
     <!-- BANNER SUPERIOR LIMPIO Y COMPACTO DEL PANEL ACTIVO (SIN BOTONES REPETIDOS) -->
     <div id="panel-context-header" class="mb-5 bg-white border border-stone-200/90 rounded-3xl px-4 py-3.5 sm:px-5 sm:py-4 shadow-xs flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <!-- Botón Menú Desplegable Izquierdo -->
-        <button 
-          type="button" 
-          id="btn-open-left-sidebar"
-          onclick="toggleAdminLeftSidebar()" 
-          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-black shadow-sm cursor-pointer transition-all active:scale-98 shrink-0"
-          title="Abrir menú de opciones del panel"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-          <span>Menú</span>
-        </button>
-
         <div id="panel-context-icon" class="w-10 h-10 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-xl shadow-2xs shrink-0">
           🥦
         </div>
@@ -4242,10 +4244,14 @@
         }
       });
 
+      const menuSidebarBtn = document.getElementById('btn-open-left-sidebar');
+
       if (panelName === 'hub') {
         if (hub) hub.classList.remove('hidden');
         if (dash) dash.classList.add('hidden');
         if (backBtn) backBtn.classList.add('hidden');
+        if (menuSidebarBtn) { menuSidebarBtn.classList.add('hidden'); menuSidebarBtn.classList.remove('inline-flex'); }
+        if (typeof closeAdminLeftSidebar === 'function') closeAdminLeftSidebar();
         if (switcher) switcher.classList.add('hidden');
         if (badge) {
           badge.textContent = '🌐 PORTAL DE GESTIÓN';
@@ -4262,6 +4268,7 @@
       if (hub) hub.classList.add('hidden');
       if (dash) dash.classList.remove('hidden');
       if (backBtn) backBtn.classList.remove('hidden');
+      if (menuSidebarBtn) { menuSidebarBtn.classList.remove('hidden'); menuSidebarBtn.classList.add('inline-flex'); }
       if (switcher) switcher.classList.remove('hidden');
 
       const contextIcon = document.getElementById('panel-context-icon');
@@ -4658,6 +4665,8 @@
         if (userBadgeCont) userBadgeCont.classList.add('hidden');
         const backBtn = document.getElementById('header-btn-back-hub');
         if (backBtn) backBtn.classList.add('hidden');
+        const menuSidebarBtn = document.getElementById('btn-open-left-sidebar');
+        if (menuSidebarBtn) { menuSidebarBtn.classList.add('hidden'); menuSidebarBtn.classList.remove('inline-flex'); }
         const switcher = document.getElementById('header-quick-panels-switcher');
         if (switcher) switcher.classList.add('hidden');
         setTimeout(() => {
