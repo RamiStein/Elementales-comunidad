@@ -424,6 +424,36 @@
     },
 
     // -----------------------------------------------------------------------
+    // 8B. CONFIGURACIÓN DE LOS 5 ELEMENTOS DEL NODO (SÓLIDOS PLATÓNICOS)
+    // -----------------------------------------------------------------------
+    async saveNodeElementsConfig(nodeId, elementsData) {
+      if (!nodeId || !elementsData) return { success: false };
+      if (!this.init()) return { success: false, error: 'Firebase no listo' };
+      const docId = String(nodeId).trim() || 'nodo-lomaverde';
+      try {
+        const payload = this.cleanData({ nodeId: docId, elements: elementsData, updatedAt: Date.now() });
+        await this.db.collection('elementos_nodo').doc(docId).set(payload, { merge: true });
+        return { success: true, id: docId };
+      } catch (err) {
+        console.error('[Firebase] Error guardando elementos_nodo:', err);
+        return { success: false, error: err.message || err };
+      }
+    },
+
+    async loadNodeElementsConfig(nodeId) {
+      if (!this.init()) return null;
+      const docId = String(nodeId || 'nodo-lomaverde').trim();
+      try {
+        const doc = await this.db.collection('elementos_nodo').doc(docId).get();
+        if (doc.exists && doc.data() && doc.data().elements) return doc.data().elements;
+        return null;
+      } catch (err) {
+        console.warn('[Firebase] Error leyendo elementos_nodo:', err);
+        return null;
+      }
+    },
+
+        // -----------------------------------------------------------------------
     // 9. EVENTOS INTERNOS DEL NAVEGADOR
     // -----------------------------------------------------------------------
     emitStatusChange(type, detail) {
