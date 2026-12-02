@@ -203,42 +203,6 @@
         <span class="text-[10px] text-stone-400 font-medium leading-tight">Portal</span>
       </div>
 
-      <!-- 6. FRUTILLAS ECOTIPA (Campaña Activa) -->
-      <a href="/frutilla.html" onclick="closeGoogleWaffle();" class="waffle-item group text-decoration-none" title="Frutillas Finca Ecotipa">
-        <div class="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200 p-2 flex items-center justify-center mb-1 group-hover:scale-105 group-hover:shadow-xs transition-all">
-          <span class="text-2xl">🍓</span>
-        </div>
-        <span class="text-xs font-black text-rose-800 group-hover:text-rose-900 transition-colors">Frutillas</span>
-        <span class="text-[10px] text-stone-400 font-medium leading-tight">Cajón 5kg</span>
-      </a>
-
-      <!-- 7. ACEITE DE OLIVA LORENZO CABRERA -->
-      <a href="/oliva.html" onclick="closeGoogleWaffle();" class="waffle-item group text-decoration-none" title="Aceite de Oliva Lorenzo Cabrera">
-        <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 p-2 flex items-center justify-center mb-1 group-hover:scale-105 group-hover:shadow-xs transition-all">
-          <span class="text-2xl">🫒</span>
-        </div>
-        <span class="text-xs font-black text-emerald-800 group-hover:text-emerald-900 transition-colors">Aceite</span>
-        <span class="text-[10px] text-stone-400 font-medium leading-tight">1L / Lotes</span>
-      </a>
-
-      <!-- 8. TALLERES & EVENTOS COMUNITARIOS -->
-      <a href="/talleres.html" onclick="closeGoogleWaffle();" class="waffle-item group text-decoration-none" title="Agenda de Eventos y Talleres">
-        <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 p-2 flex items-center justify-center mb-1 group-hover:scale-105 group-hover:shadow-xs transition-all">
-          <span class="text-2xl">🎓</span>
-        </div>
-        <span class="text-xs font-black text-amber-900 group-hover:text-[#d97757] transition-colors">Talleres</span>
-        <span class="text-[10px] text-stone-400 font-medium leading-tight">Agenda/Nodos</span>
-      </a>
-
-      <!-- 9. TALLER SALUD DR. CARLOS -->
-      <a href="/salud.html" onclick="closeGoogleWaffle();" class="waffle-item group text-decoration-none" title="Taller Vivencial con Dr. Carlos">
-        <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 p-2 flex items-center justify-center mb-1 group-hover:scale-105 group-hover:shadow-xs transition-all">
-          <span class="text-2xl">🩺</span>
-        </div>
-        <span class="text-xs font-black text-[#3e531c] group-hover:text-[#577327] transition-colors">Salud 7,5</span>
-        <span class="text-[10px] text-stone-400 font-medium leading-tight">Dr. Carlos</span>
-      </a>
-
     </div>
 
     <!-- Accesos Rápidos Inferiores -->
@@ -1824,7 +1788,7 @@
     <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-white via-[#fdf6f2] to-[#faebe3] border-2 border-[#d97757]/40 mb-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5">
       <div class="flex items-center gap-4">
         <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#faeae2] border border-[#d97757]/50 overflow-hidden shrink-0 flex items-center justify-center p-1.5 shadow-xs">
-          <img src="public/assets/brand/fuego_logo.jpg" class="w-full h-full object-contain" alt="Elemento Fuego" />
+          <img src="/public/assets/brand/fuego_logo.jpg" class="w-full h-full object-contain" alt="Elemento Fuego" onerror="this.onerror=null; this.src='/public/assets/brand/fuego_clean.png'" />
         </div>
         <div>
           <div class="flex items-center gap-2 mb-1">
@@ -1843,9 +1807,16 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <a 
+          href="/talleres.html"
+          class="bg-[#d97757] hover:bg-[#c06345] text-white text-xs sm:text-sm font-black px-4 py-2.5 rounded-full shadow-sm flex items-center gap-1.5 transition-all text-decoration-none transform active:scale-95"
+        >
+          <span>🎓</span>
+          <span>Talleres & Agenda →</span>
+        </a>
         <button 
           onclick="openModalSumarAlBarrio('taller')"
-          class="bg-[#d97757] hover:bg-[#c06345] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-xs flex items-center gap-1.5 transition-all transform active:scale-95"
+          class="bg-white hover:bg-stone-50 text-[#b85435] border border-[#d97757]/40 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-xs flex items-center gap-1.5 transition-all transform active:scale-95"
         >
           <span>➕</span>
           <span>Proponer Taller / Charla</span>
@@ -1857,13 +1828,6 @@
           <span>🚀</span>
           <span>Presentar Proyecto</span>
         </button>
-        <a 
-          href="talleres.html"
-          class="bg-white hover:bg-stone-50 text-[#d97757] border border-[#d97757]/50 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-xs flex items-center gap-1.5 transition-all text-decoration-none"
-        >
-          <span>🎓</span>
-          <span>Agenda de Talleres →</span>
-        </a>
       </div>
     </div>
 
@@ -1882,6 +1846,25 @@
 
     <!-- PANEL 1: TALLERES PRESENCIALES -->
     <div id="fuego-panel-talleres" class="fuego-panel">
+      <!-- Acceso Destacado a Talleres & Eventos Comunitarios -->
+      <a 
+        href="/talleres.html" 
+        class="mb-5 p-5 rounded-3xl bg-gradient-to-r from-[#2f1f18] via-[#5c2a1a] to-[#d97757] text-white border-2 border-[#d97757]/50 shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-decoration-none group"
+      >
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl shrink-0">
+            🎓
+          </div>
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-wider text-amber-200 block">Agenda Oficial de Nodos</span>
+            <h3 class="text-base sm:text-lg font-black text-white leading-snug">Talleres & Encuentros Comunitarios</h3>
+            <p class="text-xs text-amber-100/90 mt-0.5">Explorá todos los talleres presenciales, inscripciones y el Taller Salud 7,5 con el Dr. Carlos.</p>
+          </div>
+        </div>
+        <span class="px-4 py-2 rounded-full bg-white text-[#5c2a1a] font-black text-xs shrink-0 shadow-xs group-hover:bg-amber-50 transition-colors">
+          Ingresar a Talleres →
+        </span>
+      </a>
       <div id="talleres-grid-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <!-- Se puebla dinámicamente con renderTalleres() -->
       </div>
