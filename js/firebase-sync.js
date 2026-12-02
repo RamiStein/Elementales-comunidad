@@ -358,6 +358,14 @@
       return false;
     },
 
+    sanitizeProductTaxonomy(p) {
+      if (!p) return false;
+      if (typeof VrdeSync !== 'undefined' && typeof VrdeSync.normalizeProductTaxonomy === 'function') {
+        return VrdeSync.normalizeProductTaxonomy(p);
+      }
+      return false;
+    },
+
     async getAllProducts() {
       if (!this.init()) return [];
       try {
@@ -365,7 +373,9 @@
         const prods = [];
         snap.forEach(doc => {
           const prod = { id: doc.id, ...doc.data() };
-          if (this.sanitizeProductImage(prod)) {
+          const imgFixed = this.sanitizeProductImage(prod);
+          const taxFixed = this.sanitizeProductTaxonomy(prod);
+          if (imgFixed || taxFixed) {
             this.saveProduct(prod).catch(() => {});
           }
           prods.push(prod);
@@ -387,7 +397,9 @@
           const prods = [];
           snap.forEach(doc => {
             const prod = { id: doc.id, ...doc.data() };
-            if (this.sanitizeProductImage(prod)) {
+            const imgFixed = this.sanitizeProductImage(prod);
+            const taxFixed = this.sanitizeProductTaxonomy(prod);
+            if (imgFixed || taxFixed) {
               this.saveProduct(prod).catch(() => {});
             }
             prods.push(prod);

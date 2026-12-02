@@ -356,6 +356,110 @@ const VrdeSync = {
     }
   ],
 
+  // Normalizar Categoría y Subcategoría exactamente a las columnas del Excel (evita duplicados como Frutas / Frutas Agroecológicas)
+  normalizeProductTaxonomy(p) {
+    if (!p) return false;
+    const normKey = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+    const rawCat = p.categoryName || p.category || p.categoria || '';
+    const rawSub = p.subcat || '';
+    const ck = normKey(rawCat);
+    const sk = normKey(rawSub);
+    const nk = normKey(p.name || p.cleanName || p.id || '');
+
+    let nextCat = rawCat;
+    let nextSub = rawSub;
+
+    if (ck === 'frutas' || ck === 'frutas agroecologicas' || ck.includes('fruta')) {
+      nextCat = 'Verdulería';
+      nextSub = 'Frutas';
+    } else if (ck === 'verduras' || ck === 'verduras & huerta' || ck.includes('verdura') || ck === 'verduleria') {
+      nextCat = 'Verdulería';
+      if (sk === 'frutas' || /\b(anana|arandano|banana|cereza|ciruela|damasco|durazno|frambuesa|frutilla|higo|kiwi|lima|limon|mandarina|mango|manzana|maracuya|melon|membrillo|mora|naranja|palta|papaya|pelon|pera|pomelo|sandia|uva|cayote|quinoto|granada|tuna)s?\b/.test(nk)) {
+        nextSub = 'Frutas';
+      } else {
+        nextSub = 'Verduras';
+      }
+    } else if (ck === 'aceite oliva' || ck === 'aceites') {
+      nextCat = 'Almacén';
+      nextSub = 'Aceites';
+    } else if (ck === 'granos & legumbres' || ck === 'granos y legumbres') {
+      nextCat = 'Almacén';
+      nextSub = 'Cereales y Legumbres';
+    } else if (ck === 'harinas & molino' || ck === 'harinas') {
+      nextCat = 'Almacén';
+      nextSub = 'Harinas';
+    } else if (ck === 'yerba mate' || ck === 'yerbas') {
+      nextCat = 'Almacén';
+      nextSub = 'Yerbas';
+    } else if (ck === 'granja & mieles') {
+      nextCat = 'Almacén';
+      nextSub = nk.includes('huevo') ? 'Huevos' : 'Mieles';
+    } else if (ck === 'cacao silvestre') {
+      nextCat = 'Almacén';
+      nextSub = 'Chocolate y Cacao';
+    } else if (ck === 'hongos del delta' || ck === 'hongos') {
+      nextCat = 'Almacén';
+      nextSub = 'Hongos';
+    } else if (ck === 'almacen') {
+      nextCat = 'Almacén';
+    } else if (ck === 'salud' || ck === 'salud & cuidado' || ck === 'salud y cuidado') {
+      nextCat = 'Salud';
+    } else if (ck === 'artesanias') {
+      nextCat = 'Artesanías';
+    } else if (ck === 'lacteos') {
+      nextCat = 'Lácteos';
+    } else if (ck === 'bebidas') {
+      nextCat = 'Bebidas';
+    } else if (ck === 'plantas' || ck === 'plantas & huerta') {
+      nextCat = 'Plantas';
+      if (!nextSub) nextSub = 'Decoración Viva';
+    } else if (ck === 'inciensos' || ck === 'inciensos & aromas') {
+      nextCat = 'Inciensos';
+      if (!nextSub) nextSub = 'Conitos';
+    } else if (ck === 'juguetes') {
+      nextCat = 'Juguetes';
+      if (!nextSub) nextSub = 'Tejidos';
+    } else if (ck === 'libreria') {
+      nextCat = 'Librería';
+    }
+
+    const SUB_MAP = {
+      'alimentos macrobioticos': 'Alimentos Macrobióticos',
+      'snacks y galletitas': 'Snacks y Galletitas',
+      'conservas y untables': 'Conservas y Untables',
+      'cereales y legumbres': 'Cereales y Legumbres',
+      'chocolate cacao': 'Chocolate y Cacao',
+      'chocolate y cacao': 'Chocolate y Cacao',
+      'yuyos e infusiones': 'Yuyos e Infusiones',
+      'vinagres y acetos': 'Vinagres y Acetos',
+      'panaderia': 'Panadería',
+      'cafe': 'Café',
+      'cosmetica natural': 'Cosmética Natural',
+      'medicina natural y tinturas': 'Medicina Natural y Tinturas',
+      'aceites esenciales': 'Aceites Esenciales',
+      'toallitas de tela': 'Toallitas de Tela',
+      'saquitos de te': 'Saquitos de Té',
+      'ceramica': 'Cerámica',
+      'ceranica': 'Cerámica',
+      'libreria': 'Librería',
+      'liberia': 'Librería',
+      'joyeria': 'Joyería',
+      'tallas guaranies': 'Tallas Guaraníes',
+      'jugos y sodas': 'Jugos y Sodas',
+      'decoracion viva': 'Decoración Viva',
+      'oraculos': 'Oráculos'
+    };
+    const nextSk = normKey(nextSub);
+    if (SUB_MAP[nextSk]) nextSub = SUB_MAP[nextSk];
+
+    let changed = false;
+    if (nextCat && p.category !== nextCat) { p.category = nextCat; changed = true; }
+    if (nextCat && p.categoryName !== nextCat) { p.categoryName = nextCat; changed = true; }
+    if (nextCat && p.categoria !== undefined && p.categoria !== nextCat) { p.categoria = nextCat; changed = true; }
+    if (nextSub && p.subcat !== nextSub) { p.subcat = nextSub; changed = true; }
+    return changed;
+  },
+
   // Sanitizar fotos erróneas heredadas de localStorage (ej. sandía en miel/polen, cerdito en huevos, fideos en porotos)
   sanitizeProductImage(p) {
     if (!p) return false;
@@ -542,9 +646,36 @@ const VrdeSync = {
         const rawMaster = localStorage.getItem('elementales_master_catalog_v2');
         if (rawMaster) {
           const parsedMaster = JSON.parse(rawMaster);
-          if (Array.isArray(parsedMaster) && parsedMaster.length >= STOCK_LOCAL_PRODUCTS.length) {
+          if (Array.isArray(parsedMaster) && parsedMaster.length > 0) {
             let fixedMaster = false;
-            parsedMaster.forEach(p => { if (this.sanitizeProductImage(p)) fixedMaster = true; });
+            const byId = new Map(parsedMaster.map(p => [p.id, p]));
+            // Sincronizar nuevos productos del Excel que aún no estén en localStorage (ej. Tallas Guaraníes, etc.)
+            STOCK_LOCAL_PRODUCTS.forEach(sp => {
+              const ex = byId.get(sp.id);
+              if (!ex) {
+                parsedMaster.push({
+                  ...sp,
+                  categoryName: sp.category,
+                  prices: { minorista: sp.priceRetail || 0, mayorista: sp.priceSocio || 0, distribuidor: sp.costVRDE || 0 }
+                });
+                byId.set(sp.id, parsedMaster[parsedMaster.length - 1]);
+                fixedMaster = true;
+              } else {
+                if (sp.category && (ex.category !== sp.category || ex.categoryName !== sp.category)) {
+                  ex.category = sp.category;
+                  ex.categoryName = sp.category;
+                  fixedMaster = true;
+                }
+                if (sp.subcat && ex.subcat !== sp.subcat) {
+                  ex.subcat = sp.subcat;
+                  fixedMaster = true;
+                }
+              }
+            });
+            parsedMaster.forEach(p => {
+              if (this.sanitizeProductImage(p)) fixedMaster = true;
+              if (this.normalizeProductTaxonomy(p)) fixedMaster = true;
+            });
             if (fixedMaster) {
               try {
                 localStorage.setItem('elementales_master_catalog_v2', JSON.stringify(parsedMaster));
@@ -574,6 +705,7 @@ const VrdeSync = {
       .filter(p => p.enabled !== false)
       .map(p => {
         this.sanitizeProductImage(p);
+        this.normalizeProductTaxonomy(p);
         const finalPrice = Number(p.priceRetail || (p.prices && p.prices.minorista) || p.priceSocio || p.price || 0);
         const socioPrice = Number(p.priceSocio || (p.prices && p.prices.mayorista) || finalPrice);
         const catLabel = p.categoryName || p.category || 'Almacén';

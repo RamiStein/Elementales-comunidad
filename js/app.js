@@ -266,6 +266,7 @@ const AppState = {
   orders: [],
   members: [],
   activeCategory: 'Todos',
+  activeSubcategory: 'Todos',
   searchQuery: '',
   catalogPageSize: 24,
   catalogVisibleCount: 24,
@@ -747,6 +748,7 @@ function selectTierraModalidad(mode, updateUrl = true) {
   AppState.tierraSubMode = normalizedMode;
   AppState.catalogMode = (normalizedMode === 'local') ? 'local' : ((normalizedMode === 'lunar') ? 'lunar' : 'semanal');
   AppState.activeCategory = 'Todos';
+  AppState.activeSubcategory = 'Todos';
   AppState.searchQuery = '';
   AppState.catalogVisibleCount = AppState.catalogPageSize || 24;
   const searchInput = document.getElementById('catalog-search-input');
@@ -1153,59 +1155,157 @@ function renderOrderCatalog() {
     }
   }
 
-  // Renderizar filtros de categorías de alimentos dinámicos
+  const normalizeSearchTxt = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  const isSemanalOnlyFV = AppState.catalogMode === 'semanal';
+  const subCategoriesContainer = document.getElementById('catalog-subcategories-bar');
+
+  // Renderizar filtros de categorías de alimentos (100% desde columnas Categoría y Subcategoría del Excel)
+  const allProdsList = AppState.getActiveProducts();
   if (categoriesContainer) {
-    const allProdsList = AppState.getActiveProducts();
-    const categoriesSet = new Set(['Todos']);
-    allProdsList.forEach(p => {
-      const c = p.categoria || p.category;
-      if (c) categoriesSet.add(c);
-    });
-    const activeCategories = Array.from(categoriesSet);
-
-    if (!activeCategories.includes(AppState.activeCategory)) {
-      AppState.activeCategory = 'Todos';
-    }
-
+    const EXCEL_CAT_ORDER = [
+      'Almacén', 'Verdulería', 'Salud', 'Artesanías', 'Lácteos',
+      'Bebidas', 'Plantas', 'Inciensos', 'Juguetes', 'Librería'
+    ];
     const catIconMap = {
       'Todos': '🧺 Todos',
-      'Frutas': '🍎 Frutas',
-      'Verduras': '🥬 Verduras',
       'Almacén': '🌾 Almacén',
       'Verdulería': '🥬 Verdulería',
-      'Salud & Cuidado': '🌿 Salud & Cuidado',
+      'Frutas': '🍎 Frutas',
+      'Verduras': '🥬 Verduras',
+      'Salud': '🌿 Salud',
       'Artesanías': '🎨 Artesanías',
       'Lácteos': '🧀 Lácteos',
       'Bebidas': '🧃 Bebidas',
-      'Plantas & Huerta': '🌱 Plantas & Huerta',
+      'Plantas': '🌱 Plantas',
+      'Inciensos': '🕯️ Inciensos',
       'Juguetes': '🧸 Juguetes',
-      'Inciensos & Aromas': '🕯️ Inciensos',
       'Librería': '📚 Librería'
     };
 
-    categoriesContainer.innerHTML = activeCategories.map(cat => `
-      <button 
-        onclick="setFilterCategory('${cat}')" 
-        class="pill-filter ${AppState.activeCategory === cat ? 'active' : ''}">
-        ${catIconMap[cat] || cat}
-      </button>
-    `).join('');
+    let activeCategories = ['Todos'];
+    if (isSemanalOnlyFV) {
+      // Compra Semanal muestra exclusivamente Frutas y Verduras (subcategorías de Verdulería)
+      const subSet = new Set();
+      allProdsList.forEach(p => {
+        const sc = p.subcat || p.categoria || p.category;
+        if (sc === 'Frutas' || sc === 'Verduras') subSet.add(sc);
+      });
+      if (subSet.has('Frutas')) activeCategories.push('Frutas');
+      if (subSet.has('Verduras')) activeCategories.push('Verduras');
+    } else {
+      const catCounts = new Map();
+      allProdsList.forEach(p => {
+        const c = (p.categoria || p.category || '').trim();
+        if (c) catCounts.set(c, (catCounts.get(c) || 0) + 1);
+      });
+      const ordered = [];
+      EXCEL_CAT_ORDER.forEach(c => {
+        if (catCounts.has(c)) ordered.push(c);
+      });
+      Array.from(catCounts.keys())
+        .filter(c => !ordered.includes(c))
+        .sort((a, b) => a.localeCompare(b, 'es'))
+        .forEach(c => ordered.push(c));
+      activeCategories = ['Todos', ...ordered];
+    }
+
+    if (!activeCategories.includes(AppState.activeCategory)) {
+      AppState.activeCategory = 'Todos';
+      AppState.activeSubcategory = 'Todos';
+    }
+
+    categoriesContainer.innerHTML = activeCategories.map(cat => {
+      const label = catIconMap[cat] || cat;
+      const isAct = AppState.activeCategory === cat;
+      return `
+        <button 
+          type="button"
+          onclick="setFilterCategory('${cat.replace(/'/g, "\\'")}')" 
+          class="pill-filter shrink-0 ${isAct ? 'active' : ''}">
+          ${label}
+        </button>
+      `;
+    }).join('');
+
+    // Renderizar barra de Subcategorías directamente debajo de Categorías (opciones del Excel)
+    if (subCategoriesContainer) {
+      if (!isSemanalOnlyFV && AppState.activeCategory !== 'Todos') {
+        const subCounts = new Map();
+        allProdsList.forEach(p => {
+          const c = (p.categoria || p.category || '').trim();
+          if (c === AppState.activeCategory) {
+            const sc = (p.subcat || '').trim();
+            if (sc) subCounts.set(sc, (subCounts.get(sc) || 0) + 1);
+          }
+        });
+        const sortedSubs = Array.from(subCounts.keys()).sort((a, b) => a.localeCompare(b, 'es'));
+        if (sortedSubs.length > 0) {
+          if (AppState.activeSubcategory !== 'Todos' && !sortedSubs.includes(AppState.activeSubcategory)) {
+            AppState.activeSubcategory = 'Todos';
+          }
+          const totalInCat = allProdsList.filter(p => (p.categoria || p.category || '').trim() === AppState.activeCategory).length;
+          subCategoriesContainer.classList.remove('hidden');
+          subCategoriesContainer.innerHTML = `
+            <span class="text-[11px] font-bold text-stone-500 shrink-0 pr-1">Subcategorías:</span>
+            <button
+              type="button"
+              onclick="setFilterSubcategory('Todos')"
+              class="shrink-0 px-3 py-1 rounded-full text-xs font-bold border transition-all cursor-pointer ${AppState.activeSubcategory === 'Todos' ? 'bg-stone-800 text-white border-stone-800 shadow-2xs' : 'bg-white text-stone-600 border-stone-200 hover:border-stone-400'}">
+              Todas (${totalInCat})
+            </button>
+            ${sortedSubs.map(sub => {
+              const cnt = subCounts.get(sub) || 0;
+              const isSubAct = AppState.activeSubcategory === sub;
+              return `
+                <button
+                  type="button"
+                  onclick="setFilterSubcategory('${sub.replace(/'/g, "\\'")}')"
+                  class="shrink-0 px-3 py-1 rounded-full text-xs font-bold border transition-all cursor-pointer ${isSubAct ? 'bg-emerald-700 text-white border-emerald-700 shadow-2xs' : 'bg-emerald-50/70 text-emerald-900 border-emerald-200/80 hover:bg-emerald-100'}">
+                  ${escapeHtml(sub)} <span class="opacity-70 text-[10px]">(${cnt})</span>
+                </button>
+              `;
+            }).join('')}
+          `;
+        } else {
+          AppState.activeSubcategory = 'Todos';
+          subCategoriesContainer.classList.add('hidden');
+          subCategoriesContainer.innerHTML = '';
+        }
+      } else {
+        AppState.activeSubcategory = 'Todos';
+        subCategoriesContainer.classList.add('hidden');
+        subCategoriesContainer.innerHTML = '';
+      }
+    }
   }
 
-  // Filtrar productos según nodo activo
-  const allProds = AppState.getActiveProducts();
-  const query = AppState.searchQuery.toLowerCase().trim();
+  // Filtrar productos según nodo activo, categoría, subcategoría y búsqueda (sin acentos)
+  const allProds = allProdsList;
+  const query = normalizeSearchTxt(AppState.searchQuery);
   const filtered = allProds.filter(prod => {
-    const cat = prod.categoria || prod.category;
+    const cat = (prod.categoria || prod.category || '').trim();
+    const sub = (prod.subcat || '').trim();
     const isProductorMatch = AppState.activeCategory === 'Productorxs Vecinales' && (prod.productorVecinal || cat === 'Productorxs Vecinales');
-    const matchesCategory = AppState.activeCategory === 'Todos' || cat === AppState.activeCategory || prod.category === AppState.activeCategory || isProductorMatch;
-    const matchesSearch = !query || 
-      prod.name.toLowerCase().includes(query) || 
-      (cat && cat.toLowerCase().includes(query)) ||
-      (prod.subcat && prod.subcat.toLowerCase().includes(query)) ||
-      (prod.producer && prod.producer.toLowerCase().includes(query)) ||
-      (prod.productorNombre && prod.productorNombre.toLowerCase().includes(query));
-    return matchesCategory && matchesSearch;
+
+    let matchesCategory = true;
+    if (AppState.activeCategory !== 'Todos') {
+      if (isSemanalOnlyFV && (AppState.activeCategory === 'Frutas' || AppState.activeCategory === 'Verduras')) {
+        matchesCategory = (sub === AppState.activeCategory || cat === AppState.activeCategory);
+      } else {
+        matchesCategory = (cat === AppState.activeCategory || prod.category === AppState.activeCategory || isProductorMatch);
+      }
+    }
+    const matchesSubcategory = AppState.activeSubcategory === 'Todos' || sub === AppState.activeSubcategory;
+
+    const matchesSearch = !query ||
+      normalizeSearchTxt(prod.name).includes(query) ||
+      normalizeSearchTxt(prod.cleanName).includes(query) ||
+      normalizeSearchTxt(cat).includes(query) ||
+      normalizeSearchTxt(sub).includes(query) ||
+      normalizeSearchTxt(prod.producer).includes(query) ||
+      normalizeSearchTxt(prod.productorNombre).includes(query);
+
+    return matchesCategory && matchesSubcategory && matchesSearch;
   });
 
   if (filtered.length === 0) {
@@ -1351,9 +1451,9 @@ function renderOrderCatalog() {
               <img src="${logoUrl}" loading="lazy" decoding="async" class="max-h-full max-w-full object-contain filter drop-shadow-md" alt="Elementales Comunidad" />
             </div>
           `}
-          <div class="absolute top-1.5 left-1.5 sm:top-2 sm:left-2">
-            <span class="text-[9px] sm:text-[10px] font-black uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-md shadow-2xs border" style="color: ${elementColor}; border-color: ${elementColor}40;">
-              ${prod.categoria || prod.category}
+          <div class="absolute top-1.5 left-1.5 sm:top-2 sm:left-2 max-w-[90%]">
+            <span class="text-[9px] sm:text-[10px] font-black uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-md shadow-2xs border inline-block truncate max-w-full" style="color: ${elementColor}; border-color: ${elementColor}40;">
+              ${escapeHtml(prod.subcat || prod.categoria || prod.category)}
             </span>
           </div>
           ${hasDiscount ? `
@@ -1382,7 +1482,10 @@ function renderOrderCatalog() {
 
           <div class="pt-2 border-t border-stone-100 flex items-center justify-between gap-1 mt-auto">
             <div class="min-w-0">
-              ${hasDiscount ? `
+              ${activePrice <= 0 ? `
+                <span class="text-[9px] sm:text-[10px] text-stone-400 font-bold block uppercase leading-tight">Precio</span>
+                <span class="text-xs sm:text-sm font-black text-amber-700 leading-tight block truncate">Consultar</span>
+              ` : hasDiscount ? `
                 <span class="text-[9px] sm:text-[10px] text-stone-400 font-bold line-through block leading-tight">$${formatMoney(localPrice)}</span>
                 <span class="text-sm sm:text-base font-black text-emerald-700 leading-tight block truncate">$${formatMoney(activePrice)}</span>
               ` : `
@@ -1480,13 +1583,27 @@ function setCatalogMode(mode) {
 
 function setFilterCategory(category) {
   AppState.activeCategory = category;
+  AppState.activeSubcategory = 'Todos';
   AppState.catalogVisibleCount = AppState.catalogPageSize || 24;
   sounds.playPop();
   renderOrderCatalog();
 }
 
+function setFilterSubcategory(subcategory) {
+  AppState.activeSubcategory = subcategory || 'Todos';
+  AppState.catalogVisibleCount = AppState.catalogPageSize || 24;
+  sounds.playPop();
+  renderOrderCatalog();
+}
+if (typeof window !== 'undefined') window.setFilterSubcategory = setFilterSubcategory;
+
 function handleSearchProducts(value) {
   AppState.searchQuery = value;
+  // Al buscar texto, buscar en todo el catálogo sin quedar atrapado en otra categoría seleccionada
+  if (String(value || '').trim().length > 0 && AppState.activeCategory !== 'Todos') {
+    AppState.activeCategory = 'Todos';
+    AppState.activeSubcategory = 'Todos';
+  }
   AppState.catalogVisibleCount = AppState.catalogPageSize || 24;
   renderOrderCatalog();
 }

@@ -1610,8 +1610,13 @@
       <!-- Panel de Cajones en Curso del Círculo (Llenado Colectivo) -->
       <div id="circulo-shares-container" class="hidden mb-5"></div>
 
-      <!-- Categorías Horizontales -->
-      <div id="catalog-categories-bar" class="flex gap-2 overflow-x-auto pb-3 mb-4 no-scrollbar">
+      <!-- Categorías Horizontales (desde Excel) -->
+      <div id="catalog-categories-bar" class="flex gap-2 overflow-x-auto pb-2.5 mb-2 no-scrollbar">
+        <!-- Inyectado por JS -->
+      </div>
+
+      <!-- Subcategorías de la Categoría Seleccionada (desde Excel) -->
+      <div id="catalog-subcategories-bar" class="hidden flex items-center gap-1.5 overflow-x-auto pb-3 mb-3 no-scrollbar">
         <!-- Inyectado por JS -->
       </div>
 
@@ -5987,16 +5992,16 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="js/firebase-config.js" onerror="this.onerror=null;this.src='/js/firebase-config.js'"></script>
-  <script src="js/firebase-sync.js?v=20261201h" onerror="this.onerror=null;this.src='/js/firebase-sync.js?v=20261201h'"></script>
+  <script src="js/firebase-sync.js?v=20261201i" onerror="this.onerror=null;this.src='/js/firebase-sync.js?v=20261201i'"></script>
 
   <!-- Scripts -->
   <script src="js/vrde-api.js?v=20261201h" charset="UTF-8"></script>
-  <script src="js/stock-local-data.js?v=20261201g" charset="UTF-8"></script>
-  <script src="js/vrde-sync.js?v=20261201h" charset="UTF-8"></script>
+  <script src="js/stock-local-data.js?v=20261201i" charset="UTF-8"></script>
+  <script src="js/vrde-sync.js?v=20261201i" charset="UTF-8"></script>
   <script src="js/circulos.js" charset="UTF-8"></script>
   <script src="js/products-data.js?v=20261201g" charset="UTF-8"></script>
   <script src="js/barrio-data.js" charset="UTF-8"></script>
   <script src="js/db.js?v=20261201g" charset="UTF-8"></script>
-  <script src="js/app.js?v=20261201g" charset="UTF-8"></script>
+  <script src="js/app.js?v=20261201i" charset="UTF-8"></script>
 </body>
 </html>
