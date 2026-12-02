@@ -70,7 +70,7 @@
   <!-- CABECERA PRINCIPAL DE GESTIÓN (SIMPLIFICADA Y CON MENÚ DESPLEGABLE)       -->
   <!-- ========================================================================= -->
   <header class="relative z-40 w-full border-b border-stone-200/90 bg-white/95 backdrop-blur-md sticky top-0 shadow-2xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
+    <div class="max-w-[1480px] mx-auto px-3 sm:px-5 lg:px-6 py-2.5 flex items-center justify-between gap-4">
       
       <!-- LADO IZQUIERDO: Botón Menú independiente arriba + Logo y Nombre de Elementales Comunidad -->
       <div class="flex items-center gap-3">
@@ -347,7 +347,7 @@
   <!-- ========================================================================= -->
   <!-- 2. INSTANCIA PREVIA: PORTAL DE PANELES DE GESTIÓN (HUB DE ACCESO)        -->
   <!-- ========================================================================= -->
-  <main id="admin-hub-container" class="hidden relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-8 pb-24 animate-fade-in">
+  <main id="admin-hub-container" class="hidden relative z-10 max-w-[1480px] mx-auto w-full px-3 sm:px-5 lg:px-6 py-8 pb-24 animate-fade-in">
     
     <!-- Encabezado de Bienvenida y Contexto -->
     <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-stone-200/80 pb-6">
@@ -689,7 +689,7 @@
   <!-- ========================================================================= -->
   <!-- 3. PANEL DE GESTIÓN OPERATIVO (ESPACIO DE TRABAJO CONTEXTUALIZADO)        -->
   <!-- ========================================================================= -->
-  <main id="admin-dashboard-container" class="hidden relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 pb-24 animate-fade-in">
+  <main id="admin-dashboard-container" class="hidden relative z-10 max-w-[1480px] mx-auto w-full px-3 sm:px-5 lg:px-6 py-6 pb-24 animate-fade-in">
     
     <!-- MENÚ DESPLEGABLE LATERAL IZQUIERDO (DRAWER) -->
     <div 
@@ -731,6 +731,17 @@
 
         <!-- Secciones Principales del Panel Activo (Inyectadas dinámicamente) -->
         <div class="p-3.5 space-y-5">
+          <!-- Sección Los 5 Elementos / Sólidos Platónicos (Visible en Gestión del Nodo) -->
+          <div id="sidebar-elements-wrap" class="hidden pb-3 border-b border-stone-100">
+            <span class="block px-2.5 mb-2 text-[10px] font-black uppercase tracking-wider text-[#a6634f] font-mono flex items-center justify-between">
+              <span>✦ 5 Elementos · Sólidos</span>
+              <span class="text-[9px] text-stone-400 font-normal">Reglas</span>
+            </span>
+            <nav id="sidebar-elements-nav" class="space-y-1">
+              <!-- Inyectado dinámicamente: Tierra, Agua, Fuego, Aire, Éter -->
+            </nav>
+          </div>
+
           <div>
             <span class="block px-2.5 mb-1.5 text-[10px] font-black uppercase tracking-wider text-stone-400 font-mono">
               Gestión del Panel
@@ -2222,6 +2233,111 @@
             </tbody>
           </table>
         </div>
+      </div>
+
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- TAB 10: GESTIÓN DE LOS 5 ELEMENTOS / SÓLIDOS PLATÓNICOS DEL NODO        -->
+    <!-- ======================================================================= -->
+    <div id="admin-panel-elementos" class="admin-panel-content hidden space-y-5 animate-fade-in">
+      
+      <!-- Barra Selectora de los 5 Sólidos Platónicos -->
+      <div class="bg-white border border-stone-200 rounded-3xl p-3.5 sm:p-4 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-black uppercase tracking-widest text-[#a6634f] bg-[#fcf4f0] border border-[#eddcd5] px-2.5 py-0.5 rounded-full font-mono">
+              ✦ Arquitectura del Nodo
+            </span>
+            <span class="text-xs font-bold text-stone-500">Seleccioná un elemento para definir sus reglas y acciones disponibles</span>
+          </div>
+          <span id="elements-active-node-badge" class="text-[11px] font-black text-stone-700 bg-stone-100 border border-stone-200 px-3 py-1 rounded-full font-mono">
+            📍 Loma Verde
+          </span>
+        </div>
+
+        <div id="elements-platonic-selector" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          <!-- 5 Tarjetas de Sólidos Platónicos inyectadas dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Cabecera del Elemento Activo -->
+      <div id="element-detail-header" class="bg-white border border-stone-200 rounded-3xl p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- Inyectado dinámicamente según el elemento seleccionado -->
+      </div>
+
+      <!-- Espacio de Trabajo en 2 Columnas: Reglas del Elemento + Panel de Acciones Dinámico -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        
+        <!-- COLUMNA IZQUIERDA (7 cols): Reglas y Configuración Propia del Elemento -->
+        <div class="lg:col-span-7 bg-white border border-stone-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-5">
+          <div class="flex items-center justify-between gap-2 border-b border-stone-100 pb-3.5">
+            <div>
+              <h4 id="element-rules-title" class="text-base sm:text-lg font-black text-stone-900 font-heading">
+                Reglas del Elemento
+              </h4>
+              <p id="element-rules-subtitle" class="text-xs text-stone-500 mt-0.5">
+                Las reglas configuradas acá determinan qué acciones se habilitan en el panel derecho.
+              </p>
+            </div>
+            <span id="element-save-status" class="hidden text-[11px] font-black text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+              ✓ Guardado
+            </span>
+          </div>
+
+          <!-- Formulario Dinámico de Reglas por Elemento -->
+          <div id="element-rules-form-container" class="space-y-4">
+            <!-- Inyectado dinámicamente -->
+          </div>
+
+          <div class="pt-4 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-[11px] text-stone-400 font-medium">
+              Los cambios impactan al instante en el Panel de Acciones y se respaldan en Firebase.
+            </span>
+            <button 
+              type="button" 
+              onclick="saveActiveElementRules()" 
+              class="px-5 py-2.5 rounded-2xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-black shadow-sm cursor-pointer transition-all active:scale-98 flex items-center gap-2"
+            >
+              <span>💾</span>
+              <span>Guardar Reglas</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA (5 cols): Panel de Acciones Dinámico (varía según las reglas) -->
+        <div class="lg:col-span-5 bg-white border border-stone-200 rounded-3xl p-5 sm:p-6 shadow-xs space-y-4">
+          <div class="border-b border-stone-100 pb-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-base sm:text-lg font-black text-stone-900 font-heading flex items-center gap-2">
+                <span>⚡</span>
+                <span>Panel de Acciones</span>
+              </h4>
+              <span id="element-actions-count-badge" class="text-[10px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-0.5 rounded-full font-mono">
+                0 activas
+              </span>
+            </div>
+            <p class="text-xs text-stone-500 mt-0.5">
+              Acciones posibles para este elemento según las reglas activas.
+            </p>
+          </div>
+
+          <!-- Lista de Acciones Habilitadas -->
+          <div id="element-actions-enabled-list" class="space-y-2.5">
+            <!-- Inyectado dinámicamente -->
+          </div>
+
+          <!-- Lista de Acciones Desactivadas por Reglas -->
+          <div id="element-actions-disabled-wrap" class="hidden pt-3 border-t border-stone-100 space-y-2">
+            <span class="block text-[10px] font-black uppercase tracking-wider text-stone-400 font-mono">
+              🔒 Desactivadas por reglas actuales
+            </span>
+            <div id="element-actions-disabled-list" class="space-y-1.5">
+              <!-- Inyectado dinámicamente -->
+            </div>
+          </div>
+        </div>
+
       </div>
 
     </div>
@@ -4492,6 +4608,41 @@
         `;
       };
 
+      // Poblar sección de los 5 Elementos / Sólidos Platónicos en el menú lateral del Nodo
+      const elNavWrap = document.getElementById('sidebar-elements-wrap');
+      const elNav = document.getElementById('sidebar-elements-nav');
+      if (elNavWrap && elNav) {
+        if (panelName === 'nodo' && typeof PLATONIC_ELEMENTS_META !== 'undefined') {
+          elNavWrap.classList.remove('hidden');
+          const cfg = getNodeElementsConfig();
+          elNav.innerHTML = PLATONIC_ELEMENTS_META.map(el => {
+            const isActive = (currentAdminTab === 'elementos' && activeManagedElementId === el.id);
+            const elState = cfg[el.id] || {};
+            const isEnabled = elState.enabled !== false;
+            return `
+              <button
+                type="button"
+                onclick="openNodeElementManager('${el.id}'); closeAdminLeftSidebar();"
+                class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-2xl text-left text-xs transition-all cursor-pointer ${isActive ? 'bg-stone-900 text-white font-black shadow-sm' : 'text-stone-700 hover:text-stone-900 hover:bg-stone-100 font-bold'}"
+              >
+                <span class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-7 h-7 rounded-xl ${isActive ? 'bg-white/15' : el.bgClass} border ${isActive ? 'border-white/20' : el.borderClass} p-1 flex items-center justify-center shrink-0">
+                    <img src="${el.img}" onerror="this.onerror=null;this.src='${el.fallbackImg}'" class="w-full h-full object-contain" alt="${el.name}" />
+                  </span>
+                  <span class="min-w-0">
+                    <span class="block leading-tight truncate">${el.name}</span>
+                    <span class="block text-[10px] font-medium truncate ${isActive ? 'text-stone-300' : 'text-stone-400'}">${el.solid} · ${el.domain}</span>
+                  </span>
+                </span>
+                <span class="w-2 h-2 rounded-full shrink-0 ${isEnabled ? 'bg-emerald-500' : 'bg-stone-300'}" title="${isEnabled ? 'Activo en el nodo' : 'Pausado'}"></span>
+              </button>
+            `;
+          }).join('');
+        } else {
+          elNavWrap.classList.add('hidden');
+        }
+      }
+
       const primaryNav = document.getElementById('sidebar-primary-nav');
       if (primaryNav) primaryNav.innerHTML = primaryItems.map(renderNavBtn).join('');
 
@@ -4536,8 +4687,13 @@
       const allPanelItems = [...primaryItems, ...secondaryItems];
       const activeItem = allPanelItems.find(i => i.id === currentAdminTab);
       const sectionTag = document.getElementById('panel-context-tag');
-      if (sectionTag && activeItem) {
-        sectionTag.textContent = `${activeItem.icon} ${activeItem.label}`;
+      if (sectionTag) {
+        if (currentAdminTab === 'elementos' && typeof PLATONIC_ELEMENTS_META !== 'undefined') {
+          const activeEl = PLATONIC_ELEMENTS_META.find(e => e.id === activeManagedElementId);
+          if (activeEl) sectionTag.textContent = `${activeEl.emoji} ${activeEl.name} · ${activeEl.solid}`;
+        } else if (activeItem) {
+          sectionTag.textContent = `${activeItem.icon} ${activeItem.label}`;
+        }
       }
     }
 
@@ -4827,6 +4983,7 @@
       if (tabName === 'vrde') renderAdminVrdeSync();
       if (tabName === 'recordatorios') renderAdminReminders();
       if (tabName === 'nodos') renderAdminNodosTable();
+      if (tabName === 'elementos') renderNodeElementManager();
     }
 
     // =========================================================================
@@ -5150,7 +5307,7 @@
     }
 
     function onAdminNodeChange(val) {
-      setTimeout(() => { if (typeof updateAdminKPIs === "function") updateAdminKPIs(); }, 10);
+      setTimeout(() => { if (typeof updateAdminKPIs === "function") updateAdminKPIs(); if (typeof syncNodeElementsFromCloud === "function") syncNodeElementsFromCloud(); if (currentAdminTab === "elementos" && typeof renderNodeElementManager === "function") renderNodeElementManager(); }, 10);
       adminSelectedNode = val;
       const kpiNode = document.getElementById('kpi-active-node-name');
       if (kpiNode) {
@@ -11281,6 +11438,624 @@ Por favor confirmanos recepción del pedido y horario estimado de entrega/cosech
 
 
     // =========================================================================
+    // GESTIÓN DE LOS 5 ELEMENTOS / SÓLIDOS PLATÓNICOS DEL NODO
+    // =========================================================================
+    const PLATONIC_ELEMENTS_META = [
+      {
+        id: 'tierra',
+        name: 'Tierra',
+        solid: 'Hexaedro',
+        domain: 'Alimentos & Tienda',
+        emoji: '🌱',
+        img: '/public/assets/brand/tierra_clean.png',
+        fallbackImg: '/public/assets/brand/tierra_logo.jpg',
+        bgClass: 'bg-[#f4f7ed]',
+        borderClass: 'border-[#c2d49e]',
+        textClass: 'text-emerald-900',
+        badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        desc: 'Tienda física del nodo, horarios de atención, retiros en sede, stock y envíos por delivery.'
+      },
+      {
+        id: 'agua',
+        name: 'Agua',
+        solid: 'Icosaedro',
+        domain: 'Oficios & Red',
+        emoji: '💧',
+        img: '/public/assets/brand/agua_clean.png',
+        fallbackImg: '/public/assets/brand/agua_logo.jpg',
+        bgClass: 'bg-[#edf5f9]',
+        borderClass: 'border-[#a8cee0]',
+        textClass: 'text-sky-900',
+        badgeClass: 'bg-sky-50 text-sky-800 border-sky-200',
+        desc: 'Directorio barrial de oficios, servicios comunitarios, moderación e intercambios / trueque.'
+      },
+      {
+        id: 'fuego',
+        name: 'Fuego',
+        solid: 'Tetraedro',
+        domain: 'Saberes & Talleres',
+        emoji: '🔥',
+        img: '/public/assets/brand/fuego_clean.png',
+        fallbackImg: '/public/assets/brand/fuego_logo.jpg',
+        bgClass: 'bg-[#fdf2ee]',
+        borderClass: 'border-[#f0b5a1]',
+        textClass: 'text-orange-900',
+        badgeClass: 'bg-orange-50 text-orange-800 border-orange-200',
+        desc: 'Talleres presenciales y virtuales, cupos, modalidad de aporte y difusión de encuentros.'
+      },
+      {
+        id: 'aire',
+        name: 'Aire',
+        solid: 'Octaedro',
+        domain: 'Comunidad & Círculos',
+        emoji: '💨',
+        img: '/public/assets/brand/aire_clean.png',
+        fallbackImg: '/public/assets/brand/aire_logo.jpg',
+        bgClass: 'bg-[#f2f6f5]',
+        borderClass: 'border-[#bdd5ce]',
+        textClass: 'text-teal-900',
+        badgeClass: 'bg-teal-50 text-teal-800 border-teal-200',
+        desc: 'Comunicación comunitaria, muro barrial, círculos de vecinos y canales oficiales de difusión.'
+      },
+      {
+        id: 'eter',
+        name: 'Éter',
+        solid: 'Dodecaedro',
+        domain: 'Portal & Membresía',
+        emoji: '✨',
+        img: '/public/assets/brand/eter_clean.png',
+        fallbackImg: '/public/assets/brand/comunidad_emblem_clean.png',
+        bgClass: 'bg-[#fcf4f0]',
+        borderClass: 'border-[#eddcd5]',
+        textClass: 'text-[#8b4e3d]',
+        badgeClass: 'bg-[#fcf4f0] text-[#a6634f] border-[#eddcd5]',
+        desc: 'Identidad del nodo, membresía Miembro Elemental, aportes comunitarios y reglas de acceso.'
+      }
+    ];
+
+    let activeManagedElementId = 'tierra';
+
+    function getDefaultNodeElementsConfig() {
+      return {
+        tierra: {
+          enabled: true,
+          storeOpen: true,
+          openDays: 'Miércoles y Sábados',
+          openHours: '10:00 a 18:00 hs',
+          pickupAddress: 'Botafogo 1320, Loma Verde (Escobar)',
+          storeWhatsapp: '5491127452476',
+          pickupEnabled: true,
+          deliveryEnabled: true,
+          deliveryDays: 'Viernes y Sábados · 14:00 a 19:00 hs',
+          deliveryZones: 'Loma Verde, Escobar, Maschwitz',
+          deliveryCost: '$2.500 (gratis desde $40.000)',
+          webOrdersEnabled: true,
+          payCash: true,
+          payTransfer: true,
+          payMp: true,
+          notes: 'Traer bolsa reutilizable para los retiros en sede.'
+        },
+        agua: {
+          enabled: true,
+          directoryOpen: true,
+          requireModeration: true,
+          barterEnabled: true,
+          activeCategories: 'Salud y Terapias, Huerta y Jardín, Bioconstrucción, Oficios del Hogar, Arte y Diseño',
+          coordinator: 'Equipo Agua del Nodo',
+          notes: 'Priorizar oficios de vecinos integrantes de la comunidad.'
+        },
+        fuego: {
+          enabled: true,
+          registrationsOpen: true,
+          maxCapacity: 25,
+          contributionMode: 'Arancel sugerido + descuento Miembros Elementales',
+          formatMode: 'Presencial en Nodo y Mixto',
+          coordWhatsapp: '5491127452476',
+          notes: 'Confirmar asistencia 24 hs antes del taller.'
+        },
+        aire: {
+          enabled: true,
+          communityWallActive: true,
+          circulosEnabled: true,
+          moderatePosts: false,
+          broadcastLink: 'https://chat.whatsapp.com/',
+          notes: 'Espacio para avisos comunitarios, compras colectivas y encuentros barriales.'
+        },
+        eter: {
+          enabled: true,
+          membershipOpen: true,
+          suggestedContributionPct: 3,
+          publicPortalOpen: true,
+          memberBenefits: 'Acceso preferencial a compras colectivas, descuentos en talleres Fuego y carnet digital.',
+          welcomeMessage: 'Bienvenid@ al Nodo Elementales Comunidad.'
+        }
+      };
+    }
+
+    function getActiveElementStorageKey() {
+      const nodeKey = (adminSelectedNode && adminSelectedNode !== 'todos') ? adminSelectedNode : 'nodo-lomaverde';
+      return `elementales_node_elements_v1_${nodeKey}`;
+    }
+
+    function getNodeElementsConfig() {
+      const defaults = getDefaultNodeElementsConfig();
+      try {
+        const raw = localStorage.getItem(getActiveElementStorageKey());
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const merged = {};
+          Object.keys(defaults).forEach(k => {
+            merged[k] = { ...defaults[k], ...(parsed[k] || {}) };
+          });
+          return merged;
+        }
+      } catch (e) {}
+      return defaults;
+    }
+
+    function persistNodeElementsConfig(cfg, syncCloud) {
+      try {
+        localStorage.setItem(getActiveElementStorageKey(), JSON.stringify(cfg));
+      } catch (e) {}
+      if (syncCloud && typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.saveNodeElementsConfig) {
+        const nodeId = (adminSelectedNode && adminSelectedNode !== 'todos') ? adminSelectedNode : 'nodo-lomaverde';
+        ElementalesFirebase.saveNodeElementsConfig(nodeId, cfg);
+      }
+    }
+
+    async function syncNodeElementsFromCloud() {
+      if (typeof ElementalesFirebase === 'undefined' || !ElementalesFirebase.loadNodeElementsConfig) return;
+      const nodeId = (adminSelectedNode && adminSelectedNode !== 'todos') ? adminSelectedNode : 'nodo-lomaverde';
+      const cloudCfg = await ElementalesFirebase.loadNodeElementsConfig(nodeId);
+      if (cloudCfg && typeof cloudCfg === 'object') {
+        const defaults = getDefaultNodeElementsConfig();
+        const merged = {};
+        Object.keys(defaults).forEach(k => {
+          merged[k] = { ...defaults[k], ...(cloudCfg[k] || {}) };
+        });
+        persistNodeElementsConfig(merged, false);
+        if (currentAdminTab === 'elementos') renderNodeElementManager();
+        if (currentManagementPanel === 'nodo') filterPanelTabs('nodo');
+      }
+    }
+
+    function openNodeElementManager(elementId) {
+      if (elementId) activeManagedElementId = elementId;
+      switchAdminTab('elementos');
+    }
+
+    function selectManagedElement(elementId) {
+      activeManagedElementId = elementId;
+      renderNodeElementManager();
+      if (currentManagementPanel === 'nodo') filterPanelTabs('nodo');
+    }
+
+    function updateElementRuleField(elementId, field, value, isInstantSave) {
+      const cfg = getNodeElementsConfig();
+      if (!cfg[elementId]) cfg[elementId] = {};
+      cfg[elementId][field] = value;
+      persistNodeElementsConfig(cfg, !!isInstantSave);
+      renderElementDynamicActions(elementId, cfg[elementId]);
+      if (field === 'enabled') {
+        renderNodeElementManager();
+        if (currentManagementPanel === 'nodo') filterPanelTabs('nodo');
+      }
+    }
+
+    function saveActiveElementRules() {
+      const cfg = getNodeElementsConfig();
+      persistNodeElementsConfig(cfg, true);
+      const badge = document.getElementById('element-save-status');
+      if (badge) {
+        badge.classList.remove('hidden');
+        setTimeout(() => badge.classList.add('hidden'), 2400);
+      }
+      renderNodeElementManager();
+      if (currentManagementPanel === 'nodo') filterPanelTabs('nodo');
+    }
+
+    function showTierraDeliverySummary() {
+      const cfg = getNodeElementsConfig().tierra;
+      alert(`🚚 Reglas de Delivery (Elemento Tierra)
+
+• Días y horarios: ${cfg.deliveryDays}
+• Zonas habilitadas: ${cfg.deliveryZones}
+• Costo / Mínimo: ${cfg.deliveryCost}
+• WhatsApp coordinación: ${cfg.storeWhatsapp}
+
+Podés ver los pedidos del local en "Pedidos & Retiros".`);
+    }
+
+    function openFuegoBroadcastWhatsApp() {
+      const cfg = getNodeElementsConfig().fuego;
+      const phone = String(cfg.coordWhatsapp || '5491127452476').replace(/\D/g, '');
+      const msg = encodeURIComponent(`🔥 ¡Nuevo encuentro de Saberes en Elementales!
+Modalidad: ${cfg.formatMode}
+Aporte: ${cfg.contributionMode}
+Cupo máximo: ${cfg.maxCapacity} personas.
+Más info en https://elementales.store/talleres`);
+      window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+    }
+
+    function computeElementActions(elementId, rules) {
+      const enabled = [];
+      const disabled = [];
+      const add = (cond, item, reason) => {
+        if (rules.enabled === false) {
+          disabled.push({ ...item, reason: 'El elemento está pausado en este nodo.' });
+        } else if (cond) {
+          enabled.push(item);
+        } else {
+          disabled.push({ ...item, reason });
+        }
+      };
+
+      if (elementId === 'tierra') {
+        add(rules.webOrdersEnabled && rules.storeOpen, {
+          icon: '🛒', title: 'Tomar Pedido en Tienda Web', desc: 'Abrir tienda del local para cargar venta o mostrador',
+          href: '/?canal=nodo', target: '_blank', primary: true
+        }, 'Regla apagada: Tienda abierta o Pedidos web desactivados.');
+        add(rules.pickupEnabled, {
+          icon: '📦', title: 'Gestionar Pedidos & Retiros', desc: `Retiros en ${rules.pickupAddress || 'sede'} (${rules.openDays || ''})`,
+          onclick: "switchAdminTab('pedidos')"
+        }, 'Regla apagada: Retiro en sede deshabilitado.');
+        add(true, {
+          icon: '🌾', title: 'Catálogo & Stock de Tierra', desc: 'Administrar stock físico y disponibilidad del local',
+          onclick: "switchAdminTab('catalogo')"
+        });
+        add(rules.deliveryEnabled, {
+          icon: '🚚', title: 'Coordinar Envíos / Delivery', desc: `${rules.deliveryDays || 'Ver agenda'} · ${rules.deliveryZones || ''}`,
+          onclick: 'showTierraDeliverySummary()'
+        }, 'Regla apagada: Delivery / Envíos desactivado.');
+        add(rules.payCash || rules.payTransfer || rules.payMp, {
+          icon: '💰', title: 'Caja & Finanzas del Local', desc: 'Movimientos de efectivo, transferencias y QR',
+          onclick: "switchAdminTab('finanzas')"
+        }, 'Activá al menos un medio de pago para operar caja.');
+        add(true, {
+          icon: '📍', title: 'Sedes y Horarios Públicos', desc: 'Editar ficha pública del nodo',
+          onclick: "switchAdminTab('nodos')"
+        });
+      }
+      else if (elementId === 'agua') {
+        add(rules.directoryOpen, {
+          icon: '🤝', title: 'Ver Oficios en la Web (Agua)', desc: 'Abrir el directorio barrial de oficios publicado',
+          href: '/#agua', target: '_blank', primary: true
+        }, 'Regla apagada: Directorio de oficios pausado.');
+        add(rules.requireModeration, {
+          icon: '🛡️', title: 'Revisar y Aprobar Oficios', desc: 'Moderación previa activa antes de publicar',
+          onclick: "switchAdminTab('miembros')"
+        }, 'Moderación previa desactivada (publicación directa).');
+        add(rules.barterEnabled, {
+          icon: '🔄', title: 'Gestionar Intercambios & Trueque', desc: 'Coordinar ofrecimientos e intercambios entre vecinos',
+          onclick: "alert('🔄 Modo Trueque / Intercambio activo en Elemento Agua.\nCoordinador: ' + (getNodeElementsConfig().agua.coordinator || 'Equipo Agua'));"
+        }, 'Regla apagada: Trueque / Intercambio desactivado.');
+        add(true, {
+          icon: '👥', title: 'Directorio de Miembros', desc: 'Ver vecinos y prestadores registrados en la red',
+          onclick: "switchAdminTab('miembros')"
+        });
+      }
+      else if (elementId === 'fuego') {
+        add(rules.registrationsOpen, {
+          icon: '🔥', title: 'Abrir Portal de Talleres', desc: `Inscripciones abiertas · Cupo máx. ${rules.maxCapacity || 25} personas`,
+          href: '/talleres.html', target: '_blank', primary: true
+        }, 'Regla apagada: Inscripciones a talleres cerradas.');
+        add(rules.registrationsOpen, {
+          icon: '📣', title: 'Difundir Encuentro por WhatsApp', desc: `Modalidad: ${rules.contributionMode || 'A definir'}`,
+          onclick: 'openFuegoBroadcastWhatsApp()'
+        }, 'Habilitá inscripciones para activar la difusión rápida.');
+        add(true, {
+          icon: '🌐', title: 'Ver Sección Fuego en Web', desc: 'Previsualizar saberes y encuentros publicados',
+          href: '/#fuego', target: '_blank'
+        });
+      }
+      else if (elementId === 'aire') {
+        add(rules.circulosEnabled, {
+          icon: '🌀', title: 'Gestionar Círculos Barriales', desc: 'Armado y coordinación de círculos de vecinos',
+          onclick: "switchAdminTab('circulos')", primary: true
+        }, 'Regla apagada: Círculos Barriales deshabilitados.');
+        add(rules.communityWallActive, {
+          icon: '💨', title: 'Abrir Muro Comunitario (Aire)', desc: rules.moderatePosts ? 'Con moderación de avisos activa' : 'Publicación abierta a vecinos',
+          href: '/#aire', target: '_blank'
+        }, 'Regla apagada: Muro Comunitario desactivado.');
+        add(Boolean(rules.broadcastLink && rules.broadcastLink.trim().length > 10), {
+          icon: '📢', title: 'Abrir Canal de Difusión', desc: 'Ir al grupo oficial de WhatsApp / Telegram del nodo',
+          href: rules.broadcastLink || '#', target: '_blank'
+        }, 'Agregá el enlace del grupo de difusión en las reglas.');
+      }
+      else if (elementId === 'eter') {
+        add(rules.membershipOpen, {
+          icon: '✨', title: 'Ver Página Miembro Elemental', desc: `Inscripciones abiertas · Aporte sugerido ${rules.suggestedContributionPct || 0}%`,
+          href: '/miembroelemental.html', target: '_blank', primary: true
+        }, 'Regla apagada: Inscripción de nuevos miembros cerrada.');
+        add(true, {
+          icon: '👥', title: 'Administrar Miembros & Carnets', desc: 'Altas, estados y carnets de la comunidad',
+          onclick: "switchAdminTab('miembros')"
+        });
+        add(Number(rules.suggestedContributionPct || 0) > 0, {
+          icon: '🌱', title: 'Ver Aportes Comunitarios', desc: `Seguimiento del fondo voluntario (${rules.suggestedContributionPct}%)`,
+          onclick: "switchAdminTab('finanzas')"
+        }, 'Aporte comunitario configurado en 0%.');
+        add(rules.publicPortalOpen, {
+          icon: '🌐', title: 'Abrir Portal Público del Nodo', desc: 'Acceso abierto a la comunidad',
+          href: '/#eter', target: '_blank'
+        }, 'Portal configurado en modo privado / solo con invitación.');
+      }
+
+      return { enabled, disabled };
+    }
+
+    function renderElementDynamicActions(elementId, rules) {
+      const { enabled, disabled } = computeElementActions(elementId, rules);
+      const countBadge = document.getElementById('element-actions-count-badge');
+      const enabledList = document.getElementById('element-actions-enabled-list');
+      const disabledWrap = document.getElementById('element-actions-disabled-wrap');
+      const disabledList = document.getElementById('element-actions-disabled-list');
+
+      if (countBadge) {
+        countBadge.textContent = `${enabled.length} ${enabled.length === 1 ? 'activa' : 'activas'}`;
+        countBadge.className = enabled.length > 0
+          ? 'text-[10px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-0.5 rounded-full font-mono'
+          : 'text-[10px] font-black uppercase tracking-wider bg-stone-100 text-stone-500 border border-stone-200 px-2.5 py-0.5 rounded-full font-mono';
+      }
+
+      if (enabledList) {
+        if (enabled.length === 0) {
+          enabledList.innerHTML = `
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 text-center text-xs text-stone-500">
+              No hay acciones habilitadas con las reglas actuales. Activá el elemento o sus reglas a la izquierda.
+            </div>
+          `;
+        } else {
+          enabledList.innerHTML = enabled.map(a => {
+            const inner = `
+              <div class="w-9 h-9 rounded-xl ${a.primary ? 'bg-white/20 text-white' : 'bg-stone-100 text-stone-800'} flex items-center justify-center text-lg shrink-0">
+                ${a.icon}
+              </div>
+              <div class="min-w-0 flex-1 text-left">
+                <span class="block text-xs font-black leading-tight ${a.primary ? 'text-white' : 'text-stone-900'}">${escapeHtml(a.title)}</span>
+                <span class="block text-[11px] mt-0.5 truncate ${a.primary ? 'text-emerald-50' : 'text-stone-500'}">${escapeHtml(a.desc || '')}</span>
+              </div>
+              <span class="text-xs font-black shrink-0 ${a.primary ? 'text-white' : 'text-stone-400'}">→</span>
+            `;
+            const cls = a.primary
+              ? 'w-full flex items-center gap-3 p-3 rounded-2xl bg-[#1db954] hover:bg-[#16a34a] shadow-sm transition-all cursor-pointer active:scale-98 text-decoration-none'
+              : 'w-full flex items-center gap-3 p-3 rounded-2xl bg-[#fcfaf8] hover:bg-stone-100 border border-stone-200/90 transition-all cursor-pointer active:scale-98 text-decoration-none';
+            if (a.href) {
+              return `<a href="${a.href}" target="${a.target || '_self'}" rel="noopener noreferrer" class="${cls}">${inner}</a>`;
+            }
+            return `<button type="button" onclick="${a.onclick}" class="${cls}">${inner}</button>`;
+          }).join('');
+        }
+      }
+
+      if (disabledWrap && disabledList) {
+        if (disabled.length > 0) {
+          disabledWrap.classList.remove('hidden');
+          disabledList.innerHTML = disabled.map(d => `
+            <div class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-stone-50/80 border border-stone-200/70 opacity-75">
+              <span class="text-sm grayscale shrink-0 mt-0.5">${d.icon}</span>
+              <div class="min-w-0">
+                <span class="block text-xs font-bold text-stone-600 line-through">${escapeHtml(d.title)}</span>
+                <span class="block text-[10px] text-stone-500 mt-0.5">${escapeHtml(d.reason || 'Desactivada por regla')}</span>
+              </div>
+            </div>
+          `).join('');
+        } else {
+          disabledWrap.classList.add('hidden');
+        }
+      }
+    }
+
+    function renderRuleSwitch(elementId, field, checked, title, subtitle) {
+      return `
+        <label class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#fcfaf8] border border-stone-200/90 hover:border-stone-300 cursor-pointer transition-colors">
+          <div class="min-w-0">
+            <span class="block text-xs font-black text-stone-900">${title}</span>
+            ${subtitle ? `<span class="block text-[11px] text-stone-500 mt-0.5">${subtitle}</span>` : ''}
+          </div>
+          <input 
+            type="checkbox" 
+            ${checked ? 'checked' : ''} 
+            onchange="updateElementRuleField('${elementId}', '${field}', this.checked, true)"
+            class="w-4 h-4 rounded text-emerald-600 border-stone-300 focus:ring-emerald-500 cursor-pointer shrink-0"
+          />
+        </label>
+      `;
+    }
+
+    function renderRuleInput(elementId, field, value, label, placeholder, type) {
+      const inpType = type || 'text';
+      return `
+        <div>
+          <label class="block text-[11px] font-black uppercase tracking-wider text-stone-600 mb-1">${label}</label>
+          <input 
+            type="${inpType}" 
+            value="${escapeHtml(String(value ?? ''))}" 
+            placeholder="${escapeHtml(placeholder || '')}"
+            oninput="updateElementRuleField('${elementId}', '${field}', ${inpType === 'number' ? 'Number(this.value || 0)' : 'this.value'}, false)"
+            class="w-full bg-[#fcfaf8] border border-stone-200 focus:border-[#a6634f] focus:bg-white rounded-xl px-3.5 py-2 text-xs font-semibold text-stone-900 outline-none transition-all"
+          />
+        </div>
+      `;
+    }
+
+    function renderNodeElementManager() {
+      const selectorEl = document.getElementById('elements-platonic-selector');
+      const headerEl = document.getElementById('element-detail-header');
+      const formEl = document.getElementById('element-rules-form-container');
+      const nodeBadge = document.getElementById('elements-active-node-badge');
+      if (!selectorEl || !headerEl || !formEl) return;
+
+      const cfg = getNodeElementsConfig();
+      const meta = PLATONIC_ELEMENTS_META.find(e => e.id === activeManagedElementId) || PLATONIC_ELEMENTS_META[0];
+      const rules = cfg[meta.id] || {};
+
+      if (nodeBadge) {
+        const names = {
+          'todos': '🌐 Todos los Nodos',
+          'nodo-lomaverde': '📍 Loma Verde (Escobar)',
+          'nodo-cooperativa': '📍 Chasqui Maschwitz',
+          'nodo-central': '📍 Central Vicente López'
+        };
+        nodeBadge.textContent = names[adminSelectedNode] || '📍 Loma Verde (Escobar)';
+      }
+
+      // 1. Selector superior de los 5 Sólidos Platónicos
+      selectorEl.innerHTML = PLATONIC_ELEMENTS_META.map(el => {
+        const isSelected = el.id === meta.id;
+        const isOn = (cfg[el.id] || {}).enabled !== false;
+        return `
+          <button
+            type="button"
+            onclick="selectManagedElement('${el.id}')"
+            class="group p-3 rounded-2xl border-2 text-left transition-all cursor-pointer flex items-center gap-2.5 ${isSelected ? 'bg-stone-900 border-stone-900 text-white shadow-md' : 'bg-[#fcfaf8] hover:bg-white border-stone-200/80 hover:border-stone-300 text-stone-800'}"
+          >
+            <div class="w-10 h-10 rounded-xl ${isSelected ? 'bg-white/15 border-white/20' : el.bgClass + ' ' + el.borderClass} border p-1.5 flex items-center justify-center shrink-0">
+              <img src="${el.img}" onerror="this.onerror=null;this.src='${el.fallbackImg}'" class="w-full h-full object-contain" alt="${el.name}" />
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-black truncate">${el.name}</span>
+                <span class="w-2 h-2 rounded-full shrink-0 ${isOn ? 'bg-emerald-500' : 'bg-stone-400'}"></span>
+              </div>
+              <span class="block text-[10px] font-mono truncate ${isSelected ? 'text-stone-300' : 'text-stone-500'}">${el.solid}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // 2. Cabecera del Elemento Seleccionado
+      const isEnabled = rules.enabled !== false;
+      headerEl.innerHTML = `
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-14 h-14 rounded-2xl ${meta.bgClass} border ${meta.borderClass} p-2.5 flex items-center justify-center shrink-0 shadow-xs">
+            <img src="${meta.img}" onerror="this.onerror=null;this.src='${meta.fallbackImg}'" class="w-full h-full object-contain" alt="${meta.name}" />
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full border font-mono ${meta.badgeClass}">
+                ${meta.solid} · ${meta.domain}
+              </span>
+              <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${isEnabled ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-stone-100 text-stone-500 border border-stone-200'}">
+                ${isEnabled ? '● Activo en el Nodo' : '○ Pausado'}
+              </span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black text-stone-900 font-heading mt-0.5">
+              Elemento ${meta.name}
+            </h3>
+            <p class="text-xs text-stone-600 mt-0.5">${meta.desc}</p>
+          </div>
+        </div>
+
+        <label class="inline-flex items-center gap-2.5 bg-stone-50 border border-stone-200 px-3.5 py-2 rounded-2xl cursor-pointer shrink-0 select-none">
+          <input 
+            type="checkbox" 
+            ${isEnabled ? 'checked' : ''} 
+            onchange="updateElementRuleField('${meta.id}', 'enabled', this.checked, true)"
+            class="w-4 h-4 rounded text-emerald-600 border-stone-300 cursor-pointer"
+          />
+          <span class="text-xs font-black text-stone-800">Habilitado en Nodo</span>
+        </label>
+      `;
+
+      // 3. Formulario de Reglas específico de cada elemento
+      const rulesTitle = document.getElementById('element-rules-title');
+      if (rulesTitle) rulesTitle.textContent = `Reglas de ${meta.name} (${meta.solid})`;
+
+      if (meta.id === 'tierra') {
+        formEl.innerHTML = `
+          <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200/80 space-y-3">
+            <span class="block text-[11px] font-black uppercase tracking-wider text-emerald-900 font-mono">🏪 Tienda Física & Horarios de Atención</span>
+            ${renderRuleSwitch('tierra', 'storeOpen', rules.storeOpen !== false, 'Tienda del Local Abierta', 'Habilita la recepción de compras en el local físico')}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${renderRuleInput('tierra', 'openDays', rules.openDays, 'Días de atención', 'Ej. Miércoles y Sábados')}
+              ${renderRuleInput('tierra', 'openHours', rules.openHours, 'Horario de atención', 'Ej. 10:00 a 18:00 hs')}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${renderRuleInput('tierra', 'pickupAddress', rules.pickupAddress, 'Dirección / Punto de Retiro', 'Ej. Botafogo 1320, Loma Verde')}
+              ${renderRuleInput('tierra', 'storeWhatsapp', rules.storeWhatsapp, 'WhatsApp de Tienda', '5491127452476')}
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-50/40 border border-amber-200/80 space-y-3">
+            <span class="block text-[11px] font-black uppercase tracking-wider text-amber-900 font-mono">🚚 Delivery & Modalidades de Entrega</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${renderRuleSwitch('tierra', 'pickupEnabled', rules.pickupEnabled !== false, 'Retiro en Sede', 'Permite retirar pedidos en el nodo')}
+              ${renderRuleSwitch('tierra', 'deliveryEnabled', rules.deliveryEnabled !== false, 'Delivery / Envíos', 'Habilita envíos a domicilio desde Tierra')}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${renderRuleInput('tierra', 'deliveryDays', rules.deliveryDays, 'Días y franja de Delivery', 'Ej. Viernes y Sábados · 14 a 19 hs')}
+              ${renderRuleInput('tierra', 'deliveryCost', rules.deliveryCost, 'Costo / Mínimo de envío', 'Ej. $2.500 (gratis desde $40.000)')}
+            </div>
+            ${renderRuleInput('tierra', 'deliveryZones', rules.deliveryZones, 'Zonas de cobertura Delivery', 'Ej. Loma Verde, Escobar, Maschwitz')}
+          </div>
+
+          <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
+            <span class="block text-[11px] font-black uppercase tracking-wider text-stone-700 font-mono">💳 Pedidos Web & Medios de Pago</span>
+            ${renderRuleSwitch('tierra', 'webOrdersEnabled', rules.webOrdersEnabled !== false, 'Tomar Pedidos por Web', 'Permite cargar ventas de mostrador usando la tienda web normal')}
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              ${renderRuleSwitch('tierra', 'payCash', rules.payCash !== false, 'Efectivo', '')}
+              ${renderRuleSwitch('tierra', 'payTransfer', rules.payTransfer !== false, 'Transferencia', '')}
+              ${renderRuleSwitch('tierra', 'payMp', rules.payMp !== false, 'Mercado Pago / QR', '')}
+            </div>
+            ${renderRuleInput('tierra', 'notes', rules.notes, 'Indicaciones para el vecino', 'Ej. Traer bolsa reutilizable')}
+          </div>
+        `;
+      }
+      else if (meta.id === 'agua') {
+        formEl.innerHTML = `
+          <div class="space-y-3">
+            ${renderRuleSwitch('agua', 'directoryOpen', rules.directoryOpen !== false, 'Directorio de Oficios Abierto', 'Muestra públicamente la red de oficios y servicios del nodo')}
+            ${renderRuleSwitch('agua', 'requireModeration', rules.requireModeration !== false, 'Moderación Previa de Oficios', 'Requiere aprobación del coordinador antes de publicar un oficio')}
+            ${renderRuleSwitch('agua', 'barterEnabled', rules.barterEnabled !== false, 'Trueque / Intercambio Directo', 'Habilita la modalidad de intercambio entre integrantes de la red')}
+            ${renderRuleInput('agua', 'activeCategories', rules.activeCategories, 'Rubros y Categorías Activas', 'Ej. Salud, Bioconstrucción, Huerta, Oficios del Hogar')}
+            ${renderRuleInput('agua', 'coordinator', rules.coordinator, 'Responsable del Elemento Agua', 'Nombre o equipo referente')}
+            ${renderRuleInput('agua', 'notes', rules.notes, 'Criterios comunitarios de publicación', 'Reglas internas del directorio')}
+          </div>
+        `;
+      }
+      else if (meta.id === 'fuego') {
+        formEl.innerHTML = `
+          <div class="space-y-3">
+            ${renderRuleSwitch('fuego', 'registrationsOpen', rules.registrationsOpen !== false, 'Inscripciones a Talleres Abiertas', 'Permite anotarse y difundir próximos encuentros de saberes')}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${renderRuleInput('fuego', 'maxCapacity', rules.maxCapacity, 'Cupo máximo por encuentro', '25', 'number')}
+              ${renderRuleInput('fuego', 'coordWhatsapp', rules.coordWhatsapp, 'WhatsApp de Coordinación', '5491127452476')}
+            </div>
+            ${renderRuleInput('fuego', 'contributionMode', rules.contributionMode, 'Modalidad de Aporte / Arancel', 'Ej. A la gorra / Arancel sugerido + descuento Miembros')}
+            ${renderRuleInput('fuego', 'formatMode', rules.formatMode, 'Sede y Formato de Talleres', 'Ej. Presencial en Nodo y Mixto')}
+            ${renderRuleInput('fuego', 'notes', rules.notes, 'Reglas y avisos para participantes', 'Ej. Confirmar asistencia 24 hs antes')}
+          </div>
+        `;
+      }
+      else if (meta.id === 'aire') {
+        formEl.innerHTML = `
+          <div class="space-y-3">
+            ${renderRuleSwitch('aire', 'communityWallActive', rules.communityWallActive !== false, 'Muro Comunitario Activo', 'Permite avisos e intercambio de novedades vecinales')}
+            ${renderRuleSwitch('aire', 'circulosEnabled', rules.circulosEnabled !== false, 'Círculos Barriales Habilitados', 'Habilita la gestión y creación de círculos de vecinos')}
+            ${renderRuleSwitch('aire', 'moderatePosts', !!rules.moderatePosts, 'Moderación de Avisos', 'Revisar publicaciones antes de mostrarlas en el muro')}
+            ${renderRuleInput('aire', 'broadcastLink', rules.broadcastLink, 'Enlace del Canal de Difusión (WhatsApp / Telegram)', 'https://chat.whatsapp.com/...')}
+            ${renderRuleInput('aire', 'notes', rules.notes, 'Pautas de comunicación de la red', 'Normas de convivencia del canal')}
+          </div>
+        `;
+      }
+      else if (meta.id === 'eter') {
+        formEl.innerHTML = `
+          <div class="space-y-3">
+            ${renderRuleSwitch('eter', 'membershipOpen', rules.membershipOpen !== false, 'Inscripción de Miembros Elementales Abierta', 'Permite que nuevos vecinos soliciten su membresía')}
+            ${renderRuleSwitch('eter', 'publicPortalOpen', rules.publicPortalOpen !== false, 'Portal Abierto al Público', 'Desactivalo si el nodo opera solo por código de invitación')}
+            ${renderRuleInput('eter', 'suggestedContributionPct', rules.suggestedContributionPct, 'Aporte Voluntario Comunitario Sugerido (%)', '3', 'number')}
+            ${renderRuleInput('eter', 'memberBenefits', rules.memberBenefits, 'Beneficios de Membresía', 'Ej. Descuentos en talleres y acceso prioritario')}
+            ${renderRuleInput('eter', 'welcomeMessage', rules.welcomeMessage, 'Mensaje de Bienvenida del Nodo', 'Bienvenid@ al Nodo Elementales Comunidad.')}
+          </div>
+        `;
+      }
+
+      // 4. Renderizar Panel de Acciones Dinámico
+      renderElementDynamicActions(meta.id, rules);
+    }
+
+    // =========================================================================
     // SINCRONIZACIÓN EN TIEMPO REAL CON FIREBASE CLOUD FIRESTORE
     // =========================================================================
     function updateFirebaseStatusBadge(text, isOnline) {
@@ -11301,6 +12076,9 @@ Por favor confirmanos recepción del pedido y horario estimado de entrega/cosech
         const detail = (e && e.detail) || {};
         updateFirebaseStatusBadge(detail.text || (detail.isOnline ? 'Firebase En Vivo' : 'Firebase Offline'), detail.isOnline);
       });
+
+      // Cargar reglas de los 5 Elementos del nodo desde Firebase
+      if (typeof syncNodeElementsFromCloud === 'function') syncNodeElementsFromCloud();
 
       // Escuchar catálogo unificado en tiempo real desde la nube de Firebase
       if (typeof ElementalesFirebase.listenToProducts === 'function') {
