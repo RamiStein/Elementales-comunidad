@@ -69,7 +69,7 @@ const VrdeSync = {
           priceSocio: 5900,
           priceRetail: 6800,
           emoji: '🍯',
-          img: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=400&q=80',
+          img: 'public/assets/products/catalog/lunar-miel-delta-panal.webp',
           enabled: true,
           esCajon: false
         },
@@ -356,6 +356,34 @@ const VrdeSync = {
     }
   ],
 
+  // Sanitizar fotos erróneas heredadas de localStorage (ej. sandía en miel/polen, cerdito en huevos, fideos en porotos)
+  sanitizeProductImage(p) {
+    if (!p) return false;
+    const FIXED_BY_ID = {
+      'lunar-miel-delta-1k': 'public/assets/products/catalog/lunar-miel-delta-panal.webp',
+      'vrde-prod-miel-1k': 'public/assets/products/catalog/lunar-miel-delta-panal.webp',
+      'lunar-polen-seco-250g': 'public/assets/products/catalog/lunar-polen-seco-natural.webp',
+      'prod-huevos-30': 'public/assets/products/catalog/stock-local-huevos-de-campo-ecologicos-maple.webp',
+      'lunar-porotos-negros-1k': 'public/assets/products/catalog/stock-local-poroto-negro-agroecologico-x-kg.webp'
+    };
+    const imgStr = String(p.img || p.image || '');
+    const isBrokenUnsplash = imgStr.includes('photo-1587049352846') || imgStr.includes('photo-1516467508483') || imgStr.includes('photo-1551462147');
+    if (FIXED_BY_ID[p.id] && (isBrokenUnsplash || imgStr.includes('unsplash.com') || !imgStr)) {
+      p.img = FIXED_BY_ID[p.id];
+      return true;
+    }
+    if (isBrokenUnsplash) {
+      const lowName = String(p.name || p.cleanName || p.id || '').toLowerCase();
+      if (lowName.includes('polen')) p.img = 'public/assets/products/catalog/lunar-polen-seco-natural.webp';
+      else if (lowName.includes('miel')) p.img = 'public/assets/products/catalog/lunar-miel-delta-panal.webp';
+      else if (lowName.includes('huevo')) p.img = 'public/assets/products/catalog/stock-local-huevos-de-campo-ecologicos-maple.webp';
+      else if (lowName.includes('poroto')) p.img = 'public/assets/products/catalog/stock-local-poroto-negro-agroecologico-x-kg.webp';
+      else p.img = 'public/assets/brand/comunidad_emblem_clean.png';
+      return true;
+    }
+    return false;
+  },
+
   // Obtener todas las campañas sincronizadas
   getCampaigns() {
     try {
@@ -363,7 +391,11 @@ const VrdeSync = {
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed) && parsed.length > 0) {
+          let imgsFixed = false;
           parsed.forEach(c => {
+            if (Array.isArray(c.productos)) {
+              c.productos.forEach(p => { if (this.sanitizeProductImage(p)) imgsFixed = true; });
+            }
             if (c.slug === 'lunar' && (c.nombre === 'Compra Lunar - Ciclos Comunitarios' || !c.nombre)) {
               c.nombre = 'Compra Lunar';
             }
@@ -394,6 +426,9 @@ const VrdeSync = {
           if (!parsed.some(c => c.slug === 'oliva' || c.id === 'camp-oliva')) {
             const olivaCamp = this.DEFAULT_CAMPAIGNS.find(c => c.slug === 'oliva');
             if (olivaCamp) parsed.push(olivaCamp);
+          }
+          if (imgsFixed) {
+            try { localStorage.setItem(this.CONFIG.storageKey, JSON.stringify(parsed)); } catch (eSave) {}
           }
           return parsed;
         }
@@ -508,6 +543,14 @@ const VrdeSync = {
         if (rawMaster) {
           const parsedMaster = JSON.parse(rawMaster);
           if (Array.isArray(parsedMaster) && parsedMaster.length >= STOCK_LOCAL_PRODUCTS.length) {
+            let fixedMaster = false;
+            parsedMaster.forEach(p => { if (this.sanitizeProductImage(p)) fixedMaster = true; });
+            if (fixedMaster) {
+              try {
+                localStorage.setItem('elementales_master_catalog_v2', JSON.stringify(parsedMaster));
+                localStorage.setItem('elementales_products_v1', JSON.stringify(parsedMaster));
+              } catch (eFixM) {}
+            }
             sourceList = parsedMaster;
           }
         }
@@ -530,6 +573,7 @@ const VrdeSync = {
     return prods
       .filter(p => p.enabled !== false)
       .map(p => {
+        this.sanitizeProductImage(p);
         const finalPrice = Number(p.priceRetail || (p.prices && p.prices.minorista) || p.priceSocio || p.price || 0);
         const socioPrice = Number(p.priceSocio || (p.prices && p.prices.mayorista) || finalPrice);
         const catLabel = p.categoryName || p.category || 'Almacén';

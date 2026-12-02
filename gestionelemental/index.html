@@ -4110,9 +4110,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="/js/firebase-config.js?v=20261201c"></script>
-  <script src="/js/firebase-sync.js?v=20261201g"></script>
+  <script src="/js/firebase-sync.js?v=20261201h"></script>
   <script src="/js/stock-local-data.js?v=20261201g"></script>
-  <script src="/js/vrde-sync.js?v=20261201g"></script>
+  <script src="/js/vrde-sync.js?v=20261201h"></script>
   <script src="/js/db.js?v=20261201c"></script>
   <script>
     // =========================================================================
@@ -7935,7 +7935,7 @@
         unit: 'bolsa 1kg',
         unitLabel: 'Bolsa 1 kg',
         emoji: '🫘',
-        img: 'https://images.unsplash.com/photo-1551462147-ff29053bfc14?auto=format&fit=crop&w=600&q=80',
+        img: 'public/assets/products/catalog/stock-local-poroto-negro-agroecologico-x-kg.webp',
         prices: {
           minorista: 3400,
           mayorista: 2900,
@@ -8050,7 +8050,7 @@
         unit: 'frasco 1kg',
         unitLabel: 'Frasco 1 kg',
         emoji: '🍯',
-        img: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=600&q=80',
+        img: 'public/assets/products/catalog/lunar-miel-delta-panal.webp',
         prices: {
           minorista: 5900,
           mayorista: 5000,
@@ -8073,7 +8073,7 @@
         unit: 'frasco 250g',
         unitLabel: 'Frasco 250 g',
         emoji: '🌾',
-        img: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=600&q=80',
+        img: 'public/assets/products/catalog/lunar-polen-seco-natural.webp',
         prices: {
           minorista: 4500,
           mayorista: 3800,
@@ -8188,7 +8188,7 @@
         unit: 'maple 30u',
         unitLabel: 'Maple 30 unidades',
         emoji: '🥚',
-        img: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=600&q=80',
+        img: 'public/assets/products/catalog/stock-local-huevos-de-campo-ecologicos-maple.webp',
         prices: {
           minorista: 7500,
           mayorista: 6800,
@@ -8363,11 +8363,22 @@
           'lunar-girgolas-secas-100g': 'public/assets/products/girgolas.png',
           'lunar-yerba-grapia-1k': 'public/assets/products/yerba_grapia_1kg.jpg',
           'lunar-yerba-grapia-2k': 'public/assets/products/yerba_grapia_2kg.jpg',
-          'lunar-yerba-grapia-500g': 'public/assets/products/yerba_grapia_1kg.jpg'
+          'lunar-yerba-grapia-500g': 'public/assets/products/yerba_grapia_1kg.jpg',
+          'lunar-miel-delta-1k': 'public/assets/products/catalog/lunar-miel-delta-panal.webp',
+          'lunar-polen-seco-250g': 'public/assets/products/catalog/lunar-polen-seco-natural.webp',
+          'prod-huevos-30': 'public/assets/products/catalog/stock-local-huevos-de-campo-ecologicos-maple.webp',
+          'lunar-porotos-negros-1k': 'public/assets/products/catalog/stock-local-poroto-negro-agroecologico-x-kg.webp'
         };
         adminProducts.forEach(p => {
           if (VRDE_OFFICIAL_IMGS[p.id] && p.img !== VRDE_OFFICIAL_IMGS[p.id]) {
             p.img = VRDE_OFFICIAL_IMGS[p.id];
+          } else if (p.img && (p.img.includes('photo-1587049352846') || p.img.includes('photo-1516467508483') || p.img.includes('photo-1551462147'))) {
+            const lowName = String(p.name || p.id || '').toLowerCase();
+            if (lowName.includes('polen')) p.img = 'public/assets/products/catalog/lunar-polen-seco-natural.webp';
+            else if (lowName.includes('miel')) p.img = 'public/assets/products/catalog/lunar-miel-delta-panal.webp';
+            else if (lowName.includes('huevo')) p.img = 'public/assets/products/catalog/stock-local-huevos-de-campo-ecologicos-maple.webp';
+            else if (lowName.includes('poroto')) p.img = 'public/assets/products/catalog/stock-local-poroto-negro-agroecologico-x-kg.webp';
+            else p.img = 'public/assets/brand/comunidad_emblem_clean.png';
           }
           const def = DEFAULT_MASTER_CATALOG.find(d => d.id === p.id);
           if (def && (p.id.includes('lorenzo') || p.id.includes('lunar-'))) {

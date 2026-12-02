@@ -331,13 +331,44 @@
       }
     },
 
+    sanitizeProductImage(p) {
+      if (!p) return false;
+      const FIXED_BY_ID = {
+        'lunar-miel-delta-1k': 'public/assets/products/catalog/lunar-miel-delta-panal.webp',
+        'vrde-prod-miel-1k': 'public/assets/products/catalog/lunar-miel-delta-panal.webp',
+        'lunar-polen-seco-250g': 'public/assets/products/catalog/lunar-polen-seco-natural.webp',
+        'prod-huevos-30': 'public/assets/products/catalog/stock-local-huevos-de-campo-ecologicos-maple.webp',
+        'lunar-porotos-negros-1k': 'public/assets/products/catalog/stock-local-poroto-negro-agroecologico-x-kg.webp'
+      };
+      const imgStr = String(p.img || p.image || '');
+      const isBroken = imgStr.includes('photo-1587049352846') || imgStr.includes('photo-1516467508483') || imgStr.includes('photo-1551462147');
+      if (FIXED_BY_ID[p.id] && (isBroken || imgStr.includes('unsplash.com') || !imgStr)) {
+        p.img = FIXED_BY_ID[p.id];
+        return true;
+      }
+      if (isBroken) {
+        const lowName = String(p.name || p.cleanName || p.id || '').toLowerCase();
+        if (lowName.includes('polen')) p.img = 'public/assets/products/catalog/lunar-polen-seco-natural.webp';
+        else if (lowName.includes('miel')) p.img = 'public/assets/products/catalog/lunar-miel-delta-panal.webp';
+        else if (lowName.includes('huevo')) p.img = 'public/assets/products/catalog/stock-local-huevos-de-campo-ecologicos-maple.webp';
+        else if (lowName.includes('poroto')) p.img = 'public/assets/products/catalog/stock-local-poroto-negro-agroecologico-x-kg.webp';
+        else p.img = 'public/assets/brand/comunidad_emblem_clean.png';
+        return true;
+      }
+      return false;
+    },
+
     async getAllProducts() {
       if (!this.init()) return [];
       try {
         const snap = await this.db.collection('productos').get();
         const prods = [];
         snap.forEach(doc => {
-          prods.push({ id: doc.id, ...doc.data() });
+          const prod = { id: doc.id, ...doc.data() };
+          if (this.sanitizeProductImage(prod)) {
+            this.saveProduct(prod).catch(() => {});
+          }
+          prods.push(prod);
         });
         return prods;
       } catch (err) {
@@ -355,7 +386,11 @@
         return this.db.collection('productos').onSnapshot(snap => {
           const prods = [];
           snap.forEach(doc => {
-            prods.push({ id: doc.id, ...doc.data() });
+            const prod = { id: doc.id, ...doc.data() };
+            if (this.sanitizeProductImage(prod)) {
+              this.saveProduct(prod).catch(() => {});
+            }
+            prods.push(prod);
           });
           if (typeof onUpdateCallback === 'function') {
             onUpdateCallback(prods);

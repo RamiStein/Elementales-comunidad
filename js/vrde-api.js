@@ -241,7 +241,7 @@ const VRDEClubBridge = {
           priceLunar: 2800,
           unit: 'unidad / frasco',
           description: producer.descripcion,
-          image: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&q=80&w=400&h=400',
+          image: 'public/assets/brand/comunidad_emblem_clean.png',
           origin: `Elaboración Barrial: ${producer.direccion}`,
           stock: 25,
           badge: '🌿 Productor Vecinal → VRDE Club'
