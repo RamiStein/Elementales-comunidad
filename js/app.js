@@ -747,6 +747,9 @@ function selectTierraModalidad(mode, updateUrl = true) {
 
   AppState.tierraSubMode = normalizedMode;
   AppState.catalogMode = (normalizedMode === 'local') ? 'local' : ((normalizedMode === 'lunar') ? 'lunar' : 'semanal');
+  if (normalizedMode === 'semanal') {
+    try { sessionStorage.removeItem('elementales_order_canal'); } catch (e) {}
+  }
   AppState.activeCategory = 'Todos';
   AppState.activeSubcategory = 'Todos';
   AppState.searchQuery = '';
@@ -1783,8 +1786,28 @@ function submitOrder(e) {
     }
   }
 
+  const activeMode = (AppState.tierraSubMode || AppState.catalogMode || '').toLowerCase();
+  const urlPath = (typeof window !== 'undefined' ? window.location.pathname.toLowerCase() : '');
+  const urlCanal = (typeof window !== 'undefined' ? (new URLSearchParams(window.location.search).get('canal') || '').toLowerCase() : '');
+  const sessionCanal = (typeof sessionStorage !== 'undefined' ? (sessionStorage.getItem('elementales_order_canal') || '').toLowerCase() : '');
+
+  const isLocalNodoOrder =
+    activeMode === 'local' ||
+    activeMode === 'nodo' ||
+    activeMode === 'tienda' ||
+    urlCanal === 'nodo' ||
+    urlCanal === 'local' ||
+    urlCanal === 'mostrador' ||
+    sessionCanal === 'nodo' ||
+    urlPath.includes('/local') ||
+    urlPath.includes('/tiendalocal');
+
+  const isLunarOrderMode = !isLocalNodoOrder && (activeMode === 'lunar' || activeMode === 'mensual' || urlPath.includes('compralunar'));
+  const resolvedStoreType = isLocalNodoOrder ? 'nodo' : (isLunarOrderMode ? 'mensual' : 'semanal');
+
   const orderNumber = AppState.orders.length + 1;
-  const orderId = 'ORD-' + String(orderNumber).padStart(3, '0');
+  const idPrefix = isLocalNodoOrder ? 'LOC-' : (isLunarOrderMode ? 'LUN-' : 'ORD-');
+  const orderId = idPrefix + String(orderNumber).padStart(3, '0') + '-' + Date.now().toString(36).slice(-3).toUpperCase();
   const dateObj = new Date();
 
   const newOrder = {
@@ -1807,9 +1830,9 @@ function submitOrder(e) {
     circuloId: circuloObj ? circuloObj.id : null,
     circuloNombre: circuloObj ? circuloObj.nombre : null,
     nodoId: AppState.activeNodeId,
-    storeType: (typeof window !== 'undefined' && (new URLSearchParams(window.location.search).get('canal') === 'nodo' || sessionStorage.getItem('elementales_order_canal') === 'nodo')) ? 'nodo' : 'semanal',
-    channel: (typeof window !== 'undefined' && (new URLSearchParams(window.location.search).get('canal') === 'nodo' || sessionStorage.getItem('elementales_order_canal') === 'nodo')) ? 'nodo' : 'web',
-    type: (typeof window !== 'undefined' && (new URLSearchParams(window.location.search).get('canal') === 'nodo' || sessionStorage.getItem('elementales_order_canal') === 'nodo')) ? 'mostrador' : 'semanal'
+    storeType: resolvedStoreType,
+    channel: isLocalNodoOrder ? 'nodo' : 'web',
+    type: isLocalNodoOrder ? 'mostrador' : (isLunarOrderMode ? 'lunar' : 'semanal')
   };
 
   try {
@@ -9713,8 +9736,12 @@ if (typeof window !== 'undefined') {
     try {
       const params = new URLSearchParams(window.location.search);
       const canal = (params.get('canal') || '').toLowerCase();
-      if (canal === 'nodo' || canal === 'mostrador') {
+      if (canal === 'nodo' || canal === 'mostrador' || canal === 'local') {
         sessionStorage.setItem('elementales_order_canal', 'nodo');
+        setTimeout(() => {
+          if (typeof navigateTo === 'function') navigateTo('tierra');
+          if (typeof selectTierraModalidad === 'function') selectTierraModalidad('local', false);
+        }, 180);
         if (!document.getElementById('nodo-mostrador-mode-banner')) {
           const bar = document.createElement('div');
           bar.id = 'nodo-mostrador-mode-banner';

@@ -5035,14 +5035,19 @@
     // Helper: Determina a qué tienda pertenece un pedido
     function getOrderStore(o) {
       if (!o) return 'semanal';
-      if (o.storeType === 'semanal' || o.storeType === 'mensual' || o.storeType === 'nodo') {
-        return o.storeType;
-      }
-      if (o.type === 'mostrador' || o.channel === 'nodo' || String(o.id || '').startsWith('ORD-MOST-')) {
+      if (o.storeType === 'local') {
         o.storeType = 'nodo';
         return 'nodo';
       }
-      if (isLunarOrder(o)) {
+      if (o.storeType === 'semanal' || o.storeType === 'mensual' || o.storeType === 'nodo') {
+        return o.storeType;
+      }
+      const idStr = String(o.id || '');
+      if (o.type === 'mostrador' || o.type === 'local' || o.channel === 'nodo' || o.channel === 'local' || idStr.startsWith('ORD-MOST-') || idStr.startsWith('LOC-')) {
+        o.storeType = 'nodo';
+        return 'nodo';
+      }
+      if (isLunarOrder(o) || idStr.startsWith('LUN-')) {
         o.storeType = 'mensual';
         return 'mensual';
       }
