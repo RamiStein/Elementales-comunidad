@@ -234,8 +234,22 @@
             </select>
           </div>
 
-          <!-- 4. Acciones: Ir a la Tienda & Cerrar Sesión -->
+          <!-- 4. Acciones: Administradores, Ir a la Tienda & Cerrar Sesión -->
           <div class="pt-3.5 space-y-2">
+            <button 
+              type="button" 
+              id="dropdown-btn-manage-admins"
+              onclick="openAdminsManagerView(); closeHeaderUserMenu();" 
+              class="w-full flex items-center justify-between text-xs font-bold text-[#a6634f] hover:text-stone-900 bg-[#fcf4f0] hover:bg-[#f6e6de] border border-[#eddcd5] rounded-xl px-3 py-2 transition-all cursor-pointer group"
+              title="Crear y gestionar cuentas de administradores del panel"
+            >
+              <div class="flex items-center gap-2">
+                <span>🔐</span>
+                <span>Administradores y Accesos</span>
+              </div>
+              <span class="text-[10px] text-[#a6634f]">→</span>
+            </button>
+
             <a 
               href="/" 
               class="w-full flex items-center justify-between text-xs font-bold text-stone-700 hover:text-stone-900 bg-stone-50 hover:bg-stone-100 border border-stone-200/90 rounded-xl px-3 py-2 transition-all text-decoration-none group"
@@ -649,7 +663,7 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
         <!-- Miembros -->
         <button 
           type="button" 
@@ -692,6 +706,18 @@
           <span class="text-2xl block mb-1">📍</span>
           <span class="text-xs font-black text-stone-900 group-hover:text-[#a6634f] block">Configuración de Nodos</span>
           <span class="text-[11px] text-stone-500 block mt-0.5">Sedes activas y horarios</span>
+        </button>
+
+        <!-- Administradores y Accesos -->
+        <button 
+          type="button" 
+          id="hub-btn-manage-admins"
+          onclick="openAdminsManagerView();" 
+          class="p-4 rounded-2xl bg-[#fcf4f0]/80 hover:bg-[#fcf4f0] border border-[#eddcd5] hover:border-[#a6634f] text-left transition-all group cursor-pointer"
+        >
+          <span class="text-2xl block mb-1">🔐</span>
+          <span class="text-xs font-black text-stone-900 group-hover:text-[#a6634f] block">Administradores</span>
+          <span class="text-[11px] text-stone-500 block mt-0.5">Crear accesos y permisos</span>
         </button>
       </div>
     </div>
@@ -2350,6 +2376,87 @@
           </div>
         </div>
 
+      </div>
+
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- TAB 11: ADMINISTRADORES Y ACCESOS AL PANEL (FIREBASE)                   -->
+    <!-- ======================================================================= -->
+    <div id="admin-panel-admins" class="admin-panel-content hidden space-y-5 animate-fade-in">
+      
+      <!-- Banner Superior & Botón Crear Administrador -->
+      <div class="bg-white border border-stone-200 rounded-3xl p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-[#fcf4f0] border border-[#eddcd5] flex items-center justify-center text-2xl shrink-0 shadow-2xs">
+            🔐
+          </div>
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-widest text-[#a6634f] bg-[#fcf4f0] border border-[#eddcd5] px-2.5 py-0.5 rounded-full font-mono">
+              Seguridad & Equipo · Firebase
+            </span>
+            <h3 class="text-xl sm:text-2xl font-black text-stone-900 font-heading mt-1">
+              Administradores y Accesos
+            </h3>
+            <p class="text-xs text-stone-600 mt-0.5 max-w-2xl">
+              Creá cuentas de ingreso al panel de gestión para tu equipo, elegí a qué tiendas puede acceder cada persona y administrá sus contraseñas en tiempo real.
+            </p>
+          </div>
+        </div>
+
+        <button 
+          type="button" 
+          onclick="openAdminAccountModal()" 
+          class="px-5 py-3 rounded-2xl bg-[#1db954] hover:bg-[#16a34a] text-white text-xs sm:text-sm font-black shadow-md flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-98 shrink-0"
+        >
+          <span>➕</span>
+          <span>Nuevo Administrador</span>
+        </button>
+      </div>
+
+      <!-- KPIs de Cuentas Administradoras -->
+      <div class="grid grid-cols-3 gap-3">
+        <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-2xs flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-wider text-stone-400 font-mono">Total Cuentas</span>
+            <h4 id="admins-kpi-total" class="text-xl font-black text-stone-900 font-heading">0</h4>
+          </div>
+          <span class="text-2xl">👥</span>
+        </div>
+        <div class="bg-white border border-emerald-200 bg-emerald-50/20 rounded-2xl p-4 shadow-2xs flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-wider text-emerald-800 font-mono">Activas</span>
+            <h4 id="admins-kpi-active" class="text-xl font-black text-emerald-700 font-heading">0</h4>
+          </div>
+          <span class="text-2xl">🟢</span>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-2xs flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-wider text-stone-400 font-mono">Pausadas</span>
+            <h4 id="admins-kpi-paused" class="text-xl font-black text-stone-600 font-heading">0</h4>
+          </div>
+          <span class="text-2xl">⚪</span>
+        </div>
+      </div>
+
+      <!-- Tabla de Administradores -->
+      <div class="bg-white border border-stone-200 rounded-3xl overflow-hidden shadow-xs">
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[760px]">
+            <thead>
+              <tr class="bg-stone-50 border-b border-stone-200 text-[10px] font-black uppercase tracking-wider text-stone-500">
+                <th class="py-3.5 px-4">Usuario & Nombre</th>
+                <th class="py-3.5 px-3">Rol</th>
+                <th class="py-3.5 px-3">Paneles Permitidos</th>
+                <th class="py-3.5 px-3 text-center">Estado</th>
+                <th class="py-3.5 px-4 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="admin-accounts-tbody" class="divide-y divide-stone-100">
+              <!-- Inyectado dinámicamente -->
+            </tbody>
+          </table>
+        </div>
       </div>
 
     </div>
@@ -4823,16 +4930,19 @@
         'semanal': [
           { id: 'circulos', icon: '🌀', label: 'Círculos Barriales' },
           { id: 'miembros', icon: '👥', label: 'Directorio de Miembros' },
-          { id: 'finanzas', icon: '💰', label: 'Caja & Finanzas' }
+          { id: 'finanzas', icon: '💰', label: 'Caja & Finanzas' },
+          { id: 'admins', icon: '🔐', label: 'Administradores y Accesos' }
         ],
         'mensual': [
           { id: 'vrde', icon: '🌐', label: 'Sincronización VRDE Club' },
           { id: 'recordatorios', icon: '⏰', label: 'Recordatorios Productores' },
-          { id: 'miembros', icon: '👥', label: 'Directorio de Miembros' }
+          { id: 'miembros', icon: '👥', label: 'Directorio de Miembros' },
+          { id: 'admins', icon: '🔐', label: 'Administradores y Accesos' }
         ],
         'nodo': [
           { id: 'basedatos', icon: '🗄️', label: 'Base de Datos de Pedidos' },
-          { id: 'miembros', icon: '👥', label: 'Directorio de Miembros' }
+          { id: 'miembros', icon: '👥', label: 'Directorio de Miembros' },
+          { id: 'admins', icon: '🔐', label: 'Administradores y Accesos' }
         ]
       };
 
@@ -5049,6 +5159,7 @@
         if (userMenuCont) userMenuCont.classList.remove('hidden');
         if (userBadgeCont) userBadgeCont.classList.remove('hidden');
         initAdminData();
+        if (typeof applyAdminPanelPermissionsUI === 'function') applyAdminPanelPermissionsUI();
 
         // Determinar destino: hash en URL o última sesión
         const hash = (window.location.hash || '').replace('#', '').toLowerCase();
@@ -5094,7 +5205,78 @@
       }
     }
 
-    function handleAdminLogin(e) {
+    let adminAccountsList = [];
+
+    async function hashAdminPassword(plain) {
+      const text = 'elementales-v1:' + String(plain || '');
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const buf = new TextEncoder().encode(text);
+          const digest = await window.crypto.subtle.digest('SHA-256', buf);
+          return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+      } catch (e) {}
+      // Fallback determinístico si no está disponible crypto.subtle
+      let h = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        h ^= text.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'fb-' + (h >>> 0).toString(16);
+    }
+
+    function getCachedAdminAccounts() {
+      try {
+        const raw = localStorage.getItem('elementales_admin_accounts_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function saveCachedAdminAccounts(list) {
+      adminAccountsList = Array.isArray(list) ? list : [];
+      try {
+        localStorage.setItem('elementales_admin_accounts_v1', JSON.stringify(adminAccountsList));
+      } catch (e) {}
+    }
+
+    function getCurrentAdminPanels() {
+      try {
+        const raw = sessionStorage.getItem('elementales_admin_panels') || localStorage.getItem('elementales_admin_panels');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return ['semanal', 'mensual', 'nodo'];
+    }
+
+    function applyAdminPanelPermissionsUI() {
+      const allowed = getCurrentAdminPanels();
+      ['semanal', 'mensual', 'nodo'].forEach(p => {
+        const menuBtn = document.getElementById(`menu-btn-${p}`);
+        if (menuBtn) {
+          if (allowed.includes(p)) menuBtn.classList.remove('hidden');
+          else menuBtn.classList.add('hidden');
+        }
+      });
+    }
+
+    function openAdminsManagerView() {
+      const allowed = getCurrentAdminPanels();
+      const targetPanel = (currentManagementPanel && currentManagementPanel !== 'hub')
+        ? currentManagementPanel
+        : (allowed[0] || 'nodo');
+      if (currentManagementPanel === 'hub' || !currentManagementPanel) {
+        navigateToPanel(targetPanel);
+      }
+      switchAdminTab('admins');
+    }
+
+    async function handleAdminLogin(e) {
       if (e && e.preventDefault) e.preventDefault();
       const userInput = document.getElementById('admin-user-input');
       const passInput = document.getElementById('admin-pass-input');
@@ -5102,7 +5284,7 @@
       const feedback = document.getElementById('admin-feedback');
       const submitBtn = document.getElementById('btn-admin-submit');
 
-      const username = (userInput ? userInput.value : '').trim().toLowerCase();
+      const username = (userInput ? userInput.value : '').trim().toLowerCase().replace(/^@/, '').replace(/[^a-z0-9._-]/g, '');
       const password = (passInput ? passInput.value : '').trim();
 
       if (!username || !password) {
@@ -5116,24 +5298,96 @@
         return;
       }
 
-      // Validar contra cuentas autorizadas o credencial personalizada guardada
-      const customUser = (localStorage.getItem('elementales_custom_admin_user') || '').toLowerCase();
-      const customPass = localStorage.getItem('elementales_custom_admin_pass');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Verificando acceso...</span>';
+      }
 
       let isValid = false;
-      if (AUTHORIZED_ACCOUNTS[username] && AUTHORIZED_ACCOUNTS[username].includes(password)) {
-        isValid = true;
-      } else if (customUser && customPass && username === customUser && password === customPass) {
-        isValid = true;
+      let isPausedAccount = false;
+      let matchedAccount = null;
+
+      // 1. Verificar cuenta en Firebase Cloud Firestore (administradores)
+      try {
+        if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.getAdminAccount) {
+          const cloudAcc = await ElementalesFirebase.getAdminAccount(username);
+          if (cloudAcc) {
+            if (cloudAcc.active === false) {
+              isPausedAccount = true;
+            } else {
+              const passHash = await hashAdminPassword(password);
+              if (cloudAcc.passwordHash && cloudAcc.passwordHash === passHash) {
+                isValid = true;
+                matchedAccount = cloudAcc;
+              }
+            }
+          }
+        }
+      } catch (errFb) {
+        console.warn('[Auth] Error verificando en Firebase:', errFb);
+      }
+
+      // 2. Respaldo caché local de administradores creados
+      if (!isValid && !isPausedAccount) {
+        const localAcc = getCachedAdminAccounts().find(a => a.username === username);
+        if (localAcc) {
+          if (localAcc.active === false) {
+            isPausedAccount = true;
+          } else {
+            const passHash = await hashAdminPassword(password);
+            if (localAcc.passwordHash && localAcc.passwordHash === passHash) {
+              isValid = true;
+              matchedAccount = localAcc;
+            }
+          }
+        }
+      }
+
+      // 3. Respaldo cuentas maestras base (para nunca quedar bloqueado sin conexión)
+      if (!isValid && !isPausedAccount) {
+        const customUser = (localStorage.getItem('elementales_custom_admin_user') || '').toLowerCase();
+        const customPass = localStorage.getItem('elementales_custom_admin_pass');
+        if (AUTHORIZED_ACCOUNTS[username] && AUTHORIZED_ACCOUNTS[username].includes(password)) {
+          isValid = true;
+          matchedAccount = {
+            username,
+            displayName: username === 'ramiro' ? 'Ramiro' : username,
+            role: 'superadmin',
+            panels: ['semanal', 'mensual', 'nodo']
+          };
+        } else if (customUser && customPass && username === customUser && password === customPass) {
+          isValid = true;
+          matchedAccount = {
+            username,
+            displayName: username,
+            role: 'admin',
+            panels: ['semanal', 'mensual', 'nodo']
+          };
+        }
+      }
+
+      if (isPausedAccount) {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span>Ingresar al Panel de Gestión</span><span>→</span>';
+        }
+        if (feedback) {
+          feedback.textContent = 'Esta cuenta de administrador está pausada. Consultá con el coordinador.';
+          feedback.className = 'text-xs text-center font-bold text-amber-800 bg-amber-50 border border-amber-200 block p-3 rounded-xl mt-3';
+          feedback.classList.remove('hidden');
+        }
+        return;
       }
 
       if (isValid) {
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.innerHTML = '<span>Ingresando...</span>';
-        }
+        const displayName = (matchedAccount && matchedAccount.displayName) || username;
+        const allowedPanels = (matchedAccount && Array.isArray(matchedAccount.panels) && matchedAccount.panels.length > 0)
+          ? matchedAccount.panels
+          : ['semanal', 'mensual', 'nodo'];
+        const adminRole = (matchedAccount && matchedAccount.role) || 'admin';
+
         if (feedback) {
-          feedback.textContent = `✓ ¡Bienvenido/a ${username}! Abriendo panel de gestión...`;
+          feedback.textContent = `✓ ¡Bienvenido/a ${displayName}! Abriendo panel de gestión...`;
           feedback.className = 'text-xs text-center font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 block p-3 rounded-xl mt-3 animate-pulse';
           feedback.classList.remove('hidden');
         }
@@ -5142,21 +5396,39 @@
         sessionStorage.setItem('elementales_authenticated', 'true');
         sessionStorage.setItem('elementales_admin_auth', 'true');
         sessionStorage.setItem('elementales_gestor_auth', 'true');
-        sessionStorage.setItem('elementales_admin_user', username);
+        sessionStorage.setItem('elementales_admin_user', displayName);
+        sessionStorage.setItem('elementales_admin_username', username);
+        sessionStorage.setItem('elementales_admin_role', adminRole);
+        sessionStorage.setItem('elementales_admin_panels', JSON.stringify(allowedPanels));
         localStorage.setItem('elementales_user_role', 'gestor');
 
         if (rememberMe) {
           localStorage.setItem('elementales_admin_persistent_auth', 'true');
-          localStorage.setItem('elementales_admin_user', username);
+          localStorage.setItem('elementales_admin_user', displayName);
+          localStorage.setItem('elementales_admin_username', username);
+          localStorage.setItem('elementales_admin_role', adminRole);
+          localStorage.setItem('elementales_admin_panels', JSON.stringify(allowedPanels));
         } else {
           localStorage.removeItem('elementales_admin_persistent_auth');
+          localStorage.removeItem('elementales_admin_panels');
         }
 
         setTimeout(() => {
-          if (submitBtn) submitBtn.disabled = false;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<span>Ingresar al Panel de Gestión</span><span>→</span>';
+          }
           checkAuthState();
+          applyAdminPanelPermissionsUI();
+          if (allowedPanels.length === 1) {
+            navigateToPanel(allowedPanels[0]);
+          }
         }, 250);
       } else {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span>Ingresar al Panel de Gestión</span><span>→</span>';
+        }
         if (feedback) {
           feedback.textContent = '✕ Usuario o contraseña incorrectos. Por favor verificá los datos ingresados.';
           feedback.className = 'text-xs text-center font-bold text-rose-700 bg-rose-50 border border-rose-200 block p-3 rounded-xl mt-3';
@@ -5169,11 +5441,312 @@
       }
     }
 
+    function openAdminAccountModal(editUsername) {
+      const modal = document.getElementById('modal-admin-account');
+      if (!modal) return;
+
+      const modeInp = document.getElementById('admin-acc-edit-mode');
+      const titleEl = document.getElementById('modal-admin-account-title');
+      const userInp = document.getElementById('admin-acc-username');
+      const nameInp = document.getElementById('admin-acc-displayname');
+      const passInp = document.getElementById('admin-acc-password');
+      const passHint = document.getElementById('admin-acc-password-hint');
+      const roleSel = document.getElementById('admin-acc-role');
+      const chkSem = document.getElementById('admin-acc-panel-semanal');
+      const chkMen = document.getElementById('admin-acc-panel-mensual');
+      const chkNod = document.getElementById('admin-acc-panel-nodo');
+      const chkAct = document.getElementById('admin-acc-active');
+
+      if (passInp) passInp.type = 'password';
+      const visBtn = document.getElementById('btn-admin-acc-pass-vis');
+      if (visBtn) visBtn.textContent = '👁️ Mostrar';
+
+      if (editUsername) {
+        const acc = adminAccountsList.find(a => a.username === editUsername);
+        if (!acc) return;
+        if (modeInp) modeInp.value = editUsername;
+        if (titleEl) titleEl.textContent = `Editar Administrador (@${editUsername})`;
+        if (userInp) { userInp.value = acc.username; userInp.readOnly = true; userInp.classList.add('opacity-60'); }
+        if (nameInp) nameInp.value = acc.displayName || acc.username;
+        if (passInp) { passInp.value = ''; passInp.required = false; passInp.placeholder = 'Dejar vacío para mantener clave actual'; }
+        if (passHint) passHint.textContent = 'Solo escribí una clave nueva si deseás cambiar la actual.';
+        if (roleSel) roleSel.value = acc.role || 'admin';
+        const panels = Array.isArray(acc.panels) ? acc.panels : ['semanal', 'mensual', 'nodo'];
+        if (chkSem) chkSem.checked = panels.includes('semanal');
+        if (chkMen) chkMen.checked = panels.includes('mensual');
+        if (chkNod) chkNod.checked = panels.includes('nodo');
+        if (chkAct) chkAct.checked = acc.active !== false;
+      } else {
+        if (modeInp) modeInp.value = 'new';
+        if (titleEl) titleEl.textContent = 'Nuevo Administrador';
+        if (userInp) { userInp.value = ''; userInp.readOnly = false; userInp.classList.remove('opacity-60'); }
+        if (nameInp) nameInp.value = '';
+        if (passInp) { passInp.value = ''; passInp.required = true; passInp.placeholder = 'Mínimo 4 caracteres'; }
+        if (passHint) passHint.textContent = 'Se guarda cifrada (SHA-256) en Firebase Firestore.';
+        if (roleSel) roleSel.value = 'admin';
+        if (chkSem) chkSem.checked = true;
+        if (chkMen) chkMen.checked = true;
+        if (chkNod) chkNod.checked = true;
+        if (chkAct) chkAct.checked = true;
+      }
+
+      modal.classList.remove('hidden');
+      setTimeout(() => { if (editUsername) nameInp?.focus(); else userInp?.focus(); }, 60);
+    }
+
+    function closeAdminAccountModal() {
+      document.getElementById('modal-admin-account')?.classList.add('hidden');
+    }
+
+    function toggleAdminAccPassVis() {
+      const passInp = document.getElementById('admin-acc-password');
+      const btn = document.getElementById('btn-admin-acc-pass-vis');
+      if (!passInp || !btn) return;
+      if (passInp.type === 'password') {
+        passInp.type = 'text';
+        btn.textContent = '🙈 Ocultar';
+      } else {
+        passInp.type = 'password';
+        btn.textContent = '👁️ Mostrar';
+      }
+    }
+
+    async function handleSaveAdminAccount(e) {
+      if (e) e.preventDefault();
+      const mode = document.getElementById('admin-acc-edit-mode')?.value || 'new';
+      const rawUser = document.getElementById('admin-acc-username')?.value || '';
+      const username = rawUser.trim().toLowerCase().replace(/^@/, '').replace(/[^a-z0-9._-]/g, '');
+      const displayName = (document.getElementById('admin-acc-displayname')?.value || '').trim() || username;
+      const password = (document.getElementById('admin-acc-password')?.value || '').trim();
+      const role = document.getElementById('admin-acc-role')?.value || 'admin';
+      const active = document.getElementById('admin-acc-active')?.checked !== false;
+
+      const panels = [];
+      if (document.getElementById('admin-acc-panel-semanal')?.checked) panels.push('semanal');
+      if (document.getElementById('admin-acc-panel-mensual')?.checked) panels.push('mensual');
+      if (document.getElementById('admin-acc-panel-nodo')?.checked) panels.push('nodo');
+
+      if (!username || username.length < 3) {
+        showElementalesToast('El usuario debe tener al menos 3 caracteres (letras o números).', 'warning');
+        return;
+      }
+      if (panels.length === 0) {
+        showElementalesToast('Seleccioná al menos un panel permitido para este administrador.', 'warning');
+        return;
+      }
+
+      const existing = adminAccountsList.find(a => a.username === username);
+      if (mode === 'new') {
+        if (existing) {
+          showElementalesToast(`Ya existe un administrador con el usuario @${username}.`, 'warning');
+          return;
+        }
+        if (password.length < 4) {
+          showElementalesToast('La contraseña debe tener al menos 4 caracteres.', 'warning');
+          return;
+        }
+      } else if (password && password.length < 4) {
+        showElementalesToast('La nueva contraseña debe tener al menos 4 caracteres.', 'warning');
+        return;
+      }
+
+      const passwordHash = password
+        ? await hashAdminPassword(password)
+        : (existing ? existing.passwordHash : '');
+
+      const currentCreator = sessionStorage.getItem('elementales_admin_username') || sessionStorage.getItem('elementales_admin_user') || 'ramiro';
+      const account = {
+        username,
+        displayName,
+        passwordHash,
+        role,
+        panels,
+        active,
+        createdAt: existing ? (existing.createdAt || new Date().toISOString()) : new Date().toISOString(),
+        createdBy: existing ? (existing.createdBy || currentCreator) : currentCreator,
+        updatedAt: Date.now()
+      };
+
+      const nextList = existing
+        ? adminAccountsList.map(a => a.username === username ? account : a)
+        : [account, ...adminAccountsList];
+
+      saveCachedAdminAccounts(nextList);
+
+      if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.saveAdminAccount) {
+        await ElementalesFirebase.saveAdminAccount(account);
+      }
+
+      closeAdminAccountModal();
+      renderAdminAccountsTable();
+      showElementalesToast(
+        mode === 'new'
+          ? `Administrador @${username} creado y guardado en Firebase.`
+          : `Permisos de @${username} actualizados correctamente.`,
+        'success'
+      );
+    }
+
+    async function toggleAdminAccountActive(username) {
+      const currentUsername = (sessionStorage.getItem('elementales_admin_username') || '').toLowerCase();
+      if (username === currentUsername) {
+        showElementalesToast('No podés pausar tu propia sesión activa.', 'warning');
+        return;
+      }
+      const acc = adminAccountsList.find(a => a.username === username);
+      if (!acc) return;
+      acc.active = acc.active === false ? true : false;
+      acc.updatedAt = Date.now();
+      saveCachedAdminAccounts(adminAccountsList);
+      if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.saveAdminAccount) {
+        await ElementalesFirebase.saveAdminAccount(acc);
+      }
+      renderAdminAccountsTable();
+      showElementalesToast(
+        acc.active ? `Cuenta @${username} reactivada.` : `Cuenta @${username} pausada.`,
+        acc.active ? 'success' : 'warning'
+      );
+    }
+
+    async function deleteAdminAccountUI(username) {
+      const currentUsername = (sessionStorage.getItem('elementales_admin_username') || '').toLowerCase();
+      if (username === currentUsername) {
+        showElementalesToast('No podés eliminar tu propia cuenta mientras estás conectado.', 'warning');
+        return;
+      }
+      const ok = await elementalesConfirm({
+        title: `¿Eliminar administrador @${username}?`,
+        message: 'Esta persona perderá inmediatamente el acceso al Panel de Gestión.',
+        confirmText: 'Sí, revocar acceso',
+        tone: 'danger',
+        icon: '🔐'
+      });
+      if (!ok) return;
+
+      const next = adminAccountsList.filter(a => a.username !== username);
+      saveCachedAdminAccounts(next);
+      if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.deleteAdminAccount) {
+        await ElementalesFirebase.deleteAdminAccount(username);
+      }
+      renderAdminAccountsTable();
+      showElementalesToast(`Acceso de @${username} eliminado de Firebase.`, 'success');
+    }
+
+    function renderAdminAccountsTable() {
+      const tbody = document.getElementById('admin-accounts-tbody');
+      if (!tbody) return;
+
+      if (adminAccountsList.length === 0) {
+        adminAccountsList = getCachedAdminAccounts();
+      }
+
+      const activeCount = adminAccountsList.filter(a => a.active !== false).length;
+      const pausedCount = adminAccountsList.length - activeCount;
+
+      const elTot = document.getElementById('admins-kpi-total');
+      const elAct = document.getElementById('admins-kpi-active');
+      const elPau = document.getElementById('admins-kpi-paused');
+      if (elTot) elTot.textContent = adminAccountsList.length;
+      if (elAct) elAct.textContent = activeCount;
+      if (elPau) elPau.textContent = pausedCount;
+
+      if (adminAccountsList.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-12 text-center text-stone-500">
+              <span class="text-3xl block mb-2">🔐</span>
+              <p class="font-black text-stone-800 text-sm">Todavía no creaste administradores personalizados en Firebase.</p>
+              <p class="text-xs text-stone-500 mt-1">Tu cuenta maestra actual sigue activa. Tocá <strong>"+ Nuevo Administrador"</strong> para dar acceso a tu equipo.</p>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const roleLabels = {
+        superadmin: { text: '👑 Super Admin', cls: 'bg-[#fcf4f0] text-[#a6634f] border-[#eddcd5]' },
+        admin: { text: '🛡️ Administrador', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+        operador: { text: '🏪 Operador', cls: 'bg-sky-50 text-sky-800 border-sky-200' }
+      };
+
+      const panelBadges = {
+        semanal: '<span class="px-2 py-0.5 rounded-lg text-[10px] font-black bg-emerald-50 text-emerald-800 border border-emerald-200">🥦 Semanal</span>',
+        mensual: '<span class="px-2 py-0.5 rounded-lg text-[10px] font-black bg-amber-50 text-amber-900 border border-amber-200">🌕 Mensual</span>',
+        nodo: '<span class="px-2 py-0.5 rounded-lg text-[10px] font-black bg-blue-50 text-blue-800 border border-blue-200">🏪 Nodo</span>'
+      };
+
+      tbody.innerHTML = adminAccountsList.map(acc => {
+        const isActive = acc.active !== false;
+        const r = roleLabels[acc.role] || roleLabels.admin;
+        const panelsHtml = (Array.isArray(acc.panels) ? acc.panels : ['semanal', 'mensual', 'nodo'])
+          .map(p => panelBadges[p] || '').join(' ');
+
+        return `
+          <tr class="hover:bg-stone-50/80 transition-colors ${!isActive ? 'opacity-60' : ''}">
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-2xl bg-stone-100 border border-stone-200 flex items-center justify-center text-sm font-black text-stone-700 shrink-0">
+                  👤
+                </div>
+                <div>
+                  <strong class="block text-stone-900 font-black font-heading text-xs sm:text-sm">${escapeHtml(acc.displayName || acc.username)}</strong>
+                  <span class="block text-[11px] font-mono text-stone-500">@${escapeHtml(acc.username)}</span>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-3">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-black border ${r.cls}">
+                ${r.text}
+              </span>
+            </td>
+            <td class="py-3.5 px-3">
+              <div class="flex flex-wrap gap-1">${panelsHtml}</div>
+            </td>
+            <td class="py-3.5 px-3 text-center">
+              <button 
+                type="button" 
+                onclick="toggleAdminAccountActive('${escapeHtml(acc.username)}')"
+                class="px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer transition-all border ${isActive ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-stone-100 hover:bg-stone-200 text-stone-600 border-stone-300'}"
+                title="Clic para activar o pausar esta cuenta"
+              >
+                ${isActive ? '🟢 Activa' : '⚪ Pausada'}
+              </button>
+            </td>
+            <td class="py-3.5 px-4 text-right">
+              <div class="flex items-center justify-end gap-1.5">
+                <button 
+                  type="button" 
+                  onclick="openAdminAccountModal('${escapeHtml(acc.username)}')"
+                  class="px-2.5 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 border border-stone-200 text-stone-700 text-xs font-bold cursor-pointer transition-all"
+                  title="Editar permisos o cambiar contraseña"
+                >
+                  ✏️ Editar
+                </button>
+                <button 
+                  type="button" 
+                  onclick="deleteAdminAccountUI('${escapeHtml(acc.username)}')"
+                  class="p-1.5 rounded-xl text-stone-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer transition-all"
+                  title="Eliminar administrador"
+                >
+                  🗑️
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
     function handleAdminLogout() {
       sessionStorage.removeItem('elementales_admin_panel');
       sessionStorage.removeItem('elementales_admin_auth');
       sessionStorage.removeItem('elementales_gestor_auth');
       sessionStorage.removeItem('elementales_admin_user');
+      sessionStorage.removeItem('elementales_admin_username');
+      sessionStorage.removeItem('elementales_admin_role');
+      sessionStorage.removeItem('elementales_admin_panels');
+      localStorage.removeItem('elementales_admin_panels');
+      localStorage.removeItem('elementales_admin_role');
       localStorage.removeItem('elementales_admin_persistent_auth');
       localStorage.removeItem('elementales_admin_user');
       localStorage.setItem('elementales_user_role', 'visitante');
@@ -5233,6 +5806,7 @@
       if (tabName === 'recordatorios') renderAdminReminders();
       if (tabName === 'nodos') renderAdminNodosTable();
       if (tabName === 'elementos') renderNodeElementManager();
+      if (tabName === 'admins') renderAdminAccountsTable();
     }
 
     // =========================================================================
@@ -8055,6 +8629,108 @@
           </table>
         
   <!-- ========================================================================= -->
+  <!-- ========================================================================= -->
+  <!-- MODAL: CREAR / EDITAR ADMINISTRADOR DEL PANEL                             -->
+  <!-- ========================================================================= -->
+  <div id="modal-admin-account" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-stone-200 rounded-3xl max-w-md w-full shadow-2xl overflow-hidden animate-el-dialog">
+      <div class="px-5 py-4 bg-[#fcfaf8] border-b border-stone-200 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-2xl bg-[#fcf4f0] border border-[#eddcd5] flex items-center justify-center text-lg">🔐</span>
+          <div>
+            <h3 id="modal-admin-account-title" class="text-base font-black text-stone-900 font-heading leading-tight">
+              Nuevo Administrador
+            </h3>
+            <span class="text-[11px] text-stone-500 block">Acceso guardado en Firebase Firestore</span>
+          </div>
+        </div>
+        <button type="button" onclick="closeAdminAccountModal()" class="w-8 h-8 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100 font-black cursor-pointer">✕</button>
+      </div>
+
+      <form onsubmit="handleSaveAdminAccount(event)" class="p-5 space-y-4 text-xs">
+        <input type="hidden" id="admin-acc-edit-mode" value="new" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-black uppercase tracking-wider text-[10px] text-stone-600 mb-1">👤 Usuario de ingreso</label>
+            <input 
+              type="text" 
+              id="admin-acc-username" 
+              placeholder="ej. fran" 
+              required
+              class="w-full bg-[#fcfaf8] border border-stone-300 focus:border-[#a6634f] focus:bg-white rounded-xl px-3 py-2 font-bold text-stone-900 outline-none"
+            />
+          </div>
+          <div>
+            <label class="block font-black uppercase tracking-wider text-[10px] text-stone-600 mb-1">Nombre visible</label>
+            <input 
+              type="text" 
+              id="admin-acc-displayname" 
+              placeholder="ej. Fran · Nodo" 
+              required
+              class="w-full bg-[#fcfaf8] border border-stone-300 focus:border-[#a6634f] focus:bg-white rounded-xl px-3 py-2 font-semibold text-stone-900 outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="flex items-center justify-between font-black uppercase tracking-wider text-[10px] text-stone-600 mb-1">
+            <span>🔑 Contraseña</span>
+            <button type="button" onclick="toggleAdminAccPassVis()" id="btn-admin-acc-pass-vis" class="text-[10px] font-bold text-stone-500 hover:text-stone-800 cursor-pointer">👁️ Mostrar</button>
+          </label>
+          <input 
+            type="password" 
+            id="admin-acc-password" 
+            placeholder="Mínimo 4 caracteres"
+            class="w-full bg-[#fcfaf8] border border-stone-300 focus:border-[#a6634f] focus:bg-white rounded-xl px-3 py-2 font-semibold text-stone-900 outline-none"
+          />
+          <span id="admin-acc-password-hint" class="text-[10px] text-stone-400 mt-1 block">Se guarda cifrada (SHA-256) en Firebase.</span>
+        </div>
+
+        <div>
+          <label class="block font-black uppercase tracking-wider text-[10px] text-stone-600 mb-1">Rol</label>
+          <select id="admin-acc-role" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 font-bold text-stone-800 outline-none cursor-pointer">
+            <option value="superadmin">👑 Super Admin (Control total + crear admins)</option>
+            <option value="admin" selected>🛡️ Administrador (Gestión completa de paneles)</option>
+            <option value="operador">🏪 Operador de Tienda (Atención y pedidos)</option>
+          </select>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-[#fcfaf8] border border-stone-200 space-y-2">
+          <span class="block font-black uppercase tracking-wider text-[10px] text-stone-600">Paneles Permitidos</span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <label class="inline-flex items-center gap-2 bg-white border border-stone-200 px-3 py-2 rounded-xl cursor-pointer hover:border-emerald-400">
+              <input type="checkbox" id="admin-acc-panel-semanal" checked class="w-4 h-4 rounded text-emerald-600 border-stone-300 cursor-pointer" />
+              <span class="font-bold text-stone-800">🥦 Semanal</span>
+            </label>
+            <label class="inline-flex items-center gap-2 bg-white border border-stone-200 px-3 py-2 rounded-xl cursor-pointer hover:border-amber-400">
+              <input type="checkbox" id="admin-acc-panel-mensual" checked class="w-4 h-4 rounded text-amber-600 border-stone-300 cursor-pointer" />
+              <span class="font-bold text-stone-800">🌕 Mensual</span>
+            </label>
+            <label class="inline-flex items-center gap-2 bg-white border border-stone-200 px-3 py-2 rounded-xl cursor-pointer hover:border-blue-400">
+              <input type="checkbox" id="admin-acc-panel-nodo" checked class="w-4 h-4 rounded text-blue-600 border-stone-300 cursor-pointer" />
+              <span class="font-bold text-stone-800">🏪 Nodo</span>
+            </label>
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2 cursor-pointer select-none px-1">
+          <input type="checkbox" id="admin-acc-active" checked class="w-4 h-4 rounded text-emerald-600 border-stone-300 cursor-pointer" />
+          <span class="font-bold text-stone-800">Cuenta activa (puede iniciar sesión)</span>
+        </label>
+
+        <div class="pt-3 border-t border-stone-100 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeAdminAccountModal()" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#1db954] hover:bg-[#16a34a] text-white font-black shadow-sm cursor-pointer">
+            Guardar Administrador
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- SISTEMA DE AVISOS, CONFIRMACIONES Y TOASTS DE ELEMENTALES COMUNIDAD       -->
   <!-- ========================================================================= -->
   <div 
@@ -12502,6 +13178,15 @@ Más info en https://elementales.store/talleres`);
         const detail = (e && e.detail) || {};
         updateFirebaseStatusBadge(detail.text || (detail.isOnline ? 'Firebase En Vivo' : 'Firebase Offline'), detail.isOnline);
       });
+
+      // Escuchar cuentas de administradores en tiempo real desde Firebase Cloud Firestore
+      if (typeof ElementalesFirebase.listenToAdminAccounts === 'function') {
+        ElementalesFirebase.listenToAdminAccounts((cloudAdmins) => {
+          if (!Array.isArray(cloudAdmins)) return;
+          saveCachedAdminAccounts(cloudAdmins);
+          if (currentAdminTab === 'admins') renderAdminAccountsTable();
+        });
+      }
 
       // Escuchar usuarios / miembros registrados en tiempo real desde Firebase Cloud Firestore
       if (typeof ElementalesFirebase.listenToUsers === 'function') {

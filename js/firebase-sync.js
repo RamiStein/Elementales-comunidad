@@ -542,6 +542,93 @@
     },
 
         // -----------------------------------------------------------------------
+    // 8D. GESTIÓN DE ADMINISTRADORES Y ACCESOS DEL PANEL (FIRESTORE)
+    // -----------------------------------------------------------------------
+    normalizeAdminUsername(username) {
+      return String(username || '').trim().toLowerCase().replace(/^@/, '').replace(/[^a-z0-9._-]/g, '');
+    },
+
+    async saveAdminAccount(account) {
+      if (!account || !account.username) return { success: false, error: 'Usuario inválido' };
+      if (!this.init()) return { success: false, error: 'Firebase no listo' };
+      const cleanUser = this.normalizeAdminUsername(account.username);
+      if (!cleanUser) return { success: false, error: 'Usuario vacío' };
+      try {
+        const payload = this.cleanData({
+          ...account,
+          username: cleanUser,
+          updatedAt: Date.now()
+        });
+        await this.db.collection('administradores').doc(cleanUser).set(payload, { merge: true });
+        console.log(`[Firebase] Administrador @${cleanUser} guardado en Firestore.`);
+        return { success: true, username: cleanUser };
+      } catch (err) {
+        console.error(`[Firebase] Error guardando administrador @${cleanUser}:`, err);
+        return { success: false, error: err.message || err };
+      }
+    },
+
+    async getAdminAccount(username) {
+      const cleanUser = this.normalizeAdminUsername(username);
+      if (!cleanUser || !this.init()) return null;
+      try {
+        const doc = await this.db.collection('administradores').doc(cleanUser).get();
+        if (doc.exists) return { username: doc.id, ...doc.data() };
+        return null;
+      } catch (err) {
+        console.warn(`[Firebase] Error leyendo administrador @${cleanUser}:`, err);
+        return null;
+      }
+    },
+
+    async getAllAdminAccounts() {
+      if (!this.init()) return [];
+      try {
+        const snap = await this.db.collection('administradores').get();
+        const list = [];
+        snap.forEach(doc => list.push({ username: doc.id, ...doc.data() }));
+        list.sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0));
+        return list;
+      } catch (err) {
+        console.warn('[Firebase] Error listando administradores:', err);
+        return [];
+      }
+    },
+
+    listenToAdminAccounts(onUpdateCallback, onErrorCallback) {
+      if (!this.init()) {
+        setTimeout(() => this.listenToAdminAccounts(onUpdateCallback, onErrorCallback), 800);
+        return null;
+      }
+      try {
+        return this.db.collection('administradores').onSnapshot(snap => {
+          const list = [];
+          snap.forEach(doc => list.push({ username: doc.id, ...doc.data() }));
+          list.sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0));
+          if (typeof onUpdateCallback === 'function') onUpdateCallback(list);
+        }, err => {
+          console.warn('[Firebase] Error escuchando administradores:', err);
+          if (typeof onErrorCallback === 'function') onErrorCallback(err);
+        });
+      } catch (err) {
+        console.error('[Firebase] Excepción al suscribir administradores:', err);
+        return null;
+      }
+    },
+
+    async deleteAdminAccount(username) {
+      const cleanUser = this.normalizeAdminUsername(username);
+      if (!cleanUser || !this.init()) return false;
+      try {
+        await this.db.collection('administradores').doc(cleanUser).delete();
+        return true;
+      } catch (err) {
+        console.error(`[Firebase] Error eliminando administrador @${cleanUser}:`, err);
+        return false;
+      }
+    },
+
+        // -----------------------------------------------------------------------
     // 9. EVENTOS INTERNOS DEL NAVEGADOR
     // -----------------------------------------------------------------------
     emitStatusChange(type, detail) {
