@@ -3505,7 +3505,7 @@ function showElementalDetail(element) {
   }
 }
 
-function handleAccessWordLogin(e) {
+async function handleAccessWordLogin(e) {
   if (e && e.preventDefault) e.preventDefault();
 
   const input = document.getElementById('login-access-word');
@@ -3538,9 +3538,14 @@ function handleAccessWordLogin(e) {
     role = 'gestor';
     welcomeMsg = 'Redirigiendo al acceso de administración...';
   } 
-  // 2. Buscar si es un usuario registrado en DB
-  else if (typeof ElementalesDB !== 'undefined' && ElementalesDB.findUserByCode) {
-    existingUser = ElementalesDB.findUserByCode(cleanWord);
+  // 2. Buscar si es un usuario registrado en DB local o en Firebase Cloud Firestore
+  else {
+    if (typeof ElementalesDB !== 'undefined' && ElementalesDB.findUserByCode) {
+      existingUser = ElementalesDB.findUserByCode(cleanWord);
+    }
+    if (!existingUser && typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.getUserByCode) {
+      existingUser = await ElementalesFirebase.getUserByCode(cleanWord);
+    }
     if (existingUser) {
       role = 'socio';
       welcomeMsg = `¡Hola de nuevo, ${existingUser.name || word}!`;
@@ -3634,6 +3639,7 @@ function switchLandingMode(mode) {
   }
 }
 
+let _codeCheckTimer = null;
 function checkLandingCodeAvailability(code) {
   const badge = document.getElementById('landing-code-status-badge');
   if (!badge) return;
@@ -3646,13 +3652,33 @@ function checkLandingCodeAvailability(code) {
   if (typeof ElementalesDB !== 'undefined' && !ElementalesDB.isCodeAvailable(clean)) {
     badge.textContent = '✕ En uso';
     badge.className = 'absolute right-3 top-3 text-[10px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200';
+    return;
+  }
+
+  // Verificar en vivo contra Firebase Cloud Firestore para evitar colisiones entre dispositivos
+  if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.getUserByCode) {
+    badge.textContent = '⏳ Verificando...';
+    badge.className = 'absolute right-3 top-3 text-[10px] font-bold text-stone-500 bg-stone-100 px-2 py-0.5 rounded-full border border-stone-200';
+    if (_codeCheckTimer) clearTimeout(_codeCheckTimer);
+    _codeCheckTimer = setTimeout(async () => {
+      const currentInput = (document.getElementById('landing-register-code')?.value || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+      if (currentInput !== clean) return;
+      const cloudUser = await ElementalesFirebase.getUserByCode(clean);
+      if (cloudUser) {
+        badge.textContent = '✕ En uso';
+        badge.className = 'absolute right-3 top-3 text-[10px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-full border border-rose-200';
+      } else {
+        badge.textContent = '✓ Libre';
+        badge.className = 'absolute right-3 top-3 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200';
+      }
+    }, 250);
   } else {
     badge.textContent = '✓ Libre';
     badge.className = 'absolute right-3 top-3 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200';
   }
 }
 
-function handleLandingRegister(e) {
+async function handleLandingRegister(e) {
   if (e && e.preventDefault) e.preventDefault();
   const codeInput = document.getElementById('landing-register-code');
   const nameInput = document.getElementById('landing-register-name');
@@ -3672,6 +3698,21 @@ function handleLandingRegister(e) {
       feedback.classList.remove('hidden');
     }
     return;
+  }
+
+  // Verificación definitiva en vivo contra Firebase Cloud Firestore
+  const cleanCodeCheck = code.toLowerCase().replace(/[^a-z0-9._-]/g, '');
+  if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.getUserByCode) {
+    const existingCloudUser = await ElementalesFirebase.getUserByCode(cleanCodeCheck);
+    if (existingCloudUser) {
+      if (feedback) {
+        feedback.textContent = 'Este código ya está registrado en la comunidad. Elegí otro código único o ingresá por "Ya soy Elemental".';
+        feedback.className = 'text-xs text-rose-600 font-bold block mt-2 animate-shake';
+        feedback.classList.remove('hidden');
+      }
+      checkLandingCodeAvailability(code);
+      return;
+    }
   }
 
   let res = { success: true };

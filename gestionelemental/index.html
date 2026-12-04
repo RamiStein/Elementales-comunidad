@@ -4241,7 +4241,7 @@
   <script src="/js/firebase-sync.js?v=20261201i"></script>
   <script src="/js/stock-local-data.js?v=20261201i"></script>
   <script src="/js/vrde-sync.js?v=20261201i"></script>
-  <script src="/js/db.js?v=20261201c"></script>
+  <script src="/js/db.js?v=20261204b"></script>
   <script>
     // =========================================================================
     // 1. GESTIÓN DE ACCESO Y AUTENTICACIÓN (USUARIO Y CONTRASEÑA)
@@ -10034,6 +10034,9 @@
 
       adminMembers.unshift(newMember);
       saveAdminMembers();
+      if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.saveUser) {
+        ElementalesFirebase.saveUser(newMember);
+      }
       updateAdminKPIs();
       renderAdminMembersTable();
       closeNewMemberModal();
@@ -12499,6 +12502,20 @@ Más info en https://elementales.store/talleres`);
         const detail = (e && e.detail) || {};
         updateFirebaseStatusBadge(detail.text || (detail.isOnline ? 'Firebase En Vivo' : 'Firebase Offline'), detail.isOnline);
       });
+
+      // Escuchar usuarios / miembros registrados en tiempo real desde Firebase Cloud Firestore
+      if (typeof ElementalesFirebase.listenToUsers === 'function') {
+        ElementalesFirebase.listenToUsers((cloudUsers) => {
+          if (!Array.isArray(cloudUsers)) return;
+          if (cloudUsers.length > 0) {
+            console.log(`[Firebase Live] ${cloudUsers.length} miembros/usuarios recibidos de Firestore`);
+            adminMembers = cloudUsers;
+            saveAdminMembers();
+            updateAdminKPIs();
+            if (typeof renderAdminMembersTable === 'function') renderAdminMembersTable();
+          }
+        });
+      }
 
       // Cargar reglas de los 5 Elementos del nodo desde Firebase
       if (typeof syncNodeElementsFromCloud === 'function') syncNodeElementsFromCloud();

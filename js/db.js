@@ -113,6 +113,11 @@ const ElementalesDB = {
           localStorage.setItem(this.KEYS.USERS, JSON.stringify(users));
         } catch (e) {}
         this.syncToServer('users', u);
+        try {
+          if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.saveUser) {
+            ElementalesFirebase.saveUser(u);
+          }
+        } catch (eFb) {}
       }
     }
   },
@@ -339,6 +344,13 @@ const ElementalesDB = {
     localStorage.setItem('elementales_access_code', newUser.code);
 
     this.syncToServer('users', newUser);
+    try {
+      if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.saveUser) {
+        ElementalesFirebase.saveUser(newUser);
+      }
+    } catch (eFb) {
+      console.warn('Error guardando usuario en Firebase:', eFb);
+    }
     return { success: true, user: newUser };
   },
 
@@ -511,4 +523,38 @@ const ElementalesDB = {
 // Auto-inicializar base de datos
 if (typeof window !== 'undefined') {
   ElementalesDB.init();
+}
+
+// Auto-sincronización de usuarios registrados desde Firebase Cloud Firestore
+if (typeof window !== 'undefined') {
+  window.ElementalesDB = ElementalesDB;
+  const startUsersCloudSync = () => {
+    if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.listenToUsers) {
+      ElementalesFirebase.listenToUsers((cloudUsers) => {
+        if (!Array.isArray(cloudUsers)) return;
+        try {
+          const localUsers = ElementalesDB.getAllUsers();
+          const map = new Map();
+          localUsers.forEach(u => {
+            const k = String(u.code || u.userCode || '').trim().toLowerCase();
+            if (k) map.set(k, u);
+          });
+          cloudUsers.forEach(u => {
+            const k = String(u.code || '').trim().toLowerCase();
+            if (k) map.set(k, u);
+          });
+          const merged = Array.from(map.values());
+          localStorage.setItem(ElementalesDB.KEYS.USERS, JSON.stringify(merged));
+          window.dispatchEvent(new CustomEvent('elementales:usersUpdated', { detail: merged }));
+        } catch (e) {}
+      });
+    } else {
+      setTimeout(startUsersCloudSync, 700);
+    }
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(startUsersCloudSync, 200));
+  } else {
+    setTimeout(startUsersCloudSync, 200);
+  }
 }

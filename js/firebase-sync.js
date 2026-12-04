@@ -454,6 +454,94 @@
     },
 
         // -----------------------------------------------------------------------
+    // 8C. GESTIÓN DE USUARIOS / MIEMBROS ELEMENTALES (CÓDIGOS ÚNICOS EN NUBE)
+    // -----------------------------------------------------------------------
+    normalizeUserCode(code) {
+      return String(code || '').trim().toLowerCase().replace(/^@/, '').replace(/[^a-z0-9._-]/g, '');
+    },
+
+    async saveUser(user) {
+      if (!user || !user.code) return { success: false, error: 'Código inválido' };
+      if (!this.init()) return { success: false, error: 'Firebase no listo' };
+      const cleanCode = this.normalizeUserCode(user.code);
+      if (!cleanCode) return { success: false, error: 'Código vacío' };
+      try {
+        const payload = this.cleanData({
+          ...user,
+          code: cleanCode,
+          updatedAt: Date.now()
+        });
+        await this.db.collection('usuarios').doc(cleanCode).set(payload, { merge: true });
+        console.log(`[Firebase] Usuario @${cleanCode} guardado en Firestore.`);
+        return { success: true, code: cleanCode };
+      } catch (err) {
+        console.error(`[Firebase] Error guardando usuario @${cleanCode}:`, err);
+        return { success: false, error: err.message || err };
+      }
+    },
+
+    async getUserByCode(code) {
+      const cleanCode = this.normalizeUserCode(code);
+      if (!cleanCode) return null;
+      if (!this.init()) return null;
+      try {
+        const doc = await this.db.collection('usuarios').doc(cleanCode).get();
+        if (doc.exists) return { code: doc.id, ...doc.data() };
+        return null;
+      } catch (err) {
+        console.warn(`[Firebase] Error consultando usuario @${cleanCode}:`, err);
+        return null;
+      }
+    },
+
+    async getAllUsers() {
+      if (!this.init()) return [];
+      try {
+        const snap = await this.db.collection('usuarios').get();
+        const list = [];
+        snap.forEach(doc => list.push({ code: doc.id, ...doc.data() }));
+        list.sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0));
+        return list;
+      } catch (err) {
+        console.warn('[Firebase] Error obteniendo usuarios:', err);
+        return [];
+      }
+    },
+
+    listenToUsers(onUpdateCallback, onErrorCallback) {
+      if (!this.init()) {
+        setTimeout(() => this.listenToUsers(onUpdateCallback, onErrorCallback), 800);
+        return null;
+      }
+      try {
+        return this.db.collection('usuarios').onSnapshot(snap => {
+          const list = [];
+          snap.forEach(doc => list.push({ code: doc.id, ...doc.data() }));
+          list.sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0));
+          if (typeof onUpdateCallback === 'function') onUpdateCallback(list);
+        }, err => {
+          console.warn('[Firebase] Error escuchando usuarios:', err);
+          if (typeof onErrorCallback === 'function') onErrorCallback(err);
+        });
+      } catch (err) {
+        console.error('[Firebase] Excepción al suscribir usuarios:', err);
+        return null;
+      }
+    },
+
+    async deleteUser(code) {
+      const cleanCode = this.normalizeUserCode(code);
+      if (!cleanCode || !this.init()) return false;
+      try {
+        await this.db.collection('usuarios').doc(cleanCode).delete();
+        return true;
+      } catch (err) {
+        console.error(`[Firebase] Error eliminando usuario @${cleanCode}:`, err);
+        return false;
+      }
+    },
+
+        // -----------------------------------------------------------------------
     // 9. EVENTOS INTERNOS DEL NAVEGADOR
     // -----------------------------------------------------------------------
     emitStatusChange(type, detail) {
