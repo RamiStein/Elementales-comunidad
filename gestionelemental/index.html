@@ -54,6 +54,18 @@
     .table-scroll-sync::-webkit-scrollbar-track { background: #f3ede8; border-radius: 999px; }
     .table-scroll-sync::-webkit-scrollbar-thumb { background: #c0826d; border-radius: 999px; border: 2px solid #f3ede8; }
     .table-scroll-sync::-webkit-scrollbar-thumb:hover { background: #a6634f; }
+  
+    /* Animaciones suaves para avisos y diálogos Elementales */
+    @keyframes elDialogIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes elToastIn {
+      from { opacity: 0; transform: translateX(24px) scale(0.97); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    .animate-el-dialog { animation: elDialogIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-el-toast { animation: elToastIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
   </style>
   <script>window.confetti = function() {};</script>
 </head>
@@ -4241,6 +4253,243 @@
       'elementales': ['elementales2026', '1321']
     };
 
+    // =========================================================================
+    // SISTEMA DE AVISOS, TOASTS Y DIÁLOGOS PROPIOS DE ELEMENTALES COMUNIDAD
+    // =========================================================================
+    let _elDialogResolve = null;
+
+    function _closeElementalesDialog(result) {
+      const bd = document.getElementById('elementales-dialog-backdrop');
+      if (bd) bd.classList.add('hidden');
+      const resolve = _elDialogResolve;
+      _elDialogResolve = null;
+      if (typeof resolve === 'function') resolve(result);
+    }
+
+    function elementalesConfirm(opts) {
+      const config = typeof opts === 'string' ? { message: opts } : (opts || {});
+      const tone = config.tone || 'primary'; // 'danger' | 'warning' | 'primary' | 'info'
+      const mode = config.mode || 'confirm'; // 'confirm' | 'prompt' | 'info'
+
+      return new Promise((resolve) => {
+        // Si ya había un diálogo abierto, resolverlo como cancelado
+        if (_elDialogResolve) _closeElementalesDialog(mode === 'prompt' ? null : false);
+        _elDialogResolve = resolve;
+
+        const bd = document.getElementById('elementales-dialog-backdrop');
+        const iconEl = document.getElementById('elementales-dialog-icon');
+        const titleEl = document.getElementById('elementales-dialog-title');
+        const msgEl = document.getElementById('elementales-dialog-message');
+        const inpWrap = document.getElementById('elementales-dialog-input-wrap');
+        const inpEl = document.getElementById('elementales-dialog-input');
+        const btnCancel = document.getElementById('elementales-dialog-cancel');
+        const btnConfirm = document.getElementById('elementales-dialog-confirm');
+        const btnCloseX = document.getElementById('elementales-dialog-close-x');
+
+        if (!bd) { resolve(mode === 'prompt' ? null : false); return; }
+
+        const toneStyles = {
+          danger: {
+            iconBg: 'bg-rose-50 border-rose-200 text-rose-600',
+            icon: config.icon || '🗑️',
+            btn: 'bg-rose-600 hover:bg-rose-700 text-white'
+          },
+          warning: {
+            iconBg: 'bg-amber-50 border-amber-200 text-amber-700',
+            icon: config.icon || '⚠️',
+            btn: 'bg-amber-600 hover:bg-amber-700 text-white'
+          },
+          primary: {
+            iconBg: 'bg-emerald-50 border-emerald-200 text-emerald-700',
+            icon: config.icon || '🌿',
+            btn: 'bg-[#1db954] hover:bg-[#16a34a] text-white'
+          },
+          info: {
+            iconBg: 'bg-[#fcf4f0] border-[#eddcd5] text-[#a6634f]',
+            icon: config.icon || '✨',
+            btn: 'bg-stone-900 hover:bg-stone-800 text-white'
+          }
+        };
+        const st = toneStyles[tone] || toneStyles.primary;
+
+        if (iconEl) {
+          iconEl.className = `w-12 h-12 rounded-2xl border flex items-center justify-center text-2xl shrink-0 shadow-2xs ${st.iconBg}`;
+          iconEl.textContent = st.icon;
+        }
+        if (titleEl) titleEl.textContent = config.title || (tone === 'danger' ? 'Confirmar eliminación' : 'Confirmar acción');
+        if (msgEl) msgEl.textContent = config.message || '';
+
+        if (inpWrap && inpEl) {
+          if (mode === 'prompt') {
+            inpWrap.classList.remove('hidden');
+            inpEl.value = config.defaultValue || '';
+            inpEl.placeholder = config.placeholder || 'Escribí acá...';
+          } else {
+            inpWrap.classList.add('hidden');
+          }
+        }
+
+        if (btnCancel) {
+          if (mode === 'info') {
+            btnCancel.classList.add('hidden');
+          } else {
+            btnCancel.classList.remove('hidden');
+            btnCancel.textContent = config.cancelText || 'Cancelar';
+          }
+          btnCancel.onclick = () => _closeElementalesDialog(mode === 'prompt' ? null : false);
+        }
+
+        if (btnCloseX) {
+          btnCloseX.onclick = () => _closeElementalesDialog(mode === 'prompt' ? null : false);
+        }
+
+        if (btnConfirm) {
+          btnConfirm.textContent = config.confirmText || (mode === 'info' ? 'Entendido' : (tone === 'danger' ? 'Sí, eliminar' : 'Confirmar'));
+          btnConfirm.className = `px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-black shadow-sm cursor-pointer transition-all active:scale-98 ${st.btn}`;
+          btnConfirm.onclick = () => {
+            if (mode === 'prompt') {
+              const val = (inpEl ? inpEl.value : '').trim();
+              _closeElementalesDialog(val || null);
+            } else {
+              _closeElementalesDialog(true);
+            }
+          };
+        }
+
+        bd.onclick = (e) => {
+          if (e.target === bd) _closeElementalesDialog(mode === 'prompt' ? null : false);
+        };
+
+        bd.classList.remove('hidden');
+
+        setTimeout(() => {
+          if (mode === 'prompt' && inpEl) {
+            inpEl.focus();
+            inpEl.onkeydown = (e) => {
+              if (e.key === 'Enter') { e.preventDefault(); btnConfirm?.click(); }
+            };
+          } else if (btnConfirm) {
+            btnConfirm.focus();
+          }
+        }, 40);
+      });
+    }
+
+    function elementalesPrompt(opts) {
+      return elementalesConfirm({ ...(typeof opts === 'string' ? { title: opts } : opts), mode: 'prompt', tone: 'primary' });
+    }
+
+    function elementalesInfoModal(title, message, icon) {
+      return elementalesConfirm({ title: title || 'Información', message: message || '', icon: icon || '🌿', mode: 'info', tone: 'info', confirmText: 'Entendido' });
+    }
+
+    function showElementalesToast(message, type) {
+      const container = document.getElementById('elementales-toast-container');
+      if (!container) return;
+
+      const raw = String(message || '').trim();
+      if (!raw) return;
+
+      // Detección inteligente de tipo si no se especifica
+      let detectedType = type;
+      if (!detectedType) {
+        const low = raw.toLowerCase();
+        if (raw.startsWith('✓') || raw.startsWith('✅') || low.includes('exitosamente') || low.includes('correctamente') || low.includes('guardad') || low.includes('sincroniz') || low.includes('limpia para empezar')) {
+          detectedType = 'success';
+        } else if (raw.startsWith('❌') || raw.startsWith('✕') || low.includes('error') || low.includes('no se pudo') || low.includes('no se encontró')) {
+          detectedType = 'error';
+        } else if (raw.startsWith('⚠') || low.includes('por favor') || low.includes('ya existe') || low.includes('no hay ') || low.includes('debe pertenecer') || low.includes('seleccioná')) {
+          detectedType = 'warning';
+        } else {
+          detectedType = 'info';
+        }
+      }
+
+      const styles = {
+        success: {
+          wrap: 'bg-white border-emerald-200/90 shadow-lg',
+          accent: 'bg-emerald-500',
+          iconBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+          icon: '✓',
+          label: 'Listo'
+        },
+        error: {
+          wrap: 'bg-white border-rose-200/90 shadow-lg',
+          accent: 'bg-rose-500',
+          iconBg: 'bg-rose-50 text-rose-700 border-rose-200',
+          icon: '✕',
+          label: 'Atención'
+        },
+        warning: {
+          wrap: 'bg-white border-amber-200/90 shadow-lg',
+          accent: 'bg-amber-500',
+          iconBg: 'bg-amber-50 text-amber-800 border-amber-200',
+          icon: '!',
+          label: 'Aviso'
+        },
+        info: {
+          wrap: 'bg-white border-[#eddcd5] shadow-lg',
+          accent: 'bg-[#a6634f]',
+          iconBg: 'bg-[#fcf4f0] text-[#a6634f] border-[#eddcd5]',
+          icon: '🌿',
+          label: 'Elementales'
+        }
+      };
+      const st = styles[detectedType] || styles.info;
+
+      // Limpiar prefijos redundantes como "✓ " o "✅ " porque ya ponemos ícono
+      const cleanText = raw.replace(/^[✓✅❌✕⚠️\s]+/, '').trim() || raw;
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto relative overflow-hidden rounded-2xl border p-3.5 pl-4 flex items-start gap-3 animate-el-toast ${st.wrap}`;
+      toast.innerHTML = `
+        <span class="absolute left-0 top-0 bottom-0 w-1 ${st.accent}"></span>
+        <div class="w-8 h-8 rounded-xl border flex items-center justify-center text-sm font-black shrink-0 ${st.iconBg}">
+          ${st.icon}
+        </div>
+        <div class="min-w-0 flex-1 pt-0.5">
+          <span class="block text-[10px] font-black uppercase tracking-wider text-stone-400 font-mono leading-none mb-1">${st.label} · Elementales</span>
+          <p class="text-xs font-semibold text-stone-800 leading-snug whitespace-pre-line">${escapeHtml(cleanText)}</p>
+        </div>
+        <button type="button" class="text-stone-400 hover:text-stone-700 text-xs font-black p-1 cursor-pointer shrink-0 leading-none" title="Cerrar">✕</button>
+      `;
+
+      const removeToast = () => {
+        toast.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(16px)';
+        setTimeout(() => toast.remove(), 220);
+      };
+
+      toast.querySelector('button').onclick = removeToast;
+      container.appendChild(toast);
+
+      let timer = setTimeout(removeToast, 4400);
+      toast.addEventListener('mouseenter', () => clearTimeout(timer));
+      toast.addEventListener('mouseleave', () => { timer = setTimeout(removeToast, 2200); });
+    }
+
+    // Reemplazar window.alert nativo del navegador por avisos propios de Elementales
+    window.alert = function(msg) {
+      const str = String(msg || '').trim();
+      if (!str) return;
+      // Si es un aviso largo o estructurado en varias líneas, usar modal informativo Elementales
+      if (str.includes('\n') && str.length > 110) {
+        const lines = str.split('\n');
+        const first = lines[0].trim();
+        const rest = lines.slice(1).join('\n').trim();
+        elementalesInfoModal(first, rest, '🌿');
+      } else {
+        showElementalesToast(str);
+      }
+    };
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && _elDialogResolve) {
+        _closeElementalesDialog(false);
+      }
+    });
+
     function escapeHtml(str) {
       if (typeof str !== 'string') return String(str || '');
       return str.replace(/[&<>"']/g, m => ({
@@ -5499,13 +5748,20 @@
       input.value = '';
     }
 
-    function deleteOrderFolder(name) {
+    async function deleteOrderFolder(name) {
       const ordersInFolder = adminOrders.filter(o => o.folder === name).length;
       const msg = ordersInFolder > 0
-        ? `¿Eliminar la carpeta "${name}"? Contiene ${ordersInFolder} pedido(s). Estos pedidos volverán al listado de Pedidos Activos.`
-        : `¿Eliminar la carpeta "${name}"?`;
+        ? `Contiene ${ordersInFolder} pedido(s). Estos pedidos NO se borrarán: volverán al listado de Pedidos Activos.`
+        : `Esta carpeta está vacía y se quitará de la lista.`;
 
-      if (!confirm(msg)) return;
+      const ok = await elementalesConfirm({
+        title: `¿Eliminar carpeta "${name}"?`,
+        message: msg,
+        confirmText: 'Sí, eliminar carpeta',
+        tone: 'danger',
+        icon: '📁'
+      });
+      if (!ok) return;
 
       adminOrders.forEach(o => {
         if (o.folder === name) {
@@ -5526,13 +5782,20 @@
       renderAdminOrdersTable();
     }
 
-    function unarchiveAllInFolder(name) {
+    async function unarchiveAllInFolder(name) {
       const count = adminOrders.filter(o => o.folder === name).length;
       if (count === 0) {
-        alert(`No hay pedidos en la carpeta "${name}".`);
+        showElementalesToast(`No hay pedidos en la carpeta "${name}".`, 'warning');
         return;
       }
-      if (!confirm(`¿Mover los ${count} pedidos de "${name}" a Pedidos Activos?`)) return;
+      const ok = await elementalesConfirm({
+        title: 'Mover a Pedidos Activos',
+        message: `¿Mover los ${count} pedidos de "${name}" nuevamente a Pedidos Activos?`,
+        confirmText: 'Sí, mover pedidos',
+        tone: 'warning',
+        icon: '📥'
+      });
+      if (!ok) return;
 
       adminOrders.forEach(o => {
         if (o.folder === name) {
@@ -5680,9 +5943,16 @@
       renderAdminOrdersTable();
     }
 
-    function bulkUnarchiveSelected() {
+    async function bulkUnarchiveSelected() {
       if (selectedOrderIds.size === 0) return;
-      if (!confirm(`¿Mover los ${selectedOrderIds.size} pedidos seleccionados a Pedidos Activos?`)) return;
+      const ok = await elementalesConfirm({
+        title: 'Mover a Pedidos Activos',
+        message: `¿Mover los ${selectedOrderIds.size} pedidos seleccionados nuevamente a Pedidos Activos?`,
+        confirmText: 'Sí, mover',
+        tone: 'warning',
+        icon: '📥'
+      });
+      if (!ok) return;
 
       adminOrders.forEach(o => {
         const orderIdStr = String(o.id || o.number);
@@ -6129,12 +6399,19 @@
     // =========================================================================
     // BORRADO DE PEDIDOS (INDIVIDUAL Y MASIVO)
     // =========================================================================
-    function deleteAdminOrder(orderId) {
+    async function deleteAdminOrder(orderId) {
       const orderIdStr = String(orderId);
       const o = adminOrders.find(item => String(item.id) === orderIdStr || String(item.number) === orderIdStr);
       const clientName = o ? (o.clientName || 'Cliente') : 'este pedido';
 
-      if (!confirm(`¿Estás seguro de eliminar el pedido #${orderIdStr} de ${clientName}? Esta acción borrará el pedido de la base de datos.`)) {
+      const ok = await elementalesConfirm({
+        title: `¿Eliminar pedido #${orderIdStr}?`,
+        message: `Se eliminará el pedido de ${clientName} de forma permanente de la base de datos y de Firebase.`,
+        confirmText: 'Sí, eliminar pedido',
+        tone: 'danger',
+        icon: '🗑️'
+      });
+      if (!ok) {
         return;
       }
 
@@ -6185,14 +6462,21 @@
       alert(`✓ Pedido #${orderIdStr} eliminado correctamente.`);
     }
 
-    function bulkDeleteSelectedOrders() {
+    async function bulkDeleteSelectedOrders() {
       if (selectedOrderIds.size === 0) {
-        alert('No hay ningún pedido seleccionado.');
+        showElementalesToast('No hay ningún pedido seleccionado.', 'warning');
         return;
       }
 
       const count = selectedOrderIds.size;
-      if (!confirm(`¿Eliminar definitivamente los ${count} pedidos seleccionados? Esta acción es irreversible.`)) {
+      const ok = await elementalesConfirm({
+        title: `¿Eliminar ${count} pedidos seleccionados?`,
+        message: 'Esta acción eliminará definitivamente los pedidos marcados del panel y de Firebase.',
+        confirmText: `Sí, eliminar (${count})`,
+        tone: 'danger',
+        icon: '🗑️'
+      });
+      if (!ok) {
         return;
       }
 
@@ -7093,9 +7377,16 @@
       }).join('');
     }
 
-    function commitCurrentOlivaBlock() {
-      if (confirm('¿Confirmar el sellado y despacho colectivo de este lote de 20 Litros con los productores de Villa Mazán, La Rioja?')) {
-        alert('✓ Commit de Lote de 20L generado exitosamente con Hash inmutable. ¡Despacho confirmado!');
+    async function commitCurrentOlivaBlock() {
+      const ok = await elementalesConfirm({
+        title: 'Sellar Lote de 20 Litros',
+        message: '¿Confirmar el sellado y despacho colectivo de este lote de Aceite de Oliva con los productores de Villa Mazán, La Rioja?',
+        confirmText: 'Sí, sellar lote',
+        tone: 'primary',
+        icon: '🫒'
+      });
+      if (ok) {
+        showElementalesToast('Commit de Lote de 20L generado exitosamente. ¡Despacho confirmado!', 'success');
         renderAdminOliva();
       }
     }
@@ -7762,7 +8053,93 @@
               </tr>
             </tbody>
           </table>
-        </body>
+        
+  <!-- ========================================================================= -->
+  <!-- SISTEMA DE AVISOS, CONFIRMACIONES Y TOASTS DE ELEMENTALES COMUNIDAD       -->
+  <!-- ========================================================================= -->
+  <div 
+    id="elementales-dialog-backdrop" 
+    class="hidden fixed inset-0 z-[9990] bg-stone-900/45 backdrop-blur-xs flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div 
+      id="elementales-dialog-card" 
+      class="bg-white border border-stone-200/90 rounded-3xl max-w-md w-full shadow-2xl overflow-hidden animate-el-dialog"
+    >
+      <!-- Cabecera sutil con marca Elementales -->
+      <div class="px-5 py-3 bg-[#fcfaf8] border-b border-stone-200/80 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-6 h-6 rounded-lg bg-[#fcf4f0] border border-[#eddcd5] p-1 flex items-center justify-center shrink-0">
+            <img src="/public/assets/brand/comunidad_emblem_clean.png" onerror="this.style.display='none'" class="w-full h-full object-contain" alt="" />
+          </div>
+          <span class="text-[11px] font-black tracking-tight text-stone-700 font-heading">
+            Elementales <span class="text-[#a6634f]">Comunidad</span>
+          </span>
+        </div>
+        <button 
+          type="button" 
+          id="elementales-dialog-close-x"
+          class="w-7 h-7 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100 flex items-center justify-center text-xs font-black cursor-pointer transition-colors"
+          title="Cerrar"
+        >✕</button>
+      </div>
+
+      <!-- Cuerpo del Diálogo -->
+      <div class="p-6">
+        <div class="flex items-start gap-3.5">
+          <div id="elementales-dialog-icon" class="w-12 h-12 rounded-2xl bg-[#fcf4f0] border border-[#eddcd5] flex items-center justify-center text-2xl shrink-0 shadow-2xs">
+            🌿
+          </div>
+          <div class="min-w-0 flex-1">
+            <h3 id="elementales-dialog-title" class="text-base sm:text-lg font-black text-stone-900 font-heading leading-snug">
+              Confirmar acción
+            </h3>
+            <p id="elementales-dialog-message" class="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed whitespace-pre-line">
+              ¿Querés continuar?
+            </p>
+          </div>
+        </div>
+
+        <!-- Campo de entrada opcional (solo modo prompt) -->
+        <div id="elementales-dialog-input-wrap" class="hidden mt-4">
+          <input 
+            type="text" 
+            id="elementales-dialog-input" 
+            placeholder="Escribí acá..."
+            class="w-full bg-[#fcfaf8] border-2 border-stone-200 focus:border-[#a6634f] focus:bg-white rounded-2xl px-4 py-2.5 text-sm font-semibold text-stone-900 outline-none transition-all"
+          />
+        </div>
+      </div>
+
+      <!-- Botonera -->
+      <div class="px-6 pb-5 pt-1 flex items-center justify-end gap-2.5">
+        <button 
+          type="button" 
+          id="elementales-dialog-cancel"
+          class="px-4 py-2.5 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs sm:text-sm font-bold cursor-pointer transition-all"
+        >
+          Cancelar
+        </button>
+        <button 
+          type="button" 
+          id="elementales-dialog-confirm"
+          class="px-5 py-2.5 rounded-2xl bg-[#1db954] hover:bg-[#16a34a] text-white text-xs sm:text-sm font-black shadow-sm cursor-pointer transition-all active:scale-98"
+        >
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de Toasts Elementales -->
+  <div 
+    id="elementales-toast-container" 
+    class="fixed bottom-5 right-5 z-[9999] flex flex-col gap-2.5 max-w-sm w-[calc(100vw-2.5rem)] pointer-events-none"
+    aria-live="polite"
+  ></div>
+
+</body>
         </html>
       `);
       printWindow.document.close();
@@ -7834,9 +8211,16 @@
     // =========================================================================
     // 6. FRUTILLAS & CAJONES BLOCKCHAIN (TAB 2 - MODO CLARO)
     // =========================================================================
-    function commitCurrentCajon() {
-      if (confirm('¿Confirmar el sellado y commit de este cajón de 5 kg con Finca Ecotipa?')) {
-        alert('✓ Commit de cajón generado exitosamente con Hash criptográfico. Abriendo nuevo cajón colaborativo...');
+    async function commitCurrentCajon() {
+      const ok = await elementalesConfirm({
+        title: 'Sellar Cajón de Frutillas (5 kg)',
+        message: '¿Confirmar el sellado y commit de este cajón colectivo con Finca Ecotipa?',
+        confirmText: 'Sí, sellar cajón',
+        tone: 'primary',
+        icon: '🍓'
+      });
+      if (ok) {
+        showElementalesToast('Commit de cajón generado exitosamente. Abriendo nuevo cajón colaborativo...', 'success');
         renderAdminFrutillas();
       }
     }
@@ -9229,10 +9613,17 @@
       renderAdminProductsTable();
     }
 
-    function deleteProductFromMasterCatalog(id) {
+    async function deleteProductFromMasterCatalog(id) {
       const p = adminProducts.find(item => item.id === id);
       const name = p ? p.name : 'este producto';
-      if (!confirm(`¿Eliminar definitivamente "${name}" del catálogo maestro?`)) return;
+      const ok = await elementalesConfirm({
+        title: 'Eliminar producto del catálogo',
+        message: `¿Eliminar definitivamente "${name}" de la base de datos maestra?`,
+        confirmText: 'Sí, eliminar producto',
+        tone: 'danger',
+        icon: '🗑️'
+      });
+      if (!ok) return;
 
       adminProducts = adminProducts.filter(item => item.id !== id);
       saveAdminMasterCatalog();
@@ -9451,7 +9842,7 @@
       }
     }
 
-    function confirmSaveWhatsAppOrder() {
+    async function confirmSaveWhatsAppOrder() {
       const id = document.getElementById('wa-import-id')?.value.trim() || ('ORD-' + Date.now().toString(36).toUpperCase());
       const name = document.getElementById('wa-import-name')?.value.trim() || 'Vecin@';
       const phone = document.getElementById('wa-import-phone')?.value.trim() || '';
@@ -9531,7 +9922,14 @@
       // Evitar duplicados por ID
       const existingIdx = adminOrders.findIndex(o => String(o.id) === String(id));
       if (existingIdx >= 0) {
-        if (confirm(`El pedido #${id} ya existe en el panel. ¿Deseas sobreescribir sus datos?`)) {
+        const ok = await elementalesConfirm({
+          title: `El pedido #${id} ya existe`,
+          message: '¿Deseás sobreescribir los datos existentes con la información pegada de WhatsApp?',
+          confirmText: 'Sí, sobreescribir',
+          tone: 'warning',
+          icon: '📥'
+        });
+        if (ok) {
           adminOrders[existingIdx] = newOrder;
         } else {
           return;
@@ -9642,10 +10040,16 @@
       alert(`✓ Miembro @${code} registrado con éxito.`);
     }
 
-    function openNewCircleModal() {
-      const name = prompt('Nombre del nuevo Círculo Barrial:');
+    async function openNewCircleModal() {
+      const name = await elementalesPrompt({
+        title: 'Nuevo Círculo Barrial',
+        message: 'Ingresá el nombre del círculo para organizar compras colectivas:',
+        placeholder: 'Ej. Círculo Loma Verde Sur',
+        confirmText: 'Crear Círculo',
+        icon: '🌀'
+      });
       if (name) {
-        alert(`✓ Círculo "${name}" creado exitosamente.`);
+        showElementalesToast(`Círculo "${name}" creado exitosamente.`, 'success');
       }
     }
 
@@ -10706,10 +11110,17 @@
       updateRemindersBadge();
     }
 
-    function deleteProducerReminder(remId) {
+    async function deleteProducerReminder(remId) {
       const rem = adminProducerReminders.find(r => r.id === remId);
       const name = rem ? rem.productName : 'este recordatorio';
-      if (!confirm(`¿Eliminar recordatorio de "${name}"?`)) return;
+      const ok = await elementalesConfirm({
+        title: 'Eliminar recordatorio',
+        message: `¿Quitar el recordatorio programado de "${name}"?`,
+        confirmText: 'Sí, eliminar',
+        tone: 'danger',
+        icon: '⏰'
+      });
+      if (!ok) return;
 
       adminProducerReminders = adminProducerReminders.filter(r => r.id !== remId);
       saveAdminProducerReminders();
@@ -11431,10 +11842,17 @@ Por favor confirmanos recepción del pedido y horario estimado de entrega/cosech
       alert(`✓ Slug del nodo "${n.name}" sincronizado a: /compralunar/nodos/${finalSlug}`);
     }
 
-    function deleteNodeFromAdmin(slug) {
+    async function deleteNodeFromAdmin(slug) {
       const n = adminNodes.find(item => item.slug === slug);
       const name = n ? n.name : 'este nodo';
-      if (!confirm(`¿Eliminar definitivamente el nodo "${name}"? Dejará de aparecer en /compralunar/nodos.`)) return;
+      const ok = await elementalesConfirm({
+        title: `¿Eliminar nodo "${name}"?`,
+        message: 'Dejará de aparecer publicado en /compralunar/nodos y en la lista de sedes.',
+        confirmText: 'Sí, eliminar nodo',
+        tone: 'danger',
+        icon: '📍'
+      });
+      if (!ok) return;
 
       adminNodes = adminNodes.filter(item => item.slug !== slug);
       saveAdminNodes();
@@ -12168,7 +12586,14 @@ Más info en https://elementales.store/talleres`);
     // BORRADO TOTAL Y REINICIO DE CERO (CLEAN SLATE)
     // =========================================================================
     async function wipeAllOrders() {
-      if (!confirm('¿Estás seguro de que deseas BORRAR TODOS los pedidos y empezar de cero?\nEsta acción eliminará los pedidos del panel y de la base de datos de Firebase.')) {
+      const ok = await elementalesConfirm({
+        title: '¿Empezar de cero?',
+        message: 'Esta acción eliminará TODOS los pedidos del panel y de la base de datos de Firebase de forma irreversible.',
+        confirmText: 'Sí, borrar todo',
+        tone: 'danger',
+        icon: '⚠️'
+      });
+      if (!ok) {
         return;
       }
 
