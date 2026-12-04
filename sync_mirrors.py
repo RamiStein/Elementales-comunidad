@@ -18,6 +18,7 @@ root_files_to_mirror = [
     "talleres.html",
     "eventos.html",
     "index.html",
+    "comprasemanal.html",
     "compralunar.html",
     "frutilla.html",
     "oliva.html",
@@ -127,5 +128,13 @@ for repo in repos:
             os.makedirs(os.path.dirname(t), exist_ok=True)
             shutil.copy2(source_salud, t)
             print(f"Copied salud to: {t}")
+
+    # 7. Compra Semanal (circuito cerrado)
+    source_semanal = os.path.join(repo, "comprasemanal.html")
+    target_semanal = os.path.join(repo, "comprasemanal", "index.html")
+    if os.path.exists(source_semanal):
+        os.makedirs(os.path.dirname(target_semanal), exist_ok=True)
+        shutil.copy2(source_semanal, target_semanal)
+        print(f"Copied semanal to: {target_semanal}")
 
 print("Sync completed successfully for all mirrors!")
