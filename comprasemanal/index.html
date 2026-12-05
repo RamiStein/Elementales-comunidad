@@ -199,12 +199,12 @@
         </div>
 
         <div class="bg-tierra-50 border border-tierra-200 rounded-2xl px-3.5 py-2.5 shrink-0 flex flex-col sm:items-end justify-center">
-          <span class="text-[10px] font-black uppercase tracking-wider text-tierra-700 font-mono">⛽ Nafta compartida ($70.000 ÷ pedidos)</span>
-          <span id="board-fuel-estimate" class="text-sm sm:text-base font-black text-tierra-900 font-mono">
-            $70.000 a dividir entre quienes se sumen
+          <span class="text-[10px] font-black uppercase tracking-wider text-tierra-700 font-mono">⛽ Nafta compartida ($70.000 ÷ todxs)</span>
+          <span id="board-fuel-estimate" class="text-xs sm:text-sm font-black text-tierra-900">
+            Se informa al cierre (lunes 15:00 hs)
           </span>
           <span id="board-fuel-next-hint" class="text-[11px] font-semibold text-tierra-700">
-            Cierre: Lunes 15:00 hs · Se informa el valor exacto al cerrar
+            Cada uno confirma su pedido sabiendo el valor final
           </span>
         </div>
       </div>
@@ -215,7 +215,7 @@
       </div>
 
       <p class="text-[11px] text-stone-500 border-t border-stone-100 pt-2.5 leading-relaxed">
-        📌 <strong>¿Cuándo se sabe el monto exacto de la nafta?</strong> Al cierre del pedido el <strong>lunes a las 15:00 hs</strong>, se divide el total de $70.000 por todas las personas que pidieron y se le comunica el monto final a cada participante.
+        📌 <strong>¿Cómo funciona la nafta?</strong> Cuando se cierre la compra el <strong>lunes a las 15:00 hs</strong>, vamos a avisar cuál es el valor de la nafta ($70.000 dividida entre todxs lxs que pidieron) y <strong>cada uno confirmará su pedido sabiendo el valor final</strong>.
       </p>
     </section>
 
@@ -335,7 +335,7 @@
         <div class="p-3.5 rounded-2xl bg-tierra-50/80 border border-tierra-200/90 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-black text-tierra-950">🌿 Agregados de la compra conjunta</span>
-            <span class="text-[10px] font-mono font-black px-2 py-0.5 rounded-full bg-tierra-100 text-tierra-800 border border-tierra-200">Lunes 15:00 hs</span>
+            <span class="text-[10px] font-mono font-black px-2 py-0.5 rounded-full bg-tierra-100 text-tierra-800 border border-tierra-200">Cierre lunes 15:00 hs</span>
           </div>
 
           <div class="space-y-1.5 text-xs">
@@ -344,13 +344,13 @@
               <span id="checkout-management-amount" class="font-mono font-black text-tierra-800">+$0</span>
             </div>
             <div class="flex items-center justify-between gap-2 text-stone-700">
-              <span>⛽ Nafta compartida (<span id="checkout-fuel-formula">$70.000 ÷ 1</span>)</span>
-              <span id="checkout-fuel-amount" class="font-mono font-black text-tierra-800">~$70.000</span>
+              <span>⛽ Nafta compartida ($70.000 ÷ todxs)</span>
+              <span class="text-[11px] font-bold text-tierra-800 bg-white border border-tierra-200 px-2 py-0.5 rounded-lg">A confirmar al cierre</span>
             </div>
           </div>
 
-          <p class="text-[11px] text-tierra-900/80 leading-snug border-t border-tierra-200/70 pt-2">
-            La nafta ($70.000) se divide entre <strong>todxs lxs que pidan</strong>. El monto definitivo se confirma al cierre del <strong>lunes a las 15:00 hs</strong> y se comunica a cada participante.
+          <p class="text-[11px] text-tierra-900/90 leading-snug border-t border-tierra-200/70 pt-2">
+            Cuando se cierre la compra el <strong>lunes a las 15:00 hs</strong>, vamos a avisar cuál es el total de la nafta dividida entre todxs lxs que pidieron, y <strong>cada uno va a confirmar su pedido sabiendo el valor final</strong>.
           </p>
         </div>
 
@@ -421,20 +421,16 @@
             <span>Gestión compra conjunta (21%)</span>
             <span id="checkout-management-row" class="font-mono font-bold text-tierra-700">+$0</span>
           </div>
-          <div class="flex items-center justify-between text-xs text-stone-700 font-bold pt-1 border-t border-stone-100">
-            <span>Subtotal pedido + gestión (21%)</span>
-            <span id="checkout-subtotal-with-mgmt" class="font-mono text-stone-900">$0</span>
-          </div>
-          <div class="flex items-center justify-between text-xs text-stone-600 font-semibold">
-            <span id="checkout-fuel-row-label">Nafta estimada hoy ($70.000 ÷ 1)</span>
-            <span id="checkout-fuel-row" class="font-mono font-bold text-tierra-700">~$70.000</span>
-          </div>
           <div class="flex items-center justify-between text-base font-black text-stone-900 pt-2 border-t border-stone-200">
             <div>
-              <span class="block leading-tight">Total estimado hoy</span>
-              <span class="text-[10px] font-semibold text-stone-500 block">La nafta baja a medida que se suman vecinxs</span>
+              <span class="block leading-tight">Total del pedido + gestión (21%)</span>
+              <span class="text-[10px] font-semibold text-stone-500 block">+ nafta compartida (a avisar al cierre)</span>
             </div>
             <span id="checkout-grand-total" class="font-mono text-tierra-700 text-lg shrink-0">$0</span>
+          </div>
+
+          <div class="rounded-2xl bg-tierra-50 border border-tierra-200 px-3 py-2.5 text-[11px] text-tierra-900 leading-snug">
+            ⛽ <strong>Sobre la nafta ($70.000 ÷ todxs):</strong> vamos a avisar cuando se cierre la compra (<strong>lunes 15:00 hs</strong>) cuál es el valor correspondiente de la nafta, y <strong>cada uno confirmará su pedido sabiendo el valor final</strong>.
           </div>
 
           <button 
@@ -739,13 +735,11 @@
 
       if (fuelEstEl && fuelHintEl) {
         if (n === 0) {
-          fuelEstEl.textContent = `${formatARS(FUEL_TOTAL_ARS)} a dividir entre quienes pidan`;
-          fuelHintEl.textContent = 'Cierre: Lunes 15:00 hs · ¡Sumate para abrir la compra!';
+          fuelEstEl.textContent = 'Se avisa al cierre (lunes 15:00 hs)';
+          fuelHintEl.textContent = '¡Sumate y abrí la compra de esta semana!';
         } else {
-          const perPersonNow = Math.round(FUEL_TOTAL_ARS / n);
-          const perPersonNext = Math.round(FUEL_TOTAL_ARS / (n + 1));
-          fuelEstEl.textContent = `Hoy ~${formatARS(perPersonNow)} c/u (${n} ${n === 1 ? 'pedido' : 'pedidos'})`;
-          fuelHintEl.textContent = `Si te sumás ahora baja a ~${formatARS(perPersonNext)} c/u · Cierre lunes 15:00 hs`;
+          fuelEstEl.textContent = `${n} ${n === 1 ? 'pedido sumado' : 'pedidos sumados'} · A confirmar al cierre`;
+          fuelHintEl.textContent = 'Te avisamos el lunes 15:00 hs y confirmás con el valor final';
         }
       }
 
@@ -1102,8 +1096,7 @@
       const managementFee = Math.round((subtotal * MANAGEMENT_FEE_PCT) / 100);
       const subtotalWithManagement = subtotal + managementFee;
       const estimatedParticipants = getEstimatedParticipantsIncludingCurrentBuyer();
-      const estimatedFuel = subtotal > 0 ? Math.round(FUEL_TOTAL_ARS / estimatedParticipants) : 0;
-      const grandTotal = subtotalWithManagement + estimatedFuel;
+      const grandTotal = subtotalWithManagement;
       return {
         items,
         subtotal,
@@ -1112,7 +1105,6 @@
         subtotalWithManagement,
         fuelTotal: FUEL_TOTAL_ARS,
         estimatedParticipants,
-        estimatedFuel,
         grandTotal,
         totalQty
       };
@@ -1123,10 +1115,6 @@
         items,
         subtotal,
         managementFee,
-        subtotalWithManagement,
-        fuelTotal,
-        estimatedParticipants,
-        estimatedFuel,
         grandTotal,
         totalQty
       } = getCartSummary();
@@ -1181,22 +1169,11 @@
       const elSub = document.getElementById('checkout-subtotal');
       const elMgmtTop = document.getElementById('checkout-management-amount');
       const elMgmtRow = document.getElementById('checkout-management-row');
-      const elSubMgmt = document.getElementById('checkout-subtotal-with-mgmt');
-      const elFuelFormula = document.getElementById('checkout-fuel-formula');
-      const elFuelTop = document.getElementById('checkout-fuel-amount');
-      const elFuelRowLabel = document.getElementById('checkout-fuel-row-label');
-      const elFuelRow = document.getElementById('checkout-fuel-row');
       const elGrand = document.getElementById('checkout-grand-total');
 
-      const fuelFormulaStr = `${formatARS(fuelTotal)} ÷ ${estimatedParticipants}`;
       if (elSub) elSub.textContent = formatARS(subtotal);
       if (elMgmtTop) elMgmtTop.textContent = `+${formatARS(managementFee)}`;
       if (elMgmtRow) elMgmtRow.textContent = `+${formatARS(managementFee)}`;
-      if (elSubMgmt) elSubMgmt.textContent = formatARS(subtotalWithManagement);
-      if (elFuelFormula) elFuelFormula.textContent = fuelFormulaStr;
-      if (elFuelTop) elFuelTop.textContent = `~${formatARS(estimatedFuel)}`;
-      if (elFuelRowLabel) elFuelRowLabel.textContent = `Nafta estimada hoy (${fuelFormulaStr})`;
-      if (elFuelRow) elFuelRow.textContent = `~${formatARS(estimatedFuel)}`;
       if (elGrand) elGrand.textContent = formatARS(grandTotal);
     }
 
@@ -1271,8 +1248,7 @@
         contributionType: `${summary.managementFeePct}% Gestión compra conjunta`,
         subtotalWithManagement: summary.subtotalWithManagement,
         fuelTotalPool: summary.fuelTotal,
-        fuelParticipantsAtOrder: summary.estimatedParticipants,
-        fuelEstimatedShare: summary.estimatedFuel,
+        fuelStatus: 'A confirmar al cierre (lunes 15:00 hs)',
         total: summary.grandTotal,
         notes: notes,
         storeType: 'semanal',
@@ -1319,10 +1295,8 @@
         `────────────────────`,
         `Total pedido (productos): ${formatARS(summary.subtotal)}`,
         `🌿 Gestión compra conjunta (${summary.managementFeePct}%): +${formatARS(summary.managementFee)}`,
-        `Subtotal pedido + gestión: ${formatARS(summary.subtotalWithManagement)}`,
-        `⛽ Nafta compartida (${formatARS(summary.fuelTotal)} ÷ ${summary.estimatedParticipants} hoy): ~${formatARS(summary.estimatedFuel)}`,
-        `*(El valor final de la nafta se confirma al cierre del lunes 15:00 hs y se comunica a cada participante)*`,
-        `*TOTAL ESTIMADO HOY: ${formatARS(summary.grandTotal)}*`
+        `*TOTAL PEDIDO + GESTIÓN (21%): ${formatARS(summary.grandTotal)}*`,
+        `⛽ Nafta compartida (${formatARS(summary.fuelTotal)} ÷ todxs): a avisar al cierre del lunes 15:00 hs para confirmar el pedido sabiendo el valor final.`
       ].filter(Boolean).join('\n');
 
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waLines)}`;
@@ -1352,7 +1326,7 @@
         box.innerHTML = `
           <div class="font-bold text-stone-800 pb-1.5 border-b border-stone-200 flex justify-between">
             <span>${escapeHtml(order.clientName)}</span>
-            <span class="font-mono text-tierra-700">${formatARS(order.total)} <span class="text-[10px] font-normal text-stone-500">(est.)</span></span>
+            <span class="font-mono text-tierra-700">${formatARS(order.total)}</span>
           </div>
           <div class="space-y-0.5 text-stone-600 pt-1">
             ${order.items.map(i => `<div><strong>${i.qty}x</strong> ${escapeHtml(i.name)} · <span class="font-mono">${formatARS(i.total)}</span></div>`).join('')}
@@ -1367,15 +1341,15 @@
               <span class="font-mono font-bold text-tierra-700">+${formatARS(order.managementFee)}</span>
             </div>
             <div class="flex justify-between font-bold text-stone-900">
-              <span>Subtotal pedido + gestión</span>
-              <span class="font-mono">${formatARS(order.subtotalWithManagement)}</span>
+              <span>Total pedido + gestión (21%)</span>
+              <span class="font-mono">${formatARS(order.total)}</span>
             </div>
-            <div class="flex justify-between">
-              <span>⛽ Nafta (${formatARS(order.fuelTotalPool || 70000)} ÷ ${order.fuelParticipantsAtOrder || 1} hoy)</span>
-              <span class="font-mono font-bold text-tierra-700">~${formatARS(order.fuelEstimatedShare)}</span>
+            <div class="flex justify-between text-stone-600">
+              <span>⛽ Nafta compartida ($70.000 ÷ todxs)</span>
+              <span class="font-bold text-tierra-800">A confirmar al cierre</span>
             </div>
-            <p class="text-[10px] text-tierra-800 bg-tierra-50 border border-tierra-200 rounded-xl p-2 mt-1 leading-snug">
-              📌 El total exacto de la nafta se confirma al cierre del <strong>lunes a las 15:00 hs</strong> y se te comunicará según el total de participantes.
+            <p class="text-[10px] text-tierra-900 bg-tierra-50 border border-tierra-200 rounded-xl p-2 mt-1 leading-snug">
+              📌 Cuando se cierre la compra el <strong>lunes a las 15:00 hs</strong>, te vamos a avisar cuál es el total de la nafta dividida entre todxs para que <strong>confirmes tu pedido sabiendo el valor final</strong>.
             </p>
           </div>
           <div class="pt-1.5 border-t border-stone-200 text-[11px] text-stone-500">
