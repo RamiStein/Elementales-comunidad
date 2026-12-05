@@ -5788,6 +5788,7 @@ function doPost(e) {
     // REGISTRO DE NUEVOS USUARIOS DE GESTIÓN (EN INGRESO A GESTIÓN)
     // -------------------------------------------------------------------------
     var _regUserCheckTimer = null;
+    var _regUserCheckSeq = 0;
     var _regUserAvailable = true;
 
     function switchAuthGateTab(tab) {
@@ -5837,6 +5838,11 @@ function doPost(e) {
     function checkRegAdminUsername(rawVal) {
       const statusEl = document.getElementById('reg-admin-user-status');
       const clean = String(rawVal || '').trim().toLowerCase().replace(/^@/, '').replace(/[^a-z0-9._-]/g, '');
+      if (_regUserCheckTimer) {
+        clearTimeout(_regUserCheckTimer);
+        _regUserCheckTimer = null;
+      }
+      const seq = ++_regUserCheckSeq;
       if (!statusEl) return;
 
       if (!clean || clean.length < 3) {
@@ -5863,11 +5869,12 @@ function doPost(e) {
       statusEl.textContent = 'Verificando...';
       statusEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 border border-stone-200';
 
-      if (_regUserCheckTimer) clearTimeout(_regUserCheckTimer);
       _regUserCheckTimer = setTimeout(async () => {
+        if (seq !== _regUserCheckSeq) return;
         try {
           if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.getAdminAccount) {
             const exists = await ElementalesFirebase.getAdminAccount(clean);
+            if (seq !== _regUserCheckSeq) return;
             if (exists) {
               statusEl.textContent = '✕ Ya existe';
               statusEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200';
@@ -5875,10 +5882,12 @@ function doPost(e) {
               return;
             }
           }
+          if (seq !== _regUserCheckSeq) return;
           statusEl.textContent = '✓ Libre';
           statusEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
           _regUserAvailable = true;
         } catch (e) {
+          if (seq !== _regUserCheckSeq) return;
           statusEl.textContent = '✓ Libre';
           statusEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
           _regUserAvailable = true;
@@ -8948,7 +8957,7 @@ function doPost(e) {
           }
 
           const nowStr = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
-          const summary = `✅ Sincronizado con Google Sheets (${nowStr}) · ${res.totalSheet} filas leídas · ${res.priceChangedCount} precios actualizados · ${res.addedCount} nuevos · ${res.pausedCount} pausados${res.cloudSaved ? ' · Publicado en Firebase y toda la web.' : ' · Guardado local.'}`;
+          const summary = `✅ Sincronizado (${nowStr}) · Tienda: ${res.stockLocalCount || 0} · Semanal: ${res.semanalCount || 0} · Lunar: ${res.lunarCount || 0} (${res.priceChangedCount} precios actualizados · ${res.addedCount} nuevos · ${res.pausedCount} pausados)${res.cloudSaved ? ' · Publicado en Firebase y toda la web.' : ''}`;
           if (banner && bannerTxt) {
             bannerTxt.textContent = summary;
             banner.classList.remove('hidden');

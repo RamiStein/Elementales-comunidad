@@ -340,13 +340,13 @@
       return isNaN(n) ? 0 : n;
     },
 
-    fetchStockLocalFromGoogleSheet(spreadsheetId) {
+    fetchGvizTable(spreadsheetId, sheetName, selectClause) {
       const sheetId = String(spreadsheetId || this.spreadsheetId || DEFAULT_SPREADSHEET_ID).trim();
       return new Promise((resolve, reject) => {
         if (typeof document === 'undefined') {
           return reject(new Error('Solo disponible en el navegador.'));
         }
-        const cbName = '__elGvizStockCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+        const cbName = '__elGvizCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
         const script = document.createElement('script');
         let settled = false;
 
@@ -359,7 +359,7 @@
           if (settled) return;
           settled = true;
           cleanup();
-          reject(new Error('Tiempo de espera agotado al leer STOCK LOCAL desde Google Sheets.'));
+          reject(new Error(`Tiempo de espera agotado al leer "${sheetName}" desde Google Sheets.`));
         }, 18000);
 
         window[cbName] = (response) => {
@@ -367,120 +367,272 @@
           settled = true;
           clearTimeout(timer);
           cleanup();
-          try {
-            if (!response || response.status === 'error' || !response.table || !Array.isArray(response.table.rows)) {
-              const errMsg = (response && response.errors && response.errors[0] && response.errors[0].detailed_message) || 'Respuesta inválida de Google Sheets';
-              return reject(new Error(errMsg));
-            }
-            const parsed = [];
-            response.table.rows.forEach((row, idx) => {
-              const cells = (row && Array.isArray(row.c)) ? row.c : [];
-              const val = (i) => (cells[i] && cells[i].v !== undefined && cells[i].v !== null) ? cells[i].v : '';
-              const name = String(val(5) || '').trim();
-              if (!name || name.toLowerCase() === 'producto') return;
-
-              const category = this.normalizeSheetCategory(val(0));
-              const subcat = String(val(1) || '').trim();
-              const producer = String(val(2) || '').trim() || 'Productor Local';
-              const provider = String(val(3) || '').trim() || producer;
-              const certificacion = String(val(4) || '').trim();
-              const stock = this.parseSheetNumber(val(6));
-              const costBase = this.parseSheetNumber(val(7));
-              const laborRaw = this.parseSheetNumber(val(8));
-              const laborPct = laborRaw > 5 ? (laborRaw / 100) : laborRaw;
-              const precioCompraCom = this.parseSheetNumber(val(9));
-              const costoLabor = this.parseSheetNumber(val(10));
-              let precioFinal = this.parseSheetNumber(val(11));
-              if (!precioFinal && costBase > 0) {
-                precioFinal = Math.round(costBase * (1 + (laborPct || 0.6)));
-              }
-              const estadoRaw = String(val(12) || 'Activo').trim();
-              const estadoLower = estadoRaw.toLowerCase();
-              const isPaused = estadoLower.includes('paus') || estadoLower.includes('inact') || estadoLower === 'no' || estadoLower.includes('ocult') || estadoLower.includes('baja');
-              const ultimaActualizacion = String(val(13) || '').trim();
-
-              parsed.push({
-                id: this.slugifySheetProductId(name),
-                sheetRow: idx + 2,
-                name,
-                cleanName: name,
-                category,
-                categoryName: category,
-                subcat,
-                producer,
-                provider,
-                certificacion,
-                stock,
-                costVRDE: Math.round(costBase),
-                laborPct,
-                precioCompraCom: Math.round(precioCompraCom),
-                costoLabor: Math.round(costoLabor),
-                price: Math.round(precioFinal),
-                priceRetail: Math.round(precioFinal),
-                priceSocio: Math.round(precioFinal),
-                estadoSheet: isPaused ? 'Pausado' : 'Activo',
-                enabled: !isPaused,
-                ultimaActualizacion
-              });
-            });
-            resolve(parsed);
-          } catch (parseErr) {
-            reject(parseErr);
+          if (!response || response.status === 'error' || !response.table || !Array.isArray(response.table.rows)) {
+            const errMsg = (response && response.errors && response.errors[0] && response.errors[0].detailed_message) || `No se pudo leer la solapa "${sheetName}"`;
+            return reject(new Error(errMsg));
           }
+          resolve(response.table.rows);
         };
 
-        const query = encodeURIComponent('select A,B,C,D,E,F,G,H,I,J,K,L,N,O');
+        const query = encodeURIComponent(selectClause);
         const tqx = encodeURIComponent(`responseHandler:${cbName}`);
-        script.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?sheet=STOCK%20LOCAL&tq=${query}&tqx=${tqx}&_ts=${Date.now()}`;
+        const sheetEnc = encodeURIComponent(sheetName);
+        script.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?sheet=${sheetEnc}&tq=${query}&tqx=${tqx}&_ts=${Date.now()}`;
         script.onerror = () => {
           if (settled) return;
           settled = true;
           clearTimeout(timer);
           cleanup();
-          reject(new Error('No se pudo conectar con Google Sheets. Verificá que la hoja esté compartida con lectura por enlace.'));
+          reject(new Error(`Error de red al leer "${sheetName}" desde Google Sheets.`));
         };
         document.head.appendChild(script);
       });
     },
 
-    mergeSheetProductsIntoCatalog(sheetProducts, existingCatalog) {
+    isSheetStatePaused(rawState) {
+      const s = String(rawState || 'Activo').trim().toLowerCase();
+      return s.includes('paus') || s.includes('inact') || s === 'no' || s.includes('ocult') || s.includes('baja');
+    },
+
+    async fetchStockLocalFromGoogleSheet(spreadsheetId) {
+      const rows = await this.fetchGvizTable(spreadsheetId, 'STOCK LOCAL', 'select A,B,C,D,E,F,G,H,I,J,K,L,N,O');
+      const parsed = [];
+      rows.forEach((row, idx) => {
+        const cells = (row && Array.isArray(row.c)) ? row.c : [];
+        const val = (i) => (cells[i] && cells[i].v !== undefined && cells[i].v !== null) ? cells[i].v : '';
+        const name = String(val(5) || '').trim();
+        if (!name || name.toLowerCase() === 'producto') return;
+
+        const category = this.normalizeSheetCategory(val(0));
+        const subcat = String(val(1) || '').trim();
+        const producer = String(val(2) || '').trim() || 'Productor Local';
+        const provider = String(val(3) || '').trim() || producer;
+        const certificacion = String(val(4) || '').trim();
+        const stock = this.parseSheetNumber(val(6));
+        const costBase = this.parseSheetNumber(val(7));
+        const laborRaw = this.parseSheetNumber(val(8));
+        const laborPct = laborRaw > 5 ? (laborRaw / 100) : laborRaw;
+        const precioCompraCom = this.parseSheetNumber(val(9));
+        const costoLabor = this.parseSheetNumber(val(10));
+        let precioFinal = this.parseSheetNumber(val(11));
+        if (!precioFinal && costBase > 0) {
+          precioFinal = Math.round(costBase * (1 + (laborPct || 0.6)));
+        }
+        const isPaused = this.isSheetStatePaused(val(12));
+        const ultimaActualizacion = String(val(13) || '').trim();
+
+        parsed.push({
+          id: this.slugifySheetProductId(name),
+          sheetTab: 'STOCK LOCAL',
+          sheetRow: idx + 2,
+          name,
+          cleanName: name,
+          category,
+          categoryName: category,
+          subcat,
+          producer,
+          provider,
+          certificacion,
+          stock,
+          costVRDE: Math.round(costBase),
+          laborPct,
+          precioCompraCom: Math.round(precioCompraCom),
+          costoLabor: Math.round(costoLabor),
+          price: Math.round(precioFinal),
+          priceRetail: Math.round(precioFinal),
+          priceSocio: Math.round(precioFinal),
+          estadoSheet: isPaused ? 'Pausado' : 'Activo',
+          enabled: !isPaused,
+          ultimaActualizacion
+        });
+      });
+      return parsed;
+    },
+
+    async fetchCompraSemanalFromGoogleSheet(spreadsheetId) {
+      const rows = await this.fetchGvizTable(spreadsheetId, 'COMPRA SEMANAL', 'select A,B,C,D,E,F,G,H,I,J,K,L,M,N');
+      const parsed = [];
+      rows.forEach((row, idx) => {
+        const cells = (row && Array.isArray(row.c)) ? row.c : [];
+        const val = (i) => (cells[i] && cells[i].v !== undefined && cells[i].v !== null) ? cells[i].v : '';
+        const name = String(val(6) || '').trim();
+        if (!name || name.toLowerCase() === 'producto') return;
+
+        const rawId = String(val(0) || '').trim();
+        const rawSlug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const id = rawId || ('semanal-' + (rawSlug || ('item-' + idx)));
+        const category = this.normalizeSheetCategory(val(1) || 'Verdulería');
+        const subcat = String(val(2) || '').trim() || 'Frutas y Verduras';
+        const producer = String(val(3) || '').trim() || 'Productor Agroecológico';
+        const provider = String(val(4) || '').trim() || producer;
+        const certificacion = String(val(5) || '').trim() || 'Agroecológico';
+        const unit = String(val(7) || '').trim() || 'Kg / Atado';
+        const costBase = this.parseSheetNumber(val(8));
+        const margenRaw = this.parseSheetNumber(val(9));
+        const laborPct = margenRaw > 5 ? (margenRaw / 100) : margenRaw;
+        const costoLabor = this.parseSheetNumber(val(10));
+        let precioFinal = this.parseSheetNumber(val(11));
+        if (!precioFinal && costBase > 0) {
+          precioFinal = Math.round(costBase * (1 + (laborPct || 0.4)));
+        }
+        const esCajonRaw = String(val(12) || '').trim().toLowerCase();
+        const esCajon = esCajonRaw === 'sí' || esCajonRaw === 'si' || esCajonRaw === 'true' || esCajonRaw === '1';
+        const isPaused = this.isSheetStatePaused(val(13));
+
+        parsed.push({
+          id,
+          sheetTab: 'COMPRA SEMANAL',
+          sheetRow: idx + 2,
+          name,
+          cleanName: name,
+          category,
+          categoryName: category,
+          subcat,
+          producer,
+          provider,
+          certificacion,
+          unit,
+          costVRDE: Math.round(costBase),
+          laborPct,
+          costoLabor: Math.round(costoLabor),
+          price: Math.round(precioFinal),
+          priceRetail: Math.round(precioFinal),
+          priceSocio: Math.round(precioFinal),
+          esCajon,
+          estadoSheet: isPaused ? 'Pausado' : 'Activo',
+          enabled: !isPaused
+        });
+      });
+      return parsed;
+    },
+
+    async fetchCompraLunarFromGoogleSheet(spreadsheetId) {
+      const rows = await this.fetchGvizTable(spreadsheetId, 'COMPRA LUNAR', 'select A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P');
+      const parsed = [];
+      rows.forEach((row, idx) => {
+        const cells = (row && Array.isArray(row.c)) ? row.c : [];
+        const val = (i) => (cells[i] && cells[i].v !== undefined && cells[i].v !== null) ? cells[i].v : '';
+        const name = String(val(6) || '').trim();
+        if (!name || name.toLowerCase() === 'producto') return;
+
+        const rawId = String(val(0) || '').trim();
+        const rawSlug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const id = rawId || ('lunar-' + (rawSlug || ('item-' + idx)));
+        const category = this.normalizeSheetCategory(val(1) || 'Almacén');
+        const subcat = String(val(2) || '').trim() || category;
+        const producer = String(val(3) || '').trim() || 'Productor Cooperativo';
+        const provider = String(val(4) || '').trim() || 'VRDE Club';
+        const certificacion = String(val(5) || '').trim() || 'Agroecológico';
+        const unit = String(val(7) || '').trim() || 'Unidad';
+        const costBase = this.parseSheetNumber(val(8));
+        const mMinRaw = this.parseSheetNumber(val(9));
+        const mMin = mMinRaw > 5 ? (mMinRaw / 100) : mMinRaw;
+        let pMin = this.parseSheetNumber(val(10));
+        if (!pMin && costBase > 0) pMin = Math.round(costBase * (1 + mMin));
+
+        const mMayRaw = this.parseSheetNumber(val(11));
+        const mMay = mMayRaw > 5 ? (mMayRaw / 100) : mMayRaw;
+        let pMay = this.parseSheetNumber(val(12));
+        if (!pMay && costBase > 0) pMay = Math.round(costBase * (1 + mMay));
+
+        const mDistRaw = this.parseSheetNumber(val(13));
+        const mDist = mDistRaw > 5 ? (mDistRaw / 100) : mDistRaw;
+        let pDist = this.parseSheetNumber(val(14));
+        if (!pDist && costBase > 0) pDist = Math.round(costBase * (1 + mDist));
+
+        const isPaused = this.isSheetStatePaused(val(15));
+
+        parsed.push({
+          id,
+          sheetTab: 'COMPRA LUNAR',
+          sheetRow: idx + 2,
+          name,
+          cleanName: name,
+          category,
+          categoryName: category,
+          subcat,
+          producer,
+          provider,
+          certificacion,
+          unit,
+          costVRDE: Math.round(costBase),
+          price: Math.round(pMin),
+          priceRetail: Math.round(pMin),
+          priceSocio: Math.round(pMay || pMin),
+          priceDist: Math.round(pDist || costBase),
+          estadoSheet: isPaused ? 'Pausado' : 'Activo',
+          enabled: !isPaused
+        });
+      });
+      return parsed;
+    },
+
+    mergeAllSheetTabsIntoCatalog(tabsData, existingCatalog) {
       const baseList = Array.isArray(existingCatalog) ? JSON.parse(JSON.stringify(existingCatalog)) : [];
       const fallbackStockList = (typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS)) ? STOCK_LOCAL_PRODUCTS : [];
+      const fallbackLunarList = (typeof DEFAULT_MASTER_CATALOG !== 'undefined' && Array.isArray(DEFAULT_MASTER_CATALOG)) ? DEFAULT_MASTER_CATALOG : [];
 
       const byId = new Map();
-      const byName = new Map();
       const normName = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
-
-      baseList.forEach(p => {
-        if (!p) return;
-        if (p.id) byId.set(String(p.id).trim(), p);
-        if (p.name) byName.set(normName(p.name), p);
-      });
-
+      const staticImgByName = new Map();
       const staticById = new Map();
-      const staticByName = new Map();
+
       fallbackStockList.forEach(p => {
         if (!p) return;
         if (p.id) staticById.set(String(p.id).trim(), p);
-        if (p.name) staticByName.set(normName(p.name), p);
+        if (p.name && p.img) staticImgByName.set(normName(p.name), p);
+      });
+      fallbackLunarList.forEach(p => {
+        if (!p) return;
+        if (p.id) staticById.set(String(p.id).trim(), p);
+        if (p.name && p.img) staticImgByName.set(normName(p.name), p);
+      });
+      baseList.forEach(p => {
+        if (!p || !p.id) return;
+        byId.set(String(p.id).trim(), p);
+        if (p.name && p.img && !p.img.includes('unsplash') && !staticImgByName.has(normName(p.name))) {
+          staticImgByName.set(normName(p.name), p);
+        }
       });
 
-      const seenSheetIds = new Set();
       let addedCount = 0;
       let updatedCount = 0;
       let priceChangedCount = 0;
       let pausedCount = 0;
+      const seenByTab = {
+        'STOCK LOCAL': new Set(),
+        'COMPRA SEMANAL': new Set(),
+        'COMPRA LUNAR': new Set()
+      };
 
-      sheetProducts.forEach(sp => {
-        const match = byId.get(sp.id) || byName.get(normName(sp.name));
-        const staticMatch = staticById.get(sp.id) || staticByName.get(normName(sp.name));
+      const upsertTabProduct = (sp, storeKey) => {
         const catId = sp.category.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-        const isVerduleria = catId.includes('verdul');
+        const match = byId.get(sp.id);
+        const refMeta = staticById.get(sp.id) || staticImgByName.get(normName(sp.name));
+
+        const stores = [storeKey];
+        const inSemanal = storeKey === 'semanal';
+        const inMensual = storeKey === 'mensual';
+        const inNodo = storeKey === 'nodo';
+        const mostrarEn = inSemanal ? 'Semanal' : (inMensual ? 'Mensual' : 'Local');
+        const tipoCompra = inSemanal ? 'Semanal' : (inMensual ? 'Mensual' : 'Local');
+
+        const pricesObj = inMensual
+          ? {
+              minorista: sp.priceRetail || sp.price || 0,
+              mayorista: sp.priceSocio || sp.price || 0,
+              distribuidor: sp.priceDist || sp.costVRDE || 0
+            }
+          : {
+              minorista: sp.priceRetail || sp.price || 0,
+              mayorista: sp.priceSocio || sp.price || 0,
+              distribuidor: sp.costVRDE || Math.round((sp.price || 0) * 0.8)
+            };
 
         if (match) {
-          seenSheetIds.add(String(match.id));
+          seenByTab[sp.sheetTab].add(String(match.id));
           const oldPrice = Number((match.prices && match.prices.minorista) || match.priceRetail || match.price || 0);
-          if (oldPrice !== sp.price) priceChangedCount++;
+          if (oldPrice !== pricesObj.minorista) priceChangedCount++;
           if (!sp.enabled) pausedCount++;
 
           match.name = sp.name;
@@ -493,39 +645,47 @@
           match.provider = sp.provider;
           match.certificacion = sp.certificacion || match.certificacion || '';
           match.subtitle = (sp.producer ? sp.producer + ' · ' : '') + (sp.subcat || sp.category);
-          match.stock = sp.stock;
-          match.stockNodo = sp.stock;
+          if (sp.unit) {
+            match.unit = sp.unit;
+            match.unitLabel = sp.unit;
+          }
+          if (inNodo) {
+            match.stock = sp.stock;
+            match.stockNodo = sp.stock;
+          }
           match.costVRDE = sp.costVRDE;
-          match.laborPct = sp.laborPct;
-          match.price = sp.price;
-          match.priceRetail = sp.price;
-          match.priceSocio = sp.price;
-          match.memberPrice = sp.price;
-          match.precioLocal = sp.price;
-          match.precioSemanal = sp.price;
-          match.prices = {
-            minorista: sp.price,
-            mayorista: sp.price,
-            distribuidor: sp.costVRDE || Math.round(sp.price * 0.8)
-          };
+          if (sp.laborPct !== undefined) match.laborPct = sp.laborPct;
+          match.prices = pricesObj;
+          match.price = pricesObj.minorista;
+          match.priceRetail = pricesObj.minorista;
+          match.priceSocio = pricesObj.mayorista;
+          match.memberPrice = pricesObj.mayorista;
+          match.precioLocal = pricesObj.minorista;
+          match.precioSemanal = pricesObj.minorista;
+          match.stores = stores;
+          match.inSemanal = inSemanal;
+          match.inMensual = inMensual;
+          match.inNodo = inNodo;
+          match.mostrarEn = mostrarEn;
+          match.tipoCompra = tipoCompra;
+          if (inSemanal) match.esCajon = !!sp.esCajon;
+          if (inMensual) match.lunarSyncedV1 = true;
           match.estadoSheet = sp.estadoSheet;
           match.enabled = sp.enabled;
+          match.sheetTab = sp.sheetTab;
           match.sheetRow = sp.sheetRow;
-          match.syncSource = 'google_sheet_stock_local';
+          match.syncSource = 'google_sheet_' + storeKey;
           match.updatedAt = Date.now();
-          if ((!match.img || match.img.includes('unsplash')) && staticMatch && staticMatch.img) {
-            match.img = staticMatch.img;
+          if ((!match.img || match.img.includes('unsplash')) && refMeta && refMeta.img) {
+            match.img = refMeta.img;
           }
           updatedCount++;
         } else {
-          const defaultStores = (staticMatch && Array.isArray(staticMatch.stores) && staticMatch.stores.length > 0)
-            ? [...staticMatch.stores]
-            : (isVerduleria ? ['semanal', 'nodo'] : ['nodo']);
           const newItem = {
-            id: (staticMatch && staticMatch.id) ? staticMatch.id : sp.id,
+            id: sp.id,
             name: sp.name,
             cleanName: sp.cleanName,
-            subtitle: (sp.producer ? sp.producer + ' · ' : '') + (sp.subcat || sp.category),
+            subtitle: (refMeta && refMeta.subtitle) || ((sp.producer ? sp.producer + ' · ' : '') + (sp.subcat || sp.category)),
             categoryId: catId,
             categoryName: sp.category,
             category: sp.category,
@@ -533,56 +693,77 @@
             provider: sp.provider,
             producer: sp.producer,
             certificacion: sp.certificacion || '',
-            location: 'Stock Local · Google Sheets',
-            practice: sp.certificacion || 'Agroecológico / Natural',
-            story: 'Producto sincronizado en vivo desde Google Sheets (STOCK LOCAL).',
-            unit: (staticMatch && staticMatch.unit) || 'Unidad',
-            unitLabel: (staticMatch && staticMatch.unit) || 'Unidad',
-            emoji: (staticMatch && staticMatch.emoji) || this.getCategoryDefaultEmoji(sp.category),
-            img: (staticMatch && staticMatch.img) || 'public/assets/brand/comunidad_emblem_clean.png',
-            prices: {
-              minorista: sp.price,
-              mayorista: sp.price,
-              distribuidor: sp.costVRDE || Math.round(sp.price * 0.8)
-            },
-            price: sp.price,
-            priceRetail: sp.price,
-            priceSocio: sp.price,
-            memberPrice: sp.price,
-            precioLocal: sp.price,
-            precioSemanal: sp.price,
+            location: (refMeta && refMeta.location) || (sp.sheetTab + ' · Google Sheets'),
+            practice: (refMeta && refMeta.practice) || sp.certificacion || 'Agroecológico / Natural',
+            story: (refMeta && refMeta.story) || `Producto sincronizado en vivo desde la solapa ${sp.sheetTab}.`,
+            unit: sp.unit || (refMeta && refMeta.unit) || 'Unidad',
+            unitLabel: sp.unit || (refMeta && refMeta.unitLabel) || 'Unidad',
+            emoji: (refMeta && refMeta.emoji) || this.getCategoryDefaultEmoji(sp.category),
+            img: (refMeta && refMeta.img) || 'public/assets/brand/comunidad_emblem_clean.png',
+            prices: pricesObj,
+            price: pricesObj.minorista,
+            priceRetail: pricesObj.minorista,
+            priceSocio: pricesObj.mayorista,
+            memberPrice: pricesObj.mayorista,
+            precioLocal: pricesObj.minorista,
+            precioSemanal: pricesObj.minorista,
             costVRDE: sp.costVRDE,
-            laborPct: sp.laborPct,
-            stock: sp.stock,
-            stockNodo: sp.stock,
-            stores: defaultStores,
-            inSemanal: defaultStores.includes('semanal'),
-            inMensual: defaultStores.includes('mensual'),
-            inNodo: defaultStores.includes('nodo'),
-            mostrarEn: defaultStores.includes('semanal') ? 'Semanal / Local' : 'Local',
-            tipoCompra: defaultStores.includes('semanal') ? 'Semanal' : 'Local',
-            esCajon: false,
+            laborPct: sp.laborPct || 0,
+            stock: inNodo ? (sp.stock || 0) : 99,
+            stockNodo: inNodo ? (sp.stock || 0) : 0,
+            stores,
+            inSemanal,
+            inMensual,
+            inNodo,
+            mostrarEn,
+            tipoCompra,
+            esCajon: inSemanal ? !!sp.esCajon : false,
+            lunarSyncedV1: inMensual ? true : undefined,
             estadoSheet: sp.estadoSheet,
             enabled: sp.enabled,
+            sheetTab: sp.sheetTab,
             sheetRow: sp.sheetRow,
-            syncSource: 'google_sheet_stock_local',
+            syncSource: 'google_sheet_' + storeKey,
             updatedAt: Date.now()
           };
           baseList.push(newItem);
           byId.set(String(newItem.id), newItem);
-          byName.set(normName(newItem.name), newItem);
-          seenSheetIds.add(String(newItem.id));
+          seenByTab[sp.sheetTab].add(String(newItem.id));
           if (!sp.enabled) pausedCount++;
           addedCount++;
         }
-      });
+      };
 
-      // Si un producto originario de stock-local fue quitado del Google Sheet, pausarlo sin borrar historial
+      const stockLocalList = Array.isArray(tabsData.stockLocal) ? tabsData.stockLocal : [];
+      const semanalList = Array.isArray(tabsData.semanal) ? tabsData.semanal : [];
+      const lunarList = Array.isArray(tabsData.lunar) ? tabsData.lunar : [];
+
+      stockLocalList.forEach(sp => upsertTabProduct(sp, 'nodo'));
+      semanalList.forEach(sp => upsertTabProduct(sp, 'semanal'));
+      lunarList.forEach(sp => upsertTabProduct(sp, 'mensual'));
+
+      // Si un producto dejó de existir en su solapa correspondiente del Google Sheet, pausarlo sin borrar historial
       baseList.forEach(p => {
         if (!p || !p.id) return;
         const idStr = String(p.id);
-        if ((idStr.startsWith('stock-local-') || p.syncSource === 'google_sheet_stock_local') && !seenSheetIds.has(idStr)) {
-          if (p.enabled !== false) {
+        if (stockLocalList.length > 0 && (p.sheetTab === 'STOCK LOCAL' || idStr.startsWith('stock-local-'))) {
+          if (!seenByTab['STOCK LOCAL'].has(idStr) && p.enabled !== false) {
+            p.enabled = false;
+            p.estadoSheet = 'Pausado';
+            p.updatedAt = Date.now();
+            pausedCount++;
+          }
+        }
+        if (semanalList.length > 0 && (p.sheetTab === 'COMPRA SEMANAL' || idStr.startsWith('semanal-'))) {
+          if (!seenByTab['COMPRA SEMANAL'].has(idStr) && p.enabled !== false) {
+            p.enabled = false;
+            p.estadoSheet = 'Pausado';
+            p.updatedAt = Date.now();
+            pausedCount++;
+          }
+        }
+        if (lunarList.length > 0 && (p.sheetTab === 'COMPRA LUNAR' || p.inMensual === true)) {
+          if (!seenByTab['COMPRA LUNAR'].has(idStr) && p.enabled !== false) {
             p.enabled = false;
             p.estadoSheet = 'Pausado';
             p.updatedAt = Date.now();
@@ -593,7 +774,10 @@
 
       return {
         catalog: baseList,
-        totalSheet: sheetProducts.length,
+        stockLocalCount: stockLocalList.length,
+        semanalCount: semanalList.length,
+        lunarCount: lunarList.length,
+        totalSheet: stockLocalList.length + semanalList.length + lunarList.length,
         addedCount,
         updatedCount,
         priceChangedCount,
@@ -637,8 +821,23 @@
 
     async syncCatalogFromGoogleSheet(existingCatalog, options = {}) {
       try {
-        const sheetProducts = await this.fetchStockLocalFromGoogleSheet(options.spreadsheetId);
-        const merged = this.mergeSheetProductsIntoCatalog(sheetProducts, existingCatalog);
+        const sid = options.spreadsheetId || this.spreadsheetId || DEFAULT_SPREADSHEET_ID;
+        const [rLocal, rSemanal, rLunar] = await Promise.allSettled([
+          this.fetchStockLocalFromGoogleSheet(sid),
+          this.fetchCompraSemanalFromGoogleSheet(sid),
+          this.fetchCompraLunarFromGoogleSheet(sid)
+        ]);
+
+        const stockLocal = rLocal.status === 'fulfilled' ? rLocal.value : [];
+        const semanal = rSemanal.status === 'fulfilled' ? rSemanal.value : [];
+        const lunar = rLunar.status === 'fulfilled' ? rLunar.value : [];
+
+        if (stockLocal.length === 0 && semanal.length === 0 && lunar.length === 0) {
+          const firstErr = (rLocal.reason || rSemanal.reason || rLunar.reason);
+          throw firstErr || new Error('No se encontraron productos en las solapas del Google Sheet.');
+        }
+
+        const merged = this.mergeAllSheetTabsIntoCatalog({ stockLocal, semanal, lunar }, existingCatalog);
 
         // Respaldar todo el catálogo actualizado en Firebase Firestore (impacta todas las tiendas en vivo)
         let cloudSaved = false;
@@ -653,6 +852,9 @@
           if (typeof localStorage !== 'undefined') {
             localStorage.setItem('elementales_sheets_catalog_last_sync', JSON.stringify({
               timestamp: Date.now(),
+              stockLocalCount: merged.stockLocalCount,
+              semanalCount: merged.semanalCount,
+              lunarCount: merged.lunarCount,
               totalSheet: merged.totalSheet,
               addedCount: merged.addedCount,
               updatedCount: merged.updatedCount,
@@ -668,7 +870,7 @@
           ...merged
         };
       } catch (err) {
-        console.error('[GoogleSheets] Error sincronizando catálogo STOCK LOCAL:', err);
+        console.error('[GoogleSheets] Error sincronizando catálogo (3 solapas):', err);
         return { success: false, error: err.message || String(err) };
       }
     },
@@ -1243,6 +1445,128 @@
       } catch (err) {
         console.error(`[Firebase] Error eliminando administrador @${cleanUser}:`, err);
         return false;
+      }
+    },
+
+    // -----------------------------------------------------------------------
+    // 8.D SINCRONIZACIÓN DE NODOS (SOLAPA "NODOS" GOOGLE SHEETS <-> FIRESTORE)
+    // -----------------------------------------------------------------------
+    async fetchNodesFromGoogleSheet(spreadsheetId) {
+      const sheetId = spreadsheetId || '1DgNJUNT3HiWlExjDQiVtIMVhQgp4GdWIvFi3qZrTFi8';
+      const rows = await this.fetchGvizTable(sheetId, 'NODOS', 'select A,B,C,D,E,F,G,H,I,J');
+      const parsed = [];
+      rows.forEach((row, idx) => {
+        const cells = (row && Array.isArray(row.c)) ? row.c : [];
+        const val = (i) => (cells[i] && cells[i].v !== undefined && cells[i].v !== null) ? String(cells[i].v).trim() : '';
+        const id = val(0);
+        const name = val(2);
+        if (!id || !name || id.toLowerCase() === 'id nodo' || name.toLowerCase() === 'nombre') return;
+        const slug = val(1) || id.replace(/^nodo-/, '');
+        const zone = val(3) || name;
+        const address = val(4) || '';
+        const time = val(5) || '';
+        const phone = val(6) || '5491127452476';
+        const guardian = val(7) || 'Equipo Elementales';
+        const modsRaw = val(8);
+        const stateRaw = val(9) || 'Activo';
+        const isPaused = this.isSheetStatePaused(stateRaw);
+        const isLucila = id.includes('lucila') || slug.includes('lucila');
+        parsed.push({
+          id,
+          slug,
+          name,
+          shortName: name.replace(/^Nodo\s+/i, '').trim(),
+          zone,
+          location: address ? `${address} (${zone})` : zone,
+          address,
+          time,
+          deliveryDate: time,
+          phone,
+          guardian,
+          modalidades: modsRaw ? modsRaw.split(',').map(s => s.trim()).filter(Boolean) : ['Tienda Local', 'Compra Semanal', 'Compra Lunar'],
+          badge: isPaused ? 'Pausado' : '● Sede Activa',
+          badgeColor: isPaused ? 'stone' : 'emerald',
+          icon: isLucila ? '🏡' : '🌿',
+          desc: isLucila
+            ? 'Espacio Comunitario Elementales La Lucila · Vicente López.'
+            : 'Red Comunitaria Loma Verde · Tienda local, compra semanal y compras comunitarias.',
+          enabled: !isPaused,
+          estadoSheet: isPaused ? 'Pausado' : 'Activo',
+          sheetRow: idx + 2,
+          syncSource: 'google_sheet_nodos'
+        });
+      });
+      return parsed;
+    },
+
+    async saveAllNodes(nodes) {
+      if (!Array.isArray(nodes) || nodes.length === 0) return { success: false };
+      if (!this.init()) return { success: false, error: 'Firebase no listo' };
+      try {
+        const batch = this.db.batch();
+        const activeIds = new Set();
+        nodes.forEach(n => {
+          if (!n || !n.id) return;
+          const docId = String(n.id).trim();
+          activeIds.add(docId);
+          batch.set(this.db.collection('nodos').doc(docId), this.cleanData({ ...n, updatedAt: Date.now() }), { merge: true });
+        });
+        // Limpiar nodos viejos que ya no estén activos (ej. nodo-cooperativa, nodo-central, nodo-maschwitz)
+        const existingSnap = await this.db.collection('nodos').get();
+        existingSnap.forEach(doc => {
+          if (!activeIds.has(doc.id)) {
+            batch.delete(doc.ref);
+          }
+        });
+        await batch.commit();
+        return { success: true, count: activeIds.size };
+      } catch (err) {
+        console.error('[Firebase] Error guardando nodos en Firestore:', err);
+        return { success: false, error: err.message || err };
+      }
+    },
+
+    listenToNodes(onUpdateCallback, onErrorCallback) {
+      if (!this.init()) {
+        setTimeout(() => this.listenToNodes(onUpdateCallback, onErrorCallback), 800);
+        return null;
+      }
+      try {
+        return this.db.collection('nodos').onSnapshot(snap => {
+          const list = [];
+          snap.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
+          if (typeof onUpdateCallback === 'function') onUpdateCallback(list);
+        }, err => {
+          console.warn('[Firebase] Error escuchando nodos:', err);
+          if (typeof onErrorCallback === 'function') onErrorCallback(err);
+        });
+      } catch (err) {
+        console.error('[Firebase] Excepción al suscribir nodos:', err);
+        return null;
+      }
+    },
+
+    async syncNodesFromGoogleSheet(spreadsheetId) {
+      try {
+        const sheetNodes = await this.fetchNodesFromGoogleSheet(spreadsheetId);
+        if (!Array.isArray(sheetNodes) || sheetNodes.length === 0) {
+          return { success: false, count: 0 };
+        }
+        if (this.init()) {
+          await this.saveAllNodes(sheetNodes);
+        }
+        try {
+          if (typeof localStorage !== 'undefined') {
+            localStorage.setItem('elementales_lunar_nodos_v1', JSON.stringify(sheetNodes));
+          }
+          if (typeof window !== 'undefined') {
+            window.dispatchEvent(new CustomEvent('elementales_nodes_updated', { detail: sheetNodes }));
+          }
+        } catch (e) {}
+        return { success: true, count: sheetNodes.length, nodes: sheetNodes };
+      } catch (err) {
+        console.warn('[Firebase] Error sincronizando nodos desde Google Sheets:', err);
+        return { success: false, error: err.message || err };
       }
     },
 

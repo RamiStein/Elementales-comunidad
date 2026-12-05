@@ -1208,7 +1208,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="js/firebase-config.js" onerror="this.onerror=null;this.src='/js/firebase-config.js'"></script>
-  <script src="js/firebase-sync.js?v=20261205e" onerror="this.onerror=null;this.src='/js/firebase-sync.js?v=20261205e'"></script>
+  <script src="js/firebase-sync.js?v=20261205f" onerror="this.onerror=null;this.src='/js/firebase-sync.js?v=20261205f'"></script>
 <script src="js/vrde-sync.js?v=20261201i"></script>
   <script src="js/db.js?v=20261205d"></script>
   <script>
@@ -1221,67 +1221,59 @@
         slug: 'lomaverde',
         name: 'Nodo Loma Verde',
         shortName: 'Loma Verde',
-        zone: 'Escobar Norte',
+        zone: 'Loma Verde (Escobar)',
         badge: '● Sede Activa',
         badgeColor: 'emerald',
         icon: '🌿',
-        desc: 'Red Comunitaria Loma Verde · Finca Ecotipa y quintas del corredor norte.',
-        location: 'Calle Congreve & Arrayanes, Loma Verde (Escobar)',
-        address: 'Calle Congreve & Arrayanes, Loma Verde',
-        deliveryDate: 'Sábado 1 de Noviembre',
-        cierreDate: '30 de Octubre',
+        desc: 'Red Comunitaria Loma Verde · Tienda local, compra semanal y compras comunitarias.',
+        location: 'Calle Los Ciruelos y Colectora Oeste, Loma Verde (Escobar)',
+        address: 'Calle Los Ciruelos y Colectora Oeste, Loma Verde',
+        deliveryDate: 'Miércoles y Sábados · 10:00 a 18:00 hs',
+        cierreDate: 'Lunes 15:00 hs',
         phone: '5491127452476',
-        guardian: 'Coordinación Círculos Loma Verde & VRDE Club',
+        guardian: 'Equipo Elementales Loma Verde',
         enabled: true
       },
       {
-        id: 'nodo-cooperativa',
-        slug: 'chasqui',
-        name: 'Chasqui Maschwitz',
-        shortName: 'Maschwitz',
-        zone: 'Escobar Sur',
-        badge: 'Cooperativa',
-        badgeColor: 'amber',
-        icon: '🌾',
-        desc: 'Almacén Cooperativo & Molino Campesino Chasqui.',
-        location: 'Espacio Cultural & Almacén Chasqui, Maschwitz',
-        address: 'Espacio Cultural Chasqui',
-        deliveryDate: 'Domingo 2 de Noviembre',
-        cierreDate: '30 de Octubre',
+        id: 'nodo-lucila',
+        slug: 'lalucila',
+        name: 'Nodo La Lucila',
+        shortName: 'La Lucila',
+        zone: 'La Lucila (Vicente López)',
+        badge: '● Sede Activa',
+        badgeColor: 'emerald',
+        icon: '🏡',
+        desc: 'Espacio Comunitario Elementales La Lucila · Vicente López.',
+        location: 'Anchorena 684, La Lucila (Vicente López)',
+        address: 'Anchorena 684, La Lucila',
+        deliveryDate: 'Lunes a Sábado · 09:30 a 19:30 hs',
+        cierreDate: 'Lunes 15:00 hs',
         phone: '5491127452476',
-        guardian: 'Equipo Logístico Chasqui',
-        enabled: true
-      },
-      {
-        id: 'nodo-central',
-        slug: 'central',
-        name: 'Central Vicente López',
-        shortName: 'Vicente López',
-        zone: 'Corredor Río',
-        badge: 'Corredor Río',
-        badgeColor: 'sky',
-        icon: '🌊',
-        desc: 'Punto de acopio costero Florida / Olivos / La Lucila.',
-        location: 'Punto de acopio costero Florida / V. López',
-        address: 'Nodo Costero V. López',
-        deliveryDate: 'Primer fin de semana de Noviembre',
-        cierreDate: '30 de Octubre',
-        phone: '5491127452476',
-        guardian: 'Nodo Costero V. López',
+        guardian: 'Equipo Elementales La Lucila',
         enabled: true
       }
     ];
 
     function loadLunarNodes() {
+      const REMOVED_NODE_IDS = new Set(['nodo-cooperativa', 'nodo-central', 'nodo-maschwitz', 'chasqui', 'central', 'maschwitz']);
       try {
         const raw = localStorage.getItem('elementales_lunar_nodos_v1');
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            return parsed;
+            const cleaned = parsed.filter(n => n && !REMOVED_NODE_IDS.has(String(n.id || '').toLowerCase()) && !REMOVED_NODE_IDS.has(String(n.slug || '').toLowerCase()));
+            const hasLV = cleaned.some(n => n.id === 'nodo-lomaverde' || n.slug === 'lomaverde');
+            const hasLL = cleaned.some(n => n.id === 'nodo-lucila' || n.id === 'nodo-lalucila' || n.slug === 'lalucila' || n.slug === 'lucila');
+            if (!hasLV) cleaned.unshift(JSON.parse(JSON.stringify(DEFAULT_LUNAR_NODOS[0])));
+            if (!hasLL) cleaned.push(JSON.parse(JSON.stringify(DEFAULT_LUNAR_NODOS[1])));
+            if (cleaned.length !== parsed.length || !hasLV || !hasLL) {
+              localStorage.setItem('elementales_lunar_nodos_v1', JSON.stringify(cleaned));
+            }
+            return cleaned;
           }
         }
       } catch (e) {}
+      try { localStorage.setItem('elementales_lunar_nodos_v1', JSON.stringify(DEFAULT_LUNAR_NODOS)); } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_LUNAR_NODOS));
     }
 
