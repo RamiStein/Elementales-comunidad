@@ -3336,28 +3336,43 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3 items-center">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block font-bold text-stone-700 mb-1">Categoría en Tienda</label>
-            <select id="edit-prod-category" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-stone-900 font-bold outline-none cursor-pointer">
-              <option value="aceite">🫒 Aceite Oliva</option>
-              <option value="granos">🌾 Granos & Legumbres</option>
-              <option value="harinas">🍞 Harinas & Molino</option>
-              <option value="yerba">🧉 Yerba Mate</option>
-              <option value="granja">🍯 Granja & Mieles</option>
-              <option value="cacao">🍫 Cacao Silvestre</option>
-              <option value="hongos">🍄 Hongos del Delta</option>
-              <option value="frutas">🍓 Frutas Agroecológicas</option>
-              <option value="verduras">🥬 Verduras & Huerta</option>
+            <select id="edit-prod-category" onchange="refreshModalSubcatOptions('edit')" class="w-full bg-white border border-stone-300 focus:border-emerald-500 rounded-xl px-3 py-2 text-stone-900 font-bold outline-none cursor-pointer">
+              <option value="Verdulería">🥦 Verdulería</option>
+              <option value="Almacén">🌾 Almacén</option>
+              <option value="Bebidas">🧃 Bebidas</option>
+              <option value="Lácteos">🧀 Lácteos</option>
+              <option value="Salud">🌿 Salud</option>
+              <option value="Artesanías">🎨 Artesanías</option>
+              <option value="Plantas">🪴 Plantas</option>
+              <option value="Inciensos">🕯️ Inciensos</option>
+              <option value="Juguetes">🧸 Juguetes</option>
+              <option value="Librería">📚 Librería</option>
             </select>
           </div>
 
-          <div class="pt-5">
-            <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-stone-50 border border-stone-200 px-3 py-2 rounded-xl w-full">
-              <input type="checkbox" id="edit-prod-enabled" class="w-4 h-4 text-emerald-600 rounded border-stone-300 focus:ring-emerald-500 cursor-pointer" />
-              <span class="font-bold text-xs text-stone-800">Publicado en la Web</span>
-            </label>
+          <div>
+            <label class="block font-bold text-stone-700 mb-1">Subcategoría / Variedad</label>
+            <input
+              type="text"
+              id="edit-prod-subcat"
+              list="edit-prod-subcat-list"
+              placeholder="Ej. Frutas, Verduras, Aceites..."
+              class="w-full bg-[#fcfaf8] border border-stone-300 focus:border-emerald-500 focus:bg-white rounded-xl px-3 py-2 text-stone-900 font-bold outline-none"
+            />
+            <datalist id="edit-prod-subcat-list"></datalist>
           </div>
+        </div>
+
+        <div id="edit-prod-subcat-chips" class="flex flex-wrap items-center gap-1.5 -mt-1"></div>
+
+        <div>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-stone-50 border border-stone-200 px-3 py-2 rounded-xl w-full">
+            <input type="checkbox" id="edit-prod-enabled" class="w-4 h-4 text-emerald-600 rounded border-stone-300 focus:ring-emerald-500 cursor-pointer" />
+            <span class="font-bold text-xs text-stone-800">Publicado en la Web</span>
+          </label>
         </div>
 
         <!-- Asignación a Tiendas & Stock Nodo -->
@@ -3547,28 +3562,43 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3 items-center">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block font-bold text-stone-700 mb-1">Categoría</label>
-            <select id="new-prod-category" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-stone-900 font-bold outline-none cursor-pointer">
-              <option value="aceite">🫒 Aceite Oliva</option>
-              <option value="granos">🌾 Granos & Legumbres</option>
-              <option value="harinas">🍞 Harinas & Molino</option>
-              <option value="yerba">🧉 Yerba Mate</option>
-              <option value="granja">🍯 Granja & Mieles</option>
-              <option value="cacao">🍫 Cacao Silvestre</option>
-              <option value="hongos">🍄 Hongos del Delta</option>
-              <option value="frutas">🍓 Frutas Agroecológicas</option>
-              <option value="verduras">🥬 Verduras & Huerta</option>
+            <select id="new-prod-category" onchange="refreshModalSubcatOptions('new')" class="w-full bg-white border border-stone-300 focus:border-emerald-500 rounded-xl px-3 py-2 text-stone-900 font-bold outline-none cursor-pointer">
+              <option value="Verdulería">🥦 Verdulería</option>
+              <option value="Almacén">🌾 Almacén</option>
+              <option value="Bebidas">🧃 Bebidas</option>
+              <option value="Lácteos">🧀 Lácteos</option>
+              <option value="Salud">🌿 Salud</option>
+              <option value="Artesanías">🎨 Artesanías</option>
+              <option value="Plantas">🪴 Plantas</option>
+              <option value="Inciensos">🕯️ Inciensos</option>
+              <option value="Juguetes">🧸 Juguetes</option>
+              <option value="Librería">📚 Librería</option>
             </select>
           </div>
 
-          <div class="pt-5">
-            <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-stone-50 border border-stone-200 px-3 py-2 rounded-xl w-full">
-              <input type="checkbox" id="new-prod-enabled" checked class="w-4 h-4 text-emerald-600 rounded border-stone-300 focus:ring-emerald-500 cursor-pointer" />
-              <span class="font-bold text-xs text-stone-800">Publicar de inmediato</span>
-            </label>
+          <div>
+            <label class="block font-bold text-stone-700 mb-1">Subcategoría / Variedad</label>
+            <input
+              type="text"
+              id="new-prod-subcat"
+              list="new-prod-subcat-list"
+              placeholder="Ej. Frutas, Verduras, Aceites..."
+              class="w-full bg-[#fcfaf8] border border-stone-300 focus:border-emerald-500 focus:bg-white rounded-xl px-3 py-2 text-stone-900 font-bold outline-none"
+            />
+            <datalist id="new-prod-subcat-list"></datalist>
           </div>
+        </div>
+
+        <div id="new-prod-subcat-chips" class="flex flex-wrap items-center gap-1.5 -mt-1"></div>
+
+        <div>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-stone-50 border border-stone-200 px-3 py-2 rounded-xl w-full">
+            <input type="checkbox" id="new-prod-enabled" checked class="w-4 h-4 text-emerald-600 rounded border-stone-300 focus:ring-emerald-500 cursor-pointer" />
+            <span class="font-bold text-xs text-stone-800">Publicar de inmediato</span>
+          </label>
         </div>
 
         <!-- Asignación a Tiendas & Stock Nodo -->
@@ -9465,12 +9495,12 @@
 
         if (existing) {
           if (stockProd.img && (!existing.img || existing.img.includes('unsplash'))) existing.img = stockProd.img;
-          if (stockProd.category) {
+          if (!existing.category && !existing.categoryName && stockProd.category) {
             existing.categoryName = stockProd.category;
             existing.category = stockProd.category;
             existing.categoryId = stockProd.category.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
           }
-          if (stockProd.subcat) existing.subcat = stockProd.subcat;
+          if (!existing.subcat && stockProd.subcat) existing.subcat = stockProd.subcat;
           if (existing.stockNodo === undefined) existing.stockNodo = exactStock;
         } else {
           const itemStores = Array.isArray(stockProd.stores) && stockProd.stores.length > 0 ? [...stockProd.stores] : ['nodo'];
@@ -10103,6 +10133,104 @@
       renderAdminProductsTable(true);
     }
 
+    function slugifyCategoryId(catName) {
+      return String(catName || 'almacen')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'almacen';
+    }
+
+    function getCategorySubcatsMap() {
+      const defaults = {
+        'Verdulería': ['Frutas', 'Verduras'],
+        'Almacén': ['Aceites', 'Cereales y Legumbres', 'Harinas', 'Yerbas', 'Mieles', 'Mermeladas', 'Chocolate y Cacao', 'Snacks y Galletitas', 'Huevos', 'Hongos', 'Panadería', 'Pastas', 'Especias', 'Endulzantes', 'Conservas y Untables', 'Congelados'],
+        'Bebidas': ['Jugos y Sodas', 'Leches'],
+        'Lácteos': ['Quesos', 'Yogurt', 'Mantecas', 'Leches', 'Dulces'],
+        'Salud': ['Cosmética Natural', 'Medicina Natural y Tinturas', 'Aceites Esenciales', 'Saquitos de Té'],
+        'Artesanías': ['Cerámica', 'Velas', 'Ropa', 'Regalo'],
+        'Plantas': ['Decoración Viva'],
+        'Inciensos': ['Conitos'],
+        'Juguetes': ['Tejidos'],
+        'Librería': ['Oráculos']
+      };
+      const map = new Map();
+      Object.keys(defaults).forEach(k => map.set(k, new Set(defaults[k])));
+      (adminProducts || []).forEach(p => {
+        const c = (p.categoryName || p.category || '').trim();
+        if (!c) return;
+        if (!map.has(c)) map.set(c, new Set());
+        const s = (p.subcat || '').trim();
+        if (s) map.get(c).add(s);
+      });
+      return map;
+    }
+
+    function populateModalCategoryAndSubcat(prefix, selectedCat, selectedSub) {
+      const catSel = document.getElementById(`${prefix}-prod-category`);
+      const subInp = document.getElementById(`${prefix}-prod-subcat`);
+      if (!catSel) return;
+
+      const map = getCategorySubcatsMap();
+      const catNames = Array.from(map.keys()).sort((a, b) => a.localeCompare(b, 'es'));
+      const cleanSelectedCat = (selectedCat || '').trim();
+      if (cleanSelectedCat && !catNames.includes(cleanSelectedCat)) {
+        catNames.unshift(cleanSelectedCat);
+      }
+
+      const iconMap = {
+        'Verdulería': '🥦', 'Almacén': '🌾', 'Bebidas': '🧃', 'Lácteos': '🧀',
+        'Salud': '🌿', 'Artesanías': '🎨', 'Plantas': '🪴', 'Inciensos': '🕯️',
+        'Juguetes': '🧸', 'Librería': '📚'
+      };
+      catSel.innerHTML = catNames.map(c => {
+        const ic = iconMap[c] || '📂';
+        return `<option value="${escapeHtml(c)}">${ic} ${escapeHtml(c)}</option>`;
+      }).join('');
+
+      catSel.value = cleanSelectedCat && catNames.includes(cleanSelectedCat) ? cleanSelectedCat : catNames[0];
+      if (subInp) subInp.value = (selectedSub || '').trim();
+      refreshModalSubcatOptions(prefix);
+    }
+
+    function pickModalSubcat(prefix, subVal) {
+      const subInp = document.getElementById(`${prefix}-prod-subcat`);
+      if (subInp) {
+        subInp.value = subVal;
+        refreshModalSubcatOptions(prefix);
+      }
+    }
+
+    function refreshModalSubcatOptions(prefix) {
+      const catSel = document.getElementById(`${prefix}-prod-category`);
+      const subInp = document.getElementById(`${prefix}-prod-subcat`);
+      const listEl = document.getElementById(`${prefix}-prod-subcat-list`);
+      const chipsEl = document.getElementById(`${prefix}-prod-subcat-chips`);
+      if (!catSel) return;
+
+      const cat = catSel.value;
+      const map = getCategorySubcatsMap();
+      const subs = Array.from(map.get(cat) || []).sort((a, b) => a.localeCompare(b, 'es'));
+
+      if (listEl) {
+        listEl.innerHTML = subs.map(s => `<option value="${escapeHtml(s)}"></option>`).join('');
+      }
+      if (chipsEl) {
+        const currentSub = (subInp ? subInp.value : '').trim();
+        if (subs.length === 0) {
+          chipsEl.innerHTML = '';
+        } else {
+          const topSubs = subs.slice(0, 8);
+          chipsEl.innerHTML = '<span class="text-[10px] font-bold text-stone-400 mr-0.5">Elegir rápido:</span>' +
+            topSubs.map(s => {
+              const isAct = currentSub.toLowerCase() === s.toLowerCase();
+              return `<button type="button" onclick="pickModalSubcat('${prefix}', '${escapeHtml(s).replace(/'/g, "\\'")}')" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border cursor-pointer transition-colors ${isAct ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-stone-50 hover:bg-emerald-50 text-stone-700 border-stone-200 hover:border-emerald-300'}">${escapeHtml(s)}</button>`;
+            }).join('');
+        }
+      }
+    }
+
     function openEditProductModal(id) {
       const modal = document.getElementById('modal-edit-master-product');
       if (!modal) return;
@@ -10123,7 +10251,7 @@
       document.getElementById('edit-prod-price-minorista').value = prices.minorista || 0;
       document.getElementById('edit-prod-price-mayorista').value = prices.mayorista || 0;
       document.getElementById('edit-prod-price-distribuidor').value = prices.distribuidor || 0;
-      document.getElementById('edit-prod-category').value = p.categoryId || 'almacen';
+      populateModalCategoryAndSubcat('edit', p.categoryName || p.category || 'Almacén', p.subcat || '');
       document.getElementById('edit-prod-subtitle').value = p.subtitle || '';
       document.getElementById('edit-prod-enabled').checked = p.enabled !== false;
 
@@ -10141,7 +10269,7 @@
       const iconEl = document.getElementById('modal-edit-icon');
       if (iconEl) iconEl.textContent = p.emoji || '🌾';
       const titleEl = document.getElementById('modal-edit-prod-title');
-      if (titleEl) titleEl.textContent = `Precios: ${p.name}`;
+      if (titleEl) titleEl.textContent = `Editar: ${p.name}`;
 
       modal.classList.remove('hidden');
     }
@@ -10163,15 +10291,20 @@
       const minorista = parseFloat(document.getElementById('edit-prod-price-minorista').value) || 0;
       const mayorista = parseFloat(document.getElementById('edit-prod-price-mayorista').value) || 0;
       const distribuidor = parseFloat(document.getElementById('edit-prod-price-distribuidor').value) || 0;
-      const categoryId = document.getElementById('edit-prod-category').value;
+      const categoryName = (document.getElementById('edit-prod-category')?.value || 'Almacén').trim();
+      const subcat = (document.getElementById('edit-prod-subcat')?.value || '').trim();
       const subtitle = document.getElementById('edit-prod-subtitle').value.trim();
       const enabled = document.getElementById('edit-prod-enabled').checked;
 
       p.name = name;
+      p.cleanName = name;
       p.provider = provider;
       p.unit = unit;
       p.unitLabel = unit;
-      p.categoryId = categoryId;
+      p.category = categoryName;
+      p.categoryName = categoryName;
+      p.categoryId = slugifyCategoryId(categoryName);
+      p.subcat = subcat;
       p.subtitle = subtitle;
       p.enabled = enabled;
       p.prices = {
@@ -10180,6 +10313,8 @@
         distribuidor: distribuidor
       };
       p.price = minorista;
+      p.priceRetail = minorista;
+      p.precioSemanal = minorista;
       p.memberPrice = mayorista;
 
       // Guardar asignación de tiendas y stock nodo
@@ -10196,12 +10331,16 @@
       p.stockNodo = parseInt(document.getElementById('edit-prod-stock-nodo')?.value || 0, 10);
       p.stock = p.stockNodo;
 
+      populateCatalogDynamicFilters();
       saveAdminMasterCatalog(p);
       updateHubKPIs();
       closeEditProductModal();
       renderAdminProductsTable();
 
-      alert(`✓ Precios guardados exitosamente para "${p.name}".\nMinorista: $${minorista.toLocaleString('es-AR')} | Mayorista: $${mayorista.toLocaleString('es-AR')} | Distribuidor: $${distribuidor.toLocaleString('es-AR')}`);
+      if (typeof showElementalesToast === 'function') {
+        const catInfo = subcat ? `${categoryName} → ${subcat}` : categoryName;
+        showElementalesToast(`"${p.name}" actualizado (${catInfo} · $${minorista.toLocaleString('es-AR')})`, 'success');
+      }
     }
 
     function openNewProductModal() {
@@ -10215,6 +10354,8 @@
         if (menChk) menChk.checked = false;
         if (nodoChk) nodoChk.checked = true;
         if (stockInp) stockInp.value = 10;
+        const defaultCat = (typeof currentActiveStorePanel !== 'undefined' && currentActiveStorePanel === 'semanal') ? 'Verdulería' : 'Almacén';
+        populateModalCategoryAndSubcat('new', defaultCat, '');
         modal.classList.remove('hidden');
       }
     }
@@ -10233,12 +10374,13 @@
       const minorista = parseFloat(document.getElementById('new-prod-price-minorista')?.value) || 0;
       const mayorista = parseFloat(document.getElementById('new-prod-price-mayorista')?.value) || 0;
       const distribuidor = parseFloat(document.getElementById('new-prod-price-distribuidor')?.value) || 0;
-      const categoryId = document.getElementById('new-prod-category')?.value || 'almacen';
+      const categoryName = (document.getElementById('new-prod-category')?.value || 'Almacén').trim();
+      const subcat = (document.getElementById('new-prod-subcat')?.value || '').trim();
       const subtitle = document.getElementById('new-prod-subtitle')?.value.trim() || '';
       const enabled = document.getElementById('new-prod-enabled')?.checked !== false;
 
       if (!name) {
-        alert('Por favor ingresá el nombre del producto.');
+        if (typeof showElementalesToast === 'function') showElementalesToast('Por favor ingresá el nombre del producto.', 'warning');
         return;
       }
 
@@ -10248,8 +10390,10 @@
         name: name,
         cleanName: name,
         subtitle: subtitle,
-        categoryId: categoryId,
-        categoryName: categoryId,
+        categoryId: slugifyCategoryId(categoryName),
+        categoryName: categoryName,
+        category: categoryName,
+        subcat: subcat,
         provider: provider,
         producer: provider,
         location: 'Nodo Loma Verde',
@@ -10258,13 +10402,15 @@
         unit: unit,
         unitLabel: unit,
         emoji: icon,
-        img: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80',
+        img: 'public/assets/brand/comunidad_emblem_clean.png',
         prices: {
           minorista: minorista,
           mayorista: mayorista,
           distribuidor: distribuidor
         },
         price: minorista,
+        priceRetail: minorista,
+        precioSemanal: minorista,
         memberPrice: mayorista,
         enabled: enabled
       };
@@ -10287,6 +10433,9 @@
       saveAdminMasterCatalog(newProd);
       closeNewProductModal();
       renderAdminProductsTable();
+      if (typeof showElementalesToast === 'function') {
+        showElementalesToast(`"${newProd.name}" publicado en la web.`, 'success');
+      }
     }
 
     async function deleteProductFromMasterCatalog(id) {
