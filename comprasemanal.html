@@ -590,12 +590,13 @@
     function selectSubcategory(sub) {
       activeSubcategory = sub;
       visibleLimit = 36;
-      renderSubcategoryPills();
+      renderCategoryPills();
       renderProductsGrid();
     }
 
     function renderCategoryPills() {
       const container = document.getElementById('category-pills');
+      const subWrap = document.getElementById('subcategory-pills');
       if (!container) return;
 
       const counts = {};
@@ -603,6 +604,47 @@
         counts[p.category] = (counts[p.category] || 0) + 1;
       });
       const cats = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+
+      // Si todos los productos pertenecen a una única categoría (ej. Verdulería),
+      // evitamos botones duplicados ("Todos" + "Verdulería") y mostramos directamente
+      // una sola fila limpia con Todos + las subcategorías (Verduras, Frutas, etc.).
+      if (cats.length <= 1) {
+        activeCategory = 'Todos';
+        const subCounts = {};
+        allWeeklyProducts.forEach(p => {
+          const s = (p.subcat || '').trim();
+          if (s) subCounts[s] = (subCounts[s] || 0) + 1;
+        });
+        const subs = Object.keys(subCounts).sort((a, b) => subCounts[b] - subCounts[a]);
+
+        if (activeSubcategory !== 'Todos' && !subCounts[activeSubcategory]) {
+          activeSubcategory = 'Todos';
+        }
+
+        const items = [{ key: 'Todos', label: `Todos (${allWeeklyProducts.length})` }].concat(
+          subs.length > 1 ? subs.map(s => ({ key: s, label: `${s} (${subCounts[s]})` })) : []
+        );
+
+        container.innerHTML = items.map(it => {
+          const active = activeSubcategory === it.key;
+          return `
+            <button
+              type="button"
+              onclick="selectSubcategory('${escapeHtml(it.key)}')"
+              class="px-3.5 py-2 rounded-2xl text-xs font-black shrink-0 cursor-pointer transition-all border ${active ? 'bg-stone-900 text-white border-stone-900 shadow-xs' : 'bg-white hover:bg-stone-50 text-stone-700 border-stone-200'}"
+            >
+              ${escapeHtml(it.label)}
+            </button>
+          `;
+        }).join('');
+
+        if (subWrap) {
+          subWrap.classList.add('hidden');
+          subWrap.classList.remove('flex');
+          subWrap.innerHTML = '';
+        }
+        return;
+      }
 
       if (activeCategory !== 'Todos' && !counts[activeCategory]) {
         activeCategory = 'Todos';
@@ -632,9 +674,14 @@
       const wrap = document.getElementById('subcategory-pills');
       if (!wrap) return;
 
-      const scoped = activeCategory === 'Todos'
-        ? allWeeklyProducts
-        : allWeeklyProducts.filter(p => p.category === activeCategory);
+      if (activeCategory === 'Todos') {
+        wrap.classList.add('hidden');
+        wrap.classList.remove('flex');
+        wrap.innerHTML = '';
+        return;
+      }
+
+      const scoped = allWeeklyProducts.filter(p => p.category === activeCategory);
 
       const subCounts = {};
       scoped.forEach(p => {
@@ -647,6 +694,7 @@
       if (subs.length <= 1) {
         wrap.classList.add('hidden');
         wrap.classList.remove('flex');
+        wrap.innerHTML = '';
         return;
       }
 
@@ -674,7 +722,7 @@
       const q = normalizeText(searchQuery.trim());
       return allWeeklyProducts.filter(p => {
         if (activeCategory !== 'Todos' && p.category !== activeCategory) return false;
-        if (activeSubcategory !== 'Todos' && p.subcat !== activeSubcategory) return false;
+        if (activeSubcategory !== 'Todos' && (p.subcat || '').trim() !== activeSubcategory) return false;
         if (q) {
           const hay = normalizeText(`${p.name} ${p.producer} ${p.category} ${p.subcat} ${p.unit} ${p.subtitle}`);
           return hay.includes(q);
