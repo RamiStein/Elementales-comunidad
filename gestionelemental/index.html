@@ -288,23 +288,45 @@
     <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-xl">
       
       <!-- Icono y Título -->
-      <div class="text-center mb-6">
+      <div class="text-center mb-5">
         <div class="inline-flex w-16 h-16 rounded-3xl bg-[#fcf4f0] border border-[#eddcd5] p-3 items-center justify-center shadow-xs mb-3 text-[#a6634f]">
-          <span class="text-3xl">🔐</span>
+          <span id="gate-hero-icon" class="text-3xl">🔐</span>
         </div>
         <span class="text-[10px] font-black uppercase tracking-widest text-[#a6634f] bg-[#fcf4f0] px-3 py-1 rounded-full border border-[#eddcd5] inline-block mb-2 font-mono-code">
           USO EXCLUSIVO · ADMINISTRACIÓN DEL NODO
         </span>
-        <h2 class="text-2xl sm:text-3xl font-black text-stone-900 font-heading tracking-tight">
+        <h2 id="gate-hero-title" class="text-2xl sm:text-3xl font-black text-stone-900 font-heading tracking-tight">
           Ingreso a <span class="text-[#a6634f]">Gestión</span>
         </h2>
-        <p class="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed">
+        <p id="gate-hero-desc" class="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed">
           Ingresá tu usuario y contraseña de administrador para abrir el panel de control.
         </p>
       </div>
 
-      <!-- Formulario de Acceso por Usuario y Contraseña -->
-      <form onsubmit="handleAdminLogin(event)" class="space-y-4" autocomplete="on">
+      <!-- Selector: Ingresar / Nuevo Usuario de Gestión -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 bg-stone-100 rounded-2xl border border-stone-200 mb-5">
+        <button
+          type="button"
+          id="gate-tab-login"
+          onclick="switchAuthGateTab('login')"
+          class="py-2 px-3 rounded-xl text-xs font-black bg-white text-stone-900 shadow-xs border border-stone-200/80 cursor-pointer transition-all flex items-center justify-center gap-1.5"
+        >
+          <span>🔑</span>
+          <span>Ya tengo usuario</span>
+        </button>
+        <button
+          type="button"
+          id="gate-tab-register"
+          onclick="switchAuthGateTab('register')"
+          class="py-2 px-3 rounded-xl text-xs font-bold text-stone-600 hover:text-stone-900 cursor-pointer transition-all flex items-center justify-center gap-1.5"
+        >
+          <span>✨</span>
+          <span>Nuevo Usuario</span>
+        </button>
+      </div>
+
+      <!-- Formulario 1: Acceso por Usuario y Contraseña -->
+      <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="space-y-4" autocomplete="on">
         <div>
           <label for="admin-user-input" class="block text-xs font-black uppercase tracking-wider text-stone-700 mb-1.5">
             👤 Usuario
@@ -357,6 +379,130 @@
         </button>
 
         <div id="admin-feedback" class="hidden text-xs text-center font-bold p-3 rounded-xl"></div>
+      </form>
+
+      <!-- Formulario 2: Crear Nuevo Usuario de Gestión -->
+      <form id="admin-register-form" onsubmit="handleAdminRegister(event)" class="hidden space-y-3.5" autocomplete="off">
+        <div>
+          <label for="reg-admin-name" class="block text-xs font-black uppercase tracking-wider text-stone-700 mb-1">
+            🧑 Nombre y Apellido *
+          </label>
+          <input
+            type="text"
+            id="reg-admin-name"
+            placeholder="Ej. María López"
+            class="w-full bg-[#fcfaf8] border-2 border-stone-200 focus:border-[#a6634f] focus:bg-white rounded-2xl px-3.5 py-2.5 text-sm font-semibold text-stone-900 focus:outline-none transition-all placeholder:text-stone-400 placeholder:font-normal"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="reg-admin-user" class="block text-xs font-black uppercase tracking-wider text-stone-700 mb-1 flex items-center justify-between">
+            <span>👤 Usuario de Acceso *</span>
+            <span id="reg-admin-user-status" class="text-[10px] font-bold px-2 py-0.5 rounded-full hidden"></span>
+          </label>
+          <input
+            type="text"
+            id="reg-admin-user"
+            oninput="checkRegAdminUsername(this.value)"
+            placeholder="Ej. maria.lopez"
+            class="w-full bg-[#fcfaf8] border-2 border-stone-200 focus:border-[#a6634f] focus:bg-white rounded-2xl px-3.5 py-2.5 text-sm font-mono font-semibold text-stone-900 focus:outline-none transition-all placeholder:text-stone-400 placeholder:font-sans placeholder:font-normal"
+            required
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="reg-admin-phone" class="block text-xs font-black uppercase tracking-wider text-stone-700 mb-1">
+              📱 WhatsApp *
+            </label>
+            <input
+              type="tel"
+              id="reg-admin-phone"
+              placeholder="Ej. 11 2345 6789"
+              class="w-full bg-[#fcfaf8] border-2 border-stone-200 focus:border-[#a6634f] focus:bg-white rounded-2xl px-3.5 py-2.5 text-sm font-semibold text-stone-900 focus:outline-none transition-all placeholder:text-stone-400 placeholder:font-normal"
+              required
+            />
+          </div>
+          <div>
+            <label for="reg-admin-email" class="block text-xs font-black uppercase tracking-wider text-stone-700 mb-1">
+              ✉️ Email (opcional)
+            </label>
+            <input
+              type="email"
+              id="reg-admin-email"
+              placeholder="correo@ejemplo.com"
+              class="w-full bg-[#fcfaf8] border-2 border-stone-200 focus:border-[#a6634f] focus:bg-white rounded-2xl px-3.5 py-2.5 text-sm font-semibold text-stone-900 focus:outline-none transition-all placeholder:text-stone-400 placeholder:font-normal"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="reg-admin-pass" class="block text-xs font-black uppercase tracking-wider text-stone-700 mb-1 flex items-center justify-between">
+              <span>🔑 Contraseña *</span>
+              <button type="button" onclick="toggleRegPasswordVisibility()" id="toggle-reg-pass-btn" class="text-[10px] font-bold text-stone-500 hover:text-stone-800 cursor-pointer">
+                👁️ Ver
+              </button>
+            </label>
+            <input
+              type="password"
+              id="reg-admin-pass"
+              placeholder="Mínimo 4 caracteres"
+              minlength="4"
+              class="w-full bg-[#fcfaf8] border-2 border-stone-200 focus:border-[#a6634f] focus:bg-white rounded-2xl px-3.5 py-2.5 text-sm font-semibold text-stone-900 focus:outline-none transition-all placeholder:text-stone-400 placeholder:font-normal"
+              required
+            />
+          </div>
+          <div>
+            <label for="reg-admin-pass2" class="block text-xs font-black uppercase tracking-wider text-stone-700 mb-1">
+              🔒 Repetir clave *
+            </label>
+            <input
+              type="password"
+              id="reg-admin-pass2"
+              placeholder="Confirmá tu clave"
+              minlength="4"
+              class="w-full bg-[#fcfaf8] border-2 border-stone-200 focus:border-[#a6634f] focus:bg-white rounded-2xl px-3.5 py-2.5 text-sm font-semibold text-stone-900 focus:outline-none transition-all placeholder:text-stone-400 placeholder:font-normal"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-[#fcfaf8] border border-stone-200 space-y-2">
+          <span class="block text-[10px] font-black uppercase tracking-wider text-stone-600">
+            🏪 Espacios de Gestión que vas a administrar
+          </span>
+          <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+            <label class="inline-flex items-center gap-1.5 bg-white border border-stone-200 px-2 py-1.5 rounded-xl cursor-pointer select-none">
+              <input type="checkbox" id="reg-admin-panel-semanal" checked class="rounded border-stone-300 text-emerald-600 cursor-pointer" />
+              <span class="font-bold text-stone-800">🥦 Semanal</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 bg-white border border-stone-200 px-2 py-1.5 rounded-xl cursor-pointer select-none">
+              <input type="checkbox" id="reg-admin-panel-mensual" checked class="rounded border-stone-300 text-amber-600 cursor-pointer" />
+              <span class="font-bold text-stone-800">🌕 Mensual</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 bg-white border border-stone-200 px-2 py-1.5 rounded-xl cursor-pointer select-none">
+              <input type="checkbox" id="reg-admin-panel-nodo" checked class="rounded border-stone-300 text-blue-600 cursor-pointer" />
+              <span class="font-bold text-stone-800">🏪 Nodo</span>
+            </label>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          id="btn-reg-admin-submit"
+          class="w-full bg-[#1db954] hover:bg-[#16a34a] text-white font-black text-sm sm:text-base py-3.5 rounded-2xl shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-98 mt-1"
+        >
+          <span>✨ Crear Usuario de Gestión</span>
+          <span>→</span>
+        </button>
+
+        <p class="text-[11px] text-center text-stone-500 leading-snug">
+          Tu cuenta se guarda en Firebase y en la solapa <strong>USUARIOS GESTION</strong> del Google Sheet conectado.
+        </p>
+
+        <div id="reg-admin-feedback" class="hidden text-xs text-center font-bold p-3 rounded-xl"></div>
       </form>
 
       <!-- Pie del Card -->
@@ -2420,14 +2566,35 @@
           </div>
         </div>
 
-        <button 
-          type="button" 
-          onclick="openAdminAccountModal()" 
-          class="px-5 py-3 rounded-2xl bg-[#1db954] hover:bg-[#16a34a] text-white text-xs sm:text-sm font-black shadow-md flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-98 shrink-0"
-        >
-          <span>➕</span>
-          <span>Nuevo Administrador</span>
-        </button>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a
+            href="https://docs.google.com/spreadsheets/d/1DgNJUNT3HiWlExjDQiVtIMVhQgp4GdWIvFi3qZrTFi8/edit?gid=2008401716#gid=2008401716"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3.5 py-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-black flex items-center gap-1.5 transition-all"
+            title="Abrir la solapa USUARIOS GESTION en Google Sheets"
+          >
+            <span>📊</span>
+            <span>Ver Sheet (USUARIOS GESTION)</span>
+          </a>
+          <button
+            type="button"
+            onclick="syncAdminUsersToSheetUI()"
+            class="px-3.5 py-3 rounded-2xl bg-white hover:bg-stone-50 border border-stone-300 text-stone-800 text-xs font-black flex items-center gap-1.5 cursor-pointer transition-all"
+            title="Sincronizar todas las cuentas con la solapa USUARIOS GESTION del Google Sheet"
+          >
+            <span>📤</span>
+            <span>Volcar al Sheet</span>
+          </button>
+          <button 
+            type="button" 
+            onclick="openAdminAccountModal()" 
+            class="px-5 py-3 rounded-2xl bg-[#1db954] hover:bg-[#16a34a] text-white text-xs sm:text-sm font-black shadow-md flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-98 shrink-0"
+          >
+            <span>➕</span>
+            <span>Nuevo Administrador</span>
+          </button>
+        </div>
       </div>
 
       <!-- KPIs de Cuentas Administradoras -->
@@ -2707,15 +2874,59 @@
               </summary>
               <div class="mt-3 p-3 bg-stone-900 text-stone-100 rounded-xl space-y-2 text-[11px] font-mono overflow-x-auto">
                 <div class="flex items-center justify-between pb-1 border-b border-stone-700 text-stone-400 font-sans text-xs">
-                  <span>Apps Script (Upsert sin duplicados + Envío masivo)</span>
+                  <span>Apps Script (Solapas PEDIDOS + USUARIOS GESTION · Upsert sin duplicados)</span>
                   <button type="button" onclick="copyAppsScriptCode()" class="text-emerald-400 hover:text-emerald-300 font-bold underline cursor-pointer">
                     Copiar Código
                   </button>
                 </div>
                 <pre id="apps-script-code-block" class="whitespace-pre">function doGet() {
   return ContentService
-    .createTextOutput(JSON.stringify({ status: "ok", sheet: "PEDIDOS" }))
+    .createTextOutput(JSON.stringify({ status: "ok", sheets: ["PEDIDOS", "USUARIOS GESTION"] }))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function upsertAdminUsersToSheet(ss, usersList) {
+  var sheet = ss.getSheetByName("USUARIOS GESTION");
+  if (!sheet) {
+    sheet = ss.insertSheet("USUARIOS GESTION");
+    sheet.appendRow(["Usuario", "Nombre Completo", "WhatsApp / Teléfono", "Email", "Rol", "Paneles Habilitados", "Estado", "Fecha de Alta", "Hora", "Origen", "Notas"]);
+  }
+  var lastRow = sheet.getLastRow();
+  var userMap = {};
+  if (lastRow > 1) {
+    var existing = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+    for (var i = 0; i < existing.length; i++) {
+      var k = String(existing[i][0] || "").trim().toLowerCase();
+      if (k) userMap[k] = i + 2;
+    }
+  }
+  for (var j = 0; j < usersList.length; j++) {
+    var u = usersList[j] || {};
+    var uname = String(u.username || "").trim().toLowerCase();
+    if (!uname) continue;
+    var created = u.createdAt ? new Date(u.createdAt) : new Date();
+    if (isNaN(created.getTime())) created = new Date();
+    var panelsStr = Array.isArray(u.panels) ? u.panels.join(", ") : String(u.panels || "semanal, mensual, nodo");
+    var row = [
+      uname,
+      u.displayName || uname,
+      u.phone || "",
+      u.email || "",
+      u.role || "admin",
+      panelsStr,
+      u.active === false ? "Pausada" : "Activa",
+      Utilities.formatDate(created, "America/Argentina/Buenos_Aires", "dd/MM/yyyy"),
+      Utilities.formatDate(created, "America/Argentina/Buenos_Aires", "HH:mm"),
+      u.source || "Panel de Gestión",
+      u.notes || ""
+    ];
+    if (userMap[uname]) {
+      sheet.getRange(userMap[uname], 1, 1, row.length).setValues([row]);
+    } else {
+      sheet.appendRow(row);
+      userMap[uname] = sheet.getLastRow();
+    }
+  }
 }
 
 function doPost(e) {
@@ -2723,12 +2934,26 @@ function doPost(e) {
   lock.waitLock(15000);
   try {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var payload = JSON.parse(e.postData.contents || "{}");
+
+    if (payload.action === "upsert_admin_user" && payload.user) {
+      upsertAdminUsersToSheet(ss, [payload.user]);
+      return ContentService
+        .createTextOutput(JSON.stringify({ result: "success", sheet: "USUARIOS GESTION", count: 1 }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    if (payload.action === "sync_all_admins" && Array.isArray(payload.users)) {
+      upsertAdminUsersToSheet(ss, payload.users);
+      return ContentService
+        .createTextOutput(JSON.stringify({ result: "success", sheet: "USUARIOS GESTION", count: payload.users.length }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
     var sheet = ss.getSheetByName("PEDIDOS");
     if (!sheet) {
       sheet = ss.insertSheet("PEDIDOS");
       sheet.appendRow(["ID Pedido", "Fecha", "Hora", "Cliente", "Teléfono", "Canal / Tienda", "Detalle de Alimentos", "Cant. Ítems", "Total ($)", "Forma de Pago", "Estado", "Retiro / Círculo", "Notas"]);
     }
-    var payload = JSON.parse(e.postData.contents || "{}");
     var list = (payload.action === "sync_all" && Array.isArray(payload.orders)) ? payload.orders : [payload];
     var lastRow = sheet.getLastRow();
     var idMap = {};
@@ -2768,7 +2993,7 @@ function doPost(e) {
       }
     }
     return ContentService
-      .createTextOutput(JSON.stringify({ result: "success", count: list.length }))
+      .createTextOutput(JSON.stringify({ result: "success", sheet: "PEDIDOS", count: list.length }))
       .setMimeType(ContentService.MimeType.JSON);
   } finally {
     lock.releaseLock();
@@ -4463,7 +4688,7 @@ function doPost(e) {
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="/js/firebase-config.js?v=20261205c"></script>
-  <script src="/js/firebase-sync.js?v=20261205e"></script>
+  <script src="/js/firebase-sync.js?v=20261205f"></script>
   <script src="/js/stock-local-data.js?v=20261205c" charset="UTF-8"></script>
   <script src="/js/vrde-sync.js?v=20261205b"></script>
   <script src="/js/db.js?v=20261205d"></script>
@@ -5559,6 +5784,246 @@ function doPost(e) {
       }
     }
 
+    // -------------------------------------------------------------------------
+    // REGISTRO DE NUEVOS USUARIOS DE GESTIÓN (EN INGRESO A GESTIÓN)
+    // -------------------------------------------------------------------------
+    var _regUserCheckTimer = null;
+    var _regUserAvailable = true;
+
+    function switchAuthGateTab(tab) {
+      const loginForm = document.getElementById('admin-login-form');
+      const regForm = document.getElementById('admin-register-form');
+      const tabLogin = document.getElementById('gate-tab-login');
+      const tabReg = document.getElementById('gate-tab-register');
+      const iconEl = document.getElementById('gate-hero-icon');
+      const titleEl = document.getElementById('gate-hero-title');
+      const descEl = document.getElementById('gate-hero-desc');
+
+      const activeCls = 'py-2 px-3 rounded-xl text-xs font-black bg-white text-stone-900 shadow-xs border border-stone-200/80 cursor-pointer transition-all flex items-center justify-center gap-1.5';
+      const idleCls = 'py-2 px-3 rounded-xl text-xs font-bold text-stone-600 hover:text-stone-900 cursor-pointer transition-all flex items-center justify-center gap-1.5';
+
+      if (tab === 'register') {
+        if (loginForm) loginForm.classList.add('hidden');
+        if (regForm) regForm.classList.remove('hidden');
+        if (tabLogin) tabLogin.className = idleCls;
+        if (tabReg) tabReg.className = activeCls;
+        if (iconEl) iconEl.textContent = '✨';
+        if (titleEl) titleEl.innerHTML = 'Nuevo Usuario de <span class="text-[#a6634f]">Gestión</span>';
+        if (descEl) descEl.textContent = 'Creá tu acceso al equipo de Gestión Elemental. Tus datos se sincronizan con Firebase y la solapa USUARIOS GESTION.';
+        setTimeout(() => document.getElementById('reg-admin-name')?.focus(), 80);
+      } else {
+        if (regForm) regForm.classList.add('hidden');
+        if (loginForm) loginForm.classList.remove('hidden');
+        if (tabLogin) tabLogin.className = activeCls;
+        if (tabReg) tabReg.className = idleCls;
+        if (iconEl) iconEl.textContent = '🔐';
+        if (titleEl) titleEl.innerHTML = 'Ingreso a <span class="text-[#a6634f]">Gestión</span>';
+        if (descEl) descEl.textContent = 'Ingresá tu usuario y contraseña de administrador para abrir el panel de control.';
+        setTimeout(() => document.getElementById('admin-user-input')?.focus(), 80);
+      }
+    }
+
+    function toggleRegPasswordVisibility() {
+      const p1 = document.getElementById('reg-admin-pass');
+      const p2 = document.getElementById('reg-admin-pass2');
+      const btn = document.getElementById('toggle-reg-pass-btn');
+      if (!p1) return;
+      const show = p1.type === 'password';
+      p1.type = show ? 'text' : 'password';
+      if (p2) p2.type = show ? 'text' : 'password';
+      if (btn) btn.textContent = show ? '🙈 Ocultar' : '👁️ Ver';
+    }
+
+    function checkRegAdminUsername(rawVal) {
+      const statusEl = document.getElementById('reg-admin-user-status');
+      const clean = String(rawVal || '').trim().toLowerCase().replace(/^@/, '').replace(/[^a-z0-9._-]/g, '');
+      if (!statusEl) return;
+
+      if (!clean || clean.length < 3) {
+        statusEl.classList.add('hidden');
+        _regUserAvailable = false;
+        return;
+      }
+
+      if (AUTHORIZED_ACCOUNTS && AUTHORIZED_ACCOUNTS[clean]) {
+        statusEl.textContent = '✕ Reservado';
+        statusEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200';
+        _regUserAvailable = false;
+        return;
+      }
+
+      const localHit = getCachedAdminAccounts().some(a => a.username === clean);
+      if (localHit) {
+        statusEl.textContent = '✕ Ya existe';
+        statusEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200';
+        _regUserAvailable = false;
+        return;
+      }
+
+      statusEl.textContent = 'Verificando...';
+      statusEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 border border-stone-200';
+
+      if (_regUserCheckTimer) clearTimeout(_regUserCheckTimer);
+      _regUserCheckTimer = setTimeout(async () => {
+        try {
+          if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.getAdminAccount) {
+            const exists = await ElementalesFirebase.getAdminAccount(clean);
+            if (exists) {
+              statusEl.textContent = '✕ Ya existe';
+              statusEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200';
+              _regUserAvailable = false;
+              return;
+            }
+          }
+          statusEl.textContent = '✓ Libre';
+          statusEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+          _regUserAvailable = true;
+        } catch (e) {
+          statusEl.textContent = '✓ Libre';
+          statusEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+          _regUserAvailable = true;
+        }
+      }, 280);
+    }
+
+    async function handleAdminRegister(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const nameInp = document.getElementById('reg-admin-name');
+      const userInp = document.getElementById('reg-admin-user');
+      const phoneInp = document.getElementById('reg-admin-phone');
+      const emailInp = document.getElementById('reg-admin-email');
+      const passInp = document.getElementById('reg-admin-pass');
+      const pass2Inp = document.getElementById('reg-admin-pass2');
+      const feedback = document.getElementById('reg-admin-feedback');
+      const submitBtn = document.getElementById('btn-reg-admin-submit');
+
+      const displayName = (nameInp?.value || '').trim();
+      const username = (userInp?.value || '').trim().toLowerCase().replace(/^@/, '').replace(/[^a-z0-9._-]/g, '');
+      const phone = (phoneInp?.value || '').trim();
+      const email = (emailInp?.value || '').trim();
+      const pass1 = (passInp?.value || '').trim();
+      const pass2 = (pass2Inp?.value || '').trim();
+
+      const panels = [];
+      if (document.getElementById('reg-admin-panel-semanal')?.checked) panels.push('semanal');
+      if (document.getElementById('reg-admin-panel-mensual')?.checked) panels.push('mensual');
+      if (document.getElementById('reg-admin-panel-nodo')?.checked) panels.push('nodo');
+
+      const showErr = (msg) => {
+        if (!feedback) return;
+        feedback.textContent = msg;
+        feedback.className = 'text-xs text-center font-bold text-rose-700 bg-rose-50 border border-rose-200 block p-3 rounded-xl';
+        feedback.classList.remove('hidden');
+      };
+
+      if (!displayName || displayName.length < 2) return showErr('Ingresá tu nombre y apellido.');
+      if (!username || username.length < 3) return showErr('El usuario debe tener al menos 3 caracteres (letras o números sin espacios).');
+      if (AUTHORIZED_ACCOUNTS && AUTHORIZED_ACCOUNTS[username]) return showErr(`El usuario @${username} está reservado. Elegí otro usuario.`);
+      if (!phone || phone.length < 6) return showErr('Ingresá un número de WhatsApp / teléfono válido.');
+      if (pass1.length < 4) return showErr('La contraseña debe tener al menos 4 caracteres.');
+      if (pass1 !== pass2) return showErr('Las contraseñas no coinciden. Revisalas e intentá de nuevo.');
+      if (panels.length === 0) return showErr('Seleccioná al menos un espacio de gestión.');
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>Creando usuario y guardando en la nube...</span>';
+      }
+
+      try {
+        if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.getAdminAccount) {
+          const existingCloud = await ElementalesFirebase.getAdminAccount(username);
+          if (existingCloud) {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = '<span>✨ Crear Usuario de Gestión</span><span>→</span>';
+            }
+            return showErr(`El usuario @${username} ya está registrado. Probá con otro nombre de usuario o ingresá desde "Ya tengo usuario".`);
+          }
+        }
+
+        const passwordHash = await hashAdminPassword(pass1);
+        const nowIso = new Date().toISOString();
+        const account = {
+          username,
+          displayName,
+          phone,
+          email,
+          passwordHash,
+          role: 'admin',
+          panels,
+          active: true,
+          source: 'Registro en Ingreso a Gestión',
+          notes: '',
+          createdAt: nowIso,
+          createdBy: username,
+          updatedAt: Date.now()
+        };
+
+        const currentList = getCachedAdminAccounts().filter(a => a.username !== username);
+        saveCachedAdminAccounts([account, ...currentList]);
+
+        if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.saveAdminAccount) {
+          await ElementalesFirebase.saveAdminAccount(account);
+        }
+
+        if (feedback) {
+          feedback.textContent = `✓ ¡Usuario @${username} creado! Guardado en Firebase y enviado a USUARIOS GESTION. Ingresando...`;
+          feedback.className = 'text-xs text-center font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 block p-3 rounded-xl animate-pulse';
+          feedback.classList.remove('hidden');
+        }
+
+        // Iniciar sesión automáticamente con el usuario recién creado
+        sessionStorage.setItem('elementales_authenticated', 'true');
+        sessionStorage.setItem('elementales_admin_auth', 'true');
+        sessionStorage.setItem('elementales_gestor_auth', 'true');
+        sessionStorage.setItem('elementales_admin_user', displayName);
+        sessionStorage.setItem('elementales_admin_username', username);
+        sessionStorage.setItem('elementales_admin_role', 'admin');
+        sessionStorage.setItem('elementales_admin_panels', JSON.stringify(panels));
+        localStorage.setItem('elementales_user_role', 'gestor');
+
+        setTimeout(() => {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<span>✨ Crear Usuario de Gestión</span><span>→</span>';
+          }
+          checkAuthState();
+          applyAdminPanelPermissionsUI();
+          if (panels.length === 1) {
+            navigateToPanel(panels[0]);
+          }
+          if (typeof showElementalesToast === 'function') {
+            showElementalesToast(`¡Bienvenido/a ${displayName}! Tu usuario @${username} ya está activo.`, 'success');
+          }
+        }, 450);
+      } catch (err) {
+        console.error('[Auth] Error registrando usuario de gestión:', err);
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = '<span>✨ Crear Usuario de Gestión</span><span>→</span>';
+        }
+        showErr('Ocurrió un error al guardar el usuario. Intentá nuevamente.');
+      }
+    }
+
+    async function syncAdminUsersToSheetUI() {
+      if (typeof ElementalesFirebase === 'undefined' || !ElementalesFirebase.syncAllAdminUsersToSheetsWebhook) {
+        showElementalesToast('Sincronizador de Google Sheets no disponible.', 'warning');
+        return;
+      }
+      const list = (adminAccountsList && adminAccountsList.length > 0) ? adminAccountsList : getCachedAdminAccounts();
+      if (!list || list.length === 0) {
+        showElementalesToast('Todavía no hay usuarios de gestión creados para volcar al Sheet.', 'warning');
+        return;
+      }
+      const res = await ElementalesFirebase.syncAllAdminUsersToSheetsWebhook(list);
+      if (res && res.success) {
+        showElementalesToast(`✓ ${res.count} usuario(s) enviados a la solapa USUARIOS GESTION del Google Sheet.`, 'success');
+      } else {
+        showElementalesToast((res && res.error) || 'No se pudo enviar al Google Sheet.', 'warning');
+      }
+    }
+
     function openAdminAccountModal(editUsername) {
       const modal = document.getElementById('modal-admin-account');
       if (!modal) return;
@@ -5676,10 +6141,14 @@ function doPost(e) {
       const account = {
         username,
         displayName,
+        phone: existing ? (existing.phone || '') : '',
+        email: existing ? (existing.email || '') : '',
         passwordHash,
         role,
         panels,
         active,
+        source: existing ? (existing.source || 'Panel de Gestión') : 'Panel de Gestión',
+        notes: existing ? (existing.notes || '') : '',
         createdAt: existing ? (existing.createdAt || new Date().toISOString()) : new Date().toISOString(),
         createdBy: existing ? (existing.createdBy || currentCreator) : currentCreator,
         updatedAt: Date.now()
@@ -5808,7 +6277,7 @@ function doPost(e) {
                 </div>
                 <div>
                   <strong class="block text-stone-900 font-black font-heading text-xs sm:text-sm">${escapeHtml(acc.displayName || acc.username)}</strong>
-                  <span class="block text-[11px] font-mono text-stone-500">@${escapeHtml(acc.username)}</span>
+                  <span class="block text-[11px] font-mono text-stone-500">@${escapeHtml(acc.username)}${acc.phone ? ' · 📱 ' + escapeHtml(acc.phone) : ''}${acc.email ? ' · ✉️ ' + escapeHtml(acc.email) : ''}</span>
                 </div>
               </div>
             </td>

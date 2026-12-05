@@ -1080,7 +1080,90 @@
       return String(username || '').trim().toLowerCase().replace(/^@/, '').replace(/[^a-z0-9._-]/g, '');
     },
 
-    async saveAdminAccount(account) {
+    async syncAdminUserToSheetsWebhook(account) {
+      if (!account || !account.username) return false;
+      let webhookUrl = this.sheetsWebhookUrl;
+      if (!webhookUrl && typeof localStorage !== 'undefined') {
+        try { webhookUrl = (localStorage.getItem('elementales_sheets_webhook_url') || '').trim(); } catch (e) {}
+      }
+      if (!webhookUrl && !this._sheetsConfigLoaded) {
+        const cfg = await this.loadSheetsWebhookConfig();
+        webhookUrl = cfg.webhookUrl;
+      }
+      if (!webhookUrl || !webhookUrl.startsWith('http')) return false;
+
+      try {
+        const safeUser = this.cleanData({
+          username: account.username,
+          displayName: account.displayName || account.username,
+          phone: account.phone || '',
+          email: account.email || '',
+          role: account.role || 'admin',
+          panels: Array.isArray(account.panels) ? account.panels : ['semanal', 'mensual', 'nodo'],
+          active: account.active !== false,
+          createdAt: account.createdAt || new Date().toISOString(),
+          createdBy: account.createdBy || account.username,
+          source: account.source || 'Panel de Gestión',
+          notes: account.notes || ''
+        });
+        await fetch(webhookUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'upsert_admin_user', user: safeUser })
+        });
+        console.log(`[GoogleSheets] ✓ Usuario de gestión @${safeUser.username} enviado a solapa USUARIOS GESTION`);
+        return true;
+      } catch (err) {
+        console.warn('[GoogleSheets] Error enviando usuario de gestión al Webhook:', err);
+        return false;
+      }
+    },
+
+    async syncAllAdminUsersToSheetsWebhook(accounts) {
+      if (!Array.isArray(accounts) || accounts.length === 0) {
+        return { success: false, count: 0, error: 'No hay usuarios de gestión para enviar.' };
+      }
+      let webhookUrl = this.sheetsWebhookUrl;
+      if (!webhookUrl && typeof localStorage !== 'undefined') {
+        try { webhookUrl = (localStorage.getItem('elementales_sheets_webhook_url') || '').trim(); } catch (e) {}
+      }
+      if (!webhookUrl) {
+        const cfg = await this.loadSheetsWebhookConfig();
+        webhookUrl = cfg.webhookUrl;
+      }
+      if (!webhookUrl || !webhookUrl.startsWith('http')) {
+        return { success: false, count: 0, error: 'Primero guardá la URL del Webhook de Apps Script.' };
+      }
+      try {
+        const cleanUsers = accounts.map(a => this.cleanData({
+          username: a.username,
+          displayName: a.displayName || a.username,
+          phone: a.phone || '',
+          email: a.email || '',
+          role: a.role || 'admin',
+          panels: Array.isArray(a.panels) ? a.panels : ['semanal', 'mensual', 'nodo'],
+          active: a.active !== false,
+          createdAt: a.createdAt || new Date().toISOString(),
+          createdBy: a.createdBy || a.username,
+          source: a.source || 'Panel de Gestión',
+          notes: a.notes || ''
+        }));
+        await fetch(webhookUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'sync_all_admins', users: cleanUsers })
+        });
+        console.log(`[GoogleSheets] ✓ Volcado masivo de ${cleanUsers.length} usuarios enviado a solapa USUARIOS GESTION`);
+        return { success: true, count: cleanUsers.length };
+      } catch (err) {
+        console.warn('[GoogleSheets] Error enviando usuarios de gestión:', err);
+        return { success: false, count: 0, error: err.message || String(err) };
+      }
+    },
+
+    async saveAdminAccount(account, options = {}) {
       if (!account || !account.username) return { success: false, error: 'Usuario inválido' };
       if (!this.init()) return { success: false, error: 'Firebase no listo' };
       const cleanUser = this.normalizeAdminUsername(account.username);
@@ -1093,6 +1176,9 @@
         });
         await this.db.collection('administradores').doc(cleanUser).set(payload, { merge: true });
         console.log(`[Firebase] Administrador @${cleanUser} guardado en Firestore.`);
+        if (!options.skipSheetsSync) {
+          this.syncAdminUserToSheetsWebhook(payload);
+        }
         return { success: true, username: cleanUser };
       } catch (err) {
         console.error(`[Firebase] Error guardando administrador @${cleanUser}:`, err);
