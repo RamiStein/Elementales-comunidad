@@ -180,43 +180,37 @@
       </div>
     </section>
 
-    <!-- Panel Comunitario en Vivo: Vecinxs que ya se sumaron & División de Nafta -->
-    <section id="community-participants-board" class="bg-white border border-tierra-200/90 rounded-3xl p-4 sm:p-5 shadow-xs space-y-3">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div class="space-y-1">
-          <div class="flex flex-wrap items-center gap-2">
-            <h3 class="text-sm sm:text-base font-black text-stone-900 font-heading flex items-center gap-1.5">
-              <span>🤝</span>
-              <span>Quiénes ya se sumaron esta semana</span>
+    <!-- Panel Comunitario en Vivo: Símbolo Comunitario + Vecinxs que ya se sumaron -->
+    <section id="community-participants-board" class="bg-white border border-tierra-200/90 rounded-3xl p-4 sm:p-5 shadow-xs">
+      <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
+        <div class="w-40 sm:w-44 md:w-48 shrink-0 flex items-center justify-center">
+          <img
+            src="/public/assets/brand/comunidad_manos_elementales.webp"
+            alt="Comunidad Elementales unida"
+            class="w-full h-auto object-contain select-none"
+          />
+        </div>
+
+        <div class="flex-1 min-w-0 w-full space-y-2.5 text-center sm:text-left">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <h3 class="text-sm sm:text-base font-black text-stone-900 font-heading">
+              Quiénes ya se sumaron esta semana
             </h3>
             <span id="participants-count-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-tierra-100 border border-tierra-200 text-tierra-800 font-mono font-black text-[11px]">
               0 sumadxs
             </span>
           </div>
-          <p class="text-[11px] sm:text-xs text-stone-600 leading-snug">
-            Cuantxs más nos sumemos, menos pagamos de flete. La nafta (<strong>$70.000</strong>) se divide en partes iguales entre todxs lxs que pidan.
+
+          <p class="text-xs text-stone-600 leading-snug">
+            Cuantxs más nos sumemos, menos pagamos de nafta (<strong>$70.000 ÷ todxs</strong> al cierre del <strong>lunes 15:00 hs</strong>).
           </p>
-        </div>
 
-        <div class="bg-tierra-50 border border-tierra-200 rounded-2xl px-3.5 py-2.5 shrink-0 flex flex-col sm:items-end justify-center">
-          <span class="text-[10px] font-black uppercase tracking-wider text-tierra-700 font-mono">⛽ Nafta compartida ($70.000 ÷ todxs)</span>
-          <span id="board-fuel-estimate" class="text-xs sm:text-sm font-black text-tierra-900">
-            Se informa al cierre (lunes 15:00 hs)
-          </span>
-          <span id="board-fuel-next-hint" class="text-[11px] font-semibold text-tierra-700">
-            Cada uno confirma su pedido sabiendo el valor final
-          </span>
+          <!-- Chips con los nombres de quienes ya pidieron -->
+          <div id="participants-list" class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 pt-0.5">
+            <span class="text-xs text-stone-500 italic">Cargando participantes de esta semana...</span>
+          </div>
         </div>
       </div>
-
-      <!-- Chips con los nombres de quienes ya pidieron -->
-      <div id="participants-list" class="flex flex-wrap items-center gap-1.5 pt-1">
-        <span class="text-xs text-stone-500 italic">Cargando participantes de esta semana...</span>
-      </div>
-
-      <p class="text-[11px] text-stone-500 border-t border-stone-100 pt-2.5 leading-relaxed">
-        📌 <strong>¿Cómo funciona la nafta?</strong> Cuando se cierre la compra el <strong>lunes a las 15:00 hs</strong>, vamos a avisar cuál es el valor de la nafta ($70.000 dividida entre todxs lxs que pidieron) y <strong>cada uno confirmará su pedido sabiendo el valor final</strong>.
-      </p>
     </section>
 
     <!-- Buscador Mobile -->
@@ -701,23 +695,11 @@
 
     function renderParticipantsBoard() {
       const countBadge = document.getElementById('participants-count-badge');
-      const fuelEstEl = document.getElementById('board-fuel-estimate');
-      const fuelHintEl = document.getElementById('board-fuel-next-hint');
       const listEl = document.getElementById('participants-list');
 
       const n = currentCycleParticipants.length;
       if (countBadge) {
         countBadge.textContent = n === 1 ? '1 sumadx' : `${n} sumadxs`;
-      }
-
-      if (fuelEstEl && fuelHintEl) {
-        if (n === 0) {
-          fuelEstEl.textContent = 'Se avisa al cierre (lunes 15:00 hs)';
-          fuelHintEl.textContent = '¡Sumate y abrí la compra de esta semana!';
-        } else {
-          fuelEstEl.textContent = `${n} ${n === 1 ? 'pedido sumado' : 'pedidos sumados'} · A confirmar al cierre`;
-          fuelHintEl.textContent = 'Te avisamos el lunes 15:00 hs y confirmás con el valor final';
-        }
       }
 
       if (listEl) {
