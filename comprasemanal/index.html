@@ -253,8 +253,8 @@
       </div>
     </section>
 
-    <!-- Grilla de Productos -->
-    <section id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+    <!-- Grilla de Productos (2 columnas en celular estilo marketplace) -->
+    <section id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-4">
       <!-- Tarjetas de productos inyectadas dinámicamente -->
     </section>
 
@@ -979,50 +979,50 @@
       grid.innerHTML = slice.map(p => {
         const qty = cart[p.id] || 0;
         return `
-          <article class="bg-white border ${qty > 0 ? 'border-tierra-400 ring-2 ring-tierra-100' : 'border-stone-200/90'} rounded-3xl overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
+          <article class="bg-white border ${qty > 0 ? 'border-tierra-400 ring-2 ring-tierra-100' : 'border-stone-200/90'} rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
             <div>
-              <div class="relative h-44 bg-[#fcfaf8] border-b border-stone-100 overflow-hidden flex items-center justify-center">
+              <div class="relative aspect-square sm:aspect-auto sm:h-44 bg-[#fcfaf8] border-b border-stone-100 overflow-hidden flex items-center justify-center">
                 <img 
                   src="${p.img}" 
                   loading="lazy" 
                   alt="${escapeHtml(p.name)}" 
-                  onerror="this.onerror=null;this.src='/public/assets/brand/comunidad_emblem_clean.png';this.className='w-20 h-20 object-contain opacity-60'"
+                  onerror="this.onerror=null;this.src='/public/assets/brand/comunidad_emblem_clean.png';this.className='w-16 h-16 sm:w-20 sm:h-20 object-contain opacity-60'"
                   class="w-full h-full object-cover"
                 />
-                <span class="absolute top-2.5 left-2.5 bg-white/90 backdrop-blur-xs border border-stone-200 text-[10px] font-black text-stone-700 px-2.5 py-0.5 rounded-full shadow-2xs">
+                <span class="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 bg-white/90 backdrop-blur-xs border border-stone-200 text-[9px] sm:text-[10px] font-black text-stone-700 px-2 sm:px-2.5 py-0.5 rounded-full shadow-2xs max-w-[75%] truncate">
                   ${escapeHtml(p.subcat || p.category)}
                 </span>
-                ${qty > 0 ? `<span class="absolute top-2.5 right-2.5 bg-tierra-600 text-white text-[10px] font-mono font-black px-2 py-0.5 rounded-full shadow-sm">${qty} en pedido</span>` : ''}
+                ${qty > 0 ? `<span class="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 bg-tierra-600 text-white text-[9px] sm:text-[10px] font-mono font-black px-1.5 sm:px-2 py-0.5 rounded-full shadow-sm">${qty}<span class="hidden sm:inline"> en pedido</span></span>` : ''}
               </div>
 
-              <div class="p-4 space-y-1">
-                <div class="flex items-start justify-between gap-2">
-                  <h3 class="font-black text-stone-900 text-sm leading-snug font-heading">${escapeHtml(p.name)}</h3>
+              <div class="p-2.5 sm:p-4 space-y-1">
+                <div class="flex items-start justify-between gap-1.5">
+                  <h3 class="font-black text-stone-900 text-xs sm:text-sm leading-snug font-heading line-clamp-2">${escapeHtml(p.name)}</h3>
                 </div>
-                <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-stone-500">
-                  <span class="bg-stone-100 px-2 py-0.5 rounded-md font-bold text-stone-700">${escapeHtml(p.unit)}</span>
-                  <span class="truncate">· ${escapeHtml(p.producer)}</span>
+                <div class="flex flex-wrap items-center gap-1 text-[10px] sm:text-[11px] text-stone-500">
+                  <span class="bg-stone-100 px-1.5 sm:px-2 py-0.5 rounded-md font-bold text-stone-700 truncate max-w-full">${escapeHtml(p.unit)}</span>
+                  <span class="truncate hidden sm:inline">· ${escapeHtml(p.producer)}</span>
                 </div>
               </div>
             </div>
 
-            <div class="px-4 pb-4 pt-2 flex items-center justify-between gap-2 border-t border-stone-100/80">
-              <div>
-                <span class="block text-[10px] font-bold uppercase text-stone-400 font-mono leading-none">Precio</span>
-                <span class="font-mono font-black text-lg text-stone-900">${formatARS(p.price)}</span>
+            <div class="px-2.5 pb-2.5 pt-2 sm:px-4 sm:pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-stone-100/80">
+              <div class="min-w-0">
+                <span class="block text-[9px] sm:text-[10px] font-bold uppercase text-stone-400 font-mono leading-none">Precio</span>
+                <span class="font-mono font-black text-sm sm:text-lg text-stone-900 block truncate">${formatARS(p.price)}</span>
               </div>
 
               ${qty > 0 ? `
-                <div class="inline-flex items-center gap-1.5 bg-tierra-50 border border-tierra-300 rounded-2xl p-1">
-                  <button type="button" onclick="changeCartQty('${escapeHtml(p.id)}', -1)" class="w-8 h-8 rounded-xl bg-white hover:bg-tierra-100 text-tierra-900 font-black text-sm flex items-center justify-center cursor-pointer shadow-2xs">−</button>
-                  <span class="font-mono font-black text-sm text-tierra-950 min-w-[22px] text-center">${qty}</span>
-                  <button type="button" onclick="changeCartQty('${escapeHtml(p.id)}', 1)" class="w-8 h-8 rounded-xl bg-tierra-600 hover:bg-tierra-700 text-white font-black text-sm flex items-center justify-center cursor-pointer shadow-2xs">+</button>
+                <div class="inline-flex items-center justify-between sm:justify-center gap-1 bg-tierra-50 border border-tierra-300 rounded-xl sm:rounded-2xl p-0.5 sm:p-1 w-full sm:w-auto">
+                  <button type="button" onclick="changeCartQty('${escapeHtml(p.id)}', -1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-white hover:bg-tierra-100 text-tierra-900 font-black text-sm flex items-center justify-center cursor-pointer shadow-2xs">−</button>
+                  <span class="font-mono font-black text-xs sm:text-sm text-tierra-950 min-w-[20px] text-center">${qty}</span>
+                  <button type="button" onclick="changeCartQty('${escapeHtml(p.id)}', 1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-tierra-600 hover:bg-tierra-700 text-white font-black text-sm flex items-center justify-center cursor-pointer shadow-2xs">+</button>
                 </div>
               ` : `
                 <button 
                   type="button" 
                   onclick="changeCartQty('${escapeHtml(p.id)}', 1)" 
-                  class="px-4 py-2.5 rounded-2xl bg-tierra-600 hover:bg-tierra-700 text-white font-black text-xs shadow-xs cursor-pointer transition-all active:scale-95 flex items-center gap-1.5"
+                  class="w-full sm:w-auto justify-center px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl bg-tierra-600 hover:bg-tierra-700 text-white font-black text-[11px] sm:text-xs shadow-xs cursor-pointer transition-all active:scale-95 flex items-center gap-1"
                 >
                   <span>+</span>
                   <span>Agregar</span>
