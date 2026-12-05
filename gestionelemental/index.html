@@ -170,6 +170,7 @@
               <span id="dropdown-user-name" class="block font-black text-xs text-stone-900 font-heading">
                 ramiro
               </span>
+              <span id="dropdown-user-handle" class="block text-[11px] font-mono text-stone-500"></span>
               <span class="block text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded-md font-mono inline-block mt-0.5">
                 ● Administrador del Nodo
               </span>
@@ -229,8 +230,7 @@
             >
               <option value="todos">🌐 Todos los Nodos</option>
               <option value="nodo-lomaverde" selected>📍 Loma Verde (Escobar)</option>
-              <option value="nodo-cooperativa">📍 Chasqui Maschwitz</option>
-              <option value="nodo-central">📍 Central Vicente López</option>
+              <option value="nodo-lucila">📍 La Lucila (Vicente López)</option>
             </select>
           </div>
 
@@ -4025,9 +4025,8 @@ function doPost(e) {
           <div>
             <label class="block font-bold text-stone-700 mb-1">Punto de Retiro / Sede</label>
             <select id="edit-order-node" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-stone-900 font-bold outline-none text-xs">
-              <option value="nodo-lomaverde">📍 Nodo Loma Verde</option>
-              <option value="nodo-cooperativa">📍 Chasqui Maschwitz</option>
-              <option value="nodo-central">📍 Central Vicente López</option>
+              <option value="nodo-lomaverde">📍 Nodo Loma Verde (Escobar)</option>
+              <option value="nodo-lucila">📍 Nodo La Lucila (Vicente López)</option>
             </select>
           </div>
 
@@ -4319,10 +4318,8 @@ function doPost(e) {
             <div>
               <label class="block font-bold text-stone-700 mb-1 text-[11px]">Punto de Retiro (Nodo)</label>
               <select id="wa-import-node" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-1.5 font-bold text-stone-900 outline-none text-xs">
-                <option value="nodo-lalucila">Nodo La Lucila (Anchorena 684)</option>
+                <option value="nodo-lucila">Nodo La Lucila (Anchorena 684)</option>
                 <option value="nodo-lomaverde">Nodo Loma Verde (Botafogo 1320)</option>
-                <option value="nodo-cooperativa">Nodo Chasqui Maschwitz</option>
-                <option value="nodo-central">Nodo Central Vicente López</option>
               </select>
             </div>
 
@@ -4392,8 +4389,7 @@ function doPost(e) {
           <label class="block font-bold text-stone-700 mb-1">Nodo de Retiro Asignado</label>
           <select id="manual-member-node" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-stone-900 font-bold outline-none">
             <option value="nodo-lomaverde">📍 Loma Verde (Escobar)</option>
-            <option value="nodo-cooperativa">📍 Chasqui Maschwitz</option>
-            <option value="nodo-central">📍 Central Vicente López</option>
+            <option value="nodo-lucila">📍 La Lucila (Vicente López)</option>
           </select>
         </div>
 
@@ -5003,8 +4999,8 @@ function doPost(e) {
       const names = {
         'todos': 'Todos los Nodos',
         'nodo-lomaverde': 'Loma Verde',
-        'nodo-cooperativa': 'Maschwitz',
-        'nodo-central': 'Vicente López'
+        'nodo-lucila': 'La Lucila',
+        'nodo-lalucila': 'La Lucila'
       };
       tag.textContent = names[nodeValue] || 'Loma Verde';
     }
@@ -5457,7 +5453,7 @@ function doPost(e) {
       // Nodo KPIs
       const readyOrders = orders.filter(o => o.status === 'Listo para Retirar').length;
       const counterOrders = orders.filter(o => o.type === 'mostrador' || (String(o.id).includes('ORD-') && !isLunarOrder(o))).length;
-      const activeNodeName = adminSelectedNode === 'todos' ? 'Todos los Nodos' : (adminSelectedNode === 'nodo-cooperativa' ? 'Chasqui Maschwitz' : (adminSelectedNode === 'nodo-central' ? 'Central Vicente López' : 'Loma Verde'));
+      const activeNodeName = adminSelectedNode === 'todos' ? 'Todos los Nodos' : ((adminSelectedNode === 'nodo-lucila' || adminSelectedNode === 'nodo-lalucila') ? 'La Lucila' : 'Loma Verde');
       const elNodoReady = document.getElementById('hub-kpi-nodo-ready');
       const elNodoCounter = document.getElementById('hub-kpi-nodo-counter');
       const elNodoActive = document.getElementById('hub-kpi-nodo-active-name');
@@ -5493,11 +5489,22 @@ function doPost(e) {
         if (gate) gate.classList.add('hidden');
         if (logoutBtn) logoutBtn.classList.remove('hidden');
         const currentUser = sessionStorage.getItem('elementales_admin_user') || localStorage.getItem('elementales_admin_user') || 'admin';
-        if (userBadge) userBadge.textContent = `👤 ${currentUser}`;
+        const currentUsername = sessionStorage.getItem('elementales_admin_username') || localStorage.getItem('elementales_admin_username') || currentUser;
+        if (userBadge) userBadge.textContent = `👤 ${currentUsername}`;
         const userDisplay = document.getElementById('admin-user-display-name');
         const dropdownUserName = document.getElementById('dropdown-user-name');
-        if (userDisplay) userDisplay.textContent = currentUser;
+        const dropdownUserHandle = document.getElementById('dropdown-user-handle');
+        if (userDisplay) userDisplay.textContent = currentUsername;
         if (dropdownUserName) dropdownUserName.textContent = currentUser;
+        if (dropdownUserHandle) {
+          if (currentUsername && currentUsername.toLowerCase() !== currentUser.toLowerCase()) {
+            dropdownUserHandle.textContent = `@${currentUsername}`;
+            dropdownUserHandle.classList.remove('hidden');
+          } else {
+            dropdownUserHandle.textContent = '';
+            dropdownUserHandle.classList.add('hidden');
+          }
+        }
         const userMenuCont = document.getElementById('header-user-menu-container');
         if (userMenuCont) userMenuCont.classList.remove('hidden');
         if (userBadgeCont) userBadgeCont.classList.remove('hidden');
@@ -5753,6 +5760,9 @@ function doPost(e) {
           localStorage.setItem('elementales_admin_panels', JSON.stringify(allowedPanels));
         } else {
           localStorage.removeItem('elementales_admin_persistent_auth');
+          localStorage.removeItem('elementales_admin_user');
+          localStorage.removeItem('elementales_admin_username');
+          localStorage.removeItem('elementales_admin_role');
           localStorage.removeItem('elementales_admin_panels');
         }
 
@@ -5982,6 +5992,11 @@ function doPost(e) {
         }
 
         // Iniciar sesión automáticamente con el usuario recién creado
+        localStorage.removeItem('elementales_admin_persistent_auth');
+        localStorage.removeItem('elementales_admin_user');
+        localStorage.removeItem('elementales_admin_username');
+        localStorage.removeItem('elementales_admin_role');
+        localStorage.removeItem('elementales_admin_panels');
         sessionStorage.setItem('elementales_authenticated', 'true');
         sessionStorage.setItem('elementales_admin_auth', 'true');
         sessionStorage.setItem('elementales_gestor_auth', 'true');
@@ -6695,9 +6710,9 @@ function doPost(e) {
         adminMembers = [
           { code: 'ramiro.lomaverde', name: 'Ramiro Stein', phone: '+54 9 11 2345-6789', node: 'nodo-lomaverde', role: 'gestor', createdAt: '2026-10-10' },
           { code: 'mariana.gomez', name: 'Mariana Gómez', phone: '+54 9 11 5566-7788', node: 'nodo-lomaverde', role: 'socio', createdAt: '2026-10-12' },
-          { code: 'lucas.tierra', name: 'Lucas Benítez', phone: '+54 9 11 2345-6789', node: 'nodo-cooperativa', role: 'socio', createdAt: '2026-10-14' },
+          { code: 'lucas.tierra', name: 'Lucas Benítez', phone: '+54 9 11 2345-6789', node: 'nodo-lomaverde', role: 'socio', createdAt: '2026-10-14' },
           { code: 'sofia.delta', name: 'Sofía Albarracín', phone: '+54 9 11 6789-0123', node: 'nodo-lomaverde', role: 'socio', createdAt: '2026-10-15' },
-          { code: 'familia.rossi', name: 'Familia Rossi', phone: '+54 9 11 3322-1100', node: 'nodo-central', role: 'socio', createdAt: '2026-10-15' }
+          { code: 'familia.rossi', name: 'Familia Rossi', phone: '+54 9 11 3322-1100', node: 'nodo-lucila', role: 'socio', createdAt: '2026-10-15' }
         ];
         saveAdminMembers();
       }
@@ -6745,7 +6760,7 @@ function doPost(e) {
       adminSelectedNode = val;
       const kpiNode = document.getElementById('kpi-active-node-name');
       if (kpiNode) {
-        kpiNode.textContent = val === 'todos' ? 'Todas las sedes' : (val === 'nodo-lomaverde' ? 'Loma Verde' : (val === 'nodo-cooperativa' ? 'Maschwitz' : 'Central'));
+        kpiNode.textContent = val === 'todos' ? 'Todas las sedes' : (val === 'nodo-lomaverde' ? 'Loma Verde' : 'La Lucila');
       }
       renderAdminOrdersTable();
       renderAdminMembersTable();
@@ -7897,7 +7912,7 @@ function doPost(e) {
       target.clientPhone = clientPhone;
       if (clientEmail) target.clientEmail = clientEmail;
       target.nodoId = nodeVal;
-      target.nodoNombre = nodeVal === 'nodo-lomaverde' ? 'Nodo Loma Verde' : (nodeVal === 'nodo-cooperativa' ? 'Chasqui Maschwitz' : 'Central Vicente López');
+      target.nodoNombre = nodeVal === 'nodo-lomaverde' ? 'Nodo Loma Verde' : 'Nodo La Lucila';
       target.serElemental = serElemental;
       target.paymentMethod = paymentMethod;
       target.status = status;
@@ -9714,7 +9729,7 @@ function doPost(e) {
             <td class="py-3 px-4 font-bold text-stone-900">${m.name || 'Sin nombre'}</td>
             <td class="py-3 px-4 text-stone-600 font-mono">${m.phone || 'Sin tel'}</td>
             <td class="py-3 px-4 text-stone-700">
-              <span>📍 ${m.node === 'nodo-cooperativa' ? 'Chasqui Maschwitz' : (m.node === 'nodo-central' ? 'Central Vicente López' : 'Loma Verde')}</span>
+              <span>📍 ${(m.node === 'nodo-lucila' || m.node === 'nodo-lalucila') ? 'La Lucila' : 'Loma Verde'}</span>
             </td>
             <td class="py-3 px-3 text-stone-500 whitespace-nowrap">${m.createdAt || '15/10/2026'}</td>
             <td class="py-3 px-3">
@@ -9744,8 +9759,7 @@ function doPost(e) {
       const circles = [
         { name: 'Círculo Cooperativa Loma Verde', node: 'Loma Verde', address: 'Rawson 3450', families: 18, time: 'Viernes 17:30 a 20:00', guardian: 'Ramiro Stein' },
         { name: 'Círculo Los Ciruelos', node: 'Loma Verde', address: 'Calle Los Ciruelos y Colectora', families: 12, time: 'Sábados 10:00 a 13:00', guardian: 'VRDE Club' },
-        { name: 'Círculo Chasqui Quintas', node: 'Chasqui Maschwitz', address: 'Quintas Campesinas', families: 24, time: 'Viernes 09:00 a 15:00', guardian: 'Carlos M.' },
-        { name: 'Círculo Vicente López Central', node: 'Central Vicente López', address: 'Av. Maipú 2140', families: 15, time: 'Jueves 16:00 a 19:30', guardian: 'Equipo Central' }
+        { name: 'Círculo La Lucila', node: 'La Lucila', address: 'Anchorena 684, La Lucila', families: 18, time: 'Viernes 15:00 a 19:00', guardian: 'Equipo La Lucila' }
       ];
 
       container.innerHTML = circles.map(c => `
@@ -11424,11 +11438,9 @@ function doPost(e) {
       }
 
       // 7. Detectar Nodo de Retiro
-      let nodeVal = 'nodo-lalucila';
+      let nodeVal = 'nodo-lucila';
       if (/loma\s*verde|botafogo/i.test(cleanText)) nodeVal = 'nodo-lomaverde';
-      else if (/la\s*lucila|anchorena/i.test(cleanText)) nodeVal = 'nodo-lalucila';
-      else if (/chasqui|cooperativa|maschwitz/i.test(cleanText)) nodeVal = 'nodo-cooperativa';
-      else if (/central|vicente\s*l[oó]pez/i.test(cleanText)) nodeVal = 'nodo-central';
+      else if (/la\s*lucila|anchorena|vicente\s*l[oó]pez/i.test(cleanText)) nodeVal = 'nodo-lucila';
 
       // 8. Detectar Ser Elemental
       let ser = 'Bauti';
@@ -11494,10 +11506,9 @@ function doPost(e) {
       const itemsText = document.getElementById('wa-import-items-summary')?.value.trim() || '';
 
       const nodeNames = {
+        'nodo-lucila': 'Nodo La Lucila (Anchorena 684)',
         'nodo-lalucila': 'Nodo La Lucila (Anchorena 684)',
-        'nodo-lomaverde': 'Nodo Loma Verde (Botafogo 1320)',
-        'nodo-cooperativa': 'Nodo Chasqui Maschwitz',
-        'nodo-central': 'Nodo Central Vicente López'
+        'nodo-lomaverde': 'Nodo Loma Verde (Botafogo 1320)'
       };
       const nodoNombre = nodeNames[nodeVal] || 'Nodo La Lucila';
 
@@ -11643,7 +11654,7 @@ function doPost(e) {
         status: 'Listo para Retirar',
         storeType: manualStoreType,
         nodoId: adminSelectedNode === 'todos' ? 'nodo-lomaverde' : adminSelectedNode,
-        nodoNombre: adminSelectedNode === 'todos' ? 'Loma Verde' : (adminSelectedNode === 'nodo-cooperativa' ? 'Chasqui Maschwitz' : 'Nodo Loma Verde')
+        nodoNombre: adminSelectedNode === 'todos' ? 'Loma Verde' : ((adminSelectedNode === 'nodo-lucila' || adminSelectedNode === 'nodo-lalucila') ? 'Nodo La Lucila' : 'Nodo Loma Verde')
       };
 
       adminOrders.unshift(newOrder);
@@ -12830,53 +12841,35 @@ Por favor confirmanos recepción del pedido y horario estimado de entrega/cosech
         slug: 'lomaverde',
         name: 'Nodo Loma Verde',
         shortName: 'Loma Verde',
-        zone: 'Escobar Norte',
+        zone: 'Loma Verde (Escobar)',
         badge: '● Sede Activa',
         badgeColor: 'emerald',
         icon: '🌿',
-        desc: 'Red Comunitaria Loma Verde · Finca Ecotipa y quintas del corredor norte.',
-        location: 'Calle Congreve & Arrayanes, Loma Verde (Escobar)',
-        address: 'Calle Congreve & Arrayanes, Loma Verde',
-        deliveryDate: 'Sábado 1 de Noviembre',
-        cierreDate: '30 de Octubre',
+        desc: 'Red Comunitaria Loma Verde · Tienda local, compra semanal y compras comunitarias.',
+        location: 'Calle Los Ciruelos y Colectora Oeste, Loma Verde (Escobar)',
+        address: 'Calle Los Ciruelos y Colectora Oeste, Loma Verde',
+        deliveryDate: 'Miércoles y Sábados · 10:00 a 18:00 hs',
+        cierreDate: 'Lunes 15:00 hs',
         phone: '5491127452476',
-        guardian: 'Coordinación Círculos Loma Verde & VRDE Club',
+        guardian: 'Equipo Elementales Loma Verde',
         enabled: true
       },
       {
-        id: 'nodo-cooperativa',
-        slug: 'chasqui',
-        name: 'Chasqui Maschwitz',
-        shortName: 'Maschwitz',
-        zone: 'Escobar Sur',
-        badge: 'Cooperativa',
-        badgeColor: 'amber',
-        icon: '🌾',
-        desc: 'Almacén Cooperativo & Molino Campesino Chasqui.',
-        location: 'Espacio Cultural & Almacén Chasqui, Maschwitz',
-        address: 'Espacio Cultural Chasqui',
-        deliveryDate: 'Domingo 2 de Noviembre',
-        cierreDate: '30 de Octubre',
+        id: 'nodo-lucila',
+        slug: 'lalucila',
+        name: 'Nodo La Lucila',
+        shortName: 'La Lucila',
+        zone: 'La Lucila (Vicente López)',
+        badge: '● Sede Activa',
+        badgeColor: 'emerald',
+        icon: '🏡',
+        desc: 'Espacio Comunitario Elementales La Lucila · Vicente López.',
+        location: 'Anchorena 684, La Lucila (Vicente López)',
+        address: 'Anchorena 684, La Lucila',
+        deliveryDate: 'Lunes a Sábado · 09:30 a 19:30 hs',
+        cierreDate: 'Lunes 15:00 hs',
         phone: '5491127452476',
-        guardian: 'Equipo Logístico Chasqui',
-        enabled: true
-      },
-      {
-        id: 'nodo-central',
-        slug: 'central',
-        name: 'Central Vicente López',
-        shortName: 'Vicente López',
-        zone: 'Corredor Río',
-        badge: 'Corredor Río',
-        badgeColor: 'sky',
-        icon: '🌊',
-        desc: 'Punto de acopio costero Florida / Olivos / La Lucila.',
-        location: 'Punto de acopio costero Florida / V. López',
-        address: 'Nodo Costero V. López',
-        deliveryDate: 'Primer fin de semana de Noviembre',
-        cierreDate: '30 de Octubre',
-        phone: '5491127452476',
-        guardian: 'Nodo Costero V. López',
+        guardian: 'Equipo Elementales La Lucila',
         enabled: true
       }
     ];
@@ -12945,6 +12938,7 @@ Por favor confirmanos recepción del pedido y horario estimado de entrega/cosech
     }
 
     function initAdminNodos() {
+      const REMOVED_NODE_IDS = new Set(['nodo-cooperativa', 'nodo-central', 'nodo-maschwitz', 'chasqui', 'central', 'maschwitz']);
       try {
         const raw = localStorage.getItem('elementales_lunar_nodos_v1');
         if (raw) {
@@ -12957,6 +12951,28 @@ Por favor confirmanos recepción del pedido y horario estimado de entrega/cosech
       if (!Array.isArray(adminNodes) || adminNodes.length === 0) {
         adminNodes = JSON.parse(JSON.stringify(DEFAULT_LUNAR_NODOS));
         saveAdminNodes();
+      } else {
+        // Migración automática: dejar solo los nodos activos (Loma Verde y La Lucila) y quitar sedes dadas de baja
+        const beforeLen = adminNodes.length;
+        adminNodes = adminNodes.filter(n => n && !REMOVED_NODE_IDS.has(String(n.id || '').toLowerCase()) && !REMOVED_NODE_IDS.has(String(n.slug || '').toLowerCase()));
+        const hasLV = adminNodes.some(n => n.id === 'nodo-lomaverde' || n.slug === 'lomaverde');
+        const hasLL = adminNodes.some(n => n.id === 'nodo-lucila' || n.id === 'nodo-lalucila' || n.slug === 'lalucila' || n.slug === 'lucila');
+        if (!hasLV) adminNodes.unshift(JSON.parse(JSON.stringify(DEFAULT_LUNAR_NODOS[0])));
+        if (!hasLL) adminNodes.push(JSON.parse(JSON.stringify(DEFAULT_LUNAR_NODOS[1])));
+        if (adminNodes.length !== beforeLen || !hasLV || !hasLL) {
+          saveAdminNodes();
+        }
+      }
+
+      // Sincronizar con la solapa NODOS de Google Sheets y Firebase Firestore en segundo plano
+      if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.syncNodesFromGoogleSheet) {
+        ElementalesFirebase.syncNodesFromGoogleSheet().then(res => {
+          if (res && res.success && Array.isArray(res.nodes) && res.nodes.length > 0) {
+            adminNodes = res.nodes;
+            updateAdminNodosBadge();
+            if (typeof renderAdminNodosTable === 'function') renderAdminNodosTable();
+          }
+        }).catch(() => {});
       }
 
       // Sincronizar automáticamente en vivo cualquier nodo que haya sido renombrado
@@ -12977,8 +12993,7 @@ Por favor confirmanos recepción del pedido y horario estimado de entrega/cosech
 
         // Presets originales predeterminados conocidos
         const isDefaultPreset = (
-          (node.slug === 'chasqui' && node.name === 'Chasqui Maschwitz') ||
-          (node.slug === 'central' && node.name === 'Central Vicente López') ||
+          (node.slug === 'lalucila' && (node.name === 'Nodo La Lucila' || node.name === 'La Lucila')) ||
           (node.slug === 'lomaverde' && (node.name === 'Nodo Loma Verde' || node.name === 'Loma Verde'))
         );
 
@@ -13021,6 +13036,9 @@ Por favor confirmanos recepción del pedido y horario estimado de entrega/cosech
       try {
         localStorage.setItem('elementales_lunar_nodos_v1', JSON.stringify(adminNodes));
         window.dispatchEvent(new CustomEvent('elementales_nodes_updated', { detail: adminNodes }));
+        if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.saveAllNodes) {
+          ElementalesFirebase.saveAllNodes(adminNodes).catch(() => {});
+        }
       } catch (e) {
         console.error('Error guardando nodos:', e);
       }
@@ -13967,8 +13985,8 @@ Más info en https://elementales.store/talleres`);
         const names = {
           'todos': '🌐 Todos los Nodos',
           'nodo-lomaverde': '📍 Loma Verde (Escobar)',
-          'nodo-cooperativa': '📍 Chasqui Maschwitz',
-          'nodo-central': '📍 Central Vicente López'
+          'nodo-lucila': '📍 La Lucila (Vicente López)',
+          'nodo-lalucila': '📍 La Lucila (Vicente López)'
         };
         nodeBadge.textContent = names[adminSelectedNode] || '📍 Loma Verde (Escobar)';
       }
