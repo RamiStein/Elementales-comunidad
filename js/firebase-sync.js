@@ -830,7 +830,7 @@
       const orig = String(solapaOrigen || '').toUpperCase();
       if (orig.includes('RUMBO') || orig.includes('SEMANAL')) return ['semanal'];
       if (orig.includes('LUNAR')) return ['mensual'];
-      if (orig.includes('CHASQUI')) return ['semanal', 'mensual'];
+      if (orig.includes('CENTRAL') || orig.includes('COOPERATIVA')) return ['semanal', 'mensual'];
       return ['nodo'];
     },
 
@@ -1081,7 +1081,7 @@
         const sid = options.spreadsheetId || this.spreadsheetId || DEFAULT_SPREADSHEET_ID;
 
         // 1. Fuente principal: solapa BASE DE DATOS UNIFICADA (que consolida automáticamente
-        //    STOCK LOCAL + RUMBO ORGANICO + CHASQUI + COMPRA LUNAR + Bendita Manteca)
+        //    STOCK LOCAL + RUMBO ORGANICO + CENTRAL COOPERATIVA + COMPRA LUNAR + Bendita Manteca)
         let merged = null;
         try {
           const unifiedRows = await this.fetchUnifiedCatalogFromGoogleSheet(sid);
