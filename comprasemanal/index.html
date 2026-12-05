@@ -331,29 +331,6 @@
       <!-- Resumen de Costos Comunitarios + Formulario de Cierre (visible cuando hay ítems) -->
       <form id="checkout-form" onsubmit="handleSubmitWeeklyOrder(event)" class="hidden space-y-4 pt-4 border-t border-stone-200">
         
-        <!-- Detalle Transparente: 21% Gestión + División de Nafta -->
-        <div class="p-3.5 rounded-2xl bg-tierra-50/80 border border-tierra-200/90 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-black text-tierra-950">🌿 Agregados de la compra conjunta</span>
-            <span class="text-[10px] font-mono font-black px-2 py-0.5 rounded-full bg-tierra-100 text-tierra-800 border border-tierra-200">Cierre lunes 15:00 hs</span>
-          </div>
-
-          <div class="space-y-1.5 text-xs">
-            <div class="flex items-center justify-between gap-2 text-stone-700">
-              <span><strong>21%</strong> gestión de la compra conjunta</span>
-              <span id="checkout-management-amount" class="font-mono font-black text-tierra-800">+$0</span>
-            </div>
-            <div class="flex items-center justify-between gap-2 text-stone-700">
-              <span>⛽ Nafta compartida ($70.000 ÷ todxs)</span>
-              <span class="text-[11px] font-bold text-tierra-800 bg-white border border-tierra-200 px-2 py-0.5 rounded-lg">A confirmar al cierre</span>
-            </div>
-          </div>
-
-          <p class="text-[11px] text-tierra-900/90 leading-snug border-t border-tierra-200/70 pt-2">
-            Cuando se cierre la compra el <strong>lunes a las 15:00 hs</strong>, vamos a avisar cuál es el total de la nafta dividida entre todxs lxs que pidieron, y <strong>cada uno va a confirmar su pedido sabiendo el valor final</strong>.
-          </p>
-        </div>
-
         <!-- Datos del Comprador -->
         <div class="space-y-3">
           <h4 class="text-xs font-black uppercase tracking-wider text-stone-500 font-mono">Tus datos para coordinar la entrega</h4>
@@ -1167,12 +1144,10 @@
       `).join('');
 
       const elSub = document.getElementById('checkout-subtotal');
-      const elMgmtTop = document.getElementById('checkout-management-amount');
       const elMgmtRow = document.getElementById('checkout-management-row');
       const elGrand = document.getElementById('checkout-grand-total');
 
       if (elSub) elSub.textContent = formatARS(subtotal);
-      if (elMgmtTop) elMgmtTop.textContent = `+${formatARS(managementFee)}`;
       if (elMgmtRow) elMgmtRow.textContent = `+${formatARS(managementFee)}`;
       if (elGrand) elGrand.textContent = formatARS(grandTotal);
     }
