@@ -9807,5 +9807,26 @@ if (typeof window !== 'undefined') {
         renderTierraCampaignsCards();
       }
     }, 100);
+
+    // Escuchar catálogo en vivo desde Firebase (actualizado desde Google Sheet STOCK LOCAL)
+    const startLiveCatalogSync = () => {
+      if (typeof ElementalesFirebase !== 'undefined' && typeof ElementalesFirebase.listenToProducts === 'function') {
+        ElementalesFirebase.listenToProducts((cloudProducts) => {
+          if (!Array.isArray(cloudProducts) || cloudProducts.length === 0) return;
+          if (typeof ElementalesFirebase.applyCloudProductsToStockLocal === 'function') {
+            ElementalesFirebase.applyCloudProductsToStockLocal(cloudProducts);
+          }
+          if (typeof renderTierraCampaignsCards === 'function') {
+            renderTierraCampaignsCards();
+          }
+          if (typeof renderOrderCatalog === 'function' && document.getElementById('catalog-grid')) {
+            renderOrderCatalog();
+          }
+        });
+      } else {
+        setTimeout(startLiveCatalogSync, 600);
+      }
+    };
+    setTimeout(startLiveCatalogSync, 300);
   });
 }

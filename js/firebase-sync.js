@@ -289,6 +289,391 @@
     },
 
     // -----------------------------------------------------------------------
+    // 3.C SINCRONIZACIÓN DE CATÁLOGO DESDE GOOGLE SHEETS (STOCK LOCAL -> WEB)
+    // -----------------------------------------------------------------------
+    normalizeSheetCategory(rawCat) {
+      const c = String(rawCat || '').trim();
+      const map = {
+        'almacen': 'Almacén',
+        'verduleria': 'Verdulería',
+        'lacteos': 'Lácteos',
+        'artesanias': 'Artesanías',
+        'libreria': 'Librería',
+        'salud': 'Salud',
+        'bebidas': 'Bebidas',
+        'plantas': 'Plantas',
+        'inciensos': 'Inciensos',
+        'juguetes': 'Juguetes'
+      };
+      const key = c.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      return map[key] || c || 'Almacén';
+    },
+
+    slugifySheetProductId(name) {
+      const slug = String(name || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+      return 'stock-local-' + (slug || ('item-' + Date.now().toString(36)));
+    },
+
+    getCategoryDefaultEmoji(catName) {
+      const key = String(catName || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      if (key.includes('verdul')) return '🥬';
+      if (key.includes('lact')) return '🧀';
+      if (key.includes('bebid')) return '🧃';
+      if (key.includes('salud')) return '🌿';
+      if (key.includes('artes')) return '🏺';
+      if (key.includes('plant')) return '🪴';
+      if (key.includes('incien')) return '🕯️';
+      if (key.includes('juguet')) return '🧸';
+      if (key.includes('librer')) return '📚';
+      return '🌾';
+    },
+
+    parseSheetNumber(val) {
+      if (val === null || val === undefined || val === '') return 0;
+      if (typeof val === 'number') return isNaN(val) ? 0 : val;
+      const cleaned = String(val).replace(/\$/g, '').replace(/\s/g, '').replace(/\./g, '').replace(/,/g, '.').replace(/%/g, '');
+      const n = parseFloat(cleaned);
+      return isNaN(n) ? 0 : n;
+    },
+
+    fetchStockLocalFromGoogleSheet(spreadsheetId) {
+      const sheetId = String(spreadsheetId || this.spreadsheetId || DEFAULT_SPREADSHEET_ID).trim();
+      return new Promise((resolve, reject) => {
+        if (typeof document === 'undefined') {
+          return reject(new Error('Solo disponible en el navegador.'));
+        }
+        const cbName = '__elGvizStockCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+        const script = document.createElement('script');
+        let settled = false;
+
+        const cleanup = () => {
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+          if (script.parentNode) script.parentNode.removeChild(script);
+        };
+
+        const timer = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          reject(new Error('Tiempo de espera agotado al leer STOCK LOCAL desde Google Sheets.'));
+        }, 18000);
+
+        window[cbName] = (response) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          cleanup();
+          try {
+            if (!response || response.status === 'error' || !response.table || !Array.isArray(response.table.rows)) {
+              const errMsg = (response && response.errors && response.errors[0] && response.errors[0].detailed_message) || 'Respuesta inválida de Google Sheets';
+              return reject(new Error(errMsg));
+            }
+            const parsed = [];
+            response.table.rows.forEach((row, idx) => {
+              const cells = (row && Array.isArray(row.c)) ? row.c : [];
+              const val = (i) => (cells[i] && cells[i].v !== undefined && cells[i].v !== null) ? cells[i].v : '';
+              const name = String(val(5) || '').trim();
+              if (!name || name.toLowerCase() === 'producto') return;
+
+              const category = this.normalizeSheetCategory(val(0));
+              const subcat = String(val(1) || '').trim();
+              const producer = String(val(2) || '').trim() || 'Productor Local';
+              const provider = String(val(3) || '').trim() || producer;
+              const certificacion = String(val(4) || '').trim();
+              const stock = this.parseSheetNumber(val(6));
+              const costBase = this.parseSheetNumber(val(7));
+              const laborRaw = this.parseSheetNumber(val(8));
+              const laborPct = laborRaw > 5 ? (laborRaw / 100) : laborRaw;
+              const precioCompraCom = this.parseSheetNumber(val(9));
+              const costoLabor = this.parseSheetNumber(val(10));
+              let precioFinal = this.parseSheetNumber(val(11));
+              if (!precioFinal && costBase > 0) {
+                precioFinal = Math.round(costBase * (1 + (laborPct || 0.6)));
+              }
+              const estadoRaw = String(val(12) || 'Activo').trim();
+              const estadoLower = estadoRaw.toLowerCase();
+              const isPaused = estadoLower.includes('paus') || estadoLower.includes('inact') || estadoLower === 'no' || estadoLower.includes('ocult') || estadoLower.includes('baja');
+              const ultimaActualizacion = String(val(13) || '').trim();
+
+              parsed.push({
+                id: this.slugifySheetProductId(name),
+                sheetRow: idx + 2,
+                name,
+                cleanName: name,
+                category,
+                categoryName: category,
+                subcat,
+                producer,
+                provider,
+                certificacion,
+                stock,
+                costVRDE: Math.round(costBase),
+                laborPct,
+                precioCompraCom: Math.round(precioCompraCom),
+                costoLabor: Math.round(costoLabor),
+                price: Math.round(precioFinal),
+                priceRetail: Math.round(precioFinal),
+                priceSocio: Math.round(precioFinal),
+                estadoSheet: isPaused ? 'Pausado' : 'Activo',
+                enabled: !isPaused,
+                ultimaActualizacion
+              });
+            });
+            resolve(parsed);
+          } catch (parseErr) {
+            reject(parseErr);
+          }
+        };
+
+        const query = encodeURIComponent('select A,B,C,D,E,F,G,H,I,J,K,L,N,O');
+        const tqx = encodeURIComponent(`responseHandler:${cbName}`);
+        script.src = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?sheet=STOCK%20LOCAL&tq=${query}&tqx=${tqx}&_ts=${Date.now()}`;
+        script.onerror = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          cleanup();
+          reject(new Error('No se pudo conectar con Google Sheets. Verificá que la hoja esté compartida con lectura por enlace.'));
+        };
+        document.head.appendChild(script);
+      });
+    },
+
+    mergeSheetProductsIntoCatalog(sheetProducts, existingCatalog) {
+      const baseList = Array.isArray(existingCatalog) ? JSON.parse(JSON.stringify(existingCatalog)) : [];
+      const fallbackStockList = (typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS)) ? STOCK_LOCAL_PRODUCTS : [];
+
+      const byId = new Map();
+      const byName = new Map();
+      const normName = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+
+      baseList.forEach(p => {
+        if (!p) return;
+        if (p.id) byId.set(String(p.id).trim(), p);
+        if (p.name) byName.set(normName(p.name), p);
+      });
+
+      const staticById = new Map();
+      const staticByName = new Map();
+      fallbackStockList.forEach(p => {
+        if (!p) return;
+        if (p.id) staticById.set(String(p.id).trim(), p);
+        if (p.name) staticByName.set(normName(p.name), p);
+      });
+
+      const seenSheetIds = new Set();
+      let addedCount = 0;
+      let updatedCount = 0;
+      let priceChangedCount = 0;
+      let pausedCount = 0;
+
+      sheetProducts.forEach(sp => {
+        const match = byId.get(sp.id) || byName.get(normName(sp.name));
+        const staticMatch = staticById.get(sp.id) || staticByName.get(normName(sp.name));
+        const catId = sp.category.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const isVerduleria = catId.includes('verdul');
+
+        if (match) {
+          seenSheetIds.add(String(match.id));
+          const oldPrice = Number((match.prices && match.prices.minorista) || match.priceRetail || match.price || 0);
+          if (oldPrice !== sp.price) priceChangedCount++;
+          if (!sp.enabled) pausedCount++;
+
+          match.name = sp.name;
+          match.cleanName = sp.cleanName;
+          match.category = sp.category;
+          match.categoryName = sp.category;
+          match.categoryId = catId;
+          match.subcat = sp.subcat || match.subcat || '';
+          match.producer = sp.producer;
+          match.provider = sp.provider;
+          match.certificacion = sp.certificacion || match.certificacion || '';
+          match.subtitle = (sp.producer ? sp.producer + ' · ' : '') + (sp.subcat || sp.category);
+          match.stock = sp.stock;
+          match.stockNodo = sp.stock;
+          match.costVRDE = sp.costVRDE;
+          match.laborPct = sp.laborPct;
+          match.price = sp.price;
+          match.priceRetail = sp.price;
+          match.priceSocio = sp.price;
+          match.memberPrice = sp.price;
+          match.precioLocal = sp.price;
+          match.precioSemanal = sp.price;
+          match.prices = {
+            minorista: sp.price,
+            mayorista: sp.price,
+            distribuidor: sp.costVRDE || Math.round(sp.price * 0.8)
+          };
+          match.estadoSheet = sp.estadoSheet;
+          match.enabled = sp.enabled;
+          match.sheetRow = sp.sheetRow;
+          match.syncSource = 'google_sheet_stock_local';
+          match.updatedAt = Date.now();
+          if ((!match.img || match.img.includes('unsplash')) && staticMatch && staticMatch.img) {
+            match.img = staticMatch.img;
+          }
+          updatedCount++;
+        } else {
+          const defaultStores = (staticMatch && Array.isArray(staticMatch.stores) && staticMatch.stores.length > 0)
+            ? [...staticMatch.stores]
+            : (isVerduleria ? ['semanal', 'nodo'] : ['nodo']);
+          const newItem = {
+            id: (staticMatch && staticMatch.id) ? staticMatch.id : sp.id,
+            name: sp.name,
+            cleanName: sp.cleanName,
+            subtitle: (sp.producer ? sp.producer + ' · ' : '') + (sp.subcat || sp.category),
+            categoryId: catId,
+            categoryName: sp.category,
+            category: sp.category,
+            subcat: sp.subcat || '',
+            provider: sp.provider,
+            producer: sp.producer,
+            certificacion: sp.certificacion || '',
+            location: 'Stock Local · Google Sheets',
+            practice: sp.certificacion || 'Agroecológico / Natural',
+            story: 'Producto sincronizado en vivo desde Google Sheets (STOCK LOCAL).',
+            unit: (staticMatch && staticMatch.unit) || 'Unidad',
+            unitLabel: (staticMatch && staticMatch.unit) || 'Unidad',
+            emoji: (staticMatch && staticMatch.emoji) || this.getCategoryDefaultEmoji(sp.category),
+            img: (staticMatch && staticMatch.img) || 'public/assets/brand/comunidad_emblem_clean.png',
+            prices: {
+              minorista: sp.price,
+              mayorista: sp.price,
+              distribuidor: sp.costVRDE || Math.round(sp.price * 0.8)
+            },
+            price: sp.price,
+            priceRetail: sp.price,
+            priceSocio: sp.price,
+            memberPrice: sp.price,
+            precioLocal: sp.price,
+            precioSemanal: sp.price,
+            costVRDE: sp.costVRDE,
+            laborPct: sp.laborPct,
+            stock: sp.stock,
+            stockNodo: sp.stock,
+            stores: defaultStores,
+            inSemanal: defaultStores.includes('semanal'),
+            inMensual: defaultStores.includes('mensual'),
+            inNodo: defaultStores.includes('nodo'),
+            mostrarEn: defaultStores.includes('semanal') ? 'Semanal / Local' : 'Local',
+            tipoCompra: defaultStores.includes('semanal') ? 'Semanal' : 'Local',
+            esCajon: false,
+            estadoSheet: sp.estadoSheet,
+            enabled: sp.enabled,
+            sheetRow: sp.sheetRow,
+            syncSource: 'google_sheet_stock_local',
+            updatedAt: Date.now()
+          };
+          baseList.push(newItem);
+          byId.set(String(newItem.id), newItem);
+          byName.set(normName(newItem.name), newItem);
+          seenSheetIds.add(String(newItem.id));
+          if (!sp.enabled) pausedCount++;
+          addedCount++;
+        }
+      });
+
+      // Si un producto originario de stock-local fue quitado del Google Sheet, pausarlo sin borrar historial
+      baseList.forEach(p => {
+        if (!p || !p.id) return;
+        const idStr = String(p.id);
+        if ((idStr.startsWith('stock-local-') || p.syncSource === 'google_sheet_stock_local') && !seenSheetIds.has(idStr)) {
+          if (p.enabled !== false) {
+            p.enabled = false;
+            p.estadoSheet = 'Pausado';
+            p.updatedAt = Date.now();
+            pausedCount++;
+          }
+        }
+      });
+
+      return {
+        catalog: baseList,
+        totalSheet: sheetProducts.length,
+        addedCount,
+        updatedCount,
+        priceChangedCount,
+        pausedCount
+      };
+    },
+
+    applyCloudProductsToStockLocal(cloudProducts) {
+      if (!Array.isArray(cloudProducts) || cloudProducts.length === 0) return false;
+      try {
+        if (typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS)) {
+          const normalized = cloudProducts.map(p => {
+            const minPrice = Number((p.prices && p.prices.minorista) || p.priceRetail || p.price || 0);
+            const mayPrice = Number((p.prices && p.prices.mayorista) || p.priceSocio || minPrice);
+            return {
+              ...p,
+              category: p.categoryName || p.category || 'Almacén',
+              price: minPrice,
+              priceRetail: minPrice,
+              priceSocio: mayPrice,
+              precioLocal: minPrice,
+              precioSemanal: mayPrice,
+              stock: p.stockNodo !== undefined ? p.stockNodo : (p.stock !== undefined ? p.stock : 0)
+            };
+          });
+          STOCK_LOCAL_PRODUCTS.splice(0, STOCK_LOCAL_PRODUCTS.length, ...normalized);
+        }
+        if (typeof localStorage !== 'undefined') {
+          localStorage.setItem('elementales_master_catalog_v2', JSON.stringify(cloudProducts));
+          localStorage.setItem('elementales_products_v1', JSON.stringify(cloudProducts));
+        }
+        if (typeof window !== 'undefined' && window.dispatchEvent) {
+          window.dispatchEvent(new CustomEvent('elementales:catalogSynced', { detail: { count: cloudProducts.length } }));
+        }
+        return true;
+      } catch (e) {
+        console.warn('[Firebase] Error aplicando catálogo en vivo a STOCK_LOCAL_PRODUCTS:', e);
+        return false;
+      }
+    },
+
+    async syncCatalogFromGoogleSheet(existingCatalog, options = {}) {
+      try {
+        const sheetProducts = await this.fetchStockLocalFromGoogleSheet(options.spreadsheetId);
+        const merged = this.mergeSheetProductsIntoCatalog(sheetProducts, existingCatalog);
+
+        // Respaldar todo el catálogo actualizado en Firebase Firestore (impacta todas las tiendas en vivo)
+        let cloudSaved = false;
+        if (options.saveToFirebase !== false && this.init()) {
+          const saveRes = await this.saveEntireCatalog(merged.catalog);
+          cloudSaved = !!(saveRes && saveRes.success);
+        }
+
+        // Actualizar memoria local y localStorage
+        this.applyCloudProductsToStockLocal(merged.catalog);
+        try {
+          if (typeof localStorage !== 'undefined') {
+            localStorage.setItem('elementales_sheets_catalog_last_sync', JSON.stringify({
+              timestamp: Date.now(),
+              totalSheet: merged.totalSheet,
+              addedCount: merged.addedCount,
+              updatedCount: merged.updatedCount,
+              priceChangedCount: merged.priceChangedCount,
+              pausedCount: merged.pausedCount
+            }));
+          }
+        } catch (e) {}
+
+        return {
+          success: true,
+          cloudSaved,
+          ...merged
+        };
+      } catch (err) {
+        console.error('[GoogleSheets] Error sincronizando catálogo STOCK LOCAL:', err);
+        return { success: false, error: err.message || String(err) };
+      }
+    },
+
+    // -----------------------------------------------------------------------
     // 4. ELIMINAR PEDIDO DE FIRESTORE
     // -----------------------------------------------------------------------
     async deleteOrder(orderId) {

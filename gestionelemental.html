@@ -1628,7 +1628,17 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="btn-sync-catalog-google-sheet"
+            onclick="syncCatalogFromGoogleSheetUI()"
+            title="Leer precios, altas y pausas en vivo desde STOCK LOCAL en Google Sheets"
+            class="px-4 py-2.5 rounded-2xl bg-stone-900 hover:bg-black active:scale-98 text-white font-black text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer font-heading"
+          >
+            <span>🔄</span>
+            <span>Sincronizar Google Sheet</span>
+          </button>
           <button 
             type="button" 
             onclick="openNewProductModal()" 
@@ -1638,6 +1648,12 @@
             <span>Nuevo Producto</span>
           </button>
         </div>
+      </div>
+
+      <!-- Estado de Sincronización con Google Sheets (STOCK LOCAL) -->
+      <div id="sheets-catalog-sync-banner" class="hidden px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold flex flex-wrap items-center justify-between gap-2">
+        <span id="sheets-catalog-sync-banner-text"></span>
+        <a href="https://docs.google.com/spreadsheets/d/1DgNJUNT3HiWlExjDQiVtIMVhQgp4GdWIvFi3qZrTFi8/edit" target="_blank" class="text-emerald-800 underline font-black">Abrir STOCK LOCAL ↗</a>
       </div>
 
       <!-- Banner Informativo del Catálogo -->
@@ -2664,6 +2680,13 @@
               class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs cursor-pointer transition-all active:scale-95"
             >
               📤 Volcar todos los pedidos actuales al Sheet
+            </button>
+            <button
+              type="button"
+              onclick="syncCatalogFromGoogleSheetUI()"
+              class="px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-black text-white font-bold text-xs cursor-pointer transition-all active:scale-95"
+            >
+              🔄 Traer catálogo STOCK LOCAL a la web
             </button>
             <button
               type="button"
@@ -4440,7 +4463,7 @@ function doPost(e) {
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="/js/firebase-config.js?v=20261205c"></script>
-  <script src="/js/firebase-sync.js?v=20261205d"></script>
+  <script src="/js/firebase-sync.js?v=20261205e"></script>
   <script src="/js/stock-local-data.js?v=20261205c" charset="UTF-8"></script>
   <script src="/js/vrde-sync.js?v=20261205b"></script>
   <script src="/js/db.js?v=20261205d"></script>
@@ -8410,6 +8433,77 @@ function doPost(e) {
         }
       } finally {
         if (btn) btn.disabled = false;
+      }
+    }
+
+    async function syncCatalogFromGoogleSheetUI() {
+      const btn = document.getElementById('btn-sync-catalog-google-sheet');
+      const banner = document.getElementById('sheets-catalog-sync-banner');
+      const bannerTxt = document.getElementById('sheets-catalog-sync-banner-text');
+      const modalMsg = document.getElementById('sheets-sync-result-msg');
+
+      if (typeof ElementalesFirebase === 'undefined' || typeof ElementalesFirebase.syncCatalogFromGoogleSheet !== 'function') {
+        alert('El módulo de sincronización con Google Sheets todavía está cargando. Recargá la página e intentá de nuevo.');
+        return;
+      }
+
+      const originalHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>⏳</span><span>Sincronizando...</span>';
+      }
+      if (banner && bannerTxt) {
+        bannerTxt.textContent = '⏳ Leyendo precios, stock, altas y pausas desde STOCK LOCAL en Google Sheets...';
+        banner.classList.remove('hidden');
+      }
+      if (modalMsg) {
+        modalMsg.textContent = '⏳ Leyendo STOCK LOCAL desde Google Sheets...';
+        modalMsg.classList.remove('hidden');
+      }
+
+      try {
+        const res = await ElementalesFirebase.syncCatalogFromGoogleSheet(adminProducts || []);
+        if (res && res.success) {
+          adminProducts = res.catalog;
+          catalogFiltersDirty = true;
+          schedulePersistCatalogLocal();
+          if (typeof populateCatalogDynamicFilters === 'function') {
+            populateCatalogDynamicFilters();
+            catalogFiltersDirty = false;
+          }
+          if (typeof renderAdminProductsTable === 'function') {
+            renderAdminProductsTable(true);
+          }
+          if (typeof updateHubKPIs === 'function') {
+            updateHubKPIs();
+          }
+
+          const nowStr = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+          const summary = `✅ Sincronizado con Google Sheets (${nowStr}) · ${res.totalSheet} filas leídas · ${res.priceChangedCount} precios actualizados · ${res.addedCount} nuevos · ${res.pausedCount} pausados${res.cloudSaved ? ' · Publicado en Firebase y toda la web.' : ' · Guardado local.'}`;
+          if (banner && bannerTxt) {
+            bannerTxt.textContent = summary;
+            banner.classList.remove('hidden');
+          }
+          if (modalMsg) {
+            modalMsg.textContent = summary;
+            modalMsg.classList.remove('hidden');
+          }
+        } else {
+          const errText = `⚠️ No se pudo sincronizar STOCK LOCAL: ${(res && res.error) || 'Error desconocido'}`;
+          if (banner && bannerTxt) {
+            bannerTxt.textContent = errText;
+            banner.classList.remove('hidden');
+          }
+          if (modalMsg) {
+            modalMsg.textContent = errText;
+            modalMsg.classList.remove('hidden');
+          }
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = originalHtml;
+        }
       }
     }
 
