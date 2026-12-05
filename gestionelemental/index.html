@@ -3355,14 +3355,19 @@
 
           <div>
             <label class="block font-bold text-stone-700 mb-1">Subcategoría / Variedad</label>
+            <select
+              id="edit-prod-subcat-select"
+              onchange="onModalSubcatSelectChange('edit')"
+              class="w-full bg-white border border-stone-300 focus:border-emerald-500 rounded-xl px-3 py-2 text-stone-900 font-bold outline-none cursor-pointer"
+            >
+              <option value="">— Sin subcategoría —</option>
+            </select>
             <input
               type="text"
               id="edit-prod-subcat"
-              list="edit-prod-subcat-list"
-              placeholder="Ej. Frutas, Verduras, Aceites..."
-              class="w-full bg-[#fcfaf8] border border-stone-300 focus:border-emerald-500 focus:bg-white rounded-xl px-3 py-2 text-stone-900 font-bold outline-none"
+              placeholder="Escribí la nueva subcategoría..."
+              class="hidden mt-2 w-full bg-[#fcfaf8] border border-emerald-400 focus:border-emerald-600 focus:bg-white rounded-xl px-3 py-2 text-stone-900 font-bold outline-none"
             />
-            <datalist id="edit-prod-subcat-list"></datalist>
           </div>
         </div>
 
@@ -3581,14 +3586,19 @@
 
           <div>
             <label class="block font-bold text-stone-700 mb-1">Subcategoría / Variedad</label>
+            <select
+              id="new-prod-subcat-select"
+              onchange="onModalSubcatSelectChange('new')"
+              class="w-full bg-white border border-stone-300 focus:border-emerald-500 rounded-xl px-3 py-2 text-stone-900 font-bold outline-none cursor-pointer"
+            >
+              <option value="">— Sin subcategoría —</option>
+            </select>
             <input
               type="text"
               id="new-prod-subcat"
-              list="new-prod-subcat-list"
-              placeholder="Ej. Frutas, Verduras, Aceites..."
-              class="w-full bg-[#fcfaf8] border border-stone-300 focus:border-emerald-500 focus:bg-white rounded-xl px-3 py-2 text-stone-900 font-bold outline-none"
+              placeholder="Escribí la nueva subcategoría..."
+              class="hidden mt-2 w-full bg-[#fcfaf8] border border-emerald-400 focus:border-emerald-600 focus:bg-white rounded-xl px-3 py-2 text-stone-900 font-bold outline-none"
             />
-            <datalist id="new-prod-subcat-list"></datalist>
           </div>
         </div>
 
@@ -10201,40 +10211,86 @@
     }
 
     function pickModalSubcat(prefix, subVal) {
+      const subSel = document.getElementById(`${prefix}-prod-subcat-select`);
       const subInp = document.getElementById(`${prefix}-prod-subcat`);
       if (subInp) {
         subInp.value = subVal;
-        refreshModalSubcatOptions(prefix);
+        subInp.classList.add('hidden');
+      }
+      if (subSel && Array.from(subSel.options).some(o => o.value === subVal)) {
+        subSel.value = subVal;
+      }
+      refreshModalSubcatOptions(prefix);
+    }
+
+    function onModalSubcatSelectChange(prefix) {
+      const subSel = document.getElementById(`${prefix}-prod-subcat-select`);
+      const subInp = document.getElementById(`${prefix}-prod-subcat`);
+      if (!subSel || !subInp) return;
+
+      if (subSel.value === '__custom__') {
+        subInp.value = '';
+        subInp.classList.remove('hidden');
+        subInp.focus();
+      } else {
+        subInp.value = subSel.value;
+        subInp.classList.add('hidden');
+      }
+      refreshModalSubcatChips(prefix);
+    }
+
+    function refreshModalSubcatChips(prefix) {
+      const catSel = document.getElementById(`${prefix}-prod-category`);
+      const subInp = document.getElementById(`${prefix}-prod-subcat`);
+      const chipsEl = document.getElementById(`${prefix}-prod-subcat-chips`);
+      if (!catSel || !chipsEl) return;
+
+      const cat = catSel.value;
+      const map = getCategorySubcatsMap();
+      const subs = Array.from(map.get(cat) || []).sort((a, b) => a.localeCompare(b, 'es'));
+      const currentSub = (subInp ? subInp.value : '').trim();
+
+      if (subs.length === 0) {
+        chipsEl.innerHTML = '';
+      } else {
+        const topSubs = subs.slice(0, 8);
+        chipsEl.innerHTML = '<span class="text-[10px] font-bold text-stone-400 mr-0.5">Elegir rápido:</span>' +
+          topSubs.map(s => {
+            const isAct = currentSub.toLowerCase() === s.toLowerCase();
+            return `<button type="button" onclick="pickModalSubcat('${prefix}', '${escapeHtml(s).replace(/'/g, "\\'")}')" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border cursor-pointer transition-colors ${isAct ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-stone-50 hover:bg-emerald-50 text-stone-700 border-stone-200 hover:border-emerald-300'}">${escapeHtml(s)}</button>`;
+          }).join('');
       }
     }
 
     function refreshModalSubcatOptions(prefix) {
       const catSel = document.getElementById(`${prefix}-prod-category`);
+      const subSel = document.getElementById(`${prefix}-prod-subcat-select`);
       const subInp = document.getElementById(`${prefix}-prod-subcat`);
-      const listEl = document.getElementById(`${prefix}-prod-subcat-list`);
-      const chipsEl = document.getElementById(`${prefix}-prod-subcat-chips`);
       if (!catSel) return;
 
       const cat = catSel.value;
       const map = getCategorySubcatsMap();
       const subs = Array.from(map.get(cat) || []).sort((a, b) => a.localeCompare(b, 'es'));
+      const currentSub = (subInp ? subInp.value : '').trim();
 
-      if (listEl) {
-        listEl.innerHTML = subs.map(s => `<option value="${escapeHtml(s)}"></option>`).join('');
+      if (currentSub && !subs.some(s => s.toLowerCase() === currentSub.toLowerCase())) {
+        subs.unshift(currentSub);
       }
-      if (chipsEl) {
-        const currentSub = (subInp ? subInp.value : '').trim();
-        if (subs.length === 0) {
-          chipsEl.innerHTML = '';
-        } else {
-          const topSubs = subs.slice(0, 8);
-          chipsEl.innerHTML = '<span class="text-[10px] font-bold text-stone-400 mr-0.5">Elegir rápido:</span>' +
-            topSubs.map(s => {
-              const isAct = currentSub.toLowerCase() === s.toLowerCase();
-              return `<button type="button" onclick="pickModalSubcat('${prefix}', '${escapeHtml(s).replace(/'/g, "\\'")}')" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border cursor-pointer transition-colors ${isAct ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-stone-50 hover:bg-emerald-50 text-stone-700 border-stone-200 hover:border-emerald-300'}">${escapeHtml(s)}</button>`;
-            }).join('');
+
+      if (subSel) {
+        subSel.innerHTML = '<option value="">— Sin subcategoría —</option>' +
+          subs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('') +
+          '<option value="__custom__">➕ Otra subcategoría...</option>';
+
+        const matched = subs.find(s => s.toLowerCase() === currentSub.toLowerCase());
+        subSel.value = matched || '';
+        if (subInp) {
+          subInp.value = matched || '';
+          subInp.classList.add('hidden');
         }
       }
+
+      refreshModalSubcatChips(prefix);
     }
 
     function openEditProductModal(id) {
