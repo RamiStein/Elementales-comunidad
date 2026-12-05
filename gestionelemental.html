@@ -4384,11 +4384,11 @@
     <!-- Firebase Cloud Firestore SDK (Compat v10) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-  <script src="/js/firebase-config.js?v=20261201c"></script>
-  <script src="/js/firebase-sync.js?v=20261201i"></script>
-  <script src="/js/stock-local-data.js?v=20261201i"></script>
-  <script src="/js/vrde-sync.js?v=20261201i"></script>
-  <script src="/js/db.js?v=20261204b"></script>
+  <script src="/js/firebase-config.js?v=20261205b"></script>
+  <script src="/js/firebase-sync.js?v=20261205b"></script>
+  <script src="/js/stock-local-data.js?v=20261205b" charset="UTF-8"></script>
+  <script src="/js/vrde-sync.js?v=20261205b"></script>
+  <script src="/js/db.js?v=20261205b"></script>
   <script>
     // =========================================================================
     // 1. GESTIÓN DE ACCESO Y AUTENTICACIÓN (USUARIO Y CONTRASEÑA)
@@ -5840,7 +5840,14 @@
       if (tabName === 'oliva') renderAdminOliva();
       if (tabName === 'miembros') renderAdminMembersTable();
       if (tabName === 'circulos') renderAdminCirculos();
-      if (tabName === 'catalogo') { renderAdminProductsTable(); setTimeout(syncAllDualTableScrollbars, 40); }
+      if (tabName === 'catalogo') {
+        if (typeof catalogFiltersDirty !== 'undefined' && catalogFiltersDirty) {
+          populateCatalogDynamicFilters();
+          catalogFiltersDirty = false;
+        }
+        renderAdminProductsTable();
+        setTimeout(syncAllDualTableScrollbars, 40);
+      }
       if (tabName === 'finanzas') renderAdminFinances();
       if (tabName === 'vrde') renderAdminVrdeSync();
       if (tabName === 'recordatorios') renderAdminReminders();
@@ -6156,8 +6163,11 @@
       initAdminProducerReminders();
       initAdminNodos();
       updateAdminKPIs();
-      switchAdminTab(currentAdminTab);
-      initFirebaseSync();
+      // Diferir la sincronización en tiempo real de Firebase 150ms para que los botones
+      // y hover queden 100% interactivos al instante sin bloquear el hilo principal.
+      setTimeout(() => {
+        initFirebaseSync();
+      }, 150);
     }
 
     function saveAdminOrders() {
@@ -9752,14 +9762,35 @@
         }
       } catch (eMig) {}
 
-      populateCatalogDynamicFilters();
-      saveAdminMasterCatalog(null, didStoreMigration || didTaxonomyMigration);
+      catalogFiltersDirty = true;
+      // Guardar solo en local de forma diferida para no trabar la carga inicial
+      schedulePersistCatalogLocal();
+    }
+
+    var catalogFiltersDirty = true;
+    var _catalogPersistTimer = null;
+    function schedulePersistCatalogLocal() {
+      if (_catalogPersistTimer) clearTimeout(_catalogPersistTimer);
+      const runSave = () => {
+        _catalogPersistTimer = null;
+        try {
+          const serialized = JSON.stringify(adminProducts);
+          localStorage.setItem('elementales_master_catalog_v2', serialized);
+          localStorage.setItem('elementales_products_v1', serialized);
+        } catch (e) {
+          console.error('Error guardando catálogo local:', e);
+        }
+      };
+      if (typeof window.requestIdleCallback === 'function') {
+        _catalogPersistTimer = setTimeout(() => window.requestIdleCallback(runSave, { timeout: 1500 }), 120);
+      } else {
+        _catalogPersistTimer = setTimeout(runSave, 250);
+      }
     }
 
     function saveAdminMasterCatalog(changedProduct, syncAllToCloud) {
       try {
-        localStorage.setItem('elementales_master_catalog_v2', JSON.stringify(adminProducts));
-        localStorage.setItem('elementales_products_v1', JSON.stringify(adminProducts));
+        schedulePersistCatalogLocal();
         window.dispatchEvent(new CustomEvent('elementales_catalog_updated', { detail: adminProducts }));
         if (typeof ElementalesFirebase !== 'undefined') {
           if (changedProduct && changedProduct.id && ElementalesFirebase.saveProduct) {
@@ -13384,6 +13415,8 @@ Más info en https://elementales.store/talleres`);
 
     function initFirebaseSync() {
       if (typeof ElementalesFirebase === 'undefined') return;
+      if (window._firebaseSyncStarted) return;
+      window._firebaseSyncStarted = true;
 
       window.addEventListener('elementales:firebaseStatus', (e) => {
         const detail = (e && e.detail) || {};
@@ -13408,7 +13441,9 @@ Más info en https://elementales.store/talleres`);
             adminMembers = cloudUsers;
             saveAdminMembers();
             updateAdminKPIs();
-            if (typeof renderAdminMembersTable === 'function') renderAdminMembersTable();
+            if (currentManagementPanel !== 'hub' && currentAdminTab === 'miembros' && typeof renderAdminMembersTable === 'function') {
+              renderAdminMembersTable();
+            }
           }
         });
       }
@@ -13430,13 +13465,17 @@ Más info en https://elementales.store/talleres`);
           adminProducts = cloudProducts;
           // Asegurar que cualquier producto nuevo del Excel también esté presente
           mergeExcelStockLocalProducts(adminProducts);
-          populateCatalogDynamicFilters();
-          try {
-            localStorage.setItem('elementales_master_catalog_v2', JSON.stringify(adminProducts));
-            localStorage.setItem('elementales_products_v1', JSON.stringify(adminProducts));
-          } catch (e) {}
-          renderAdminProductsTable(true);
-          updateHubKPIs();
+          catalogFiltersDirty = true;
+          schedulePersistCatalogLocal();
+          // Renderizar tabla de catálogo únicamente si la pestaña está visible (evita congelar el navegador)
+          if (currentManagementPanel !== 'hub' && currentAdminTab === 'catalogo') {
+            populateCatalogDynamicFilters();
+            catalogFiltersDirty = false;
+            renderAdminProductsTable(true);
+          }
+          if (currentManagementPanel === 'hub') {
+            updateHubKPIs();
+          }
         });
       }
 
@@ -13469,19 +13508,31 @@ Más info en https://elementales.store/talleres`);
           adminOrders = [...cloudOrders, ...localOnly];
           adminOrders.sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
 
-          // Persistir en local como respaldo offline
-          try {
-            localStorage.setItem('elementales_orders', JSON.stringify(adminOrders));
-            localStorage.setItem('elementales_orders_db_v1', JSON.stringify(adminOrders));
-            localStorage.setItem('elementales_orders_seeded', 'true');
-          } catch (e) {}
+          // Persistir en local de forma diferida para no bloquear interacciones
+          setTimeout(() => {
+            try {
+              const serializedOrders = JSON.stringify(adminOrders);
+              localStorage.setItem('elementales_orders', serializedOrders);
+              localStorage.setItem('elementales_orders_db_v1', serializedOrders);
+              localStorage.setItem('elementales_orders_seeded', 'true');
+            } catch (e) {}
+          }, 200);
 
           updateAdminKPIs();
-          renderAdminOrdersTable();
-          if (typeof renderAdminOliva === 'function') renderAdminOliva();
-          if (typeof renderAdminFrutillas === 'function') renderAdminFrutillas();
-          if (typeof renderAdminDatabaseTable === 'function') renderAdminDatabaseTable();
-          if (typeof renderCompiledProductsTable === 'function') renderCompiledProductsTable();
+          // Renderizar únicamente la pestaña activa en pantalla para respuesta instantánea
+          if (currentManagementPanel === 'hub') {
+            updateHubKPIs();
+          } else {
+            if (currentAdminTab === 'pedidos') renderAdminOrdersTable();
+            else if (currentAdminTab === 'oliva' && typeof renderAdminOliva === 'function') renderAdminOliva();
+            else if (currentAdminTab === 'frutillas' && typeof renderAdminFrutillas === 'function') renderAdminFrutillas();
+            else if (currentAdminTab === 'basedatos' && typeof renderAdminDatabaseTable === 'function') renderAdminDatabaseTable();
+            else if (currentAdminTab === 'finanzas' && typeof renderAdminFinances === 'function') renderAdminFinances();
+          }
+          const compModal = document.getElementById('modal-compiled-products');
+          if (compModal && !compModal.classList.contains('hidden') && typeof renderCompiledProductsTable === 'function') {
+            renderCompiledProductsTable();
+          }
 
           updateFirebaseStatusBadge(`Firebase En Vivo (${cloudOrders.length})`, true);
         } else if (Array.isArray(adminOrders) && adminOrders.length > 0) {
