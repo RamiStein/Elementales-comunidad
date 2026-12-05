@@ -819,25 +819,298 @@
       }
     },
 
+    parseUnifiedStores(rawTienda, solapaOrigen) {
+      const t = String(rawTienda || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const s = [];
+      if (t.includes('todas')) return ['semanal', 'mensual', 'nodo'];
+      if (t.includes('semanal')) s.push('semanal');
+      if (t.includes('mensual') || t.includes('lunar')) s.push('mensual');
+      if (t.includes('local') || t.includes('nodo')) s.push('nodo');
+      if (s.length > 0) return s;
+      const orig = String(solapaOrigen || '').toUpperCase();
+      if (orig.includes('RUMBO') || orig.includes('SEMANAL')) return ['semanal'];
+      if (orig.includes('LUNAR')) return ['mensual'];
+      if (orig.includes('CHASQUI')) return ['semanal', 'mensual'];
+      return ['nodo'];
+    },
+
+    async fetchUnifiedCatalogFromGoogleSheet(spreadsheetId) {
+      const rows = await this.fetchGvizTable(
+        spreadsheetId,
+        'BASE DE DATOS UNIFICADA',
+        'select A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P'
+      );
+      const parsed = [];
+      rows.forEach((row, idx) => {
+        const cells = (row && Array.isArray(row.c)) ? row.c : [];
+        const val = (i) => (cells[i] && cells[i].v !== undefined && cells[i].v !== null) ? cells[i].v : '';
+        const name = String(val(4) || '').trim();
+        if (!name || name.toLowerCase() === 'producto') return;
+
+        const solapaOrigen = String(val(0) || 'BASE DE DATOS UNIFICADA').trim();
+        const tiendaDestino = String(val(1) || '').trim();
+        const stores = this.parseUnifiedStores(tiendaDestino, solapaOrigen);
+        const category = this.normalizeSheetCategory(val(2) || 'Almacén');
+        const subcat = String(val(3) || '').trim();
+        const producer = String(val(5) || '').trim() || 'Productor Local';
+        const provider = String(val(6) || '').trim() || producer;
+        const certificacion = String(val(7) || '').trim() || 'Agroecológico';
+        const unit = String(val(8) || '').trim() || 'Unidad';
+        const stock = this.parseSheetNumber(val(9));
+        const costBase = this.parseSheetNumber(val(10));
+        const precioFinal = this.parseSheetNumber(val(11)) || costBase;
+        const precioMayorista = this.parseSheetNumber(val(12)) || precioFinal;
+        const precioDist = this.parseSheetNumber(val(13)) || costBase || Math.round(precioFinal * 0.8);
+        const isPaused = this.isSheetStatePaused(val(14));
+        const notas = String(val(15) || '').trim();
+
+        const origUpper = solapaOrigen.toUpperCase();
+        let id = '';
+        if (origUpper === 'STOCK LOCAL') {
+          id = this.slugifySheetProductId(name);
+        } else if (origUpper === 'COMPRA LUNAR' && notas && /^[a-z0-9-]+$/i.test(notas)) {
+          id = notas.toLowerCase();
+        } else {
+          const origSlug = solapaOrigen.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+          const nameSlug = name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+          id = `${origSlug || 'prov'}-${nameSlug || ('item-' + idx)}`;
+        }
+
+        parsed.push({
+          id,
+          sheetTab: solapaOrigen,
+          sheetRow: idx + 2,
+          tiendaDestino,
+          stores,
+          name,
+          cleanName: name,
+          category,
+          categoryName: category,
+          subcat,
+          producer,
+          provider,
+          certificacion,
+          unit,
+          stock,
+          costVRDE: Math.round(costBase),
+          price: Math.round(precioFinal),
+          priceRetail: Math.round(precioFinal),
+          priceSocio: Math.round(precioMayorista),
+          priceDist: Math.round(precioDist),
+          estadoSheet: isPaused ? 'Pausado' : 'Activo',
+          enabled: !isPaused,
+          notas
+        });
+      });
+      return parsed;
+    },
+
+    mergeUnifiedSheetIntoCatalog(unifiedRows, existingCatalog) {
+      const baseList = Array.isArray(existingCatalog) ? existingCatalog.map(p => ({ ...p })) : [];
+      const byId = new Map();
+      const staticImgByName = new Map();
+      const staticById = new Map();
+      const normName = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+
+      const fallbackStockList = (typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS)) ? STOCK_LOCAL_PRODUCTS : [];
+      const fallbackLunarList = (typeof PRODUCTS_DATA !== 'undefined' && Array.isArray(PRODUCTS_DATA)) ? PRODUCTS_DATA : [];
+      [...fallbackStockList, ...fallbackLunarList].forEach(p => {
+        if (!p) return;
+        if (p.id) staticById.set(String(p.id).trim(), p);
+        if (p.name && p.img) staticImgByName.set(normName(p.name), p);
+      });
+      baseList.forEach(p => {
+        if (!p || !p.id) return;
+        byId.set(String(p.id).trim(), p);
+        if (p.name && p.img && !p.img.includes('unsplash') && !staticImgByName.has(normName(p.name))) {
+          staticImgByName.set(normName(p.name), p);
+        }
+      });
+
+      let addedCount = 0;
+      let updatedCount = 0;
+      let priceChangedCount = 0;
+      let pausedCount = 0;
+      const seenIds = new Set();
+      const countsByOrigin = {};
+
+      (unifiedRows || []).forEach(sp => {
+        countsByOrigin[sp.sheetTab] = (countsByOrigin[sp.sheetTab] || 0) + 1;
+        seenIds.add(sp.id);
+
+        const catId = sp.category.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const match = byId.get(sp.id);
+        const refMeta = staticById.get(sp.id) || staticImgByName.get(normName(sp.name));
+
+        const stores = Array.isArray(sp.stores) && sp.stores.length > 0 ? sp.stores : ['nodo'];
+        const inSemanal = stores.includes('semanal');
+        const inMensual = stores.includes('mensual');
+        const inNodo = stores.includes('nodo');
+        const mostrarEn = sp.tiendaDestino || (inSemanal && inNodo ? 'Semanal / Local' : (inSemanal ? 'Semanal' : (inMensual ? 'Mensual' : 'Local')));
+        const tipoCompra = inSemanal ? 'Semanal' : (inMensual ? 'Mensual' : 'Local');
+
+        const pricesObj = {
+          minorista: sp.priceRetail || sp.price || 0,
+          mayorista: sp.priceSocio || sp.price || 0,
+          distribuidor: sp.priceDist || sp.costVRDE || Math.round((sp.price || 0) * 0.8)
+        };
+
+        if (match) {
+          const oldPrice = Number((match.prices && match.prices.minorista) || match.priceRetail || match.price || 0);
+          if (oldPrice !== pricesObj.minorista) priceChangedCount++;
+          if (!sp.enabled) pausedCount++;
+
+          match.name = sp.name;
+          match.cleanName = sp.cleanName;
+          match.category = sp.category;
+          match.categoryName = sp.category;
+          match.categoryId = catId;
+          match.subcat = sp.subcat || match.subcat || '';
+          match.producer = sp.producer;
+          match.provider = sp.provider;
+          match.certificacion = sp.certificacion || match.certificacion || '';
+          match.subtitle = (sp.producer ? sp.producer + ' · ' : '') + (sp.subcat || sp.category) + (sp.notas ? ' · ' + sp.notas : '');
+          if (sp.unit) {
+            match.unit = sp.unit;
+            match.unitLabel = sp.unit;
+          }
+          if (inNodo && sp.stock > 0) {
+            match.stock = sp.stock;
+            match.stockNodo = sp.stock;
+          }
+          match.costVRDE = sp.costVRDE;
+          match.prices = pricesObj;
+          match.price = pricesObj.minorista;
+          match.priceRetail = pricesObj.minorista;
+          match.priceSocio = pricesObj.mayorista;
+          match.memberPrice = pricesObj.mayorista;
+          match.precioSemanal = pricesObj.minorista;
+          match.precioLocal = pricesObj.minorista;
+          match.stores = stores;
+          match.inSemanal = inSemanal;
+          match.inMensual = inMensual;
+          match.inNodo = inNodo;
+          match.mostrarEn = mostrarEn;
+          match.tipoCompra = tipoCompra;
+          match.enabled = sp.enabled;
+          match.estadoSheet = sp.estadoSheet;
+          match.sheetTab = sp.sheetTab;
+          match.sheetRow = sp.sheetRow;
+          match.syncSource = 'google_sheet_unified';
+          if ((!match.img || match.img.includes('unsplash')) && refMeta && refMeta.img) {
+            match.img = refMeta.img;
+          }
+          updatedCount++;
+        } else {
+          if (!sp.enabled) pausedCount++;
+          const newItem = {
+            id: sp.id,
+            name: sp.name,
+            cleanName: sp.cleanName,
+            subtitle: (sp.producer ? sp.producer + ' · ' : '') + (sp.subcat || sp.category) + (sp.notas ? ' · ' + sp.notas : ''),
+            categoryId: catId,
+            categoryName: sp.category,
+            category: sp.category,
+            subcat: sp.subcat || '',
+            provider: sp.provider,
+            producer: sp.producer,
+            certificacion: sp.certificacion,
+            location: `${sp.sheetTab} · Google Sheets`,
+            practice: sp.certificacion || 'Agroecológico / Natural',
+            story: `Producto sincronizado desde ${sp.sheetTab} vía BASE DE DATOS UNIFICADA.`,
+            unit: sp.unit || 'Unidad',
+            unitLabel: sp.unit || 'Unidad',
+            emoji: (refMeta && refMeta.emoji) || this.getCategoryDefaultEmoji(sp.category),
+            img: (refMeta && refMeta.img) || 'public/assets/brand/comunidad_emblem_clean.png',
+            prices: pricesObj,
+            price: pricesObj.minorista,
+            priceRetail: pricesObj.minorista,
+            priceSocio: pricesObj.mayorista,
+            memberPrice: pricesObj.mayorista,
+            precioSemanal: pricesObj.minorista,
+            precioLocal: pricesObj.minorista,
+            costVRDE: sp.costVRDE,
+            stock: sp.stock || 0,
+            stockNodo: sp.stock || 0,
+            stores,
+            inSemanal,
+            inMensual,
+            inNodo,
+            mostrarEn,
+            tipoCompra,
+            enabled: sp.enabled,
+            estadoSheet: sp.estadoSheet,
+            sheetTab: sp.sheetTab,
+            sheetRow: sp.sheetRow,
+            syncSource: 'google_sheet_unified',
+            updatedAt: Date.now()
+          };
+          baseList.push(newItem);
+          byId.set(newItem.id, newItem);
+          addedCount++;
+        }
+      });
+
+      let stockLocalCount = 0;
+      let semanalCount = 0;
+      let lunarCount = 0;
+      baseList.forEach(p => {
+        const st = Array.isArray(p.stores) ? p.stores : [];
+        if (st.includes('nodo')) stockLocalCount++;
+        if (st.includes('semanal')) semanalCount++;
+        if (st.includes('mensual')) lunarCount++;
+      });
+
+      return {
+        catalog: baseList,
+        sourceMode: 'BASE DE DATOS UNIFICADA',
+        countsByOrigin,
+        stockLocalCount,
+        semanalCount,
+        lunarCount,
+        totalSheet: (unifiedRows || []).length,
+        addedCount,
+        updatedCount,
+        priceChangedCount,
+        pausedCount
+      };
+    },
+
     async syncCatalogFromGoogleSheet(existingCatalog, options = {}) {
       try {
         const sid = options.spreadsheetId || this.spreadsheetId || DEFAULT_SPREADSHEET_ID;
-        const [rLocal, rSemanal, rLunar] = await Promise.allSettled([
-          this.fetchStockLocalFromGoogleSheet(sid),
-          this.fetchCompraSemanalFromGoogleSheet(sid),
-          this.fetchCompraLunarFromGoogleSheet(sid)
-        ]);
 
-        const stockLocal = rLocal.status === 'fulfilled' ? rLocal.value : [];
-        const semanal = rSemanal.status === 'fulfilled' ? rSemanal.value : [];
-        const lunar = rLunar.status === 'fulfilled' ? rLunar.value : [];
-
-        if (stockLocal.length === 0 && semanal.length === 0 && lunar.length === 0) {
-          const firstErr = (rLocal.reason || rSemanal.reason || rLunar.reason);
-          throw firstErr || new Error('No se encontraron productos en las solapas del Google Sheet.');
+        // 1. Fuente principal: solapa BASE DE DATOS UNIFICADA (que consolida automáticamente
+        //    STOCK LOCAL + RUMBO ORGANICO + CHASQUI + COMPRA LUNAR + Bendita Manteca)
+        let merged = null;
+        try {
+          const unifiedRows = await this.fetchUnifiedCatalogFromGoogleSheet(sid);
+          if (Array.isArray(unifiedRows) && unifiedRows.length > 0) {
+            merged = this.mergeUnifiedSheetIntoCatalog(unifiedRows, existingCatalog);
+          }
+        } catch (errUnified) {
+          console.warn('[GoogleSheets] No se pudo leer BASE DE DATOS UNIFICADA, usando fallback de 3 solapas:', errUnified);
         }
 
-        const merged = this.mergeAllSheetTabsIntoCatalog({ stockLocal, semanal, lunar }, existingCatalog);
+        // 2. Fallback si BASE DE DATOS UNIFICADA no estuviera disponible
+        if (!merged) {
+          const [rLocal, rSemanal, rLunar] = await Promise.allSettled([
+            this.fetchStockLocalFromGoogleSheet(sid),
+            this.fetchCompraSemanalFromGoogleSheet(sid),
+            this.fetchCompraLunarFromGoogleSheet(sid)
+          ]);
+
+          const stockLocal = rLocal.status === 'fulfilled' ? rLocal.value : [];
+          const semanal = rSemanal.status === 'fulfilled' ? rSemanal.value : [];
+          const lunar = rLunar.status === 'fulfilled' ? rLunar.value : [];
+
+          if (stockLocal.length === 0 && semanal.length === 0 && lunar.length === 0) {
+            const firstErr = (rLocal.reason || rSemanal.reason || rLunar.reason);
+            throw firstErr || new Error('No se encontraron productos en las solapas del Google Sheet.');
+          }
+
+          merged = this.mergeAllSheetTabsIntoCatalog({ stockLocal, semanal, lunar }, existingCatalog);
+        }
 
         // Respaldar todo el catálogo actualizado en Firebase Firestore (impacta todas las tiendas en vivo)
         let cloudSaved = false;
@@ -852,6 +1125,8 @@
           if (typeof localStorage !== 'undefined') {
             localStorage.setItem('elementales_sheets_catalog_last_sync', JSON.stringify({
               timestamp: Date.now(),
+              sourceMode: merged.sourceMode || '3_tabs',
+              countsByOrigin: merged.countsByOrigin || null,
               stockLocalCount: merged.stockLocalCount,
               semanalCount: merged.semanalCount,
               lunarCount: merged.lunarCount,
@@ -870,7 +1145,7 @@
           ...merged
         };
       } catch (err) {
-        console.error('[GoogleSheets] Error sincronizando catálogo (3 solapas):', err);
+        console.error('[GoogleSheets] Error sincronizando catálogo unificado:', err);
         return { success: false, error: err.message || String(err) };
       }
     },
