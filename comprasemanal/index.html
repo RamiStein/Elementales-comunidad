@@ -147,7 +147,7 @@
         <div class="space-y-1.5 max-w-2xl">
           <div class="inline-flex items-center gap-2 bg-tierra-50 border border-tierra-200 px-3 py-1 rounded-full text-[11px] font-black text-tierra-800 font-mono">
             <span class="w-2 h-2 rounded-full bg-tierra-500 animate-pulse"></span>
-            <span>PEDIDOS ABIERTOS · COMPRA COMUNITARIA SEMANAL</span>
+            <span>PEDIDOS ABIERTOS · CIERRE LUNES 15:00 HS</span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-black text-stone-900 font-heading tracking-tight">
             Alimentos agroecológicos <span class="text-tierra-700">directo a tu mesa</span>
@@ -178,6 +178,45 @@
           </a>
         </div>
       </div>
+    </section>
+
+    <!-- Panel Comunitario en Vivo: Vecinxs que ya se sumaron & División de Nafta -->
+    <section id="community-participants-board" class="bg-white border border-tierra-200/90 rounded-3xl p-4 sm:p-5 shadow-xs space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-sm sm:text-base font-black text-stone-900 font-heading flex items-center gap-1.5">
+              <span>🤝</span>
+              <span>Quiénes ya se sumaron esta semana</span>
+            </h3>
+            <span id="participants-count-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-tierra-100 border border-tierra-200 text-tierra-800 font-mono font-black text-[11px]">
+              0 sumadxs
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-stone-600 leading-snug">
+            Cuantxs más nos sumemos, menos pagamos de flete. La nafta (<strong>$70.000</strong>) se divide en partes iguales entre todxs lxs que pidan.
+          </p>
+        </div>
+
+        <div class="bg-tierra-50 border border-tierra-200 rounded-2xl px-3.5 py-2.5 shrink-0 flex flex-col sm:items-end justify-center">
+          <span class="text-[10px] font-black uppercase tracking-wider text-tierra-700 font-mono">⛽ Nafta compartida ($70.000 ÷ pedidos)</span>
+          <span id="board-fuel-estimate" class="text-sm sm:text-base font-black text-tierra-900 font-mono">
+            $70.000 a dividir entre quienes se sumen
+          </span>
+          <span id="board-fuel-next-hint" class="text-[11px] font-semibold text-tierra-700">
+            Cierre: Lunes 15:00 hs · Se informa el valor exacto al cerrar
+          </span>
+        </div>
+      </div>
+
+      <!-- Chips con los nombres de quienes ya pidieron -->
+      <div id="participants-list" class="flex flex-wrap items-center gap-1.5 pt-1">
+        <span class="text-xs text-stone-500 italic">Cargando participantes de esta semana...</span>
+      </div>
+
+      <p class="text-[11px] text-stone-500 border-t border-stone-100 pt-2.5 leading-relaxed">
+        📌 <strong>¿Cuándo se sabe el monto exacto de la nafta?</strong> Al cierre del pedido el <strong>lunes a las 15:00 hs</strong>, se divide el total de $70.000 por todas las personas que pidieron y se le comunica el monto final a cada participante.
+      </p>
     </section>
 
     <!-- Buscador Mobile -->
@@ -289,23 +328,30 @@
         <!-- Inyectado dinámicamente -->
       </div>
 
-      <!-- Aporte Voluntario + Formulario de Cierre (visible cuando hay ítems) -->
+      <!-- Resumen de Costos Comunitarios + Formulario de Cierre (visible cuando hay ítems) -->
       <form id="checkout-form" onsubmit="handleSubmitWeeklyOrder(event)" class="hidden space-y-4 pt-4 border-t border-stone-200">
         
-        <!-- Aporte Comunitario Opcional -->
-        <div class="p-3.5 rounded-2xl bg-tierra-50/70 border border-tierra-200/90 space-y-2">
+        <!-- Detalle Transparente: 21% Gestión + División de Nafta -->
+        <div class="p-3.5 rounded-2xl bg-tierra-50/80 border border-tierra-200/90 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-black text-tierra-950">🌱 Aporte voluntario comunitario</span>
-            <span id="checkout-contribution-amount" class="font-mono text-xs font-black text-tierra-800">$0</span>
+            <span class="text-xs font-black text-tierra-950">🌿 Agregados de la compra conjunta</span>
+            <span class="text-[10px] font-mono font-black px-2 py-0.5 rounded-full bg-tierra-100 text-tierra-800 border border-tierra-200">Lunes 15:00 hs</span>
           </div>
-          <p class="text-[11px] text-tierra-800/80 leading-snug">
-            Ayuda a sostener la logística y organización del nodo. Es 100% opcional.
+
+          <div class="space-y-1.5 text-xs">
+            <div class="flex items-center justify-between gap-2 text-stone-700">
+              <span><strong>21%</strong> gestión de la compra conjunta</span>
+              <span id="checkout-management-amount" class="font-mono font-black text-tierra-800">+$0</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 text-stone-700">
+              <span>⛽ Nafta compartida (<span id="checkout-fuel-formula">$70.000 ÷ 1</span>)</span>
+              <span id="checkout-fuel-amount" class="font-mono font-black text-tierra-800">~$70.000</span>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-tierra-900/80 leading-snug border-t border-tierra-200/70 pt-2">
+            La nafta ($70.000) se divide entre <strong>todxs lxs que pidan</strong>. El monto definitivo se confirma al cierre del <strong>lunes a las 15:00 hs</strong> y se comunica a cada participante.
           </p>
-          <div class="grid grid-cols-3 gap-1.5">
-            <button type="button" onclick="setContributionPct(0)" id="contrib-btn-0" class="py-1.5 rounded-xl text-xs font-bold border border-tierra-200 bg-white text-stone-700 cursor-pointer">Sin aporte</button>
-            <button type="button" onclick="setContributionPct(3)" id="contrib-btn-3" class="py-1.5 rounded-xl text-xs font-black border border-tierra-600 bg-tierra-600 text-white cursor-pointer">3% sugerido</button>
-            <button type="button" onclick="setContributionPct(5)" id="contrib-btn-5" class="py-1.5 rounded-xl text-xs font-bold border border-tierra-200 bg-white text-stone-700 cursor-pointer">5% solidario</button>
-          </div>
         </div>
 
         <!-- Datos del Comprador -->
@@ -368,12 +414,27 @@
         <!-- Resumen de Totales & Botón Finalizar Pedido -->
         <div class="pt-3 border-t border-stone-200 space-y-2">
           <div class="flex items-center justify-between text-xs text-stone-600 font-semibold">
-            <span>Subtotal alimentos</span>
-            <span id="checkout-subtotal" class="font-mono">$0</span>
+            <span>Total del pedido (productos)</span>
+            <span id="checkout-subtotal" class="font-mono font-bold text-stone-800">$0</span>
           </div>
-          <div class="flex items-center justify-between text-base font-black text-stone-900">
-            <span>Total a abonar</span>
-            <span id="checkout-grand-total" class="font-mono text-tierra-700 text-lg">$0</span>
+          <div class="flex items-center justify-between text-xs text-stone-600 font-semibold">
+            <span>Gestión compra conjunta (21%)</span>
+            <span id="checkout-management-row" class="font-mono font-bold text-tierra-700">+$0</span>
+          </div>
+          <div class="flex items-center justify-between text-xs text-stone-700 font-bold pt-1 border-t border-stone-100">
+            <span>Subtotal pedido + gestión (21%)</span>
+            <span id="checkout-subtotal-with-mgmt" class="font-mono text-stone-900">$0</span>
+          </div>
+          <div class="flex items-center justify-between text-xs text-stone-600 font-semibold">
+            <span id="checkout-fuel-row-label">Nafta estimada hoy ($70.000 ÷ 1)</span>
+            <span id="checkout-fuel-row" class="font-mono font-bold text-tierra-700">~$70.000</span>
+          </div>
+          <div class="flex items-center justify-between text-base font-black text-stone-900 pt-2 border-t border-stone-200">
+            <div>
+              <span class="block leading-tight">Total estimado hoy</span>
+              <span class="text-[10px] font-semibold text-stone-500 block">La nafta baja a medida que se suman vecinxs</span>
+            </div>
+            <span id="checkout-grand-total" class="font-mono text-tierra-700 text-lg shrink-0">$0</span>
           </div>
 
           <button 
@@ -449,19 +510,21 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="/js/firebase-config.js?v=20261204c"></script>
   <script src="/js/firebase-sync.js?v=20261204c"></script>
-  <script src="/js/stock-local-data.js?v=20261205a" charset="UTF-8"></script>
+  <script src="/js/stock-local-data.js?v=20261205b" charset="UTF-8"></script>
 
   <script>
     const WHATSAPP_NUMBER = '5491127452476';
     const CART_STORAGE_KEY = 'elementales_comprasemanal_cart_v1';
+    const MANAGEMENT_FEE_PCT = 21;
+    const FUEL_TOTAL_ARS = 70000;
 
     let allWeeklyProducts = [];
+    let currentCycleParticipants = []; // [{ key, displayName, timestamp }]
     let cart = {}; // { productId: qty }
     let activeCategory = 'Todos';
     let activeSubcategory = 'Todos';
     let searchQuery = '';
     let visibleLimit = 36;
-    let contributionPct = 3;
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, m => ({
@@ -567,6 +630,142 @@
           renderCartUI();
         }
       });
+    }
+
+    // -------------------------------------------------------------------------
+    // 1.B PARTICIPANTES DE ESTA SEMANA & DIVISIÓN DE NAFTA ($70.000 ÷ PEDIDOS)
+    // -------------------------------------------------------------------------
+    function getCurrentWeeklyCycleStartMs() {
+      // Cierre semanal: Lunes a las 15:00 hs hora Argentina (UTC-3).
+      // El ciclo abierto actual comenzó el último lunes a las 15:00 hs ART (18:00 UTC).
+      const now = Date.now();
+      const AR_OFFSET_MS = -3 * 60 * 60 * 1000;
+      const arNow = new Date(now + AR_OFFSET_MS);
+      const day = arNow.getUTCDay(); // 0=Dom, 1=Lun, ... 6=Sab
+      const hour = arNow.getUTCHours();
+      let daysBack = (day - 1 + 7) % 7;
+      if (daysBack === 0 && hour < 15) {
+        daysBack = 7;
+      }
+      const startAr = new Date(Date.UTC(
+        arNow.getUTCFullYear(),
+        arNow.getUTCMonth(),
+        arNow.getUTCDate() - daysBack,
+        15, 0, 0, 0
+      ));
+      return startAr.getTime() - AR_OFFSET_MS;
+    }
+
+    function formatParticipantPublicName(rawName) {
+      const clean = String(rawName || '').trim().replace(/\s+/g, ' ');
+      if (!clean) return 'Vecinx';
+      const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+      const parts = clean.split(' ').filter(Boolean);
+      if (parts.length === 1) return cap(parts[0]);
+      const firstName = cap(parts[0]);
+      const lastInitial = parts[parts.length - 1].charAt(0).toUpperCase();
+      return `${firstName} ${lastInitial}.`;
+    }
+
+    function isWeeklyOrder(o) {
+      if (!o) return false;
+      const st = String(o.status || '').toLowerCase();
+      if (st.includes('cancel') || st.includes('elimin')) return false;
+      const store = String(o.storeType || o.type || o.channel || '').toLowerCase();
+      const idStr = String(o.id || o.number || '').toUpperCase();
+      return store === 'semanal' || store === 'comprasemanal' || idStr.startsWith('SEM-');
+    }
+
+    function syncWeeklyParticipantsFromOrders(ordersList) {
+      if (!Array.isArray(ordersList)) return;
+      const cycleStart = getCurrentWeeklyCycleStartMs();
+      const byKey = new Map();
+
+      ordersList.forEach(o => {
+        if (!isWeeklyOrder(o)) return;
+        const ts = Number(o.timestamp || 0);
+        if (ts > 0 && ts < cycleStart) return;
+        const rawName = String(o.clientName || o.customerName || o.nombre || '').trim();
+        if (!rawName) return;
+        const phoneDigits = String(o.clientPhone || o.phone || o.telefono || '').replace(/\D+/g, '');
+        const key = phoneDigits.length >= 6 ? ('tel:' + phoneDigits.slice(-8)) : ('name:' + normalizeText(rawName));
+        const existing = byKey.get(key);
+        if (!existing || (ts > 0 && ts < existing.timestamp)) {
+          byKey.set(key, {
+            key,
+            displayName: formatParticipantPublicName(rawName),
+            timestamp: ts || Date.now()
+          });
+        }
+      });
+
+      currentCycleParticipants = Array.from(byKey.values()).sort((a, b) => a.timestamp - b.timestamp);
+      renderParticipantsBoard();
+      renderCartUI();
+    }
+
+    function loadInitialWeeklyParticipants() {
+      try {
+        const localOrders = JSON.parse(localStorage.getItem('elementales_orders') || '[]');
+        if (Array.isArray(localOrders) && localOrders.length > 0) {
+          syncWeeklyParticipantsFromOrders(localOrders);
+        } else {
+          renderParticipantsBoard();
+        }
+      } catch (e) {
+        renderParticipantsBoard();
+      }
+    }
+
+    function initFirebaseOrdersSync() {
+      if (typeof ElementalesFirebase === 'undefined' || !ElementalesFirebase.listenToOrders) return;
+      ElementalesFirebase.listenToOrders((cloudOrders) => {
+        if (Array.isArray(cloudOrders)) {
+          syncWeeklyParticipantsFromOrders(cloudOrders);
+        }
+      });
+    }
+
+    function renderParticipantsBoard() {
+      const countBadge = document.getElementById('participants-count-badge');
+      const fuelEstEl = document.getElementById('board-fuel-estimate');
+      const fuelHintEl = document.getElementById('board-fuel-next-hint');
+      const listEl = document.getElementById('participants-list');
+
+      const n = currentCycleParticipants.length;
+      if (countBadge) {
+        countBadge.textContent = n === 1 ? '1 sumadx' : `${n} sumadxs`;
+      }
+
+      if (fuelEstEl && fuelHintEl) {
+        if (n === 0) {
+          fuelEstEl.textContent = `${formatARS(FUEL_TOTAL_ARS)} a dividir entre quienes pidan`;
+          fuelHintEl.textContent = 'Cierre: Lunes 15:00 hs · ¡Sumate para abrir la compra!';
+        } else {
+          const perPersonNow = Math.round(FUEL_TOTAL_ARS / n);
+          const perPersonNext = Math.round(FUEL_TOTAL_ARS / (n + 1));
+          fuelEstEl.textContent = `Hoy ~${formatARS(perPersonNow)} c/u (${n} ${n === 1 ? 'pedido' : 'pedidos'})`;
+          fuelHintEl.textContent = `Si te sumás ahora baja a ~${formatARS(perPersonNext)} c/u · Cierre lunes 15:00 hs`;
+        }
+      }
+
+      if (listEl) {
+        if (n === 0) {
+          listEl.innerHTML = `
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-600 bg-[#fcfaf8] border border-stone-200 px-3 py-1.5 rounded-2xl">
+              <span>🌱</span>
+              <span>¡Sé el/la primerx en sumarte esta semana! Tu nombre aparecerá acá al cerrar tu pedido.</span>
+            </span>
+          `;
+        } else {
+          listEl.innerHTML = currentCycleParticipants.map(p => `
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tierra-50 border border-tierra-200 text-tierra-900 text-xs font-bold shadow-2xs">
+              <span class="w-2 h-2 rounded-full bg-tierra-500"></span>
+              <span>${escapeHtml(p.displayName)}</span>
+            </span>
+          `).join('');
+        }
+      }
     }
 
     // -------------------------------------------------------------------------
@@ -866,6 +1065,18 @@
       renderCartUI();
     }
 
+    function getEstimatedParticipantsIncludingCurrentBuyer() {
+      const baseCount = currentCycleParticipants.length;
+      const inputPhone = String(document.getElementById('buyer-phone')?.value || '').replace(/\D+/g, '');
+      const inputName = normalizeText(document.getElementById('buyer-name')?.value || '');
+      const alreadyInList = currentCycleParticipants.some(p => {
+        if (inputPhone.length >= 6 && p.key === ('tel:' + inputPhone.slice(-8))) return true;
+        if (inputName && p.key === ('name:' + inputName)) return true;
+        return false;
+      });
+      return Math.max(1, alreadyInList ? baseCount : baseCount + 1);
+    }
+
     function getCartSummary() {
       const items = [];
       let subtotal = 0;
@@ -888,27 +1099,37 @@
           total: lineTotal
         });
       });
-      const contribution = contributionPct > 0 ? Math.round((subtotal * contributionPct) / 100) : 0;
-      const grandTotal = subtotal + contribution;
-      return { items, subtotal, contribution, grandTotal, totalQty };
-    }
-
-    function setContributionPct(pct) {
-      contributionPct = pct;
-      [0, 3, 5].forEach(v => {
-        const btn = document.getElementById(`contrib-btn-${v}`);
-        if (!btn) return;
-        if (v === pct) {
-          btn.className = 'py-1.5 rounded-xl text-xs font-black border border-tierra-600 bg-tierra-600 text-white cursor-pointer';
-        } else {
-          btn.className = 'py-1.5 rounded-xl text-xs font-bold border border-tierra-200 bg-white text-stone-700 hover:bg-tierra-50 cursor-pointer';
-        }
-      });
-      renderCartUI();
+      const managementFee = Math.round((subtotal * MANAGEMENT_FEE_PCT) / 100);
+      const subtotalWithManagement = subtotal + managementFee;
+      const estimatedParticipants = getEstimatedParticipantsIncludingCurrentBuyer();
+      const estimatedFuel = subtotal > 0 ? Math.round(FUEL_TOTAL_ARS / estimatedParticipants) : 0;
+      const grandTotal = subtotalWithManagement + estimatedFuel;
+      return {
+        items,
+        subtotal,
+        managementFeePct: MANAGEMENT_FEE_PCT,
+        managementFee,
+        subtotalWithManagement,
+        fuelTotal: FUEL_TOTAL_ARS,
+        estimatedParticipants,
+        estimatedFuel,
+        grandTotal,
+        totalQty
+      };
     }
 
     function renderCartUI() {
-      const { items, subtotal, contribution, grandTotal, totalQty } = getCartSummary();
+      const {
+        items,
+        subtotal,
+        managementFee,
+        subtotalWithManagement,
+        fuelTotal,
+        estimatedParticipants,
+        estimatedFuel,
+        grandTotal,
+        totalQty
+      } = getCartSummary();
 
       const hcCount = document.getElementById('header-cart-count');
       const hcTotal = document.getElementById('header-cart-total');
@@ -958,10 +1179,24 @@
       `).join('');
 
       const elSub = document.getElementById('checkout-subtotal');
-      const elContrib = document.getElementById('checkout-contribution-amount');
+      const elMgmtTop = document.getElementById('checkout-management-amount');
+      const elMgmtRow = document.getElementById('checkout-management-row');
+      const elSubMgmt = document.getElementById('checkout-subtotal-with-mgmt');
+      const elFuelFormula = document.getElementById('checkout-fuel-formula');
+      const elFuelTop = document.getElementById('checkout-fuel-amount');
+      const elFuelRowLabel = document.getElementById('checkout-fuel-row-label');
+      const elFuelRow = document.getElementById('checkout-fuel-row');
       const elGrand = document.getElementById('checkout-grand-total');
+
+      const fuelFormulaStr = `${formatARS(fuelTotal)} ÷ ${estimatedParticipants}`;
       if (elSub) elSub.textContent = formatARS(subtotal);
-      if (elContrib) elContrib.textContent = contribution > 0 ? `+${formatARS(contribution)}` : '$0';
+      if (elMgmtTop) elMgmtTop.textContent = `+${formatARS(managementFee)}`;
+      if (elMgmtRow) elMgmtRow.textContent = `+${formatARS(managementFee)}`;
+      if (elSubMgmt) elSubMgmt.textContent = formatARS(subtotalWithManagement);
+      if (elFuelFormula) elFuelFormula.textContent = fuelFormulaStr;
+      if (elFuelTop) elFuelTop.textContent = `~${formatARS(estimatedFuel)}`;
+      if (elFuelRowLabel) elFuelRowLabel.textContent = `Nafta estimada hoy (${fuelFormulaStr})`;
+      if (elFuelRow) elFuelRow.textContent = `~${formatARS(estimatedFuel)}`;
       if (elGrand) elGrand.textContent = formatARS(grandTotal);
     }
 
@@ -1030,8 +1265,14 @@
         items: summary.items,
         totalItems: summary.totalQty,
         subtotal: summary.subtotal,
-        communityContribution: summary.contribution,
-        contributionType: contributionPct > 0 ? `${contributionPct}%` : 'Sin aporte',
+        managementFeePct: summary.managementFeePct,
+        managementFee: summary.managementFee,
+        communityContribution: summary.managementFee,
+        contributionType: `${summary.managementFeePct}% Gestión compra conjunta`,
+        subtotalWithManagement: summary.subtotalWithManagement,
+        fuelTotalPool: summary.fuelTotal,
+        fuelParticipantsAtOrder: summary.estimatedParticipants,
+        fuelEstimatedShare: summary.estimatedFuel,
         total: summary.grandTotal,
         notes: notes,
         storeType: 'semanal',
@@ -1049,7 +1290,7 @@
         console.warn('Error guardando pedido semanal en Firebase:', err);
       }
 
-      // 2. Respaldo en localStorage (compatible con Gestión)
+      // 2. Respaldo en localStorage (compatible con Gestión) y actualización inmediata de participantes
       try {
         const prev = JSON.parse(localStorage.getItem('elementales_orders') || '[]');
         prev.unshift(newOrder);
@@ -1058,6 +1299,7 @@
         // Recordar datos del comprador para próxima semana
         localStorage.setItem('elementales_weekly_buyer_name', name);
         localStorage.setItem('elementales_weekly_buyer_phone', phone);
+        syncWeeklyParticipantsFromOrders(prev);
       } catch (err) {}
 
       // 3. Armar mensaje de WhatsApp al número oficial +54 9 11 2745-2476
@@ -1075,9 +1317,12 @@
         `*Productos:*`,
         itemsText,
         `────────────────────`,
-        `Subtotal: ${formatARS(summary.subtotal)}`,
-        summary.contribution > 0 ? `🌱 Aporte voluntario (${contributionPct}%): +${formatARS(summary.contribution)}` : '',
-        `*TOTAL: ${formatARS(summary.grandTotal)}*`
+        `Total pedido (productos): ${formatARS(summary.subtotal)}`,
+        `🌿 Gestión compra conjunta (${summary.managementFeePct}%): +${formatARS(summary.managementFee)}`,
+        `Subtotal pedido + gestión: ${formatARS(summary.subtotalWithManagement)}`,
+        `⛽ Nafta compartida (${formatARS(summary.fuelTotal)} ÷ ${summary.estimatedParticipants} hoy): ~${formatARS(summary.estimatedFuel)}`,
+        `*(El valor final de la nafta se confirma al cierre del lunes 15:00 hs y se comunica a cada participante)*`,
+        `*TOTAL ESTIMADO HOY: ${formatARS(summary.grandTotal)}*`
       ].filter(Boolean).join('\n');
 
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waLines)}`;
@@ -1105,12 +1350,33 @@
       if (link) link.href = waUrl;
       if (box) {
         box.innerHTML = `
-          <div class="font-bold text-stone-800 pb-1 border-b border-stone-200 flex justify-between">
+          <div class="font-bold text-stone-800 pb-1.5 border-b border-stone-200 flex justify-between">
             <span>${escapeHtml(order.clientName)}</span>
-            <span class="font-mono text-tierra-700">${formatARS(order.total)}</span>
+            <span class="font-mono text-tierra-700">${formatARS(order.total)} <span class="text-[10px] font-normal text-stone-500">(est.)</span></span>
           </div>
           <div class="space-y-0.5 text-stone-600 pt-1">
-            ${order.items.map(i => `<div><strong>${i.qty}x</strong> ${escapeHtml(i.name)}</div>`).join('')}
+            ${order.items.map(i => `<div><strong>${i.qty}x</strong> ${escapeHtml(i.name)} · <span class="font-mono">${formatARS(i.total)}</span></div>`).join('')}
+          </div>
+          <div class="pt-2 mt-1.5 border-t border-stone-200 space-y-1 text-[11px] text-stone-700">
+            <div class="flex justify-between">
+              <span>Total pedido (productos)</span>
+              <span class="font-mono font-bold">${formatARS(order.subtotal)}</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Gestión compra conjunta (${order.managementFeePct || 21}%)</span>
+              <span class="font-mono font-bold text-tierra-700">+${formatARS(order.managementFee)}</span>
+            </div>
+            <div class="flex justify-between font-bold text-stone-900">
+              <span>Subtotal pedido + gestión</span>
+              <span class="font-mono">${formatARS(order.subtotalWithManagement)}</span>
+            </div>
+            <div class="flex justify-between">
+              <span>⛽ Nafta (${formatARS(order.fuelTotalPool || 70000)} ÷ ${order.fuelParticipantsAtOrder || 1} hoy)</span>
+              <span class="font-mono font-bold text-tierra-700">~${formatARS(order.fuelEstimatedShare)}</span>
+            </div>
+            <p class="text-[10px] text-tierra-800 bg-tierra-50 border border-tierra-200 rounded-xl p-2 mt-1 leading-snug">
+              📌 El total exacto de la nafta se confirma al cierre del <strong>lunes a las 15:00 hs</strong> y se te comunicará según el total de participantes.
+            </p>
           </div>
           <div class="pt-1.5 border-t border-stone-200 text-[11px] text-stone-500">
             📍 ${escapeHtml(order.nodoNombre)} · 💳 ${escapeHtml(order.paymentMethod)}
@@ -1136,8 +1402,10 @@
     document.addEventListener('DOMContentLoaded', () => {
       loadCart();
       loadInitialWeeklyProducts();
+      loadInitialWeeklyParticipants();
       renderCartUI();
       initFirebaseProductsSync();
+      initFirebaseOrdersSync();
 
       // Precargar nombre y teléfono si ya compró antes
       try {
@@ -1146,6 +1414,12 @@
         if (savedName && document.getElementById('buyer-name')) document.getElementById('buyer-name').value = savedName;
         if (savedPhone && document.getElementById('buyer-phone')) document.getElementById('buyer-phone').value = savedPhone;
       } catch (e) {}
+
+      // Recalcular nafta estimada si el comprador escribe su teléfono/nombre (evita contarlo doble si ya pidió)
+      ['buyer-name', 'buyer-phone'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', () => renderCartUI());
+      });
     });
   </script>
 </body>
