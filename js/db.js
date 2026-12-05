@@ -463,21 +463,31 @@ const ElementalesDB = {
   // -----------------------------------------------------------------------
   // 6. SINCRONIZACIÓN CON EXCEL LOCAL Y GOOGLE SHEETS EN LA NUBE
   // -----------------------------------------------------------------------
+  DEFAULT_SHEETS_WEBHOOK_URL: 'https://script.google.com/macros/s/AKfycbzDpQ5gMUa_n36gsTSxY9UUaNw63tUHxWCNsCHohakbeneQIaR8qRSUJgbf8wEJxvo/exec',
+
   getSheetsWebhookUrl() {
-    return localStorage.getItem('elementales_sheets_webhook_url') || 
+    return (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.sheetsWebhookUrl) ||
+           localStorage.getItem('elementales_sheets_webhook_url') || 
            (window.ELEMENTALES_CONFIG && window.ELEMENTALES_CONFIG.sheetsWebhookUrl) || 
-           '';
+           this.DEFAULT_SHEETS_WEBHOOK_URL;
   },
 
   setSheetsWebhookUrl(url) {
-    if (!url) {
+    const clean = (url || '').trim();
+    if (!clean) {
       localStorage.removeItem('elementales_sheets_webhook_url');
     } else {
-      localStorage.setItem('elementales_sheets_webhook_url', url.trim());
+      localStorage.setItem('elementales_sheets_webhook_url', clean);
+    }
+    if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.saveSheetsWebhookConfig) {
+      ElementalesFirebase.saveSheetsWebhookConfig(clean, '1DgNJUNT3HiWlExjDQiVtIMVhQgp4GdWIvFi3qZrTFi8');
     }
   },
 
   async syncOrderToGoogleSheets(order) {
+    if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.syncOrderToSheetsWebhook) {
+      return await ElementalesFirebase.syncOrderToSheetsWebhook(order);
+    }
     const webhookUrl = this.getSheetsWebhookUrl();
     if (!webhookUrl || !webhookUrl.startsWith('http')) return false;
 
@@ -485,7 +495,7 @@ const ElementalesDB = {
       await fetch(webhookUrl, {
         method: 'POST',
         mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(order)
       });
       return true;

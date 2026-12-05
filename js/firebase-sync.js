@@ -15,6 +15,10 @@
 }(typeof self !== 'undefined' ? self : this, function () {
 
   const COLLECTION_NAME = 'pedidos';
+  const SHEETS_CONFIG_COLLECTION = 'config';
+  const SHEETS_CONFIG_DOC = 'google_sheets';
+  const DEFAULT_SPREADSHEET_ID = '1DgNJUNT3HiWlExjDQiVtIMVhQgp4GdWIvFi3qZrTFi8';
+  const DEFAULT_SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzDpQ5gMUa_n36gsTSxY9UUaNw63tUHxWCNsCHohakbeneQIaR8qRSUJgbf8wEJxvo/exec';
 
   const ElementalesFirebase = {
     isReady: false,
@@ -23,6 +27,10 @@
     app: null,
     activeUnsubscribe: null,
     statusText: 'Iniciando conexión con Firebase...',
+    sheetsWebhookUrl: DEFAULT_SHEETS_WEBHOOK_URL,
+    spreadsheetId: DEFAULT_SPREADSHEET_ID,
+    _sheetsConfigLoaded: false,
+    _lastSheetSyncByOrderId: {},
 
     // -----------------------------------------------------------------------
     // 1. INICIALIZACIÓN DE FIREBASE & FIRESTORE
@@ -71,6 +79,15 @@
         this.statusText = 'Conectado a Firebase Firestore en tiempo real';
         console.log('[Firebase] Cloud Firestore conectado con éxito. Colección principal:', COLLECTION_NAME);
 
+        // Cargar caché local y configuración global del Webhook de Google Sheets
+        try {
+          if (typeof localStorage !== 'undefined') {
+            const cachedUrl = localStorage.getItem('elementales_sheets_webhook_url');
+            if (cachedUrl) this.sheetsWebhookUrl = cachedUrl.trim();
+          }
+        } catch (eCache) {}
+        this.loadSheetsWebhookConfig().catch(() => {});
+
         this.emitStatusChange('ready');
         return true;
       } catch (err) {
@@ -110,9 +127,9 @@
     },
 
     // -----------------------------------------------------------------------
-    // 3. GUARDAR O ACTUALIZAR PEDIDO EN FIRESTORE
+    // 3. GUARDAR O ACTUALIZAR PEDIDO EN FIRESTORE (+ GOOGLE SHEETS WEBHOOK)
     // -----------------------------------------------------------------------
-    async saveOrder(order) {
+    async saveOrder(order, options = {}) {
       if (!order) return { success: false, error: 'Pedido vacío' };
 
       if (!this.init()) {
@@ -133,11 +150,141 @@
         await this.db.collection(COLLECTION_NAME).doc(docId).set(orderToSave, { merge: true });
         console.log(`[Firebase] ✓ Pedido #${docId} guardado/actualizado con éxito en Firestore`);
 
+        // Enviar automáticamente al Google Sheet (solapa PEDIDOS) si hay Webhook configurado
+        if (!options.skipSheetsSync) {
+          this.syncOrderToSheetsWebhook(orderToSave).catch(() => {});
+        }
+
         this.emitOrderEvent('order_saved', orderToSave);
         return { success: true, id: docId, order: orderToSave };
       } catch (err) {
         console.error('[Firebase] Error guardando pedido en Firestore:', err);
         return { success: false, error: err.message || err };
+      }
+    },
+
+    // -----------------------------------------------------------------------
+    // 3.B SINCRONIZACIÓN GLOBAL CON GOOGLE SHEETS (SOLAPA PEDIDOS)
+    // -----------------------------------------------------------------------
+    async saveSheetsWebhookConfig(webhookUrl, spreadsheetId) {
+      const cleanUrl = String(webhookUrl || '').trim();
+      const cleanSheetId = String(spreadsheetId || this.spreadsheetId || DEFAULT_SPREADSHEET_ID).trim();
+      this.sheetsWebhookUrl = cleanUrl;
+      this.spreadsheetId = cleanSheetId;
+      this._sheetsConfigLoaded = true;
+
+      try {
+        if (typeof localStorage !== 'undefined') {
+          if (cleanUrl) localStorage.setItem('elementales_sheets_webhook_url', cleanUrl);
+          else localStorage.removeItem('elementales_sheets_webhook_url');
+        }
+      } catch (e) {}
+
+      if (!this.init()) return { success: false, error: 'Firebase no inicializado' };
+      try {
+        await this.db.collection(SHEETS_CONFIG_COLLECTION).doc(SHEETS_CONFIG_DOC).set({
+          webhookUrl: cleanUrl,
+          spreadsheetId: cleanSheetId,
+          updatedAt: Date.now()
+        }, { merge: true });
+        console.log('[Firebase] ✓ Configuración de Google Sheets guardada en la nube');
+        return { success: true, webhookUrl: cleanUrl, spreadsheetId: cleanSheetId };
+      } catch (err) {
+        console.warn('[Firebase] Error guardando configuración de Google Sheets:', err);
+        return { success: false, error: err.message || err };
+      }
+    },
+
+    async loadSheetsWebhookConfig() {
+      if (!this.init()) return { webhookUrl: this.sheetsWebhookUrl || '', spreadsheetId: this.spreadsheetId };
+      try {
+        const doc = await this.db.collection(SHEETS_CONFIG_COLLECTION).doc(SHEETS_CONFIG_DOC).get();
+        if (doc.exists) {
+          const data = doc.data() || {};
+          const url = String(data.webhookUrl || DEFAULT_SHEETS_WEBHOOK_URL).trim();
+          this.sheetsWebhookUrl = url;
+          if (data.spreadsheetId) this.spreadsheetId = String(data.spreadsheetId).trim();
+          this._sheetsConfigLoaded = true;
+          try {
+            if (typeof localStorage !== 'undefined') {
+              if (url) localStorage.setItem('elementales_sheets_webhook_url', url);
+              else localStorage.removeItem('elementales_sheets_webhook_url');
+            }
+          } catch (e) {}
+          if (typeof window !== 'undefined' && window.dispatchEvent) {
+            window.dispatchEvent(new CustomEvent('elementales:sheetsConfigLoaded', {
+              detail: { webhookUrl: url, spreadsheetId: this.spreadsheetId }
+            }));
+          }
+          return { webhookUrl: url, spreadsheetId: this.spreadsheetId };
+        }
+      } catch (err) {
+        console.warn('[Firebase] Error cargando configuración de Google Sheets:', err);
+      }
+      this._sheetsConfigLoaded = true;
+      return { webhookUrl: this.sheetsWebhookUrl || '', spreadsheetId: this.spreadsheetId };
+    },
+
+    async syncOrderToSheetsWebhook(order) {
+      if (!order) return false;
+      let webhookUrl = this.sheetsWebhookUrl;
+      if (!webhookUrl && typeof localStorage !== 'undefined') {
+        try { webhookUrl = (localStorage.getItem('elementales_sheets_webhook_url') || '').trim(); } catch (e) {}
+      }
+      if (!webhookUrl && !this._sheetsConfigLoaded) {
+        const cfg = await this.loadSheetsWebhookConfig();
+        webhookUrl = cfg.webhookUrl;
+      }
+      if (!webhookUrl || !webhookUrl.startsWith('http')) return false;
+
+      // Evitar envíos duplicados si ElementalesDB y ElementalesFirebase se llaman juntos
+      const orderKey = String(order.id || order.number || '');
+      const now = Date.now();
+      if (orderKey && this._lastSheetSyncByOrderId[orderKey] && (now - this._lastSheetSyncByOrderId[orderKey]) < 3000) {
+        return true;
+      }
+      if (orderKey) this._lastSheetSyncByOrderId[orderKey] = now;
+
+      try {
+        await fetch(webhookUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(order)
+        });
+        console.log(`[GoogleSheets] ✓ Pedido #${orderKey || 'nuevo'} enviado a solapa PEDIDOS`);
+        return true;
+      } catch (err) {
+        console.warn('[GoogleSheets] Error enviando pedido al Webhook:', err);
+        return false;
+      }
+    },
+
+    async syncAllOrdersToSheetsWebhook(orders) {
+      if (!Array.isArray(orders) || orders.length === 0) return { success: false, count: 0, error: 'No hay pedidos para enviar.' };
+      let webhookUrl = this.sheetsWebhookUrl;
+      if (!webhookUrl && typeof localStorage !== 'undefined') {
+        try { webhookUrl = (localStorage.getItem('elementales_sheets_webhook_url') || '').trim(); } catch (e) {}
+      }
+      if (!webhookUrl) {
+        const cfg = await this.loadSheetsWebhookConfig();
+        webhookUrl = cfg.webhookUrl;
+      }
+      if (!webhookUrl || !webhookUrl.startsWith('http')) {
+        return { success: false, count: 0, error: 'Primero guarda la URL del Webhook de Apps Script.' };
+      }
+      try {
+        await fetch(webhookUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'sync_all', orders: orders.map(o => this.cleanData(o)) })
+        });
+        console.log(`[GoogleSheets] ✓ Volcado masivo de ${orders.length} pedidos enviado a solapa PEDIDOS`);
+        return { success: true, count: orders.length };
+      } catch (err) {
+        console.warn('[GoogleSheets] Error en envío masivo:', err);
+        return { success: false, count: 0, error: err.message || String(err) };
       }
     },
 
@@ -257,7 +404,7 @@
       let uploaded = 0;
       for (const order of localOrders) {
         if (!order || (!order.clientName && !order.items)) continue;
-        const res = await this.saveOrder(order);
+        const res = await this.saveOrder(order, { skipSheetsSync: true });
         if (res && res.success) uploaded++;
       }
       console.log(`[Firebase] Sincronización completada: ${uploaded} pedidos respaldados en la nube.`);

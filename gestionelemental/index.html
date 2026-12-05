@@ -2629,12 +2629,12 @@
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="text-base">☁️</span>
-              <span class="font-black text-sm text-stone-900">Google Sheets en Vivo (Opcional Webhook)</span>
+              <span class="font-black text-sm text-stone-900">Google Sheets en Vivo (Solapa PEDIDOS)</span>
             </div>
-            <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-mono text-[10px] font-bold">Cloud</span>
+            <span id="badge-sheets-webhook-status" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-mono text-[10px] font-bold">Sin vincular</span>
           </div>
           <p class="text-stone-600 leading-relaxed">
-            Si deseas que los pedidos también se envíen en tiempo real directamente a tu Google Sheet en la nube (<a href="https://docs.google.com/spreadsheets/d/1YJPR8bAyfuXbjCxFO7vxHFqLHLbPmoMD" target="_blank" class="text-emerald-700 underline font-semibold">Base Oficial</a>), puedes vincular un Webhook de Google Apps Script:
+            Todos los pedidos nuevos (desde cualquier celular o desde Gestión) se envían automáticamente a la solapa <strong>PEDIDOS</strong> de tu <a href="https://docs.google.com/spreadsheets/d/1DgNJUNT3HiWlExjDQiVtIMVhQgp4GdWIvFi3qZrTFi8/edit" target="_blank" class="text-emerald-700 underline font-semibold">Base Oficial en Google Sheets</a>. La URL se guarda en Firebase para toda la red:
           </p>
           <div>
             <label class="block font-bold text-stone-700 mb-1">URL de Aplicación Web (Apps Script Webhook):</label>
@@ -2655,50 +2655,105 @@
             </div>
           </div>
 
+          <!-- Acciones rápidas de sincronización hacia Google Sheets -->
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button
+              type="button"
+              id="btn-sync-all-sheets"
+              onclick="syncAllOrdersToGoogleSheets()"
+              class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs cursor-pointer transition-all active:scale-95"
+            >
+              📤 Volcar todos los pedidos actuales al Sheet
+            </button>
+            <button
+              type="button"
+              onclick="testSheetsWebhookOrder()"
+              class="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-300 font-bold text-xs cursor-pointer transition-all active:scale-95"
+            >
+              🧪 Enviar pedido de prueba
+            </button>
+          </div>
+          <p id="sheets-sync-result-msg" class="hidden text-xs font-semibold text-emerald-700"></p>
+
           <!-- Instrucciones y código Apps Script -->
           <div class="pt-2 border-t border-stone-200/80">
-            <details class="cursor-pointer group">
+            <details class="cursor-pointer group" open>
               <summary class="font-bold text-stone-800 hover:text-emerald-700 flex items-center justify-between select-none">
-                <span>📖 Ver código listo para copiar en Google Sheets (Apps Script)</span>
+                <span>📖 Código Apps Script listo para pegar en tu Google Sheet</span>
                 <span class="text-stone-400 group-open:rotate-180 transition-transform">▼</span>
               </summary>
               <div class="mt-3 p-3 bg-stone-900 text-stone-100 rounded-xl space-y-2 text-[11px] font-mono overflow-x-auto">
                 <div class="flex items-center justify-between pb-1 border-b border-stone-700 text-stone-400 font-sans text-xs">
-                  <span>Código de Apps Script (15 líneas)</span>
+                  <span>Apps Script (Upsert sin duplicados + Envío masivo)</span>
                   <button type="button" onclick="copyAppsScriptCode()" class="text-emerald-400 hover:text-emerald-300 font-bold underline cursor-pointer">
                     Copiar Código
                   </button>
                 </div>
-                <pre id="apps-script-code-block" class="whitespace-pre">function doPost(e) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = ss.getSheetByName("PEDIDOS");
-  if (!sheet) {
-    sheet = ss.insertSheet("PEDIDOS", 0);
-    sheet.appendRow(["ID Pedido", "Fecha", "Hora", "Cliente", "Teléfono", "Canal / Tienda", "Detalle de Alimentos", "Cant. Ítems", "Total ($)", "Forma de Pago", "Estado", "Retiro / Círculo", "Notas"]);
+                <pre id="apps-script-code-block" class="whitespace-pre">function doGet() {
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "ok", sheet: "PEDIDOS" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName("PEDIDOS");
+    if (!sheet) {
+      sheet = ss.insertSheet("PEDIDOS");
+      sheet.appendRow(["ID Pedido", "Fecha", "Hora", "Cliente", "Teléfono", "Canal / Tienda", "Detalle de Alimentos", "Cant. Ítems", "Total ($)", "Forma de Pago", "Estado", "Retiro / Círculo", "Notas"]);
+    }
+    var payload = JSON.parse(e.postData.contents || "{}");
+    var list = (payload.action === "sync_all" && Array.isArray(payload.orders)) ? payload.orders : [payload];
+    var lastRow = sheet.getLastRow();
+    var idMap = {};
+    if (lastRow > 1) {
+      var ids = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+      for (var i = 0; i < ids.length; i++) {
+        var key = String(ids[i][0] || "").trim();
+        if (key) idMap[key] = i + 2;
+      }
+    }
+    for (var j = 0; j < list.length; j++) {
+      var data = list[j] || {};
+      var orderId = String(data.id || ("ORD-" + (data.number || new Date().getTime()))).trim();
+      var items = Array.isArray(data.items)
+        ? data.items.map(function(it){ return (it.qty || 1) + "x " + (it.name || it.nombre || ""); }).join(" | ")
+        : String(data.items || "");
+      var row = [
+        orderId,
+        data.dateStr || Utilities.formatDate(new Date(), "America/Argentina/Buenos_Aires", "dd/MM/yyyy"),
+        data.timeStr || Utilities.formatDate(new Date(), "America/Argentina/Buenos_Aires", "HH:mm"),
+        data.clientName || data.nombre || "Cliente",
+        data.clientPhone || data.telefono || "",
+        data.storeType || data.tipoCompra || data.type || "Semanal",
+        items,
+        data.totalItems || (Array.isArray(data.items) ? data.items.length : 1),
+        Number(data.total || 0),
+        data.paymentMethod || "Transferencia",
+        data.status || "Pendiente",
+        data.circuloNombre || data.nodoNombre || data.deliveryType || "Nodo Loma Verde",
+        data.notes || ""
+      ];
+      if (idMap[orderId]) {
+        sheet.getRange(idMap[orderId], 1, 1, row.length).setValues([row]);
+      } else {
+        sheet.appendRow(row);
+        idMap[orderId] = sheet.getLastRow();
+      }
+    }
+    return ContentService
+      .createTextOutput(JSON.stringify({ result: "success", count: list.length }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
   }
-  var data = JSON.parse(e.postData.contents);
-  var items = Array.isArray(data.items) ? data.items.map(function(i){ return (i.qty||1) + "x " + (i.name||""); }).join(", ") : (data.items || "");
-  var row = [
-    data.id || ("ORD-" + (data.number || new Date().getTime())),
-    data.dateStr || Utilities.formatDate(new Date(), "GMT-3", "dd/MM/yyyy"),
-    data.timeStr || Utilities.formatDate(new Date(), "GMT-3", "HH:mm"),
-    data.clientName || "Cliente",
-    data.clientPhone || "",
-    data.storeType || data.tipoCompra || "Semanal",
-    items,
-    data.totalItems || (data.items ? data.items.length : 1),
-    Number(data.total || 0),
-    data.paymentMethod || "Efectivo",
-    data.status || "Pendiente",
-    data.circuloNombre || data.nodoNombre || data.deliveryType || "Nodo Loma Verde",
-    data.notes || ""
-  ];
-  sheet.appendRow(row);
-  return ContentService.createTextOutput(JSON.stringify({result: "success"})).setMimeType(ContentService.MimeType.JSON);
 }</pre>
               </div>
               <p class="text-[11px] text-stone-500 mt-2">
-                <strong>Pasos:</strong> 1. En tu Google Sheet ve a <em>Extensiones > Apps Script</em>. 2. Pega este código. 3. Haz clic en <em>Implementar > Nueva implementación > Aplicación web</em> (acceso: "Cualquier persona"). 4. Copia la URL generada y pégala arriba.
+                <strong>Pasos (1 sola vez):</strong> 1. En tu Google Sheet andá a <em>Extensiones &gt; Apps Script</em>. 2. Pegá este código y guardá. 3. Hacé clic en <em>Implementar &gt; Nueva implementación &gt; Aplicación web</em> (Ejecutar como: "Yo" · Quién tiene acceso: "Cualquier persona"). 4. Copiá la URL terminada en <code>/exec</code> y pegala arriba.
               </p>
             </details>
           </div>
@@ -4384,11 +4439,11 @@
     <!-- Firebase Cloud Firestore SDK (Compat v10) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
-  <script src="/js/firebase-config.js?v=20261205b"></script>
-  <script src="/js/firebase-sync.js?v=20261205b"></script>
-  <script src="/js/stock-local-data.js?v=20261205b" charset="UTF-8"></script>
+  <script src="/js/firebase-config.js?v=20261205c"></script>
+  <script src="/js/firebase-sync.js?v=20261205d"></script>
+  <script src="/js/stock-local-data.js?v=20261205c" charset="UTF-8"></script>
   <script src="/js/vrde-sync.js?v=20261205b"></script>
-  <script src="/js/db.js?v=20261205b"></script>
+  <script src="/js/db.js?v=20261205d"></script>
   <script>
     // =========================================================================
     // 1. GESTIÓN DE ACCESO Y AUTENTICACIÓN (USUARIO Y CONTRASEÑA)
@@ -7012,6 +7067,13 @@
       if (o) {
         o.status = newStatus;
         saveAdminOrders();
+        try {
+          if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.saveOrder) {
+            ElementalesFirebase.saveOrder(o);
+          } else if (typeof ElementalesDB !== 'undefined' && ElementalesDB.syncOrderToGoogleSheets) {
+            ElementalesDB.syncOrderToGoogleSheets(o);
+          }
+        } catch (eSync) {}
         updateAdminKPIs();
         renderAdminOrdersTable();
         if (currentAdminTab === 'basedatos') renderAdminDatabaseTable();
@@ -8275,11 +8337,27 @@
     // =========================================================================
     // 5.A.2 SINCRONIZACIÓN CON EXCEL LOCAL & GOOGLE SHEETS
     // =========================================================================
-    function openExcelSyncModal() {
-      const input = document.getElementById('input-sheets-webhook-url');
-      if (input && typeof ElementalesDB !== 'undefined') {
-        input.value = ElementalesDB.getSheetsWebhookUrl();
+    function updateSheetsWebhookBadge(url) {
+      const badge = document.getElementById('badge-sheets-webhook-status');
+      if (!badge) return;
+      if (url && url.startsWith('http')) {
+        badge.textContent = 'Conectado (Cloud)';
+        badge.className = 'px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[10px] font-bold';
+      } else {
+        badge.textContent = 'Sin vincular';
+        badge.className = 'px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-mono text-[10px] font-bold';
       }
+    }
+
+    async function openExcelSyncModal() {
+      const input = document.getElementById('input-sheets-webhook-url');
+      let currentUrl = (typeof ElementalesDB !== 'undefined') ? ElementalesDB.getSheetsWebhookUrl() : '';
+      if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.loadSheetsWebhookConfig) {
+        const cfg = await ElementalesFirebase.loadSheetsWebhookConfig();
+        if (cfg && cfg.webhookUrl) currentUrl = cfg.webhookUrl;
+      }
+      if (input) input.value = currentUrl || '';
+      updateSheetsWebhookBadge(currentUrl);
       document.getElementById('modal-excel-sync')?.classList.remove('hidden');
     }
 
@@ -8287,14 +8365,84 @@
       document.getElementById('modal-excel-sync')?.classList.add('hidden');
     }
 
-    function saveSheetsWebhookUrl() {
+    async function saveSheetsWebhookUrl() {
       const input = document.getElementById('input-sheets-webhook-url');
+      const msg = document.getElementById('sheets-sync-result-msg');
       if (!input) return;
       const url = input.value.trim();
       if (typeof ElementalesDB !== 'undefined') {
         ElementalesDB.setSheetsWebhookUrl(url);
       }
-      alert(url ? '✅ Webhook de Google Sheets guardado correctamente.' : 'Webhook eliminado.');
+      if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.saveSheetsWebhookConfig) {
+        await ElementalesFirebase.saveSheetsWebhookConfig(url, '1DgNJUNT3HiWlExjDQiVtIMVhQgp4GdWIvFi3qZrTFi8');
+      }
+      updateSheetsWebhookBadge(url);
+      if (msg) {
+        msg.textContent = url
+          ? '✅ Webhook guardado en Firebase. Todos los pedidos nuevos entrarán directo en la solapa PEDIDOS.'
+          : 'Webhook eliminado.';
+        msg.classList.remove('hidden');
+      }
+      alert(url ? '✅ Webhook de Google Sheets guardado en la nube para toda la red.' : 'Webhook eliminado.');
+    }
+
+    async function syncAllOrdersToGoogleSheets() {
+      const btn = document.getElementById('btn-sync-all-sheets');
+      const msg = document.getElementById('sheets-sync-result-msg');
+      const orders = adminOrders || [];
+      if (orders.length === 0) {
+        alert('No hay pedidos cargados para enviar al Google Sheet.');
+        return;
+      }
+      if (btn) btn.disabled = true;
+      if (msg) {
+        msg.textContent = `Enviando ${orders.length} pedidos a la solapa PEDIDOS...`;
+        msg.classList.remove('hidden');
+      }
+      try {
+        if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.syncAllOrdersToSheetsWebhook) {
+          const res = await ElementalesFirebase.syncAllOrdersToSheetsWebhook(orders);
+          if (res.success) {
+            if (msg) msg.textContent = `✅ ${res.count} pedidos enviados a la solapa PEDIDOS del Google Sheet.`;
+          } else {
+            if (msg) msg.textContent = `⚠️ ${res.error || 'No se pudo enviar.'}`;
+          }
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function testSheetsWebhookOrder() {
+      const msg = document.getElementById('sheets-sync-result-msg');
+      const url = (document.getElementById('input-sheets-webhook-url')?.value || '').trim();
+      if (!url || !url.startsWith('http')) {
+        alert('Primero pegá y guardá la URL del Webhook de Apps Script.');
+        return;
+      }
+      const testOrder = {
+        id: 'TEST-' + Date.now().toString().slice(-5),
+        clientName: 'Prueba Conexión Gestión',
+        clientPhone: '5491100000000',
+        storeType: 'Prueba',
+        items: [{ qty: 1, name: 'Verificación solapa PEDIDOS' }],
+        totalItems: 1,
+        total: 0,
+        paymentMethod: 'Prueba',
+        status: 'Confirmado',
+        nodoNombre: 'Nodo Loma Verde',
+        notes: 'Pedido de prueba enviado desde Gestión Elemental'
+      };
+      if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.syncOrderToSheetsWebhook) {
+        await ElementalesFirebase.saveSheetsWebhookConfig(url, '1DgNJUNT3HiWlExjDQiVtIMVhQgp4GdWIvFi3qZrTFi8');
+        const ok = await ElementalesFirebase.syncOrderToSheetsWebhook(testOrder);
+        if (msg) {
+          msg.textContent = ok
+            ? `✅ Pedido de prueba ${testOrder.id} enviado. Revisá la solapa PEDIDOS en tu Google Sheet.`
+            : '⚠️ Error enviando pedido de prueba.';
+          msg.classList.remove('hidden');
+        }
+      }
     }
 
     function copyAppsScriptCode() {
@@ -10857,6 +11005,15 @@
       }
 
       saveAdminOrders();
+
+      // Sincronizar también con Firebase Firestore y Google Sheets (solapa PEDIDOS)
+      try {
+        if (typeof ElementalesDB !== 'undefined' && ElementalesDB.saveOrder) {
+          ElementalesDB.saveOrder(newOrder);
+        } else if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.saveOrder) {
+          ElementalesFirebase.saveOrder(newOrder);
+        }
+      } catch (eSyncWa) {}
 
       // Guardar también en almacenamiento específico de Oliva o Frutilla
       if (type === 'oliva') {
