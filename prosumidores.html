@@ -216,10 +216,8 @@
               id="p-nodo" 
               class="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs font-bold text-stone-800 outline-none cursor-pointer focus:border-[#a6634f]"
             >
-              <option value="nodo-lomaverde">📍 Sede Loma Verde (Escobar - Colectora y Rawson)</option>
-              <option value="nodo-cooperativa">📍 Chasqui Maschwitz (Punto Central Quinteros)</option>
-              <option value="nodo-central">📍 Central Vicente López (Av. Maipú)</option>
-              <option value="circulo-ciruelos">📍 Círculo Barrial Los Ciruelos (Loma Verde)</option>
+              <option value="nodo-lomaverde">📍 Nodo Loma Verde (Escobar)</option>
+              <option value="nodo-lucila">📍 Nodo La Lucila (Vicente López)</option>
               <option value="otro">📍 Otro barrio / Quiero armar un Círculo en mi zona</option>
             </select>
           </div>
@@ -505,10 +503,8 @@
             class="w-full bg-white border border-stone-200 text-xs font-bold text-stone-700 rounded-xl px-3 py-2.5 outline-none cursor-pointer shadow-2xs"
           >
             <option value="todos">🌐 Todos los Nodos</option>
-            <option value="nodo-lomaverde">📍 Sede Loma Verde</option>
-            <option value="nodo-cooperativa">📍 Chasqui Maschwitz</option>
-            <option value="nodo-central">📍 Central Vicente López</option>
-            <option value="circulo-ciruelos">📍 Círculo Los Ciruelos</option>
+            <option value="nodo-lomaverde">📍 Nodo Loma Verde</option>
+            <option value="nodo-lucila">📍 Nodo La Lucila</option>
             <option value="otro">📍 Otros Barrios</option>
           </select>
         </div>
@@ -758,10 +754,10 @@
         nombre: 'Lucas Benítez',
         telefono: '+54 9 11 2345 6789',
         email: 'lucas.benitez@coop.org',
-        nodo: 'nodo-cooperativa',
-        nodoNombre: 'Chasqui Maschwitz',
-        barrio: 'Maschwitz',
-        direccion: 'Cerca de la Estación Maschwitz',
+        nodo: 'nodo-lomaverde',
+        nodoNombre: 'Nodo Loma Verde',
+        barrio: 'Loma Verde',
+        direccion: 'Calle Los Ciruelos, Loma Verde',
         intereses: ['Bolsón de Verduras de Huerta', 'Harinas, Granos & Legumbres', 'Catálogo Semanal Completo'],
         modalidad: 'Quiere armar un Círculo nuevo',
         frecuencia: 'Quincenal',
@@ -775,10 +771,10 @@
         nombre: 'Sofía Albarracín',
         telefono: '+54 9 11 6789 0123',
         email: 'sofia.albarracin@live.com',
-        nodo: 'nodo-central',
-        nodoNombre: 'Central Vicente López',
+        nodo: 'nodo-lucila',
+        nodoNombre: 'Nodo La Lucila',
         barrio: 'La Lucila',
-        direccion: 'Rawson y Díaz Vélez',
+        direccion: 'Anchorena 684, La Lucila',
         intereses: ['Quesos y Lácteos Artesanales', 'Miel Pura de Monte y Delta', 'Frutillas Agroecológicas (Cajón o Fracción)'],
         modalidad: 'Retiro individual en sede',
         frecuencia: 'Semanal',
@@ -925,10 +921,9 @@
       const intereses = Array.from(checkedBoxes).map(cb => cb.value);
 
       const nodoNombres = {
-        'nodo-lomaverde': 'Sede Loma Verde',
-        'nodo-cooperativa': 'Chasqui Maschwitz',
-        'nodo-central': 'Central Vicente López',
-        'circulo-ciruelos': 'Círculo Los Ciruelos',
+        'nodo-lomaverde': 'Nodo Loma Verde',
+        'nodo-lucila': 'Nodo La Lucila',
+        'nodo-lalucila': 'Nodo La Lucila',
         'otro': 'Otro Barrio'
       };
 
