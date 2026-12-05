@@ -362,12 +362,16 @@
 
             <div>
               <label for="buyer-payment" class="block text-xs font-bold text-stone-700 mb-1">Forma de Pago</label>
-              <select id="buyer-payment" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2.5 text-xs font-bold text-stone-800 outline-none cursor-pointer">
-                <option value="Transferencia">💳 Transferencia Bancaria</option>
-                <option value="Efectivo">💵 Efectivo al retirar</option>
-                <option value="Mercado Pago / QR">📱 Mercado Pago / QR</option>
+              <select id="buyer-payment" onchange="renderCartUI()" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2.5 text-xs font-bold text-stone-800 outline-none cursor-pointer">
+                <option value="Transferencia digital con alias">📲 Transferencia digital con alias</option>
+                <option value="Efectivo">💵 Efectivo</option>
+                <option value="Tarjeta de débito o crédito">💳 Tarjeta de débito o crédito (+8% impuestos)</option>
               </select>
             </div>
+          </div>
+
+          <div id="payment-card-notice" class="hidden rounded-2xl bg-amber-50 border border-amber-300 px-3 py-2 text-[11px] text-amber-950 leading-snug">
+            ⚠️ <strong>Tarjeta de débito o crédito:</strong> esta forma de pago tiene un <strong>costo adicional del 8% por impuestos</strong> (ya incluido en el total de abajo).
           </div>
 
           <div>
@@ -391,9 +395,13 @@
             <span>Gestión compra conjunta (21%)</span>
             <span id="checkout-management-row" class="font-mono font-bold text-tierra-700">+$0</span>
           </div>
+          <div id="checkout-card-tax-wrap" class="hidden flex items-center justify-between text-xs text-amber-800 font-semibold">
+            <span>Costo adicional tarjeta (8% impuestos)</span>
+            <span id="checkout-card-tax-row" class="font-mono font-bold text-amber-800">+$0</span>
+          </div>
           <div class="flex items-center justify-between text-base font-black text-stone-900 pt-2 border-t border-stone-200">
             <div>
-              <span class="block leading-tight">Total del pedido + gestión (21%)</span>
+              <span id="checkout-grand-total-label" class="block leading-tight">Total del pedido + gestión (21%)</span>
               <span class="text-[10px] font-semibold text-stone-500 block">+ nafta compartida (a avisar al cierre)</span>
             </div>
             <span id="checkout-grand-total" class="font-mono text-tierra-700 text-lg shrink-0">$0</span>
@@ -482,6 +490,7 @@
     const WHATSAPP_NUMBER = '5491127452476';
     const CART_STORAGE_KEY = 'elementales_comprasemanal_cart_v1';
     const MANAGEMENT_FEE_PCT = 21;
+    const CARD_TAX_PCT = 8;
     const FUEL_TOTAL_ARS = 70000;
 
     let allWeeklyProducts = [];
@@ -1053,14 +1062,21 @@
       });
       const managementFee = Math.round((subtotal * MANAGEMENT_FEE_PCT) / 100);
       const subtotalWithManagement = subtotal + managementFee;
+      const paymentMethod = document.getElementById('buyer-payment')?.value || 'Transferencia digital con alias';
+      const isCardPayment = paymentMethod === 'Tarjeta de débito o crédito';
+      const cardTaxPct = isCardPayment ? CARD_TAX_PCT : 0;
+      const cardTaxFee = isCardPayment ? Math.round((subtotalWithManagement * CARD_TAX_PCT) / 100) : 0;
       const estimatedParticipants = getEstimatedParticipantsIncludingCurrentBuyer();
-      const grandTotal = subtotalWithManagement;
+      const grandTotal = subtotalWithManagement + cardTaxFee;
       return {
         items,
         subtotal,
         managementFeePct: MANAGEMENT_FEE_PCT,
         managementFee,
         subtotalWithManagement,
+        isCardPayment,
+        cardTaxPct,
+        cardTaxFee,
         fuelTotal: FUEL_TOTAL_ARS,
         estimatedParticipants,
         grandTotal,
@@ -1073,6 +1089,8 @@
         items,
         subtotal,
         managementFee,
+        isCardPayment,
+        cardTaxFee,
         grandTotal,
         totalQty
       } = getCartSummary();
@@ -1126,10 +1144,18 @@
 
       const elSub = document.getElementById('checkout-subtotal');
       const elMgmtRow = document.getElementById('checkout-management-row');
+      const elCardNotice = document.getElementById('payment-card-notice');
+      const elCardTaxWrap = document.getElementById('checkout-card-tax-wrap');
+      const elCardTaxRow = document.getElementById('checkout-card-tax-row');
+      const elGrandLabel = document.getElementById('checkout-grand-total-label');
       const elGrand = document.getElementById('checkout-grand-total');
 
       if (elSub) elSub.textContent = formatARS(subtotal);
       if (elMgmtRow) elMgmtRow.textContent = `+${formatARS(managementFee)}`;
+      if (elCardNotice) elCardNotice.classList.toggle('hidden', !isCardPayment);
+      if (elCardTaxWrap) elCardTaxWrap.classList.toggle('hidden', !isCardPayment);
+      if (elCardTaxRow) elCardTaxRow.textContent = `+${formatARS(cardTaxFee)}`;
+      if (elGrandLabel) elGrandLabel.textContent = isCardPayment ? 'Total (gestión 21% + 8% tarjeta)' : 'Total del pedido + gestión (21%)';
       if (elGrand) elGrand.textContent = formatARS(grandTotal);
     }
 
@@ -1158,7 +1184,7 @@
       const name = (document.getElementById('buyer-name')?.value || '').trim();
       const phone = (document.getElementById('buyer-phone')?.value || '').trim();
       const nodoId = document.getElementById('buyer-node')?.value || 'nodo-lomaverde';
-      const paymentMethod = document.getElementById('buyer-payment')?.value || 'Transferencia';
+      const paymentMethod = document.getElementById('buyer-payment')?.value || 'Transferencia digital con alias';
       const notes = (document.getElementById('buyer-notes')?.value || '').trim();
 
       if (!name || !phone) {
@@ -1203,6 +1229,8 @@
         communityContribution: summary.managementFee,
         contributionType: `${summary.managementFeePct}% Gestión compra conjunta`,
         subtotalWithManagement: summary.subtotalWithManagement,
+        cardTaxPct: summary.cardTaxPct,
+        cardTaxFee: summary.cardTaxFee,
         fuelTotalPool: summary.fuelTotal,
         fuelStatus: 'A confirmar al cierre (lunes 15:00 hs)',
         total: summary.grandTotal,
@@ -1251,7 +1279,8 @@
         `────────────────────`,
         `Total pedido (productos): ${formatARS(summary.subtotal)}`,
         `🌿 Gestión compra conjunta (${summary.managementFeePct}%): +${formatARS(summary.managementFee)}`,
-        `*TOTAL PEDIDO + GESTIÓN (21%): ${formatARS(summary.grandTotal)}*`,
+        summary.cardTaxFee > 0 ? `💳 Costo adicional tarjeta (${summary.cardTaxPct}% impuestos): +${formatARS(summary.cardTaxFee)}` : '',
+        `*TOTAL PEDIDO${summary.cardTaxFee > 0 ? ' + GESTIÓN (21%) + TARJETA (8%)' : ' + GESTIÓN (21%)'}: ${formatARS(summary.grandTotal)}*`,
         `⛽ Nafta compartida (${formatARS(summary.fuelTotal)} ÷ todxs): a avisar al cierre del lunes 15:00 hs para confirmar el pedido sabiendo el valor final.`
       ].filter(Boolean).join('\n');
 
@@ -1296,8 +1325,14 @@
               <span>Gestión compra conjunta (${order.managementFeePct || 21}%)</span>
               <span class="font-mono font-bold text-tierra-700">+${formatARS(order.managementFee)}</span>
             </div>
+            ${order.cardTaxFee > 0 ? `
+            <div class="flex justify-between text-amber-800">
+              <span>Costo adicional tarjeta (${order.cardTaxPct || 8}% impuestos)</span>
+              <span class="font-mono font-bold">+${formatARS(order.cardTaxFee)}</span>
+            </div>
+            ` : ''}
             <div class="flex justify-between font-bold text-stone-900">
-              <span>Total pedido + gestión (21%)</span>
+              <span>${order.cardTaxFee > 0 ? 'Total pedido + gestión + tarjeta (8%)' : 'Total pedido + gestión (21%)'}</span>
               <span class="font-mono">${formatARS(order.total)}</span>
             </div>
             <div class="flex justify-between text-stone-600">
