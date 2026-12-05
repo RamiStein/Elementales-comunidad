@@ -199,7 +199,7 @@ const VrdeSync = {
           priceSocio: 34000,
           priceRetail: 38000,
           emoji: '🍓',
-          img: 'public/assets/frutillas_ecotipa.jpg',
+          img: 'public/assets/products/catalog/stock-local-frutillas-agroecologicas-x-kg.webp',
           enabled: true,
           esCajon: true
         },
@@ -215,7 +215,7 @@ const VrdeSync = {
           priceSocio: 18000,
           priceRetail: 21000,
           emoji: '🍓',
-          img: 'public/assets/frutillas_ecotipa.jpg',
+          img: 'public/assets/products/catalog/stock-local-frutillas-agroecologicas-x-kg.webp',
           enabled: true,
           esCajon: true
         },
@@ -231,7 +231,7 @@ const VrdeSync = {
           priceSocio: 12500,
           priceRetail: 14500,
           emoji: '🍓',
-          img: 'public/assets/frutillas_ecotipa.jpg',
+          img: 'public/assets/products/catalog/stock-local-frutillas-agroecologicas-x-kg.webp',
           enabled: true,
           esCajon: true
         }

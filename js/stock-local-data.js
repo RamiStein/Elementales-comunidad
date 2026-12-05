@@ -14397,7 +14397,7 @@ const STOCK_LOCAL_PRODUCTS = [
     "precioLocal": 12000,
     "stock": 10,
     "emoji": "🍎",
-    "img": "public/assets/frutillas_ecotipa.jpg",
+    "img": "public/assets/products/catalog/stock-local-frutillas-agroecologicas-x-kg.webp",
     "enabled": true,
     "esCajon": false,
     "mostrarEn": "Semanal / Local",

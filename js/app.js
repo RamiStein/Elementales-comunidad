@@ -9345,7 +9345,7 @@ function renderTierraCampaignsCards() {
             >
               <div class="absolute inset-0 z-0">
                 <img 
-                  src="public/assets/frutillas_ecotipa.jpg" 
+                  src="public/assets/products/catalog/stock-local-frutillas-agroecologicas-x-kg.webp" 
                   alt="Frutillas" 
                   class="w-full h-full object-cover opacity-50 group-hover:scale-105 group-hover:opacity-65 transition-all duration-500 filter brightness-90"
                   onerror="this.style.display='none'"
