@@ -585,9 +585,9 @@
   <script>
     const WHATSAPP_NUMBER = '5491127452476';
     const CART_STORAGE_KEY = 'elementales_comprasemanal_cart_v1';
-    const MANAGEMENT_FEE_PCT = 21;
-    const CARD_TAX_PCT = 8;
-    const FUEL_TOTAL_ARS = 70000;
+    let MANAGEMENT_FEE_PCT = 21;
+    let CARD_TAX_PCT = 8;
+    let FUEL_TOTAL_ARS = 70000;
 
     let allWeeklyProducts = [];
     let currentCycleParticipants = []; // [{ key, displayName, timestamp }]
@@ -599,11 +599,11 @@
     let selectedPresentationByProduct = {}; // { [productId]: '1/3' | '1/2' | '1' | 'cajon' }
     const WEEKLY_PAGE_SIZE = 60; // Múltiplo exacto de 2, 3, 4 y 5 columnas (filas siempre completas)
     const WEEKLY_AUTO_SHOW_REMAINDER = 20; // Si quedan <= 20 productos, se muestran todos de una vez
-    const WEEKLY_FRACTION_MIN_PRICE = 4000; // En modo Auto/vacío: habilita ½ kg en productos por KG >= $4.000
+    let WEEKLY_FRACTION_MIN_PRICE = 4000; // Configurable en vivo desde ASIGNACION!O2
     const WEEKLY_FRACTION_SURCHARGE = {
-      '1/2': 0.10, // +10% por labor de fraccionado en ½ kg
-      '1/3': 0.15, // +15% por labor de fraccionado en ⅓ kg
-      '1/4': 0.20  // +20% por labor de fraccionado en ¼ kg
+      '1/2': 0.10, // Configurable en vivo desde ASIGNACION!O3
+      '1/3': 0.15, // Configurable en vivo desde ASIGNACION!O4
+      '1/4': 0.20  // Configurable en vivo desde ASIGNACION!O5
     };
     let visibleLimit = WEEKLY_PAGE_SIZE;
 
@@ -903,11 +903,36 @@
 
     let _liveWeeklySheetLoaded = false;
 
+    async function loadLiveWeeklyConfigFromGoogleSheet() {
+      if (typeof ElementalesFirebase === 'undefined' || typeof ElementalesFirebase.fetchWeeklyConfigFromGoogleSheet !== 'function') {
+        return false;
+      }
+      try {
+        const cfg = await ElementalesFirebase.fetchWeeklyConfigFromGoogleSheet();
+        if (!cfg || Object.keys(cfg).length === 0) return false;
+        if (typeof cfg.fractionMinPrice === 'number') WEEKLY_FRACTION_MIN_PRICE = cfg.fractionMinPrice;
+        if (typeof cfg.surchargeHalf === 'number') WEEKLY_FRACTION_SURCHARGE['1/2'] = cfg.surchargeHalf;
+        if (typeof cfg.surchargeThird === 'number') WEEKLY_FRACTION_SURCHARGE['1/3'] = cfg.surchargeThird;
+        if (typeof cfg.surchargeQuarter === 'number') WEEKLY_FRACTION_SURCHARGE['1/4'] = cfg.surchargeQuarter;
+        if (typeof cfg.managementFeePct === 'number') MANAGEMENT_FEE_PCT = cfg.managementFeePct;
+        if (typeof cfg.cardTaxPct === 'number') CARD_TAX_PCT = cfg.cardTaxPct;
+        if (typeof cfg.fuelTotal === 'number') FUEL_TOTAL_ARS = cfg.fuelTotal;
+        renderProductsGrid();
+        renderCartUI();
+        console.log('[CompraSemanal] ✓ Configuración cargada EN VIVO desde ASIGNACION!N:O:', cfg);
+        return true;
+      } catch (err) {
+        console.warn('[CompraSemanal] No se pudo leer configuración desde ASIGNACION!N:O:', err);
+        return false;
+      }
+    }
+
     async function loadLiveWeeklyFromGoogleSheet() {
       if (typeof ElementalesFirebase === 'undefined' || typeof ElementalesFirebase.fetchLiveWeeklyFromGoogleSheet !== 'function') {
         return false;
       }
       try {
+        await loadLiveWeeklyConfigFromGoogleSheet();
         const sheetProds = await ElementalesFirebase.fetchLiveWeeklyFromGoogleSheet();
         if (Array.isArray(sheetProds) && sheetProds.length > 0) {
           _liveWeeklySheetLoaded = true;

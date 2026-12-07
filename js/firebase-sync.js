@@ -1242,6 +1242,30 @@
       return parsed;
     },
 
+    async fetchWeeklyConfigFromGoogleSheet(spreadsheetId) {
+      const sid = String(spreadsheetId || this.spreadsheetId || DEFAULT_SPREADSHEET_ID).trim();
+      const rows = await this.fetchGvizTable(sid, 'ASIGNACION', 'select N,O');
+      const cfg = {};
+      (rows || []).forEach(row => {
+        const cells = (row && Array.isArray(row.c)) ? row.c : [];
+        const label = (cells[0] && cells[0].v !== undefined && cells[0].v !== null)
+          ? String(cells[0].v).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          : '';
+        const rawVal = (cells[1] && cells[1].v !== undefined && cells[1].v !== null) ? cells[1].v : '';
+        if (!label || rawVal === '') return;
+        const num = this.parseSheetNumber(rawVal);
+        if (!isFinite(num)) return;
+        if (label.includes('umbral')) cfg.fractionMinPrice = Math.max(0, Math.round(num));
+        else if (label.includes('1/2')) cfg.surchargeHalf = num > 1 ? num / 100 : num;
+        else if (label.includes('1/3')) cfg.surchargeThird = num > 1 ? num / 100 : num;
+        else if (label.includes('1/4')) cfg.surchargeQuarter = num > 1 ? num / 100 : num;
+        else if (label.includes('gestion')) cfg.managementFeePct = num > 0 && num < 1 ? Math.round(num * 100) : num;
+        else if (label.includes('tarjeta')) cfg.cardTaxPct = num > 0 && num < 1 ? Math.round(num * 100) : num;
+        else if (label.includes('nafta')) cfg.fuelTotal = Math.max(0, Math.round(num));
+      });
+      return cfg;
+    },
+
     async fetchLiveLunarFromGoogleSheet(spreadsheetId) {
       const sid = String(spreadsheetId || this.spreadsheetId || DEFAULT_SPREADSHEET_ID).trim();
       const rows = await this.fetchGvizTable(
