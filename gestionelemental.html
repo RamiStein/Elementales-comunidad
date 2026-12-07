@@ -5048,7 +5048,7 @@ function doPost(e) {
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="/js/firebase-config.js?v=20261205c"></script>
-  <script src="/js/firebase-sync.js?v=20261207b"></script>
+  <script src="/js/firebase-sync.js?v=20261207c"></script>
   <script src="/js/stock-local-data.js?v=20261207a" charset="UTF-8"></script>
   <script src="/js/vrde-sync.js?v=20261207a"></script>
   <script src="/js/db.js?v=20261205d"></script>
@@ -8011,7 +8011,7 @@ function doPost(e) {
       // Eliminar también de Firebase Firestore
       try {
         if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.deleteOrder) {
-          ElementalesFirebase.deleteOrder(orderIdStr);
+          await ElementalesFirebase.deleteOrder(orderIdStr);
         }
       } catch (eF) { console.warn('Error eliminando de Firebase:', eF); }
 
@@ -8069,10 +8069,27 @@ function doPost(e) {
         return;
       }
 
+      const idsToDelete = Array.from(selectedOrderIds);
+
       adminOrders = adminOrders.filter(o => {
         const idStr = String(o.id || o.number);
         return !selectedOrderIds.has(idStr);
       });
+
+      // Eliminar también de Firebase Firestore (antes solo borraba local y los pedidos reaparecían en la web)
+      try {
+        if (typeof ElementalesFirebase !== 'undefined') {
+          if (typeof ElementalesFirebase.deleteOrdersBatch === 'function') {
+            await ElementalesFirebase.deleteOrdersBatch(idsToDelete);
+          } else if (typeof ElementalesFirebase.deleteOrder === 'function') {
+            for (const oid of idsToDelete) {
+              await ElementalesFirebase.deleteOrder(oid);
+            }
+          }
+        }
+      } catch (eF) {
+        console.warn('Error eliminando pedidos seleccionados de Firebase:', eF);
+      }
 
       try {
         const rawFrut = localStorage.getItem('elementales_frutilla_orders_v1');
@@ -14738,61 +14755,48 @@ Más info en https://elementales.store/talleres`);
         });
         console.log(`[Firebase Live] ${cloudOrders.length} pedidos recibidos de Firestore`);
 
-        if (cloudOrders.length > 0) {
-          const cloudMap = new Map();
-          cloudOrders.forEach(o => {
-            const key = String(o.id || o.number || '');
-            if (key) cloudMap.set(key, o);
-            if (key.startsWith('ORD-')) cloudMap.set(key.replace('ORD-', ''), o);
-          });
+        // Firestore es la fuente de verdad en vivo: reflejar exactamente el estado de la nube
+        // (incluyendo cuando quedan 0 pedidos tras un borrado, para no resucitar pedidos eliminados)
+        adminOrders = [...cloudOrders];
+        adminOrders.sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
 
-          // Conservar pedidos locales no sincronizados
-          const localOnly = (adminOrders || []).filter(lo => {
-            const key = String(lo.id || lo.number || '');
-            return key && !cloudMap.has(key) && !cloudMap.has('ORD-' + key);
-          });
+        // Persistir en local de forma diferida para no bloquear interacciones
+        setTimeout(() => {
+          try {
+            const serializedOrders = JSON.stringify(adminOrders);
+            localStorage.setItem('elementales_orders', serializedOrders);
+            localStorage.setItem('elementales_orders_db_v1', serializedOrders);
+            localStorage.setItem('elementales_orders_seeded', 'true');
+            if (adminOrders.length === 0) {
+              localStorage.setItem('elementales_frutilla_orders_v1', '[]');
+              localStorage.setItem('elementales_oliva_orders_v1', '[]');
+            }
+          } catch (e) {}
+        }, 200);
 
-          adminOrders = [...cloudOrders, ...localOnly];
-          adminOrders.sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
-
-          // Persistir en local de forma diferida para no bloquear interacciones
-          setTimeout(() => {
-            try {
-              const serializedOrders = JSON.stringify(adminOrders);
-              localStorage.setItem('elementales_orders', serializedOrders);
-              localStorage.setItem('elementales_orders_db_v1', serializedOrders);
-              localStorage.setItem('elementales_orders_seeded', 'true');
-            } catch (e) {}
-          }, 200);
-
-          updateAdminKPIs();
-          // Renderizar únicamente la pestaña activa en pantalla para respuesta instantánea
-          if (currentManagementPanel === 'hub') {
-            updateHubKPIs();
-          } else {
-            if (currentAdminTab === 'pedidos') renderAdminOrdersTable();
-            else if (currentAdminTab === 'oliva' && typeof renderAdminOliva === 'function') renderAdminOliva();
-            else if (currentAdminTab === 'frutillas' && typeof renderAdminFrutillas === 'function') renderAdminFrutillas();
-            else if (currentAdminTab === 'basedatos' && typeof renderAdminDatabaseTable === 'function') renderAdminDatabaseTable();
-            else if (currentAdminTab === 'finanzas' && typeof renderAdminFinances === 'function') renderAdminFinances();
-          }
-          const compModal = document.getElementById('modal-compiled-products');
-          if (compModal && !compModal.classList.contains('hidden') && typeof renderCompiledProductsTable === 'function') {
-            renderCompiledProductsTable();
-          }
-
-          updateFirebaseStatusBadge(`Firebase En Vivo (${cloudOrders.length})`, true);
-        } else if (Array.isArray(adminOrders) && adminOrders.length > 0) {
-          // Si Firestore está vacío inicialmente, respaldar pedidos locales existentes
-          ElementalesFirebase.syncLocalOrdersToFirebase(adminOrders);
+        updateAdminKPIs();
+        // Renderizar únicamente la pestaña activa en pantalla para respuesta instantánea
+        if (currentManagementPanel === 'hub') {
+          updateHubKPIs();
+        } else {
+          if (currentAdminTab === 'pedidos') renderAdminOrdersTable();
+          else if (currentAdminTab === 'oliva' && typeof renderAdminOliva === 'function') renderAdminOliva();
+          else if (currentAdminTab === 'frutillas' && typeof renderAdminFrutillas === 'function') renderAdminFrutillas();
+          else if (currentAdminTab === 'basedatos' && typeof renderAdminDatabaseTable === 'function') renderAdminDatabaseTable();
+          else if (currentAdminTab === 'finanzas' && typeof renderAdminFinances === 'function') renderAdminFinances();
         }
+        const compModal = document.getElementById('modal-compiled-products');
+        if (compModal && !compModal.classList.contains('hidden') && typeof renderCompiledProductsTable === 'function') {
+          renderCompiledProductsTable();
+        }
+
+        updateFirebaseStatusBadge(`Firebase En Vivo (${cloudOrders.length})`, true);
       }, (err) => {
         console.warn('[Firebase] Escucha en tiempo real desconectada:', err);
         updateFirebaseStatusBadge('Firebase Offline', false);
       });
     }
 
-    async 
     // =========================================================================
     // BORRADO TOTAL Y REINICIO DE CERO (CLEAN SLATE)
     // =========================================================================
@@ -14818,15 +14822,20 @@ Más info en https://elementales.store/talleres`);
         localStorage.setItem('elementales_orders_seeded', 'true');
       } catch (e) {}
 
-      // Si Firebase está conectado, eliminar todos los documentos de Firestore
-      if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.db) {
+      // Si Firebase está conectado, eliminar todos los documentos de Firestore en lotes
+      if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.init()) {
         try {
           updateFirebaseStatusBadge('Vaciando pedidos en la nube...', true);
           const snapshot = await ElementalesFirebase.db.collection('pedidos').get();
-          const batch = ElementalesFirebase.db.batch();
-          snapshot.forEach(doc => batch.delete(doc.ref));
-          await batch.commit();
-          console.log('[Firebase] Colección pedidos vaciada con éxito.');
+          const docs = [];
+          snapshot.forEach(doc => docs.push(doc.ref));
+          const CHUNK_SIZE = 400;
+          for (let i = 0; i < docs.length; i += CHUNK_SIZE) {
+            const batch = ElementalesFirebase.db.batch();
+            docs.slice(i, i + CHUNK_SIZE).forEach(ref => batch.delete(ref));
+            await batch.commit();
+          }
+          console.log(`[Firebase] Colección pedidos vaciada con éxito (${docs.length} docs).`);
         } catch (e) {
           console.warn('Error vaciando colección en Firebase:', e);
         }

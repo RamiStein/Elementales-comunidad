@@ -579,7 +579,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="/js/firebase-config.js?v=20261204c"></script>
-  <script src="/js/firebase-sync.js?v=20261207a"></script>
+  <script src="/js/firebase-sync.js?v=20261207c"></script>
   <script src="/js/stock-local-data.js?v=20261207a" charset="UTF-8"></script>
 
   <script>
@@ -1012,8 +1012,16 @@
 
     function isWeeklyOrder(o) {
       if (!o) return false;
+      if (o.archived === true || o.folderId) return false;
       const st = String(o.status || '').toLowerCase();
-      if (st.includes('cancel') || st.includes('elimin')) return false;
+      if (
+        st.includes('cancel') ||
+        st.includes('elimin') ||
+        st.includes('archiv') ||
+        st.includes('entreg') ||
+        st.includes('cerrad') ||
+        st.includes('complet')
+      ) return false;
       const store = String(o.storeType || o.type || o.channel || '').toLowerCase();
       const idStr = String(o.id || o.number || '').toUpperCase();
       return store === 'semanal' || store === 'comprasemanal' || idStr.startsWith('SEM-');
@@ -1064,6 +1072,9 @@
       if (typeof ElementalesFirebase === 'undefined' || !ElementalesFirebase.listenToOrders) return;
       ElementalesFirebase.listenToOrders((cloudOrders) => {
         if (Array.isArray(cloudOrders)) {
+          try {
+            localStorage.setItem('elementales_orders', JSON.stringify(cloudOrders));
+          } catch (e) {}
           syncWeeklyParticipantsFromOrders(cloudOrders);
         }
       });

@@ -1448,6 +1448,45 @@
       }
     },
 
+    async deleteOrdersBatch(orderIds) {
+      if (!Array.isArray(orderIds) || orderIds.length === 0) {
+        return { success: true, count: 0 };
+      }
+      if (!this.init()) {
+        return { success: false, count: 0, error: 'Firebase no inicializado' };
+      }
+      const docIds = new Set();
+      orderIds.forEach(rawId => {
+        if (!rawId) return;
+        const cleanRaw = String(rawId).trim();
+        const docId = this.normalizeDocId({ id: cleanRaw });
+        if (cleanRaw) docIds.add(cleanRaw);
+        if (docId) {
+          docIds.add(docId);
+          if (docId.startsWith('ORD-')) docIds.add(docId.replace('ORD-', ''));
+          else docIds.add('ORD-' + docId);
+        }
+      });
+      const allIds = Array.from(docIds).filter(Boolean);
+      if (allIds.length === 0) return { success: true, count: 0 };
+
+      try {
+        const CHUNK_SIZE = 400;
+        for (let i = 0; i < allIds.length; i += CHUNK_SIZE) {
+          const chunk = allIds.slice(i, i + CHUNK_SIZE);
+          const batch = this.db.batch();
+          chunk.forEach(id => batch.delete(this.db.collection(COLLECTION_NAME).doc(id)));
+          await batch.commit();
+        }
+        console.log(`[Firebase] ✓ ${orderIds.length} pedidos eliminados en lote de Firestore.`);
+        this.emitOrderEvent('orders_deleted_batch', { ids: orderIds });
+        return { success: true, count: orderIds.length };
+      } catch (err) {
+        console.error('[Firebase] Error eliminando pedidos en lote en Firestore:', err);
+        return { success: false, count: 0, error: err.message || err };
+      }
+    },
+
     // -----------------------------------------------------------------------
     // 5. OBTENER TODOS LOS PEDIDOS (Lectura única)
     // -----------------------------------------------------------------------
