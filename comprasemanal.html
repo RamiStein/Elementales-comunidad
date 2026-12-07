@@ -553,6 +553,31 @@
       return false;
     }
 
+    function formatCertificationLabel(raw) {
+      const s = String(raw || '').trim();
+      if (!s || s === '-' || s === '—') return '';
+      const low = s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
+      if (low === 'agro' || low === 'agroecologico' || low === 'agroecologica') return 'Agroecológico';
+      if (low === 'org' || low === 'organico' || low === 'organica') return 'Orgánico';
+      if (low === 'org cert' || low === 'organico certificado' || low === 'organica certificada') return 'Orgánico Certificado';
+      if (low === 'biodinamico' || low === 'biodinamica') return 'Biodinámico';
+      if (low === 'en red') return 'Red Agroecológica';
+      return s;
+    }
+
+    function renderCertificationBadge(cert) {
+      const label = formatCertificationLabel(cert);
+      if (!label) return '';
+      const low = label.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      if (low.includes('organico')) {
+        return `<span class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200/90 text-amber-900 font-bold text-[10px] sm:text-[11px] leading-tight"><span>🌿</span><span>${escapeHtml(label)}</span></span>`;
+      }
+      if (low.includes('biodinam')) {
+        return `<span class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-md bg-stone-100 border border-stone-300 text-stone-800 font-bold text-[10px] sm:text-[11px] leading-tight"><span>✨</span><span>${escapeHtml(label)}</span></span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-md bg-tierra-50 border border-tierra-200 text-tierra-800 font-bold text-[10px] sm:text-[11px] leading-tight"><span>🌱</span><span>${escapeHtml(label)}</span></span>`;
+    }
+
     function normalizeProduct(p) {
       const priceVal = Number(
         (p.prices && p.prices.minorista) || p.precioSemanal || p.priceRetail || p.price || 0
@@ -563,6 +588,7 @@
         producer: p.producer || p.provider || 'Productor Agroecológico',
         category: p.categoryName || p.category || 'Almacén',
         subcat: p.subcat || '',
+        certification: formatCertificationLabel(p.certificacion || p.certification || p.practice || ''),
         unit: p.unitLabel || p.unit || 'Unidad',
         price: priceVal,
         emoji: p.emoji || '🌿',
@@ -928,7 +954,7 @@
         if (activeCategory !== 'Todos' && p.category !== activeCategory) return false;
         if (activeSubcategory !== 'Todos' && (p.subcat || '').trim() !== activeSubcategory) return false;
         if (q) {
-          const hay = normalizeText(`${p.name} ${p.producer} ${p.category} ${p.subcat} ${p.unit} ${p.subtitle}`);
+          const hay = normalizeText(`${p.name} ${p.producer} ${p.category} ${p.subcat} ${p.certification} ${p.unit} ${p.subtitle}`);
           return hay.includes(q);
         }
         return true;
@@ -987,11 +1013,12 @@
                 ${qty > 0 ? `<span class="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 bg-tierra-600 text-white text-[9px] sm:text-[10px] font-mono font-black px-1.5 sm:px-2 py-0.5 rounded-full shadow-sm">${qty}<span class="hidden sm:inline"> en pedido</span></span>` : ''}
               </div>
 
-              <div class="p-2.5 sm:p-4 space-y-1">
+              <div class="p-2.5 sm:p-4 space-y-1.5">
                 <div class="flex items-start justify-between gap-1.5">
                   <h3 class="font-black text-stone-900 text-xs sm:text-sm leading-snug font-heading line-clamp-2">${escapeHtml(p.name)}</h3>
                 </div>
                 <div class="flex flex-wrap items-center gap-1 text-[10px] sm:text-[11px] text-stone-500">
+                  ${renderCertificationBadge(p.certification)}
                   <span class="bg-stone-100 px-1.5 sm:px-2 py-0.5 rounded-md font-bold text-stone-700 truncate max-w-full">${escapeHtml(p.unit)}</span>
                   <span class="truncate hidden sm:inline">· ${escapeHtml(p.producer)}</span>
                 </div>

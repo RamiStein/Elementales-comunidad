@@ -1310,6 +1310,7 @@ function renderOrderCatalog() {
       normalizeSearchTxt(cat).includes(query) ||
       normalizeSearchTxt(sub).includes(query) ||
       normalizeSearchTxt(prod.producer).includes(query) ||
+      normalizeSearchTxt(prod.certificacion || prod.certification || prod.practice).includes(query) ||
       normalizeSearchTxt(prod.productorNombre).includes(query);
 
     return matchesCategory && matchesSubcategory && matchesSearch;
@@ -1333,6 +1334,30 @@ function renderOrderCatalog() {
   const visibleCount = Math.min(filtered.length, AppState.catalogVisibleCount || AppState.catalogPageSize || 24);
   const visibleProds = filtered.slice(0, visibleCount);
   const remainingCount = filtered.length - visibleProds.length;
+
+  const formatCertLabel = (raw) => {
+    const s = String(raw || '').trim();
+    if (!s || s === '-' || s === '—') return '';
+    const low = s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
+    if (low === 'agro' || low === 'agroecologico' || low === 'agroecologica') return 'Agroecológico';
+    if (low === 'org' || low === 'organico' || low === 'organica') return 'Orgánico';
+    if (low === 'org cert' || low === 'organico certificado' || low === 'organica certificada') return 'Orgánico Certificado';
+    if (low === 'biodinamico' || low === 'biodinamica') return 'Biodinámico';
+    if (low === 'en red') return 'Red Agroecológica';
+    return s;
+  };
+  const renderCertPill = (prod) => {
+    const label = formatCertLabel(prod.certificacion || prod.certification || prod.practice || '');
+    if (!label) return '';
+    const low = label.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (low.includes('organico')) {
+      return `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-200/90 max-w-full truncate"><span>🌿</span><span class="truncate">${escapeHtml(label)}</span></span>`;
+    }
+    if (low.includes('biodinam')) {
+      return `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-stone-800 border border-stone-300 max-w-full truncate"><span>✨</span><span class="truncate">${escapeHtml(label)}</span></span>`;
+    }
+    return `<span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/90 max-w-full truncate"><span>🌱</span><span class="truncate">${escapeHtml(label)}</span></span>`;
+  };
 
   const cardsHtml = visibleProds.map(prod => {
     const qty = AppState.cart[prod.id] || 0;
@@ -1382,7 +1407,8 @@ function renderOrderCatalog() {
               <h3 class="font-bold text-sm text-stone-900 leading-snug mb-1">
                 ${escapeHtml((typeof getProductCleanName === 'function') ? getProductCleanName(prod) : prod.name)}
               </h3>
-              <div class="flex items-center gap-1.5 text-xs text-stone-500 mb-2">
+              <div class="flex flex-wrap items-center gap-1.5 text-xs text-stone-500 mb-2">
+                ${renderCertPill(prod)}
                 <span>Total: <strong>${typeof formatKg === 'function' ? formatKg(prod.cajonKg) : prod.cajonKg} kg</strong></span>
                 <span>•</span>
                 <span class="text-emerald-700 font-bold">$${formatMoney(prod.precioPerKg)} / kg</span>
@@ -1482,9 +1508,12 @@ function renderOrderCatalog() {
                 🏷️ ${escapeHtml(prod.producer)}
               </span>
             ` : ''}
-            <span class="text-[10px] sm:text-[11px] font-semibold px-1.5 sm:px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 inline-block mb-2 sm:mb-3 max-w-full truncate">
-              ${escapeHtml(prod.unit || 'Unidad')}
-            </span>
+            <div class="flex flex-wrap items-center gap-1 mb-2 sm:mb-3">
+              ${renderCertPill(prod)}
+              <span class="text-[10px] sm:text-[11px] font-semibold px-1.5 sm:px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 inline-block max-w-full truncate">
+                ${escapeHtml(prod.unit || 'Unidad')}
+              </span>
+            </div>
           </div>
 
           <div class="pt-2 border-t border-stone-100 flex items-center justify-between gap-1 mt-auto">

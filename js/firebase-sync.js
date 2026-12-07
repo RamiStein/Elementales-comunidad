@@ -420,7 +420,7 @@
         const subcat = String(val(1) || '').trim();
         const producer = String(val(2) || '').trim() || 'Productor Local';
         const provider = String(val(3) || '').trim() || producer;
-        const certificacion = String(val(4) || '').trim();
+        const certificacion = this.normalizeCertificationLabel(val(4));
         const stock = this.parseSheetNumber(val(6));
         const costBase = this.parseSheetNumber(val(7));
         const laborRaw = this.parseSheetNumber(val(8));
@@ -479,7 +479,7 @@
         const subcat = String(val(3) || '').trim() || 'Frutas y Verduras';
         const producer = String(val(5) || '').trim() || 'Productor Agroecológico';
         const provider = String(val(6) || '').trim() || producer;
-        const certificacion = String(val(7) || '').trim() || 'Agroecológico';
+        const certificacion = this.normalizeCertificationLabel(val(7)) || 'Agroecológico';
         const unit = String(val(8) || '').trim() || 'Kg / Atado';
         const costBase = this.parseSheetNumber(val(9));
         const precioFinal = this.parseSheetNumber(val(10)) || costBase;
@@ -533,7 +533,7 @@
         const subcat = String(val(3) || '').trim() || category;
         const producer = String(val(5) || '').trim() || 'Productor Cooperativo';
         const provider = String(val(6) || '').trim() || 'VRDE Club';
-        const certificacion = String(val(7) || '').trim() || 'Agroecológico';
+        const certificacion = this.normalizeCertificationLabel(val(7)) || 'Agroecológico';
         const unit = String(val(8) || '').trim() || 'Unidad';
         const costBase = this.parseSheetNumber(val(9));
         const pMin = this.parseSheetNumber(val(10)) || costBase;
@@ -867,6 +867,18 @@
       return s === 'si' || s === 'yes' || s === 'true' || s === '1' || s === 'x';
     },
 
+    normalizeCertificationLabel(raw) {
+      const s = String(raw || '').trim();
+      if (!s || s === '-' || s === '—') return '';
+      const low = s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
+      if (low === 'agro' || low === 'agroecologico' || low === 'agroecologica') return 'Agroecológico';
+      if (low === 'org' || low === 'organico' || low === 'organica') return 'Orgánico';
+      if (low === 'org cert' || low === 'organico certificado' || low === 'organica certificada') return 'Orgánico Certificado';
+      if (low === 'biodinamico' || low === 'biodinamica') return 'Biodinámico';
+      if (low === 'en red') return 'Red Agroecológica';
+      return s;
+    },
+
     async fetchUnifiedCatalogFromGoogleSheet(spreadsheetId) {
       const rows = await this.fetchGvizTable(
         spreadsheetId,
@@ -898,7 +910,7 @@
         const subcat = String(val(7) || '').trim();
         const producer = String(val(9) || '').trim() || 'Productor Local';
         const provider = String(val(10) || '').trim() || producer;
-        const certificacion = String(val(11) || '').trim() || 'Agroecológico';
+        const certificacion = this.normalizeCertificationLabel(val(11));
         const unit = String(val(12) || '').trim() || 'Unidad';
         const stock = this.parseSheetNumber(val(13));
         const costBase = this.parseSheetNumber(val(14));
@@ -1179,6 +1191,7 @@
         const subcat = String(val(3) || '').trim();
         const producer = String(val(5) || '').trim() || 'Productor Agroecológico';
         const provider = String(val(6) || '').trim() || producer;
+        const certificacion = this.normalizeCertificationLabel(val(7)) || 'Agroecológico';
         const unit = String(val(8) || '').trim() || 'Unidad';
         const costBase = this.parseSheetNumber(val(9));
         const precioSemanal = Math.round(this.parseSheetNumber(val(10)) || costBase || 0);
@@ -1196,6 +1209,8 @@
           subcat,
           producer,
           provider,
+          certificacion,
+          certification: certificacion,
           unit,
           unitLabel: unit,
           price: precioSemanal,
@@ -1243,7 +1258,7 @@
         const subcat = String(val(3) || '').trim() || category;
         const producer = String(val(5) || '').trim() || 'Productor Cooperativo';
         const provider = String(val(6) || '').trim() || 'VRDE Club';
-        const certificacion = String(val(7) || '').trim() || 'Agroecológico';
+        const certificacion = this.normalizeCertificationLabel(val(7)) || 'Agroecológico';
         const unit = String(val(8) || '').trim() || 'Unidad';
         const costBase = Math.round(this.parseSheetNumber(val(9)));
         const pMin = Math.round(this.parseSheetNumber(val(10)) || costBase || 0);
@@ -1263,6 +1278,8 @@
           subcat,
           producer,
           provider,
+          certificacion,
+          certification: certificacion,
           practice: certificacion,
           location: producer,
           story: desc || 'Producto de Compra Lunar comunitaria.',
