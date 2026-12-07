@@ -588,6 +588,7 @@
     let selectedPresentationByProduct = {}; // { [productId]: '1/3' | '1/2' | '1' | 'cajon' }
     const WEEKLY_PAGE_SIZE = 60; // Múltiplo exacto de 2, 3, 4 y 5 columnas (filas siempre completas)
     const WEEKLY_AUTO_SHOW_REMAINDER = 20; // Si quedan <= 20 productos, se muestran todos de una vez
+    const WEEKLY_FRACTION_MIN_PRICE = 4000; // En modo Auto/vacío: habilita ⅓ y ½ kg en productos por KG >= $4.000
     let visibleLimit = WEEKLY_PAGE_SIZE;
 
     function escapeHtml(str) {
@@ -696,10 +697,58 @@
         hasCrate,
         crateQty,
         isKg,
+        fracciones: String(p.fracciones || '').trim(),
         emoji: p.emoji || '🌿',
         img: resolveImg(p.img),
         subtitle: p.subtitle || ''
       };
+    }
+
+    function parseFractionOptionToken(token, p) {
+      const t = String(token || '').trim().toLowerCase().replace(/\s+/g, '');
+      const unitWord = p.isKg ? 'kg' : p.unit.toLowerCase();
+      if (t === '1/4' || t === '¼' || t === '250g' || t === '0.25' || t === '0,25') {
+        return { key: '1/4', shortLabel: `¼ ${unitWord}`, priceLabel: `¼ ${unitWord.toUpperCase()}`, cartLabel: `¼ ${unitWord}`, price: Math.round(p.price / 4), multiplier: 0.25, isFraction: true, isCrate: false };
+      }
+      if (t === '1/3' || t === '⅓' || t === '330g' || t === '0.33' || t === '0,33') {
+        return { key: '1/3', shortLabel: `⅓ ${unitWord}`, priceLabel: `⅓ ${unitWord.toUpperCase()}`, cartLabel: `⅓ ${unitWord}`, price: Math.round(p.price / 3), multiplier: 1 / 3, isFraction: true, isCrate: false };
+      }
+      if (t === '1/2' || t === '½' || t === '500g' || t === '0.5' || t === '0,5') {
+        return { key: '1/2', shortLabel: `½ ${unitWord}`, priceLabel: `½ ${unitWord.toUpperCase()}`, cartLabel: `½ ${unitWord}`, price: Math.round(p.price / 2), multiplier: 0.5, isFraction: true, isCrate: false };
+      }
+      return null;
+    }
+
+    function getAllowedFractionOptions(p) {
+      const raw = String(p.fracciones || '').trim();
+      const low = normalizeText(raw);
+      // 1. "No": desactiva fracciones explícitamente aunque supere $4.000
+      if (low === 'no' || low === 'n' || low === 'false' || low === '0') {
+        return [];
+      }
+      // 2. "Sí": habilita ⅓ y ½ explícitamente aunque cueste menos de $4.000
+      if (low === 'si' || low === 's' || low === 'true' || low === '1') {
+        return [
+          parseFractionOptionToken('1/3', p),
+          parseFractionOptionToken('1/2', p)
+        ].filter(Boolean);
+      }
+      // 3. Lista personalizada en el Sheet (ej. "1/2" o "1/4, 1/2" o "1/3, 1/2")
+      if (raw && low !== 'auto') {
+        const parsed = raw
+          .split(/[,;|]+/)
+          .map(tok => parseFractionOptionToken(tok, p))
+          .filter(Boolean);
+        if (parsed.length > 0) return parsed;
+      }
+      // 4. Modo Auto (celda vacía o "Auto"): solo productos por KG >= $4.000
+      if (p.isKg && Number(p.price || 0) >= WEEKLY_FRACTION_MIN_PRICE) {
+        return [
+          parseFractionOptionToken('1/3', p),
+          parseFractionOptionToken('1/2', p)
+        ].filter(Boolean);
+      }
+      return [];
     }
 
     function getProductPresentations(p) {
@@ -707,12 +756,20 @@
       const lowUnit = normalizeText(p.unit);
       const list = [];
 
+      const fractionOpts = getAllowedFractionOptions(p);
+      fractionOpts.forEach(opt => list.push(opt));
+
       if (p.isKg) {
-        list.push(
-          { key: '1/3', shortLabel: '⅓ kg', priceLabel: '⅓ KG', cartLabel: '⅓ kg', price: Math.round(p.price / 3), multiplier: 1 / 3, isFraction: true, isCrate: false },
-          { key: '1/2', shortLabel: '½ kg', priceLabel: '½ KG', cartLabel: '½ kg', price: Math.round(p.price / 2), multiplier: 0.5, isFraction: true, isCrate: false },
-          { key: '1', shortLabel: '1 kg', priceLabel: '1 KG', cartLabel: '1 kg', price: p.price, multiplier: 1, isFraction: false, isCrate: false }
-        );
+        list.push({
+          key: '1',
+          shortLabel: '1 kg',
+          priceLabel: '1 KG',
+          cartLabel: '1 kg',
+          price: p.price,
+          multiplier: 1,
+          isFraction: false,
+          isCrate: false
+        });
       } else {
         const baseShort = lowUnit === 'atado' ? '1 atado' : (lowUnit === 'uni' ? '1 uni' : p.unit);
         list.push({

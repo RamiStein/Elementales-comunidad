@@ -886,7 +886,7 @@
       const rows = await this.fetchGvizTable(
         spreadsheetId,
         'BASE DE DATOS UNIFICADA',
-        'select A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V'
+        'select A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W'
       );
       const parsed = [];
       const seenIds = new Set();
@@ -924,6 +924,7 @@
         const imgUrl = String(val(19) || '').trim();
         const descripcionFicha = String(val(20) || '').trim();
         const notas = String(val(21) || '').trim();
+        const fracciones = String(val(22) || '').trim();
 
         const id = rawId || `${providerId}-${name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
         if (seenIds.has(id)) return;
@@ -955,7 +956,8 @@
           enabled: !isPaused && stores.length > 0,
           img: imgUrl,
           descripcionFicha,
-          notas
+          notas,
+          fracciones
         });
       });
       return parsed;
@@ -1026,6 +1028,7 @@
           match.producer = sp.producer;
           match.provider = sp.provider;
           match.certificacion = sp.certificacion || match.certificacion || '';
+          match.fracciones = sp.fracciones !== undefined ? sp.fracciones : (match.fracciones || '');
           match.descripcionFicha = sp.descripcionFicha || match.descripcionFicha || '';
           if (sp.descripcionFicha) match.story = sp.descripcionFicha;
           match.subtitle = (sp.producer ? sp.producer + ' · ' : '') + (sp.subcat || sp.category) + (sp.notas ? ' · ' + sp.notas : '');
@@ -1077,6 +1080,7 @@
             provider: sp.provider,
             producer: sp.producer,
             certificacion: sp.certificacion,
+            fracciones: sp.fracciones || '',
             descripcionFicha: sp.descripcionFicha || '',
             location: `${sp.sheetTab} · Google Sheets`,
             practice: sp.certificacion || 'Agroecológico / Natural',
@@ -1174,7 +1178,7 @@
       const rows = await this.fetchGvizTable(
         sid,
         'COMPRA SEMANAL',
-        'select A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P'
+        'select A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q'
       );
       const parsed = [];
       const seen = new Set();
@@ -1201,6 +1205,7 @@
         const precioCajon = Math.round(this.parseSheetNumber(val(11)) || 0);
         const img = String(val(13) || '').trim();
         const desc = String(val(14) || '').trim();
+        const fracciones = String(val(16) || '').trim();
 
         parsed.push({
           id,
@@ -1230,6 +1235,7 @@
           inSemanal: true,
           enabled: true,
           sheetTab: String(val(15) || 'COMPRA SEMANAL').trim(),
+          fracciones,
           sheetRow: idx + 2
         });
       });
