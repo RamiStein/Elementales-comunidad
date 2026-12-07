@@ -2879,8 +2879,8 @@
                     Copiar Código
                   </button>
                 </div>
-                <pre id="apps-script-code-block" class="whitespace-pre">var PREFERRED_FROM_EMAIL = "comprasemanal@elementales.store";
-var SENDER_DISPLAY_NAME = "Elementales Comunidad · Compra Semanal";
+                <pre id="apps-script-code-block" class="whitespace-pre">var PREFERRED_FROM_EMAIL = "elemental.lalucila@gmail.com";
+var SENDER_DISPLAY_NAME = "Elementales Comunidad · Nodo La Lucila";
 
 function doGet() {
   return ContentService
@@ -2969,19 +2969,19 @@ function sendOrderConfirmationEmail(data, orderId) {
 
   var opts = {
     name: SENDER_DISPLAY_NAME,
+    replyTo: PREFERRED_FROM_EMAIL,
     htmlBody: htmlBody
   };
   try {
     var aliases = GmailApp.getAliases();
     if (aliases &amp;&amp; aliases.indexOf(PREFERRED_FROM_EMAIL) !== -1) {
       opts.from = PREFERRED_FROM_EMAIL;
-      opts.replyTo = PREFERRED_FROM_EMAIL;
     }
     GmailApp.sendEmail(toEmail, subject, plainBody, opts);
     return true;
   } catch (errMail) {
     try {
-      MailApp.sendEmail({ to: toEmail, subject: subject, body: plainBody, htmlBody: htmlBody, name: SENDER_DISPLAY_NAME });
+      MailApp.sendEmail({ to: toEmail, subject: subject, body: plainBody, htmlBody: htmlBody, name: SENDER_DISPLAY_NAME, replyTo: PREFERRED_FROM_EMAIL });
       return true;
     } catch (e2) {
       return false;
