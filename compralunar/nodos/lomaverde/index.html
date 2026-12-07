@@ -1208,7 +1208,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="js/firebase-config.js" onerror="this.onerror=null;this.src='/js/firebase-config.js'"></script>
-  <script src="js/firebase-sync.js?v=20261206u" onerror="this.onerror=null;this.src='/js/firebase-sync.js?v=20261206u'"></script>
+  <script src="js/firebase-sync.js?v=20261206g" onerror="this.onerror=null;this.src='/js/firebase-sync.js?v=20261206g'"></script>
 <script src="js/vrde-sync.js?v=20261201i"></script>
   <script src="js/db.js?v=20261205d"></script>
   <script>
@@ -3618,9 +3618,25 @@ Elementales Comunidad · https://elementales.store`
       }
       navigateLunarRoute(initialPath, false);
 
-      // Sincronización en tiempo real con el catálogo unificado en Firebase Firestore (gestionado en /gestionelemental)
+      // Prioridad 1: leer productos activos EN VIVO desde la solapa COMPRA LUNAR del Google Sheet oficial
+      let _liveLunarSheetLoaded = false;
+      if (typeof ElementalesFirebase !== 'undefined' && typeof ElementalesFirebase.fetchLiveLunarFromGoogleSheet === 'function') {
+        ElementalesFirebase.fetchLiveLunarFromGoogleSheet().then((sheetLunar) => {
+          if (!Array.isArray(sheetLunar) || sheetLunar.length === 0) return;
+          _liveLunarSheetLoaded = true;
+          LUNAR_PRODUCTS = sheetLunar;
+          renderVrdeCategoryGrid();
+          renderProductsPills();
+          renderActiveProductShowcase();
+          updateFloatingCart();
+          console.log(`[CompraLunar] ✓ ${sheetLunar.length} productos cargados EN VIVO desde Google Sheets (COMPRA LUNAR)`);
+        }).catch(() => {});
+      }
+
+      // Respaldo en tiempo real desde Firebase Firestore
       if (typeof ElementalesFirebase !== 'undefined' && typeof ElementalesFirebase.listenToProducts === 'function') {
         ElementalesFirebase.listenToProducts((cloudProducts) => {
+          if (_liveLunarSheetLoaded) return;
           if (!Array.isArray(cloudProducts) || cloudProducts.length === 0) return;
           try {
             localStorage.setItem('elementales_master_catalog_v2', JSON.stringify(cloudProducts));

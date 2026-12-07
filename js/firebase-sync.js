@@ -1086,10 +1086,14 @@
         }
       });
 
+      // Eliminar del catálogo cualquier producto viejo que ya NO exista en BASE DE DATOS UNIFICADA (ej. achicoria / filas borradas)
+      const cleanedList = baseList.filter(p => p && p.id && seenIds.has(String(p.id).trim()));
+      const removedCount = Math.max(0, baseList.length - cleanedList.length);
+
       let stockLocalCount = 0;
       let semanalCount = 0;
       let lunarCount = 0;
-      baseList.forEach(p => {
+      cleanedList.forEach(p => {
         const st = Array.isArray(p.stores) ? p.stores : [];
         if (st.includes('nodo')) stockLocalCount++;
         if (st.includes('semanal')) semanalCount++;
@@ -1097,7 +1101,7 @@
       });
 
       return {
-        catalog: baseList,
+        catalog: cleanedList,
         sourceMode: 'BASE DE DATOS UNIFICADA',
         countsByOrigin,
         stockLocalCount,
@@ -1107,8 +1111,167 @@
         addedCount,
         updatedCount,
         priceChangedCount,
-        pausedCount
+        pausedCount,
+        removedCount
       };
+    },
+
+    async pruneRemovedProductsFromFirebase(validIdsSet) {
+      if (!this.init() || !validIdsSet || validIdsSet.size === 0) return 0;
+      try {
+        const snap = await this.db.collection('productos').get();
+        const toDelete = [];
+        snap.forEach(doc => {
+          if (!validIdsSet.has(String(doc.id).trim())) {
+            toDelete.push(doc.ref);
+          }
+        });
+        if (toDelete.length === 0) return 0;
+        const CHUNK = 400;
+        for (let i = 0; i < toDelete.length; i += CHUNK) {
+          const batch = this.db.batch();
+          toDelete.slice(i, i + CHUNK).forEach(ref => batch.delete(ref));
+          await batch.commit();
+        }
+        console.log(`[Firebase] ✓ ${toDelete.length} productos borrados del Excel purgados de Firestore`);
+        return toDelete.length;
+      } catch (err) {
+        console.warn('[Firebase] Error purgando productos eliminados de Firestore:', err);
+        return 0;
+      }
+    },
+
+    async fetchLiveWeeklyFromGoogleSheet(spreadsheetId) {
+      const sid = String(spreadsheetId || this.spreadsheetId || DEFAULT_SPREADSHEET_ID).trim();
+      const rows = await this.fetchGvizTable(
+        sid,
+        'COMPRA SEMANAL',
+        'select A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P'
+      );
+      const parsed = [];
+      const seen = new Set();
+      rows.forEach((row, idx) => {
+        const cells = (row && Array.isArray(row.c)) ? row.c : [];
+        const val = (i) => (cells[i] && cells[i].v !== undefined && cells[i].v !== null) ? cells[i].v : '';
+        const name = String(val(4) || '').trim();
+        if (!name || name.toLowerCase() === 'producto' || name.toLowerCase().includes('sin productos habilitados')) return;
+        const isPaused = this.isSheetStatePaused(val(12));
+        if (isPaused) return;
+
+        const id = String(val(0) || '').trim() || ('semanal-' + this.slugifySheetProductId(name));
+        if (seen.has(id)) return;
+        seen.add(id);
+
+        const category = this.normalizeSheetCategory(val(2) || 'Verdulería');
+        const subcat = String(val(3) || '').trim();
+        const producer = String(val(5) || '').trim() || 'Productor Agroecológico';
+        const provider = String(val(6) || '').trim() || producer;
+        const unit = String(val(8) || '').trim() || 'Unidad';
+        const costBase = this.parseSheetNumber(val(9));
+        const precioSemanal = Math.round(this.parseSheetNumber(val(10)) || costBase || 0);
+        const precioCajon = Math.round(this.parseSheetNumber(val(11)) || 0);
+        const img = String(val(13) || '').trim();
+        const desc = String(val(14) || '').trim();
+
+        parsed.push({
+          id,
+          providerId: String(val(1) || '').trim(),
+          name,
+          cleanName: name,
+          category,
+          categoryName: category,
+          subcat,
+          producer,
+          provider,
+          unit,
+          unitLabel: unit,
+          price: precioSemanal,
+          priceRetail: precioSemanal,
+          priceSocio: precioSemanal,
+          precioSemanal,
+          precioCajon,
+          costVRDE: Math.round(costBase),
+          prices: { minorista: precioSemanal, mayorista: precioCajon || precioSemanal, distribuidor: Math.round(costBase || precioSemanal) },
+          emoji: this.getCategoryDefaultEmoji(category),
+          img: img || 'public/assets/brand/comunidad_emblem_clean.png',
+          subtitle: desc || ((producer ? producer + ' · ' : '') + (subcat || category)),
+          stores: ['semanal'],
+          inSemanal: true,
+          enabled: true,
+          sheetTab: String(val(15) || 'COMPRA SEMANAL').trim(),
+          sheetRow: idx + 2
+        });
+      });
+      return parsed;
+    },
+
+    async fetchLiveLunarFromGoogleSheet(spreadsheetId) {
+      const sid = String(spreadsheetId || this.spreadsheetId || DEFAULT_SPREADSHEET_ID).trim();
+      const rows = await this.fetchGvizTable(
+        sid,
+        'COMPRA LUNAR',
+        'select A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P'
+      );
+      const parsed = [];
+      const seen = new Set();
+      rows.forEach((row, idx) => {
+        const cells = (row && Array.isArray(row.c)) ? row.c : [];
+        const val = (i) => (cells[i] && cells[i].v !== undefined && cells[i].v !== null) ? cells[i].v : '';
+        const name = String(val(4) || '').trim();
+        if (!name || name.toLowerCase() === 'producto' || name.toLowerCase().includes('sin productos habilitados')) return;
+        const isPaused = this.isSheetStatePaused(val(13));
+        if (isPaused) return;
+
+        const id = String(val(0) || '').trim() || ('lunar-' + this.slugifySheetProductId(name));
+        if (seen.has(id)) return;
+        seen.add(id);
+
+        const category = this.normalizeSheetCategory(val(2) || 'Almacén');
+        const subcat = String(val(3) || '').trim() || category;
+        const producer = String(val(5) || '').trim() || 'Productor Cooperativo';
+        const provider = String(val(6) || '').trim() || 'VRDE Club';
+        const certificacion = String(val(7) || '').trim() || 'Agroecológico';
+        const unit = String(val(8) || '').trim() || 'Unidad';
+        const costBase = Math.round(this.parseSheetNumber(val(9)));
+        const pMin = Math.round(this.parseSheetNumber(val(10)) || costBase || 0);
+        const pMay = Math.round(this.parseSheetNumber(val(11)) || pMin || 0);
+        const pDist = Math.round(this.parseSheetNumber(val(12)) || costBase || pMay || 0);
+        const img = String(val(14) || '').trim();
+        const desc = String(val(15) || '').trim();
+
+        parsed.push({
+          id,
+          providerId: String(val(1) || '').trim(),
+          name,
+          cleanName: name,
+          category,
+          categoryName: category,
+          categoryId: category.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+          subcat,
+          producer,
+          provider,
+          practice: certificacion,
+          location: producer,
+          story: desc || 'Producto de Compra Lunar comunitaria.',
+          subtitle: desc || ((producer ? producer + ' · ' : '') + subcat),
+          unit,
+          unitLabel: unit,
+          price: pMin,
+          priceRetail: pMin,
+          priceSocio: pMay,
+          costVRDE: costBase,
+          prices: { minorista: pMin, mayorista: pMay, distribuidor: pDist },
+          emoji: this.getCategoryDefaultEmoji(category),
+          img: img || 'public/assets/brand/comunidad_emblem_clean.png',
+          stores: ['mensual'],
+          inMensual: true,
+          lunarSyncedV1: true,
+          enabled: true,
+          sheetTab: 'COMPRA LUNAR',
+          sheetRow: idx + 2
+        });
+      });
+      return parsed;
     },
 
     async syncCatalogFromGoogleSheet(existingCatalog, options = {}) {
@@ -1147,9 +1310,14 @@
           merged = this.mergeAllSheetTabsIntoCatalog({ stockLocal, semanal, lunar }, existingCatalog);
         }
 
-        // Respaldar todo el catálogo actualizado en Firebase Firestore (impacta todas las tiendas en vivo)
+        // Purgar productos borrados del Google Sheet y respaldar catálogo exacto en Firebase Firestore
         let cloudSaved = false;
+        let prunedCount = 0;
         if (options.saveToFirebase !== false && this.init()) {
+          if (merged.sourceMode === 'BASE DE DATOS UNIFICADA' && Array.isArray(merged.catalog) && merged.catalog.length > 0) {
+            const validIds = new Set(merged.catalog.map(p => String(p.id).trim()));
+            prunedCount = await this.pruneRemovedProductsFromFirebase(validIds);
+          }
           const saveRes = await this.saveEntireCatalog(merged.catalog);
           cloudSaved = !!(saveRes && saveRes.success);
         }

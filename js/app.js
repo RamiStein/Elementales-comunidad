@@ -9808,21 +9808,37 @@ if (typeof window !== 'undefined') {
       }
     }, 100);
 
-    // Escuchar catálogo en vivo desde Firebase (actualizado desde Google Sheet STOCK LOCAL)
+    // Escuchar catálogo en vivo desde Google Sheets (BASE DE DATOS UNIFICADA) y Firebase
+    let _indexSheetCatalogLoaded = false;
     const startLiveCatalogSync = () => {
-      if (typeof ElementalesFirebase !== 'undefined' && typeof ElementalesFirebase.listenToProducts === 'function') {
-        ElementalesFirebase.listenToProducts((cloudProducts) => {
-          if (!Array.isArray(cloudProducts) || cloudProducts.length === 0) return;
-          if (typeof ElementalesFirebase.applyCloudProductsToStockLocal === 'function') {
-            ElementalesFirebase.applyCloudProductsToStockLocal(cloudProducts);
-          }
-          if (typeof renderTierraCampaignsCards === 'function') {
-            renderTierraCampaignsCards();
-          }
-          if (typeof renderOrderCatalog === 'function' && document.getElementById('catalog-grid')) {
-            renderOrderCatalog();
-          }
-        });
+      if (typeof ElementalesFirebase !== 'undefined') {
+        if (typeof ElementalesFirebase.fetchUnifiedCatalogFromGoogleSheet === 'function') {
+          ElementalesFirebase.fetchUnifiedCatalogFromGoogleSheet().then((sheetRows) => {
+            if (!Array.isArray(sheetRows) || sheetRows.length === 0) return;
+            _indexSheetCatalogLoaded = true;
+            const merged = ElementalesFirebase.mergeUnifiedSheetIntoCatalog(sheetRows, []);
+            if (merged && Array.isArray(merged.catalog) && merged.catalog.length > 0) {
+              ElementalesFirebase.applyCloudProductsToStockLocal(merged.catalog);
+              if (typeof renderTierraCampaignsCards === 'function') renderTierraCampaignsCards();
+              if (typeof renderOrderCatalog === 'function' && document.getElementById('catalog-grid')) renderOrderCatalog();
+            }
+          }).catch(() => {});
+        }
+        if (typeof ElementalesFirebase.listenToProducts === 'function') {
+          ElementalesFirebase.listenToProducts((cloudProducts) => {
+            if (_indexSheetCatalogLoaded) return;
+            if (!Array.isArray(cloudProducts) || cloudProducts.length === 0) return;
+            if (typeof ElementalesFirebase.applyCloudProductsToStockLocal === 'function') {
+              ElementalesFirebase.applyCloudProductsToStockLocal(cloudProducts);
+            }
+            if (typeof renderTierraCampaignsCards === 'function') {
+              renderTierraCampaignsCards();
+            }
+            if (typeof renderOrderCatalog === 'function' && document.getElementById('catalog-grid')) {
+              renderOrderCatalog();
+            }
+          });
+        }
       } else {
         setTimeout(startLiveCatalogSync, 600);
       }
