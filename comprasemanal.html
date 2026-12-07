@@ -177,6 +177,14 @@
             <span>💬</span>
             <span>¿Dudas? Escribile a Gonza · Nodo La Lucila</span>
           </a>
+          <button
+            type="button"
+            onclick="openPriceTransparencyModal()"
+            class="inline-flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 px-4 py-2 rounded-2xl font-black text-amber-950 shadow-xs transition-all cursor-pointer active:scale-95"
+          >
+            <span>💡</span>
+            <span>¿Cómo se construye el precio?</span>
+          </button>
         </div>
       </div>
     </section>
@@ -452,6 +460,51 @@
       </form>
     </div>
   </aside>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: ¿CÓMO SE CONSTRUYE EL PRECIO?                                      -->
+  <!-- ========================================================================= -->
+  <div id="modal-price-transparency" onclick="if (event.target === this) closePriceTransparencyModal()" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-stone-200 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-left relative">
+      <button
+        type="button"
+        onclick="closePriceTransparencyModal()"
+        aria-label="Cerrar"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 font-black text-sm flex items-center justify-center cursor-pointer transition-colors"
+      >
+        ✕
+      </button>
+
+      <div class="flex items-center gap-3 pr-8">
+        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 border border-amber-200 flex items-center justify-center text-2xl shrink-0">
+          💡
+        </div>
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Transparencia Comunitaria</span>
+          <h3 class="text-lg font-black text-stone-900 font-heading mt-1">¿Cómo se construye el precio?</h3>
+        </div>
+      </div>
+
+      <div class="bg-[#fcfaf8] border border-stone-200 rounded-2xl p-4 space-y-3 text-sm text-stone-800 leading-relaxed">
+        <p class="font-bold text-stone-900">
+          Los precios que se expresan a continuación, son precios directo de productor o proveedor mayorista sin aumentos.
+        </p>
+        <p class="text-xs text-stone-600 pt-2 border-t border-stone-200/80">
+          📄 Si querés ver estos precios originales de los proveedores, próximamente vas a poder consultar acá mismo las listas y PDFs de cada productor.
+        </p>
+      </div>
+
+      <div class="flex justify-end pt-1">
+        <button
+          type="button"
+          onclick="closePriceTransparencyModal()"
+          class="w-full sm:w-auto px-5 py-2.5 rounded-2xl bg-stone-900 hover:bg-black text-white font-black text-xs cursor-pointer transition-all active:scale-95"
+        >
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- ========================================================================= -->
   <!-- MODAL DE CONFIRMACIÓN DE PEDIDO EXITOSO                                   -->
@@ -1629,11 +1682,20 @@
       document.getElementById('modal-order-confirmed')?.classList.add('hidden');
     }
 
+    function openPriceTransparencyModal() {
+      document.getElementById('modal-price-transparency')?.classList.remove('hidden');
+    }
+
+    function closePriceTransparencyModal() {
+      document.getElementById('modal-price-transparency')?.classList.add('hidden');
+    }
+
     // Tecla Escape cierra drawer o modal
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeCartDrawer();
         closeConfirmedModal();
+        closePriceTransparencyModal();
       }
     });
 

@@ -177,6 +177,14 @@
             <span>💬</span>
             <span>¿Dudas? Escribile a Gonza · Nodo La Lucila</span>
           </a>
+          <button
+            type="button"
+            onclick="openPriceTransparencyModal()"
+            class="inline-flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 px-4 py-2 rounded-2xl font-black text-amber-950 shadow-xs transition-all cursor-pointer active:scale-95"
+          >
+            <span>💡</span>
+            <span>¿Cómo se construye el precio?</span>
+          </button>
         </div>
       </div>
     </section>
@@ -232,15 +240,38 @@
       >✕</button>
     </div>
 
-    <!-- Filtros de Categorías y Subcategorías + Contador -->
+    <!-- Filtros de Categorías y Subcategorías + Modo Cajón + Contador -->
     <section class="space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div id="category-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full">
           <!-- Inyectado dinámicamente -->
         </div>
-        <span id="catalog-count-label" class="text-xs font-bold text-stone-500 font-mono shrink-0">
-          Cargando productos...
-        </span>
+
+        <div class="flex flex-wrap items-center gap-2 ml-auto">
+          <!-- Switch rápido: Por kg/unidad vs Por Cajón -->
+          <div class="inline-flex items-center p-0.5 rounded-2xl bg-white border border-stone-200 shadow-2xs" role="group" aria-label="Formato de compra">
+            <button
+              type="button"
+              id="mode-btn-unit"
+              onclick="setWeeklyBuyMode('unit')"
+              class="px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-black cursor-pointer transition-all bg-tierra-600 text-white shadow-2xs"
+            >
+              🧺 Por kg / unid.
+            </button>
+            <button
+              type="button"
+              id="mode-btn-crate"
+              onclick="setWeeklyBuyMode('cajon')"
+              class="px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-black cursor-pointer transition-all text-stone-600 hover:text-stone-900"
+            >
+              📦 Por cajón
+            </button>
+          </div>
+
+          <span id="catalog-count-label" class="text-xs font-bold text-stone-500 font-mono shrink-0">
+            Cargando productos...
+          </span>
+        </div>
       </div>
 
       <div id="subcategory-pills" class="hidden flex-wrap items-center gap-1.5">
@@ -257,6 +288,7 @@
     <div id="load-more-wrap" class="hidden pt-2 text-center">
       <button 
         type="button" 
+        id="load-more-btn"
         onclick="loadMoreProducts()" 
         class="px-6 py-3 rounded-2xl bg-white hover:bg-stone-50 border-2 border-stone-200 hover:border-tierra-500 text-stone-800 font-black text-xs sm:text-sm shadow-xs cursor-pointer transition-all"
       >
@@ -430,6 +462,51 @@
   </aside>
 
   <!-- ========================================================================= -->
+  <!-- MODAL: ¿CÓMO SE CONSTRUYE EL PRECIO?                                      -->
+  <!-- ========================================================================= -->
+  <div id="modal-price-transparency" onclick="if (event.target === this) closePriceTransparencyModal()" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-stone-200 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-left relative">
+      <button
+        type="button"
+        onclick="closePriceTransparencyModal()"
+        aria-label="Cerrar"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 font-black text-sm flex items-center justify-center cursor-pointer transition-colors"
+      >
+        ✕
+      </button>
+
+      <div class="flex items-center gap-3 pr-8">
+        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 border border-amber-200 flex items-center justify-center text-2xl shrink-0">
+          💡
+        </div>
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Transparencia Comunitaria</span>
+          <h3 class="text-lg font-black text-stone-900 font-heading mt-1">¿Cómo se construye el precio?</h3>
+        </div>
+      </div>
+
+      <div class="bg-[#fcfaf8] border border-stone-200 rounded-2xl p-4 space-y-3 text-sm text-stone-800 leading-relaxed">
+        <p class="font-bold text-stone-900">
+          Los precios que se expresan a continuación, son precios directo de productor o proveedor mayorista sin aumentos.
+        </p>
+        <p class="text-xs text-stone-600 pt-2 border-t border-stone-200/80">
+          📄 Si querés ver estos precios originales de los proveedores, próximamente vas a poder consultar acá mismo las listas y PDFs de cada productor.
+        </p>
+      </div>
+
+      <div class="flex justify-end pt-1">
+        <button
+          type="button"
+          onclick="closePriceTransparencyModal()"
+          class="w-full sm:w-auto px-5 py-2.5 rounded-2xl bg-stone-900 hover:bg-black text-white font-black text-xs cursor-pointer transition-all active:scale-95"
+        >
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
   <!-- MODAL DE CONFIRMACIÓN DE PEDIDO EXITOSO                                   -->
   <!-- ========================================================================= -->
   <div id="modal-order-confirmed" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
@@ -496,11 +573,15 @@
 
     let allWeeklyProducts = [];
     let currentCycleParticipants = []; // [{ key, displayName, timestamp }]
-    let cart = {}; // { productId: qty }
+    let cart = {}; // { cartKey: qty } donde cartKey es productId o `${productId}::1/3` | `::1/2` | `::cajon`
     let activeCategory = 'Todos';
     let activeSubcategory = 'Todos';
     let searchQuery = '';
-    let visibleLimit = 36;
+    let weeklyBuyMode = 'unit'; // 'unit' | 'cajon'
+    let selectedPresentationByProduct = {}; // { [productId]: '1/3' | '1/2' | '1' | 'cajon' }
+    const WEEKLY_PAGE_SIZE = 60; // Múltiplo exacto de 2, 3, 4 y 5 columnas (filas siempre completas)
+    const WEEKLY_AUTO_SHOW_REMAINDER = 20; // Si quedan <= 20 productos, se muestran todos de una vez
+    let visibleLimit = WEEKLY_PAGE_SIZE;
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, m => ({
@@ -583,19 +664,129 @@
       const priceVal = Number(
         (p.prices && p.prices.minorista) || p.precioSemanal || p.priceRetail || p.price || 0
       );
+      const cratePriceVal = Number(
+        p.precioCajon || (p.prices && p.prices.mayorista) || p.priceSocio || 0
+      );
+      const unitStr = String(p.unitLabel || p.unit || 'Unidad').trim();
+      const nameStr = String(p.name || p.cleanName || 'Producto').trim();
+      const lowName = normalizeText(nameStr);
+      const lowUnit = normalizeText(unitStr);
+      const isBolson = lowName.includes('bolson');
+      const isKg = !isBolson && (lowUnit === 'kg' || lowUnit === 'kilo' || lowUnit === '1 kg');
+      const hasCrate = cratePriceVal > priceVal && priceVal > 0 && !isBolson;
+      const crateQty = hasCrate ? Math.max(2, Math.round(cratePriceVal / priceVal)) : 0;
+
       return {
         id: String(p.id),
-        name: p.name || p.cleanName || 'Producto',
+        name: nameStr,
         producer: p.producer || p.provider || 'Productor Agroecológico',
         category: p.categoryName || p.category || 'Almacén',
         subcat: p.subcat || '',
         certification: formatCertificationLabel(p.certificacion || p.certification || p.practice || ''),
-        unit: p.unitLabel || p.unit || 'Unidad',
+        unit: unitStr,
         price: priceVal,
+        precioCajon: hasCrate ? cratePriceVal : 0,
+        hasCrate,
+        crateQty,
+        isKg,
         emoji: p.emoji || '🌿',
         img: resolveImg(p.img),
         subtitle: p.subtitle || ''
       };
+    }
+
+    function getProductPresentations(p) {
+      if (!p) return [];
+      const lowUnit = normalizeText(p.unit);
+      const list = [];
+
+      if (p.isKg) {
+        list.push(
+          { key: '1/3', shortLabel: '⅓ kg', priceLabel: '⅓ KG', cartLabel: '⅓ kg', price: Math.round(p.price / 3), multiplier: 1 / 3, isFraction: true, isCrate: false },
+          { key: '1/2', shortLabel: '½ kg', priceLabel: '½ KG', cartLabel: '½ kg', price: Math.round(p.price / 2), multiplier: 0.5, isFraction: true, isCrate: false },
+          { key: '1', shortLabel: '1 kg', priceLabel: '1 KG', cartLabel: '1 kg', price: p.price, multiplier: 1, isFraction: false, isCrate: false }
+        );
+      } else {
+        const baseShort = lowUnit === 'atado' ? '1 atado' : (lowUnit === 'uni' ? '1 uni' : p.unit);
+        list.push({
+          key: '1',
+          shortLabel: baseShort,
+          priceLabel: p.unit.toUpperCase(),
+          cartLabel: p.unit,
+          price: p.price,
+          multiplier: 1,
+          isFraction: false,
+          isCrate: false
+        });
+      }
+
+      if (p.hasCrate && p.precioCajon > p.price) {
+        const crateNoun = lowUnit === 'uni' ? 'Bulto' : 'Cajón';
+        const crateUnitSuffix = p.isKg ? `~${p.crateQty} kg` : (lowUnit === 'atado' ? `${p.crateQty} atados` : `${p.crateQty} uni`);
+        const fullCrateLabel = `${crateNoun} (${crateUnitSuffix})`;
+        list.push({
+          key: 'cajon',
+          shortLabel: `📦 ${crateNoun}`,
+          priceLabel: fullCrateLabel.toUpperCase(),
+          cartLabel: fullCrateLabel,
+          price: p.precioCajon,
+          multiplier: p.crateQty,
+          isFraction: false,
+          isCrate: true
+        });
+      }
+
+      return list;
+    }
+
+    function makeCartKey(productId, presKey) {
+      return (!presKey || presKey === '1') ? String(productId) : `${productId}::${presKey}`;
+    }
+
+    function parseCartKey(cartKey) {
+      const str = String(cartKey || '');
+      const sep = str.indexOf('::');
+      if (sep === -1) return { productId: str, presKey: '1' };
+      return { productId: str.slice(0, sep), presKey: str.slice(sep + 2) || '1' };
+    }
+
+    function getActivePresentationForProduct(p) {
+      const presentations = getProductPresentations(p);
+      if (presentations.length === 0) return null;
+      const savedKey = selectedPresentationByProduct[p.id];
+      if (savedKey) {
+        const match = presentations.find(pr => pr.key === savedKey);
+        if (match) return match;
+      }
+      if (weeklyBuyMode === 'cajon') {
+        const crateOpt = presentations.find(pr => pr.key === 'cajon');
+        if (crateOpt) return crateOpt;
+      }
+      return presentations.find(pr => pr.key === '1') || presentations[0];
+    }
+
+    function selectProductPresentation(productId, presKey) {
+      selectedPresentationByProduct[productId] = presKey;
+      renderProductsGrid();
+    }
+
+    function setWeeklyBuyMode(mode) {
+      weeklyBuyMode = (mode === 'cajon') ? 'cajon' : 'unit';
+      selectedPresentationByProduct = {};
+      visibleLimit = WEEKLY_PAGE_SIZE;
+
+      const btnUnit = document.getElementById('mode-btn-unit');
+      const btnCrate = document.getElementById('mode-btn-crate');
+      if (btnUnit && btnCrate) {
+        if (weeklyBuyMode === 'cajon') {
+          btnCrate.className = 'px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-black cursor-pointer transition-all bg-amber-700 text-white shadow-2xs';
+          btnUnit.className = 'px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-black cursor-pointer transition-all text-stone-600 hover:text-stone-900';
+        } else {
+          btnUnit.className = 'px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-black cursor-pointer transition-all bg-tierra-600 text-white shadow-2xs';
+          btnCrate.className = 'px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-black cursor-pointer transition-all text-stone-600 hover:text-stone-900';
+        }
+      }
+      renderProductsGrid();
     }
 
     function loadInitialWeeklyProducts() {
@@ -802,7 +993,7 @@
       if (cd) cd.classList.toggle('hidden', !searchQuery);
       if (cm) cm.classList.toggle('hidden', !searchQuery);
 
-      visibleLimit = 36;
+      visibleLimit = WEEKLY_PAGE_SIZE;
       renderProductsGrid();
     }
 
@@ -813,14 +1004,14 @@
     function selectCategory(cat) {
       activeCategory = cat;
       activeSubcategory = 'Todos';
-      visibleLimit = 36;
+      visibleLimit = WEEKLY_PAGE_SIZE;
       renderCategoryPills();
       renderProductsGrid();
     }
 
     function selectSubcategory(sub) {
       activeSubcategory = sub;
-      visibleLimit = 36;
+      visibleLimit = WEEKLY_PAGE_SIZE;
       renderCategoryPills();
       renderProductsGrid();
     }
@@ -952,10 +1143,12 @@
     function getFilteredProducts() {
       const q = normalizeText(searchQuery.trim());
       return allWeeklyProducts.filter(p => {
+        if (weeklyBuyMode === 'cajon' && !p.hasCrate) return false;
         if (activeCategory !== 'Todos' && p.category !== activeCategory) return false;
         if (activeSubcategory !== 'Todos' && (p.subcat || '').trim() !== activeSubcategory) return false;
         if (q) {
-          const hay = normalizeText(`${p.name} ${p.producer} ${p.category} ${p.subcat} ${p.certification} ${p.unit} ${p.subtitle}`);
+          const crateTag = p.hasCrate ? 'cajon bulto mayorista' : '';
+          const hay = normalizeText(`${p.name} ${p.producer} ${p.category} ${p.subcat} ${p.certification} ${p.unit} ${p.subtitle} ${crateTag}`);
           return hay.includes(q);
         }
         return true;
@@ -963,7 +1156,7 @@
     }
 
     function loadMoreProducts() {
-      visibleLimit += 36;
+      visibleLimit += WEEKLY_PAGE_SIZE;
       renderProductsGrid();
     }
 
@@ -971,10 +1164,15 @@
       const grid = document.getElementById('products-grid');
       const countLabel = document.getElementById('catalog-count-label');
       const loadMoreWrap = document.getElementById('load-more-wrap');
+      const loadMoreBtn = document.getElementById('load-more-btn');
       if (!grid) return;
 
       const list = getFilteredProducts();
-      if (countLabel) countLabel.textContent = `${list.length} productos disponibles`;
+      if (countLabel) {
+        countLabel.textContent = weeklyBuyMode === 'cajon'
+          ? `${list.length} cajones disponibles`
+          : `${list.length} productos disponibles`;
+      }
 
       if (list.length === 0) {
         grid.innerHTML = `
@@ -990,15 +1188,57 @@
         return;
       }
 
-      const slice = list.slice(0, visibleLimit);
+      const rawRemaining = list.length - visibleLimit;
+      const effectiveLimit = (rawRemaining > 0 && rawRemaining <= WEEKLY_AUTO_SHOW_REMAINDER)
+        ? list.length
+        : visibleLimit;
+      const slice = list.slice(0, effectiveLimit);
+      const remaining = Math.max(0, list.length - slice.length);
       if (loadMoreWrap) {
-        loadMoreWrap.classList.toggle('hidden', list.length <= visibleLimit);
+        loadMoreWrap.classList.toggle('hidden', remaining <= 0);
+      }
+      if (loadMoreBtn && remaining > 0) {
+        loadMoreBtn.textContent = `Mostrar más productos (quedan ${remaining}) ↓`;
       }
 
       grid.innerHTML = slice.map(p => {
-        const qty = cart[p.id] || 0;
+        const presentations = getProductPresentations(p);
+        const activePres = getActivePresentationForProduct(p) || presentations[0];
+        const activeCartKey = makeCartKey(p.id, activePres.key);
+        const activeQty = cart[activeCartKey] || 0;
+        const totalProdQtyInCart = presentations.reduce((acc, pr) => acc + (cart[makeCartKey(p.id, pr.key)] || 0), 0);
+        const isCrateActive = !!activePres.isCrate;
+
+        const selectorHtml = presentations.length > 1 ? `
+          <div class="pt-1">
+            <div class="flex flex-wrap gap-1" role="group" aria-label="Elegir presentación">
+              ${presentations.map(pr => {
+                const isSel = pr.key === activePres.key;
+                const prQty = cart[makeCartKey(p.id, pr.key)] || 0;
+                const activeCls = pr.isCrate
+                  ? 'bg-amber-700 text-white border-amber-700 shadow-2xs'
+                  : 'bg-tierra-600 text-white border-tierra-600 shadow-2xs';
+                const idleCls = pr.isCrate
+                  ? 'bg-amber-50/70 hover:bg-amber-100/80 text-amber-900 border-amber-200'
+                  : 'bg-[#fcfaf8] hover:bg-stone-100 text-stone-700 border-stone-200';
+                return `
+                  <button
+                    type="button"
+                    onclick="selectProductPresentation('${escapeHtml(p.id)}', '${escapeHtml(pr.key)}')"
+                    class="px-1.5 sm:px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-black border cursor-pointer transition-all leading-none inline-flex items-center gap-1 ${isSel ? activeCls : idleCls}"
+                    title="${escapeHtml(pr.cartLabel)} · ${formatARS(pr.price)}"
+                  >
+                    <span>${escapeHtml(pr.shortLabel)}</span>
+                    ${prQty > 0 ? `<span class="inline-flex items-center justify-center min-w-[14px] h-[14px] px-0.5 rounded-full text-[9px] font-mono ${isSel ? 'bg-white/25 text-white' : 'bg-tierra-600 text-white'}">${prQty}</span>` : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : '';
+
         return `
-          <article class="bg-white border ${qty > 0 ? 'border-tierra-400 ring-2 ring-tierra-100' : 'border-stone-200/90'} rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
+          <article class="bg-white border ${totalProdQtyInCart > 0 ? 'border-tierra-400 ring-2 ring-tierra-100' : (isCrateActive ? 'border-amber-200' : 'border-stone-200/90')} rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
             <div>
               <div class="relative aspect-square sm:aspect-auto sm:h-44 bg-[#fcfaf8] border-b border-stone-100 overflow-hidden flex items-center justify-center">
                 <img 
@@ -1011,7 +1251,7 @@
                 <span class="absolute top-1.5 left-1.5 sm:top-2.5 sm:left-2.5 bg-white/90 backdrop-blur-xs border border-stone-200 text-[9px] sm:text-[10px] font-black text-stone-700 px-2 sm:px-2.5 py-0.5 rounded-full shadow-2xs max-w-[75%] truncate">
                   ${escapeHtml(p.subcat || p.category)}
                 </span>
-                ${qty > 0 ? `<span class="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 bg-tierra-600 text-white text-[9px] sm:text-[10px] font-mono font-black px-1.5 sm:px-2 py-0.5 rounded-full shadow-sm">${qty}<span class="hidden sm:inline"> en pedido</span></span>` : ''}
+                ${totalProdQtyInCart > 0 ? `<span class="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 bg-tierra-600 text-white text-[9px] sm:text-[10px] font-mono font-black px-1.5 sm:px-2 py-0.5 rounded-full shadow-sm">${totalProdQtyInCart}<span class="hidden sm:inline"> en pedido</span></span>` : ''}
               </div>
 
               <div class="p-2.5 sm:p-4 space-y-1.5">
@@ -1023,26 +1263,27 @@
                   <span class="bg-stone-100 px-1.5 sm:px-2 py-0.5 rounded-md font-bold text-stone-700 truncate max-w-full">${escapeHtml(p.unit)}</span>
                   <span class="truncate hidden sm:inline">· ${escapeHtml(p.producer)}</span>
                 </div>
+                ${selectorHtml}
               </div>
             </div>
 
-            <div class="px-2.5 pb-2.5 pt-2 sm:px-4 sm:pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-stone-100/80">
+            <div class="px-2.5 pb-2.5 pt-2 sm:px-4 sm:pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-stone-100/80 ${isCrateActive ? 'bg-amber-50/40' : ''}">
               <div class="min-w-0">
-                <span class="block text-[9px] sm:text-[10px] font-bold uppercase text-stone-400 font-mono leading-none">Precio</span>
-                <span class="font-mono font-black text-sm sm:text-lg text-stone-900 block truncate">${formatARS(p.price)}</span>
+                <span class="block text-[9px] sm:text-[10px] font-bold uppercase ${isCrateActive ? 'text-amber-800' : 'text-stone-400'} font-mono leading-tight truncate">${escapeHtml(activePres.priceLabel)}</span>
+                <span class="font-mono font-black text-sm sm:text-lg ${isCrateActive ? 'text-amber-950' : 'text-stone-900'} block truncate">${formatARS(activePres.price)}</span>
               </div>
 
-              ${qty > 0 ? `
-                <div class="inline-flex items-center justify-between sm:justify-center gap-1 bg-tierra-50 border border-tierra-300 rounded-xl sm:rounded-2xl p-0.5 sm:p-1 w-full sm:w-auto">
-                  <button type="button" onclick="changeCartQty('${escapeHtml(p.id)}', -1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-white hover:bg-tierra-100 text-tierra-900 font-black text-sm flex items-center justify-center cursor-pointer shadow-2xs">−</button>
-                  <span class="font-mono font-black text-xs sm:text-sm text-tierra-950 min-w-[20px] text-center">${qty}</span>
-                  <button type="button" onclick="changeCartQty('${escapeHtml(p.id)}', 1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-tierra-600 hover:bg-tierra-700 text-white font-black text-sm flex items-center justify-center cursor-pointer shadow-2xs">+</button>
+              ${activeQty > 0 ? `
+                <div class="inline-flex items-center justify-between sm:justify-center gap-1 ${isCrateActive ? 'bg-amber-50 border-amber-300' : 'bg-tierra-50 border-tierra-300'} border rounded-xl sm:rounded-2xl p-0.5 sm:p-1 w-full sm:w-auto">
+                  <button type="button" onclick="changeCartQty('${escapeHtml(activeCartKey)}', -1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-white hover:bg-tierra-100 text-tierra-900 font-black text-sm flex items-center justify-center cursor-pointer shadow-2xs">−</button>
+                  <span class="font-mono font-black text-xs sm:text-sm text-tierra-950 min-w-[20px] text-center">${activeQty}</span>
+                  <button type="button" onclick="changeCartQty('${escapeHtml(activeCartKey)}', 1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl ${isCrateActive ? 'bg-amber-700 hover:bg-amber-800' : 'bg-tierra-600 hover:bg-tierra-700'} text-white font-black text-sm flex items-center justify-center cursor-pointer shadow-2xs">+</button>
                 </div>
               ` : `
                 <button 
                   type="button" 
-                  onclick="changeCartQty('${escapeHtml(p.id)}', 1)" 
-                  class="w-full sm:w-auto justify-center px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl bg-tierra-600 hover:bg-tierra-700 text-white font-black text-[11px] sm:text-xs shadow-xs cursor-pointer transition-all active:scale-95 flex items-center gap-1"
+                  onclick="changeCartQty('${escapeHtml(activeCartKey)}', 1)" 
+                  class="w-full sm:w-auto justify-center px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl ${isCrateActive ? 'bg-amber-700 hover:bg-amber-800' : 'bg-tierra-600 hover:bg-tierra-700'} text-white font-black text-[11px] sm:text-xs shadow-xs cursor-pointer transition-all active:scale-95 flex items-center gap-1"
                 >
                   <span>+</span>
                   <span>Agregar</span>
@@ -1068,16 +1309,21 @@
       try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart)); } catch (e) {}
     }
 
-    function changeCartQty(productId, delta) {
-      const current = cart[productId] || 0;
+    function changeCartQty(cartKey, delta) {
+      const current = cart[cartKey] || 0;
       const next = current + delta;
       if (next <= 0) {
-        delete cart[productId];
+        delete cart[cartKey];
       } else {
-        cart[productId] = next;
+        cart[cartKey] = next;
         if (current === 0) {
+          const { productId, presKey } = parseCartKey(cartKey);
           const p = allWeeklyProducts.find(x => x.id === productId);
-          if (p) showToast(`Agregado: ${p.name}`);
+          if (p) {
+            const pres = getProductPresentations(p).find(pr => pr.key === presKey);
+            const suffix = (pres && pres.key !== '1') ? ` (${pres.cartLabel})` : '';
+            showToast(`Agregado: ${p.name}${suffix}`);
+          }
         }
       }
       saveCart();
@@ -1101,20 +1347,34 @@
       const items = [];
       let subtotal = 0;
       let totalQty = 0;
-      Object.keys(cart).forEach(pid => {
-        const qty = Number(cart[pid] || 0);
+      Object.keys(cart).forEach(cartKey => {
+        const qty = Number(cart[cartKey] || 0);
         if (qty <= 0) return;
-        const p = allWeeklyProducts.find(x => x.id === pid);
+        const { productId, presKey } = parseCartKey(cartKey);
+        const p = allWeeklyProducts.find(x => x.id === productId);
         if (!p) return;
-        const lineTotal = p.price * qty;
+        const presentations = getProductPresentations(p);
+        const pres = presentations.find(pr => pr.key === presKey) || presentations.find(pr => pr.key === '1') || presentations[0];
+        const unitPrice = pres ? pres.price : p.price;
+        const presLabel = pres ? pres.cartLabel : p.unit;
+        const isSpecialPres = pres && pres.key !== '1';
+        const displayName = isSpecialPres ? `${p.name} (${presLabel})` : p.name;
+        const lineTotal = unitPrice * qty;
         subtotal += lineTotal;
         totalQty += qty;
         items.push({
-          id: p.id,
-          name: p.name,
-          unit: p.unit,
+          id: cartKey,
+          cartKey: cartKey,
+          baseProductId: p.id,
+          baseProductName: p.name,
+          name: displayName,
+          unit: presLabel,
+          presentationKey: pres ? pres.key : '1',
+          isCrate: !!(pres && pres.isCrate),
+          isFraction: !!(pres && pres.isFraction),
+          multiplier: pres ? pres.multiplier : 1,
           emoji: p.emoji,
-          price: p.price,
+          price: unitPrice,
           qty: qty,
           total: lineTotal
         });
@@ -1187,10 +1447,17 @@
       }
 
       formEl.classList.remove('hidden');
-      listEl.innerHTML = items.map(it => `
+      listEl.innerHTML = items.map(it => {
+        const badgeCls = it.isCrate
+          ? 'bg-amber-100 text-amber-900 border-amber-200'
+          : (it.isFraction ? 'bg-tierra-50 text-tierra-800 border-tierra-200' : 'bg-stone-100 text-stone-600 border-stone-200');
+        return `
         <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-[#fcfaf8] border border-stone-200/80">
           <div class="min-w-0 flex-1">
-            <p class="text-xs font-black text-stone-900 truncate">${escapeHtml(it.name)}</p>
+            <div class="flex items-center gap-1.5">
+              <p class="text-xs font-black text-stone-900 truncate">${escapeHtml(it.baseProductName || it.name)}</p>
+              <span class="px-1.5 py-0.5 rounded-md border text-[10px] font-bold shrink-0 ${badgeCls}">${escapeHtml(it.unit)}</span>
+            </div>
             <span class="text-[11px] font-mono text-stone-500">${formatARS(it.price)} c/u · <strong class="text-tierra-700">${formatARS(it.total)}</strong></span>
           </div>
           <div class="inline-flex items-center gap-1 bg-white border border-stone-200 rounded-xl p-0.5 shrink-0">
@@ -1199,7 +1466,8 @@
             <button type="button" onclick="changeCartQty('${escapeHtml(it.id)}', 1)" class="w-7 h-7 rounded-lg hover:bg-tierra-50 text-tierra-700 font-black cursor-pointer">+</button>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
 
       const elSub = document.getElementById('checkout-subtotal');
       const elMgmtRow = document.getElementById('checkout-management-row');
@@ -1414,11 +1682,20 @@
       document.getElementById('modal-order-confirmed')?.classList.add('hidden');
     }
 
+    function openPriceTransparencyModal() {
+      document.getElementById('modal-price-transparency')?.classList.remove('hidden');
+    }
+
+    function closePriceTransparencyModal() {
+      document.getElementById('modal-price-transparency')?.classList.add('hidden');
+    }
+
     // Tecla Escape cierra drawer o modal
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeCartDrawer();
         closeConfirmedModal();
+        closePriceTransparencyModal();
       }
     });
 
