@@ -2580,10 +2580,28 @@ https://elementales.store/compralunar`;
               />
             </div>
 
-            <!-- Píldora de formato/unidad -->
-            <span class="inline-block px-3 py-1 rounded-full bg-stone-100 border border-stone-200 text-stone-600 font-bold text-xs">
-              ${prod.unit}
-            </span>
+            <!-- Píldora de formato/unidad y Certificación -->
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-stone-100 border border-stone-200 text-stone-600 font-bold text-xs">
+                ${prod.unit}
+              </span>
+              ${(() => {
+                const rawCert = String(prod.certificacion || prod.certification || prod.practice || '').trim();
+                if (!rawCert || rawCert === '-' || rawCert === '—') return '';
+                const low = rawCert.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
+                const label = (low === 'agro' || low === 'agroecologico' || low === 'agroecologica') ? 'Agroecológico'
+                  : (low === 'org' || low === 'organico' || low === 'organica') ? 'Orgánico'
+                  : (low === 'biodinamico' || low === 'biodinamica') ? 'Biodinámico'
+                  : (low === 'en red') ? 'Red Agroecológica'
+                  : rawCert;
+                const isOrg = low.includes('organico') || low === 'org';
+                const cls = isOrg
+                  ? 'bg-amber-50 border-amber-200 text-amber-900'
+                  : 'bg-emerald-50 border-emerald-200 text-emerald-800';
+                const icon = isOrg ? '🌿' : '🌱';
+                return `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full border font-bold text-xs ${cls}"><span>${icon}</span><span>${label}</span></span>`;
+              })()}
+            </div>
 
             <!-- Título y subtítulo -->
             <div>

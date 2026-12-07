@@ -1946,6 +1946,63 @@
         </div>
       </div>
 
+      <!-- Barra de Acciones Masivas sobre Productos Seleccionados -->
+      <div id="catalog-bulk-actions-bar" class="hidden bg-rose-50/90 border border-rose-200 rounded-2xl px-4 py-3 shadow-xs flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5 text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-rose-600 text-white font-black">
+            <span>☑️</span>
+            <span id="catalog-selected-count">0</span>
+            <span>seleccionados</span>
+          </span>
+          <button
+            type="button"
+            id="btn-catalog-select-all-filtered"
+            onclick="selectAllFilteredCatalogProducts()"
+            class="hidden px-3 py-1.5 rounded-xl bg-white hover:bg-stone-50 border border-stone-300 text-stone-800 font-bold cursor-pointer transition-all"
+          >
+            Seleccionar todos los filtrados
+          </button>
+          <button
+            type="button"
+            onclick="clearCatalogProductSelection()"
+            class="px-2.5 py-1.5 rounded-xl text-stone-600 hover:text-stone-900 hover:bg-white/80 font-bold cursor-pointer transition-all"
+          >
+            Limpiar selección
+          </button>
+          <span class="hidden md:inline text-[11px] text-stone-500">Tip: mantené <kbd class="px-1 py-0.5 bg-white border border-stone-300 rounded text-[10px] font-mono">Shift</kbd> para seleccionar un rango</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <button
+            type="button"
+            onclick="bulkSetSelectedProductsEnabled(true)"
+            class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-black cursor-pointer transition-all flex items-center gap-1"
+            title="Publicar todos los productos seleccionados en la web"
+          >
+            <span>🟢</span>
+            <span>Publicar</span>
+          </button>
+          <button
+            type="button"
+            onclick="bulkSetSelectedProductsEnabled(false)"
+            class="px-3 py-1.5 rounded-xl bg-white hover:bg-stone-100 border border-stone-300 text-stone-700 font-black cursor-pointer transition-all flex items-center gap-1"
+            title="Pausar/ocultar todos los productos seleccionados de la web"
+          >
+            <span>⚪</span>
+            <span>Pausar</span>
+          </button>
+          <button
+            type="button"
+            id="btn-catalog-bulk-delete"
+            onclick="bulkDeleteSelectedProducts()"
+            class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-black cursor-pointer transition-all flex items-center gap-1.5 shadow-xs active:scale-95"
+            title="Eliminar definitivamente los productos seleccionados"
+          >
+            <span>🗑️</span>
+            <span id="btn-catalog-bulk-delete-label">Borrar seleccionados</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Tabla Maestra de Productos Publicados -->
       <div class="bg-white border border-stone-200 rounded-3xl overflow-hidden shadow-xs">
         <!-- Barra de desplazamiento horizontal superior sincronizada + flechas rápidas -->
@@ -1957,9 +2014,18 @@
           <button type="button" onclick="nudgeTableScroll('catalog-main-scroll', 280)" class="px-2 py-0.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-[11px] font-black text-stone-600 cursor-pointer shrink-0" title="Desplazar tabla a la derecha">▶</button>
         </div>
         <div id="catalog-main-scroll" class="table-scroll-sync overflow-auto max-h-[68vh]">
-          <table id="admin-products-table" class="w-full text-xs text-left border-collapse min-w-[1060px]">
+          <table id="admin-products-table" class="w-full text-xs text-left border-collapse min-w-[1100px]">
             <thead class="sticky top-0 z-10 bg-stone-50 shadow-2xs">
               <tr class="bg-stone-50 border-b border-stone-200 text-[10px] font-black uppercase tracking-wider text-stone-500">
+                <th class="py-3 px-2.5 w-10 text-center">
+                  <input
+                    type="checkbox"
+                    id="catalog-select-all-chk"
+                    onchange="toggleSelectAllVisibleProducts(this.checked)"
+                    class="rounded border-stone-300 text-rose-600 focus:ring-rose-500 cursor-pointer w-4 h-4"
+                    title="Seleccionar todos los productos visibles en esta página"
+                  />
+                </th>
                 <th class="py-3 px-3">Producto & Presentación</th>
                 <th class="py-3 px-2.5">Proveedor</th>
                 <th class="py-3 px-2.5">Minorista</th>
@@ -4785,6 +4851,193 @@ function doPost(e) {
     </div>
   </div>
 
+  <!-- ========================================================================= -->
+  <!-- MODAL: CREAR / EDITAR ADMINISTRADOR DEL PANEL                             -->
+  <!-- ========================================================================= -->
+  <div id="modal-admin-account" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-stone-200 rounded-3xl max-w-md w-full shadow-2xl overflow-hidden animate-el-dialog">
+      <div class="px-5 py-4 bg-[#fcfaf8] border-b border-stone-200 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-2xl bg-[#fcf4f0] border border-[#eddcd5] flex items-center justify-center text-lg">🔐</span>
+          <div>
+            <h3 id="modal-admin-account-title" class="text-base font-black text-stone-900 font-heading leading-tight">
+              Nuevo Administrador
+            </h3>
+            <span class="text-[11px] text-stone-500 block">Acceso guardado en Firebase Firestore</span>
+          </div>
+        </div>
+        <button type="button" onclick="closeAdminAccountModal()" class="w-8 h-8 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100 font-black cursor-pointer">✕</button>
+      </div>
+
+      <form onsubmit="handleSaveAdminAccount(event)" class="p-5 space-y-4 text-xs">
+        <input type="hidden" id="admin-acc-edit-mode" value="new" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-black uppercase tracking-wider text-[10px] text-stone-600 mb-1">👤 Usuario de ingreso</label>
+            <input 
+              type="text" 
+              id="admin-acc-username" 
+              placeholder="ej. fran" 
+              required
+              class="w-full bg-[#fcfaf8] border border-stone-300 focus:border-[#a6634f] focus:bg-white rounded-xl px-3 py-2 font-bold text-stone-900 outline-none"
+            />
+          </div>
+          <div>
+            <label class="block font-black uppercase tracking-wider text-[10px] text-stone-600 mb-1">Nombre visible</label>
+            <input 
+              type="text" 
+              id="admin-acc-displayname" 
+              placeholder="ej. Fran · Nodo" 
+              required
+              class="w-full bg-[#fcfaf8] border border-stone-300 focus:border-[#a6634f] focus:bg-white rounded-xl px-3 py-2 font-semibold text-stone-900 outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="flex items-center justify-between font-black uppercase tracking-wider text-[10px] text-stone-600 mb-1">
+            <span>🔑 Contraseña</span>
+            <button type="button" onclick="toggleAdminAccPassVis()" id="btn-admin-acc-pass-vis" class="text-[10px] font-bold text-stone-500 hover:text-stone-800 cursor-pointer">👁️ Mostrar</button>
+          </label>
+          <input 
+            type="password" 
+            id="admin-acc-password" 
+            placeholder="Mínimo 4 caracteres"
+            class="w-full bg-[#fcfaf8] border border-stone-300 focus:border-[#a6634f] focus:bg-white rounded-xl px-3 py-2 font-semibold text-stone-900 outline-none"
+          />
+          <span id="admin-acc-password-hint" class="text-[10px] text-stone-400 mt-1 block">Se guarda cifrada (SHA-256) en Firebase.</span>
+        </div>
+
+        <div>
+          <label class="block font-black uppercase tracking-wider text-[10px] text-stone-600 mb-1">Rol</label>
+          <select id="admin-acc-role" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 font-bold text-stone-800 outline-none cursor-pointer">
+            <option value="superadmin">👑 Super Admin (Control total + crear admins)</option>
+            <option value="admin" selected>🛡️ Administrador (Gestión completa de paneles)</option>
+            <option value="operador">🏪 Operador de Tienda (Atención y pedidos)</option>
+          </select>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-[#fcfaf8] border border-stone-200 space-y-2">
+          <span class="block font-black uppercase tracking-wider text-[10px] text-stone-600">Paneles Permitidos</span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <label class="inline-flex items-center gap-2 bg-white border border-stone-200 px-3 py-2 rounded-xl cursor-pointer hover:border-emerald-400">
+              <input type="checkbox" id="admin-acc-panel-semanal" checked class="w-4 h-4 rounded text-emerald-600 border-stone-300 cursor-pointer" />
+              <span class="font-bold text-stone-800">🥦 Semanal</span>
+            </label>
+            <label class="inline-flex items-center gap-2 bg-white border border-stone-200 px-3 py-2 rounded-xl cursor-pointer hover:border-amber-400">
+              <input type="checkbox" id="admin-acc-panel-mensual" checked class="w-4 h-4 rounded text-amber-600 border-stone-300 cursor-pointer" />
+              <span class="font-bold text-stone-800">🌕 Mensual</span>
+            </label>
+            <label class="inline-flex items-center gap-2 bg-white border border-stone-200 px-3 py-2 rounded-xl cursor-pointer hover:border-blue-400">
+              <input type="checkbox" id="admin-acc-panel-nodo" checked class="w-4 h-4 rounded text-blue-600 border-stone-300 cursor-pointer" />
+              <span class="font-bold text-stone-800">🏪 Nodo</span>
+            </label>
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2 cursor-pointer select-none px-1">
+          <input type="checkbox" id="admin-acc-active" checked class="w-4 h-4 rounded text-emerald-600 border-stone-300 cursor-pointer" />
+          <span class="font-bold text-stone-800">Cuenta activa (puede iniciar sesión)</span>
+        </label>
+
+        <div class="pt-3 border-t border-stone-100 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeAdminAccountModal()" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#1db954] hover:bg-[#16a34a] text-white font-black shadow-sm cursor-pointer">
+            Guardar Administrador
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- SISTEMA DE AVISOS, CONFIRMACIONES Y TOASTS DE ELEMENTALES COMUNIDAD       -->
+  <!-- ========================================================================= -->
+  <div 
+    id="elementales-dialog-backdrop" 
+    class="hidden fixed inset-0 z-[9990] bg-stone-900/45 backdrop-blur-xs flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div 
+      id="elementales-dialog-card" 
+      class="bg-white border border-stone-200/90 rounded-3xl max-w-md w-full shadow-2xl overflow-hidden animate-el-dialog"
+    >
+      <!-- Cabecera sutil con marca Elementales -->
+      <div class="px-5 py-3 bg-[#fcfaf8] border-b border-stone-200/80 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-6 h-6 rounded-lg bg-[#fcf4f0] border border-[#eddcd5] p-1 flex items-center justify-center shrink-0">
+            <img src="/public/assets/brand/comunidad_emblem_clean.png" onerror="this.style.display='none'" class="w-full h-full object-contain" alt="" />
+          </div>
+          <span class="text-[11px] font-black tracking-tight text-stone-700 font-heading">
+            Elementales <span class="text-[#a6634f]">Comunidad</span>
+          </span>
+        </div>
+        <button 
+          type="button" 
+          id="elementales-dialog-close-x"
+          class="w-7 h-7 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100 flex items-center justify-center text-xs font-black cursor-pointer transition-colors"
+          title="Cerrar"
+        >✕</button>
+      </div>
+
+      <!-- Cuerpo del Diálogo -->
+      <div class="p-6">
+        <div class="flex items-start gap-3.5">
+          <div id="elementales-dialog-icon" class="w-12 h-12 rounded-2xl bg-[#fcf4f0] border border-[#eddcd5] flex items-center justify-center text-2xl shrink-0 shadow-2xs">
+            🌿
+          </div>
+          <div class="min-w-0 flex-1">
+            <h3 id="elementales-dialog-title" class="text-base sm:text-lg font-black text-stone-900 font-heading leading-snug">
+              Confirmar acción
+            </h3>
+            <p id="elementales-dialog-message" class="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed whitespace-pre-line">
+              ¿Querés continuar?
+            </p>
+          </div>
+        </div>
+
+        <!-- Campo de entrada opcional (solo modo prompt) -->
+        <div id="elementales-dialog-input-wrap" class="hidden mt-4">
+          <input 
+            type="text" 
+            id="elementales-dialog-input" 
+            placeholder="Escribí acá..."
+            class="w-full bg-[#fcfaf8] border-2 border-stone-200 focus:border-[#a6634f] focus:bg-white rounded-2xl px-4 py-2.5 text-sm font-semibold text-stone-900 outline-none transition-all"
+          />
+        </div>
+      </div>
+
+      <!-- Botonera -->
+      <div class="px-6 pb-5 pt-1 flex items-center justify-end gap-2.5">
+        <button 
+          type="button" 
+          id="elementales-dialog-cancel"
+          class="px-4 py-2.5 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs sm:text-sm font-bold cursor-pointer transition-all"
+        >
+          Cancelar
+        </button>
+        <button 
+          type="button" 
+          id="elementales-dialog-confirm"
+          class="px-5 py-2.5 rounded-2xl bg-[#1db954] hover:bg-[#16a34a] text-white text-xs sm:text-sm font-black shadow-sm cursor-pointer transition-all active:scale-98"
+        >
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de Toasts Elementales -->
+  <div 
+    id="elementales-toast-container" 
+    class="fixed bottom-5 right-5 z-[9999] flex flex-col gap-2.5 max-w-sm w-[calc(100vw-2.5rem)] pointer-events-none"
+    aria-live="polite"
+  ></div>
+
   <!-- Pie de Página -->
   <footer class="relative z-10 w-full py-4 text-center text-xs text-stone-500 border-t border-stone-200 bg-white/60 no-print">
     <p>Red Comunitaria Elementales · Centro de Mando Administrativo</p>
@@ -4795,7 +5048,7 @@ function doPost(e) {
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="/js/firebase-config.js?v=20261205c"></script>
-  <script src="/js/firebase-sync.js?v=20261207a"></script>
+  <script src="/js/firebase-sync.js?v=20261207b"></script>
   <script src="/js/stock-local-data.js?v=20261207a" charset="UTF-8"></script>
   <script src="/js/vrde-sync.js?v=20261207a"></script>
   <script src="/js/db.js?v=20261205d"></script>
@@ -4843,7 +5096,17 @@ function doPost(e) {
         const btnConfirm = document.getElementById('elementales-dialog-confirm');
         const btnCloseX = document.getElementById('elementales-dialog-close-x');
 
-        if (!bd) { resolve(mode === 'prompt' ? null : false); return; }
+        if (!bd) {
+          _elDialogResolve = null;
+          if (mode === 'prompt') {
+            resolve(window.prompt(config.message || config.title || 'Ingresar valor', config.defaultValue || ''));
+          } else if (mode === 'info') {
+            resolve(true);
+          } else {
+            resolve(window.confirm((config.title ? config.title + '\n\n' : '') + (config.message || '¿Confirmar acción?')));
+          }
+          return;
+        }
 
         const toneStyles = {
           danger: {
@@ -9082,6 +9345,15 @@ function doPost(e) {
         const res = await ElementalesFirebase.syncCatalogFromGoogleSheet(adminProducts || []);
         if (res && res.success) {
           adminProducts = res.catalog;
+          if (typeof unmarkProductsDeletedLocally === 'function') {
+            unmarkProductsDeletedLocally((adminProducts || []).map(p => p.id));
+          }
+          if (typeof selectedProductIds !== 'undefined') {
+            const validIdSet = new Set((adminProducts || []).map(p => String(p.id)));
+            Array.from(selectedProductIds).forEach(id => {
+              if (!validIdSet.has(String(id))) selectedProductIds.delete(id);
+            });
+          }
           catalogFiltersDirty = true;
           schedulePersistCatalogLocal();
           if (typeof populateCatalogDynamicFilters === 'function') {
@@ -9539,195 +9811,7 @@ function doPost(e) {
               </tr>
             </tbody>
           </table>
-        
-  <!-- ========================================================================= -->
-  <!-- ========================================================================= -->
-  <!-- MODAL: CREAR / EDITAR ADMINISTRADOR DEL PANEL                             -->
-  <!-- ========================================================================= -->
-  <div id="modal-admin-account" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white border border-stone-200 rounded-3xl max-w-md w-full shadow-2xl overflow-hidden animate-el-dialog">
-      <div class="px-5 py-4 bg-[#fcfaf8] border-b border-stone-200 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <span class="w-9 h-9 rounded-2xl bg-[#fcf4f0] border border-[#eddcd5] flex items-center justify-center text-lg">🔐</span>
-          <div>
-            <h3 id="modal-admin-account-title" class="text-base font-black text-stone-900 font-heading leading-tight">
-              Nuevo Administrador
-            </h3>
-            <span class="text-[11px] text-stone-500 block">Acceso guardado en Firebase Firestore</span>
-          </div>
-        </div>
-        <button type="button" onclick="closeAdminAccountModal()" class="w-8 h-8 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100 font-black cursor-pointer">✕</button>
-      </div>
-
-      <form onsubmit="handleSaveAdminAccount(event)" class="p-5 space-y-4 text-xs">
-        <input type="hidden" id="admin-acc-edit-mode" value="new" />
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block font-black uppercase tracking-wider text-[10px] text-stone-600 mb-1">👤 Usuario de ingreso</label>
-            <input 
-              type="text" 
-              id="admin-acc-username" 
-              placeholder="ej. fran" 
-              required
-              class="w-full bg-[#fcfaf8] border border-stone-300 focus:border-[#a6634f] focus:bg-white rounded-xl px-3 py-2 font-bold text-stone-900 outline-none"
-            />
-          </div>
-          <div>
-            <label class="block font-black uppercase tracking-wider text-[10px] text-stone-600 mb-1">Nombre visible</label>
-            <input 
-              type="text" 
-              id="admin-acc-displayname" 
-              placeholder="ej. Fran · Nodo" 
-              required
-              class="w-full bg-[#fcfaf8] border border-stone-300 focus:border-[#a6634f] focus:bg-white rounded-xl px-3 py-2 font-semibold text-stone-900 outline-none"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label class="flex items-center justify-between font-black uppercase tracking-wider text-[10px] text-stone-600 mb-1">
-            <span>🔑 Contraseña</span>
-            <button type="button" onclick="toggleAdminAccPassVis()" id="btn-admin-acc-pass-vis" class="text-[10px] font-bold text-stone-500 hover:text-stone-800 cursor-pointer">👁️ Mostrar</button>
-          </label>
-          <input 
-            type="password" 
-            id="admin-acc-password" 
-            placeholder="Mínimo 4 caracteres"
-            class="w-full bg-[#fcfaf8] border border-stone-300 focus:border-[#a6634f] focus:bg-white rounded-xl px-3 py-2 font-semibold text-stone-900 outline-none"
-          />
-          <span id="admin-acc-password-hint" class="text-[10px] text-stone-400 mt-1 block">Se guarda cifrada (SHA-256) en Firebase.</span>
-        </div>
-
-        <div>
-          <label class="block font-black uppercase tracking-wider text-[10px] text-stone-600 mb-1">Rol</label>
-          <select id="admin-acc-role" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 font-bold text-stone-800 outline-none cursor-pointer">
-            <option value="superadmin">👑 Super Admin (Control total + crear admins)</option>
-            <option value="admin" selected>🛡️ Administrador (Gestión completa de paneles)</option>
-            <option value="operador">🏪 Operador de Tienda (Atención y pedidos)</option>
-          </select>
-        </div>
-
-        <div class="p-3.5 rounded-2xl bg-[#fcfaf8] border border-stone-200 space-y-2">
-          <span class="block font-black uppercase tracking-wider text-[10px] text-stone-600">Paneles Permitidos</span>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <label class="inline-flex items-center gap-2 bg-white border border-stone-200 px-3 py-2 rounded-xl cursor-pointer hover:border-emerald-400">
-              <input type="checkbox" id="admin-acc-panel-semanal" checked class="w-4 h-4 rounded text-emerald-600 border-stone-300 cursor-pointer" />
-              <span class="font-bold text-stone-800">🥦 Semanal</span>
-            </label>
-            <label class="inline-flex items-center gap-2 bg-white border border-stone-200 px-3 py-2 rounded-xl cursor-pointer hover:border-amber-400">
-              <input type="checkbox" id="admin-acc-panel-mensual" checked class="w-4 h-4 rounded text-amber-600 border-stone-300 cursor-pointer" />
-              <span class="font-bold text-stone-800">🌕 Mensual</span>
-            </label>
-            <label class="inline-flex items-center gap-2 bg-white border border-stone-200 px-3 py-2 rounded-xl cursor-pointer hover:border-blue-400">
-              <input type="checkbox" id="admin-acc-panel-nodo" checked class="w-4 h-4 rounded text-blue-600 border-stone-300 cursor-pointer" />
-              <span class="font-bold text-stone-800">🏪 Nodo</span>
-            </label>
-          </div>
-        </div>
-
-        <label class="flex items-center gap-2 cursor-pointer select-none px-1">
-          <input type="checkbox" id="admin-acc-active" checked class="w-4 h-4 rounded text-emerald-600 border-stone-300 cursor-pointer" />
-          <span class="font-bold text-stone-800">Cuenta activa (puede iniciar sesión)</span>
-        </label>
-
-        <div class="pt-3 border-t border-stone-100 flex items-center justify-end gap-2">
-          <button type="button" onclick="closeAdminAccountModal()" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold cursor-pointer">
-            Cancelar
-          </button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#1db954] hover:bg-[#16a34a] text-white font-black shadow-sm cursor-pointer">
-            Guardar Administrador
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- SISTEMA DE AVISOS, CONFIRMACIONES Y TOASTS DE ELEMENTALES COMUNIDAD       -->
-  <!-- ========================================================================= -->
-  <div 
-    id="elementales-dialog-backdrop" 
-    class="hidden fixed inset-0 z-[9990] bg-stone-900/45 backdrop-blur-xs flex items-center justify-center p-4"
-    role="dialog"
-    aria-modal="true"
-  >
-    <div 
-      id="elementales-dialog-card" 
-      class="bg-white border border-stone-200/90 rounded-3xl max-w-md w-full shadow-2xl overflow-hidden animate-el-dialog"
-    >
-      <!-- Cabecera sutil con marca Elementales -->
-      <div class="px-5 py-3 bg-[#fcfaf8] border-b border-stone-200/80 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <div class="w-6 h-6 rounded-lg bg-[#fcf4f0] border border-[#eddcd5] p-1 flex items-center justify-center shrink-0">
-            <img src="/public/assets/brand/comunidad_emblem_clean.png" onerror="this.style.display='none'" class="w-full h-full object-contain" alt="" />
-          </div>
-          <span class="text-[11px] font-black tracking-tight text-stone-700 font-heading">
-            Elementales <span class="text-[#a6634f]">Comunidad</span>
-          </span>
-        </div>
-        <button 
-          type="button" 
-          id="elementales-dialog-close-x"
-          class="w-7 h-7 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100 flex items-center justify-center text-xs font-black cursor-pointer transition-colors"
-          title="Cerrar"
-        >✕</button>
-      </div>
-
-      <!-- Cuerpo del Diálogo -->
-      <div class="p-6">
-        <div class="flex items-start gap-3.5">
-          <div id="elementales-dialog-icon" class="w-12 h-12 rounded-2xl bg-[#fcf4f0] border border-[#eddcd5] flex items-center justify-center text-2xl shrink-0 shadow-2xs">
-            🌿
-          </div>
-          <div class="min-w-0 flex-1">
-            <h3 id="elementales-dialog-title" class="text-base sm:text-lg font-black text-stone-900 font-heading leading-snug">
-              Confirmar acción
-            </h3>
-            <p id="elementales-dialog-message" class="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed whitespace-pre-line">
-              ¿Querés continuar?
-            </p>
-          </div>
-        </div>
-
-        <!-- Campo de entrada opcional (solo modo prompt) -->
-        <div id="elementales-dialog-input-wrap" class="hidden mt-4">
-          <input 
-            type="text" 
-            id="elementales-dialog-input" 
-            placeholder="Escribí acá..."
-            class="w-full bg-[#fcfaf8] border-2 border-stone-200 focus:border-[#a6634f] focus:bg-white rounded-2xl px-4 py-2.5 text-sm font-semibold text-stone-900 outline-none transition-all"
-          />
-        </div>
-      </div>
-
-      <!-- Botonera -->
-      <div class="px-6 pb-5 pt-1 flex items-center justify-end gap-2.5">
-        <button 
-          type="button" 
-          id="elementales-dialog-cancel"
-          class="px-4 py-2.5 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs sm:text-sm font-bold cursor-pointer transition-all"
-        >
-          Cancelar
-        </button>
-        <button 
-          type="button" 
-          id="elementales-dialog-confirm"
-          class="px-5 py-2.5 rounded-2xl bg-[#1db954] hover:bg-[#16a34a] text-white text-xs sm:text-sm font-black shadow-sm cursor-pointer transition-all active:scale-98"
-        >
-          Confirmar
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Contenedor de Toasts Elementales -->
-  <div 
-    id="elementales-toast-container" 
-    class="fixed bottom-5 right-5 z-[9999] flex flex-col gap-2.5 max-w-sm w-[calc(100vw-2.5rem)] pointer-events-none"
-    aria-live="polite"
-  ></div>
-
-</body>
+        </body>
         </html>
       `);
       printWindow.document.close();
@@ -10351,6 +10435,44 @@ function doPost(e) {
 
     let adminCatalogCurrentPage = 1;
     let adminCatalogPageSize = 50; // 50 por página (o 'all' para ver todos)
+    let selectedProductIds = new Set();
+    let lastFilteredCatalogIds = [];
+    let lastVisibleCatalogIds = [];
+    let lastClickedCatalogIdx = null;
+    const DELETED_PRODUCTS_STORAGE_KEY = 'elementales_deleted_product_ids_v1';
+
+    function getDeletedProductIdsSet() {
+      try {
+        const raw = localStorage.getItem(DELETED_PRODUCTS_STORAGE_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(arr) ? arr.map(String) : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function markProductsDeletedLocally(ids) {
+      if (!Array.isArray(ids) || ids.length === 0) return;
+      try {
+        const set = getDeletedProductIdsSet();
+        ids.forEach(id => { if (id) set.add(String(id)); });
+        localStorage.setItem(DELETED_PRODUCTS_STORAGE_KEY, JSON.stringify(Array.from(set)));
+      } catch (e) {}
+    }
+
+    function unmarkProductsDeletedLocally(ids) {
+      if (!Array.isArray(ids) || ids.length === 0) return;
+      try {
+        const set = getDeletedProductIdsSet();
+        let changed = false;
+        ids.forEach(id => {
+          if (set.delete(String(id))) changed = true;
+        });
+        if (changed) {
+          localStorage.setItem(DELETED_PRODUCTS_STORAGE_KEY, JSON.stringify(Array.from(set)));
+        }
+      } catch (e) {}
+    }
 
     function resolveAdminImgPath(img) {
       if (!img) return '';
@@ -10365,9 +10487,11 @@ function doPost(e) {
         return false;
       }
       let addedAny = false;
+      const deletedSet = getDeletedProductIdsSet();
       const existingMap = new Map(targetList.map(p => [p.id, p]));
       STOCK_LOCAL_PRODUCTS.forEach(stockProd => {
         if (!stockProd || !stockProd.id) return;
+        if (deletedSet.has(String(stockProd.id))) return;
         const existing = existingMap.get(stockProd.id);
         const exactStock = stockProd.stock !== undefined && stockProd.stock !== null ? Number(stockProd.stock) : 0;
         const minPrice = Number(stockProd.priceRetail || stockProd.price || 0);
@@ -10810,10 +10934,18 @@ function doPost(e) {
         });
       }
 
+      // Limpiar selección de IDs que ya no existan en adminProducts
+      const validAllIds = new Set(adminProducts.map(p => String(p.id)));
+      Array.from(selectedProductIds).forEach(id => {
+        if (!validAllIds.has(String(id))) selectedProductIds.delete(id);
+      });
+
       if (list.length === 0) {
+        lastFilteredCatalogIds = [];
+        lastVisibleCatalogIds = [];
         tbody.innerHTML = `
           <tr>
-            <td colspan="9" class="py-12 text-center text-stone-400 bg-stone-50/50">
+            <td colspan="10" class="py-12 text-center text-stone-400 bg-stone-50/50">
               <span class="text-3xl block mb-2">🔍</span>
               <p class="font-bold text-stone-700">No se encontraron productos con los filtros aplicados.</p>
               <p class="text-xs text-stone-500 mt-1">Probá cambiando la búsqueda o restableciendo los filtros.</p>
@@ -10821,11 +10953,13 @@ function doPost(e) {
           </tr>
         `;
         if (pagBar) pagBar.innerHTML = '<span>0 resultados</span>';
+        updateCatalogBulkBarUI();
         return;
       }
 
       // Paginación rápida para fluidez con 560+ productos
       const totalFiltered = list.length;
+      lastFilteredCatalogIds = list.map(p => String(p.id));
       const isShowingAll = adminCatalogPageSize === 'all';
       const pageSize = isShowingAll ? totalFiltered : adminCatalogPageSize;
       const totalPages = Math.max(1, Math.ceil(totalFiltered / pageSize));
@@ -10833,9 +10967,13 @@ function doPost(e) {
       const startIdx = (adminCatalogCurrentPage - 1) * pageSize;
       const endIdx = Math.min(startIdx + pageSize, totalFiltered);
       const visibleList = list.slice(startIdx, endIdx);
+      lastVisibleCatalogIds = visibleList.map(p => String(p.id));
 
-      tbody.innerHTML = visibleList.map(p => {
+      tbody.innerHTML = visibleList.map((p, rowIdx) => {
         const isEnabled = p.enabled !== false;
+        const pidStr = String(p.id || '');
+        const safePidAttr = escapeHtml(pidStr);
+        const isSelected = selectedProductIds.has(pidStr);
         const prices = p.prices || {
           minorista: p.price || 0,
           mayorista: p.memberPrice || Math.round((p.price || 0) * 0.9),
@@ -10854,8 +10992,21 @@ function doPost(e) {
         const stockVal = p.stockNodo !== undefined ? p.stockNodo : (p.stock !== undefined ? p.stock : (getProductStores(p).includes('nodo') ? 10 : 0));
 
         return `
-          <tr class="hover:bg-stone-50/80 transition-colors ${!isEnabled ? 'opacity-60 bg-stone-50/40' : ''}">
+          <tr class="hover:bg-stone-50/80 transition-colors ${isSelected ? 'bg-rose-50/55' : (!isEnabled ? 'opacity-60 bg-stone-50/40' : '')}">
             
+            <!-- Checkbox Selección Masiva -->
+            <td class="py-2.5 px-2.5 text-center w-10">
+              <input
+                type="checkbox"
+                class="catalog-product-chk rounded border-stone-300 text-rose-600 focus:ring-rose-500 cursor-pointer w-4 h-4"
+                data-prod-id="${safePidAttr}"
+                data-row-idx="${rowIdx}"
+                ${isSelected ? 'checked' : ''}
+                onclick="handleCatalogCheckboxClick(event, this)"
+                title="Seleccionar producto"
+              />
+            </td>
+
             <!-- Producto & Presentación -->
             <td class="py-2.5 px-3 max-w-[280px]">
               <div class="flex items-center gap-2.5">
@@ -10987,7 +11138,8 @@ function doPost(e) {
               <div class="flex items-center justify-end gap-1.5">
                 <button 
                   type="button" 
-                  onclick="openEditProductModal('${p.id}')" 
+                  data-prod-id="${safePidAttr}"
+                  onclick="openEditProductModal(this.dataset.prodId)" 
                   class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-black cursor-pointer transition-all flex items-center gap-1 shrink-0"
                   title="Editar producto, categoría, subcategoría, precios y tiendas"
                 >
@@ -10996,7 +11148,8 @@ function doPost(e) {
                 </button>
                 <button 
                   type="button" 
-                  onclick="deleteProductFromMasterCatalog('${p.id}')" 
+                  data-prod-id="${safePidAttr}"
+                  onclick="deleteProductFromMasterCatalog(this.dataset.prodId)" 
                   class="p-1.5 rounded-xl text-stone-400 hover:text-red-600 hover:bg-red-50 cursor-pointer transition-all"
                   title="Eliminar de catálogo"
                 >
@@ -11029,6 +11182,7 @@ function doPost(e) {
           </div>
         `;
       }
+      updateCatalogBulkBarUI();
       syncAllDualTableScrollbars();
     }
 
@@ -11382,6 +11536,9 @@ function doPost(e) {
       newProd.inNodo = newStores.includes('nodo');
       newProd.stockNodo = parseInt(document.getElementById('new-prod-stock-nodo')?.value || 0, 10);
 
+      if (typeof unmarkProductsDeletedLocally === 'function') {
+        unmarkProductsDeletedLocally([newProd.id]);
+      }
       adminProducts.unshift(newProd);
       populateCatalogDynamicFilters();
       saveAdminMasterCatalog(newProd);
@@ -11392,8 +11549,216 @@ function doPost(e) {
       }
     }
 
+    function handleCatalogCheckboxClick(event, checkboxEl) {
+      if (!checkboxEl) return;
+      const prodId = String(checkboxEl.dataset.prodId || '');
+      const rowIdx = Number(checkboxEl.dataset.rowIdx);
+      const checked = !!checkboxEl.checked;
+      if (!prodId) return;
+
+      if (event && event.shiftKey && lastClickedCatalogIdx !== null && !Number.isNaN(rowIdx) && lastVisibleCatalogIds.length > 0) {
+        const start = Math.min(lastClickedCatalogIdx, rowIdx);
+        const end = Math.max(lastClickedCatalogIdx, rowIdx);
+        for (let i = start; i <= end; i++) {
+          const targetId = lastVisibleCatalogIds[i];
+          if (!targetId) continue;
+          if (checked) selectedProductIds.add(targetId);
+          else selectedProductIds.delete(targetId);
+        }
+        document.querySelectorAll('.catalog-product-chk').forEach(chk => {
+          const id = String(chk.dataset.prodId || '');
+          const isSel = selectedProductIds.has(id);
+          chk.checked = isSel;
+          const tr = chk.closest('tr');
+          if (tr) tr.classList.toggle('bg-rose-50/55', isSel);
+        });
+      } else {
+        if (checked) selectedProductIds.add(prodId);
+        else selectedProductIds.delete(prodId);
+        const tr = checkboxEl.closest('tr');
+        if (tr) tr.classList.toggle('bg-rose-50/55', checked);
+      }
+
+      if (!Number.isNaN(rowIdx)) lastClickedCatalogIdx = rowIdx;
+      updateCatalogBulkBarUI();
+    }
+
+    function toggleSelectAllVisibleProducts(checked) {
+      lastVisibleCatalogIds.forEach(id => {
+        if (checked) selectedProductIds.add(id);
+        else selectedProductIds.delete(id);
+      });
+      document.querySelectorAll('.catalog-product-chk').forEach(chk => {
+        const id = String(chk.dataset.prodId || '');
+        const isSel = selectedProductIds.has(id);
+        chk.checked = isSel;
+        const tr = chk.closest('tr');
+        if (tr) tr.classList.toggle('bg-rose-50/55', isSel);
+      });
+      lastClickedCatalogIdx = null;
+      updateCatalogBulkBarUI();
+    }
+
+    function selectAllFilteredCatalogProducts() {
+      lastFilteredCatalogIds.forEach(id => selectedProductIds.add(id));
+      document.querySelectorAll('.catalog-product-chk').forEach(chk => {
+        const id = String(chk.dataset.prodId || '');
+        const isSel = selectedProductIds.has(id);
+        chk.checked = isSel;
+        const tr = chk.closest('tr');
+        if (tr) tr.classList.toggle('bg-rose-50/55', isSel);
+      });
+      updateCatalogBulkBarUI();
+    }
+
+    function clearCatalogProductSelection() {
+      selectedProductIds.clear();
+      lastClickedCatalogIdx = null;
+      document.querySelectorAll('.catalog-product-chk').forEach(chk => {
+        chk.checked = false;
+        const tr = chk.closest('tr');
+        if (tr) tr.classList.remove('bg-rose-50/55');
+      });
+      updateCatalogBulkBarUI();
+    }
+
+    function updateCatalogBulkBarUI() {
+      const bar = document.getElementById('catalog-bulk-actions-bar');
+      const countEl = document.getElementById('catalog-selected-count');
+      const delLabelEl = document.getElementById('btn-catalog-bulk-delete-label');
+      const selectFilteredBtn = document.getElementById('btn-catalog-select-all-filtered');
+      const allChk = document.getElementById('catalog-select-all-chk');
+
+      const totalSelected = selectedProductIds.size;
+      if (countEl) countEl.textContent = totalSelected;
+      if (delLabelEl) {
+        delLabelEl.textContent = totalSelected > 0
+          ? `Borrar seleccionados (${totalSelected})`
+          : 'Borrar seleccionados';
+      }
+
+      if (bar) {
+        if (totalSelected > 0) bar.classList.remove('hidden');
+        else bar.classList.add('hidden');
+      }
+
+      if (selectFilteredBtn) {
+        const totalFiltered = lastFilteredCatalogIds.length;
+        const allFilteredSelected = totalFiltered > 0 && lastFilteredCatalogIds.every(id => selectedProductIds.has(id));
+        if (totalFiltered > lastVisibleCatalogIds.length && !allFilteredSelected) {
+          selectFilteredBtn.textContent = `Seleccionar todos los filtrados (${totalFiltered})`;
+          selectFilteredBtn.classList.remove('hidden');
+        } else {
+          selectFilteredBtn.classList.add('hidden');
+        }
+      }
+
+      if (allChk) {
+        const visTotal = lastVisibleCatalogIds.length;
+        const visSelected = lastVisibleCatalogIds.filter(id => selectedProductIds.has(id)).length;
+        allChk.checked = visTotal > 0 && visSelected === visTotal;
+        allChk.indeterminate = visSelected > 0 && visSelected < visTotal;
+      }
+    }
+
+    async function bulkSetSelectedProductsEnabled(enableState) {
+      const ids = Array.from(selectedProductIds);
+      if (ids.length === 0) return;
+      const idSet = new Set(ids.map(String));
+      const updated = [];
+      adminProducts.forEach(p => {
+        if (idSet.has(String(p.id))) {
+          p.enabled = !!enableState;
+          updated.push(p);
+        }
+      });
+      if (updated.length === 0) return;
+
+      saveAdminMasterCatalog();
+      renderAdminProductsTable(true);
+      if (typeof ElementalesFirebase !== 'undefined' && typeof ElementalesFirebase.saveProductsBatch === 'function') {
+        await ElementalesFirebase.saveProductsBatch(updated);
+      } else if (typeof ElementalesFirebase !== 'undefined' && typeof ElementalesFirebase.saveProduct === 'function') {
+        for (const p of updated) await ElementalesFirebase.saveProduct(p);
+      }
+      if (typeof showElementalesToast === 'function') {
+        showElementalesToast(
+          enableState
+            ? `✓ ${updated.length} producto(s) publicados en la web.`
+            : `✓ ${updated.length} producto(s) pausados.`,
+          'success'
+        );
+      }
+    }
+
+    async function bulkDeleteSelectedProducts() {
+      const ids = Array.from(selectedProductIds);
+      if (ids.length === 0) {
+        if (typeof showElementalesToast === 'function') {
+          showElementalesToast('Seleccioná al menos un producto para borrar.', 'warning');
+        }
+        return;
+      }
+
+      const idSet = new Set(ids.map(String));
+      const matched = adminProducts.filter(p => idSet.has(String(p.id)));
+      const count = matched.length || ids.length;
+      const previewNames = matched.slice(0, 4).map(p => `• ${p.name}`).join('\n');
+      const extraLine = matched.length > 4 ? `\n... y ${matched.length - 4} más.` : '';
+
+      const ok = await elementalesConfirm({
+        title: `¿Eliminar ${count} producto${count === 1 ? '' : 's'} seleccionado${count === 1 ? '' : 's'}?`,
+        message: `Se eliminarán definitivamente del catálogo y de Firebase:\n\n${previewNames}${extraLine}`,
+        confirmText: `Sí, eliminar (${count})`,
+        tone: 'danger',
+        icon: '🗑️'
+      });
+      if (!ok) return;
+
+      const delBtn = document.getElementById('btn-catalog-bulk-delete');
+      if (delBtn) delBtn.disabled = true;
+
+      try {
+        markProductsDeletedLocally(ids);
+        adminProducts = adminProducts.filter(item => !idSet.has(String(item.id)));
+        selectedProductIds.clear();
+        lastClickedCatalogIdx = null;
+        catalogFiltersDirty = true;
+
+        saveAdminMasterCatalog();
+        populateCatalogDynamicFilters();
+        renderAdminProductsTable(true);
+        if (typeof updateHubKPIs === 'function') updateHubKPIs();
+
+        let cloudOk = true;
+        if (typeof ElementalesFirebase !== 'undefined') {
+          if (typeof ElementalesFirebase.deleteProductsBatch === 'function') {
+            const res = await ElementalesFirebase.deleteProductsBatch(ids);
+            cloudOk = !!(res && res.success);
+          } else if (typeof ElementalesFirebase.deleteProduct === 'function') {
+            for (const pid of ids) {
+              await ElementalesFirebase.deleteProduct(pid);
+            }
+          }
+        }
+
+        if (typeof showElementalesToast === 'function') {
+          showElementalesToast(
+            cloudOk
+              ? `✓ Se eliminaron ${count} producto${count === 1 ? '' : 's'} del catálogo y de Firebase.`
+              : `✓ Se eliminaron ${count} producto${count === 1 ? '' : 's'} localmente (revisá conexión a Firebase).`,
+            cloudOk ? 'success' : 'warning'
+          );
+        }
+      } finally {
+        if (delBtn) delBtn.disabled = false;
+      }
+    }
+
     async function deleteProductFromMasterCatalog(id) {
-      const p = adminProducts.find(item => item.id === id);
+      const targetId = String(id || '');
+      if (!targetId) return;
+      const p = adminProducts.find(item => String(item.id) === targetId);
       const name = p ? p.name : 'este producto';
       const ok = await elementalesConfirm({
         title: 'Eliminar producto del catálogo',
@@ -11404,11 +11769,19 @@ function doPost(e) {
       });
       if (!ok) return;
 
-      adminProducts = adminProducts.filter(item => item.id !== id);
+      markProductsDeletedLocally([targetId]);
+      adminProducts = adminProducts.filter(item => String(item.id) !== targetId);
+      selectedProductIds.delete(targetId);
+      catalogFiltersDirty = true;
       saveAdminMasterCatalog();
-      renderAdminProductsTable();
+      populateCatalogDynamicFilters();
+      renderAdminProductsTable(true);
+      if (typeof updateHubKPIs === 'function') updateHubKPIs();
       if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.deleteProduct) {
-        ElementalesFirebase.deleteProduct(id);
+        await ElementalesFirebase.deleteProduct(targetId);
+      }
+      if (typeof showElementalesToast === 'function') {
+        showElementalesToast(`✓ "${name}" eliminado del catálogo.`, 'success');
       }
     }
 

@@ -1582,6 +1582,65 @@
       }
     },
 
+    async deleteProductsBatch(productIds) {
+      if (!Array.isArray(productIds) || productIds.length === 0) {
+        return { success: true, count: 0 };
+      }
+      if (!this.init()) {
+        return { success: false, count: 0, error: 'Firebase no inicializado' };
+      }
+      const uniqueIds = Array.from(new Set(productIds.map(id => String(id || '').trim()).filter(Boolean)));
+      if (uniqueIds.length === 0) return { success: true, count: 0 };
+      try {
+        const CHUNK_SIZE = 400;
+        let deletedCount = 0;
+        for (let i = 0; i < uniqueIds.length; i += CHUNK_SIZE) {
+          const chunk = uniqueIds.slice(i, i + CHUNK_SIZE);
+          const batch = this.db.batch();
+          chunk.forEach(docId => {
+            batch.delete(this.db.collection('productos').doc(docId));
+            deletedCount++;
+          });
+          await batch.commit();
+        }
+        console.log(`[Firebase] ${deletedCount} productos eliminados en lote de Firestore.`);
+        return { success: true, count: deletedCount };
+      } catch (err) {
+        console.error('[Firebase] Error eliminando productos en lote:', err);
+        return { success: false, count: 0, error: err.message || err };
+      }
+    },
+
+    async saveProductsBatch(productsList) {
+      if (!Array.isArray(productsList) || productsList.length === 0) {
+        return { success: true, count: 0 };
+      }
+      if (!this.init()) {
+        return { success: false, count: 0, error: 'Firebase no inicializado' };
+      }
+      try {
+        const CHUNK_SIZE = 350;
+        let savedCount = 0;
+        for (let i = 0; i < productsList.length; i += CHUNK_SIZE) {
+          const chunk = productsList.slice(i, i + CHUNK_SIZE);
+          const batch = this.db.batch();
+          chunk.forEach(p => {
+            if (!p || !p.id) return;
+            const docRef = this.db.collection('productos').doc(String(p.id).trim());
+            const payload = this.cleanData({ ...p, updatedAt: Date.now() });
+            batch.set(docRef, payload, { merge: true });
+            savedCount++;
+          });
+          await batch.commit();
+        }
+        console.log(`[Firebase] ${savedCount} productos actualizados en lote en Firestore.`);
+        return { success: true, count: savedCount };
+      } catch (err) {
+        console.error('[Firebase] Error guardando productos en lote:', err);
+        return { success: false, count: 0, error: err.message || err };
+      }
+    },
+
     sanitizeProductImage(p) {
       if (!p) return false;
       const FIXED_BY_ID = {

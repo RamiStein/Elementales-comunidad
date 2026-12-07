@@ -716,16 +716,27 @@
     }
 
     function parseFractionOptionToken(token, p) {
-      const t = String(token || '').trim().toLowerCase().replace(/\s+/g, '');
+      const rawTok = String(token || '').trim();
+      if (!rawTok) return null;
+      let fracPart = rawTok;
+      let customPrice = 0;
+      const eqMatch = rawTok.match(/^([^=:]+)[=:](.+)$/);
+      if (eqMatch) {
+        fracPart = eqMatch[1].trim();
+        const numClean = eqMatch[2].replace(/[^\d.,]/g, '').replace(/\./g, '').replace(',', '.');
+        const parsedNum = Number(numClean);
+        if (isFinite(parsedNum) && parsedNum > 0) customPrice = Math.round(parsedNum);
+      }
+      const t = fracPart.toLowerCase().replace(/\s+/g, '');
       const unitWord = p.isKg ? 'kg' : p.unit.toLowerCase();
       if (t === '1/4' || t === '¼' || t === '250g' || t === '0.25' || t === '0,25') {
-        return { key: '1/4', shortLabel: `¼ ${unitWord}`, priceLabel: `¼ ${unitWord.toUpperCase()}`, cartLabel: `¼ ${unitWord}`, price: Math.round(p.price / 4), multiplier: 0.25, isFraction: true, isCrate: false };
+        return { key: '1/4', shortLabel: `¼ ${unitWord}`, priceLabel: `¼ ${unitWord.toUpperCase()}`, cartLabel: `¼ ${unitWord}`, price: customPrice || Math.round(p.price / 4), multiplier: 0.25, isFraction: true, isCrate: false };
       }
       if (t === '1/3' || t === '⅓' || t === '330g' || t === '0.33' || t === '0,33') {
-        return { key: '1/3', shortLabel: `⅓ ${unitWord}`, priceLabel: `⅓ ${unitWord.toUpperCase()}`, cartLabel: `⅓ ${unitWord}`, price: Math.round(p.price / 3), multiplier: 1 / 3, isFraction: true, isCrate: false };
+        return { key: '1/3', shortLabel: `⅓ ${unitWord}`, priceLabel: `⅓ ${unitWord.toUpperCase()}`, cartLabel: `⅓ ${unitWord}`, price: customPrice || Math.round(p.price / 3), multiplier: 1 / 3, isFraction: true, isCrate: false };
       }
       if (t === '1/2' || t === '½' || t === '500g' || t === '0.5' || t === '0,5') {
-        return { key: '1/2', shortLabel: `½ ${unitWord}`, priceLabel: `½ ${unitWord.toUpperCase()}`, cartLabel: `½ ${unitWord}`, price: Math.round(p.price / 2), multiplier: 0.5, isFraction: true, isCrate: false };
+        return { key: '1/2', shortLabel: `½ ${unitWord}`, priceLabel: `½ ${unitWord.toUpperCase()}`, cartLabel: `½ ${unitWord}`, price: customPrice || Math.round(p.price / 2), multiplier: 0.5, isFraction: true, isCrate: false };
       }
       return null;
     }
@@ -743,10 +754,10 @@
           parseFractionOptionToken('1/2', p)
         ].filter(Boolean);
       }
-      // 3. Lista personalizada en el Sheet (ej. "1/2" o "1/4, 1/2" o "1/3, 1/2")
+      // 3. Lista personalizada en el Sheet (ej. "1/3 + 1/2", "1/4 + 1/2", "1/3=8000 + 1/2=11000")
       if (raw && low !== 'auto') {
         const parsed = raw
-          .split(/[,;|]+/)
+          .split(/[,;|+]+/)
           .map(tok => parseFractionOptionToken(tok, p))
           .filter(Boolean);
         if (parsed.length > 0) return parsed;
