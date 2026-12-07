@@ -304,6 +304,8 @@
         'verduras': 'Verduras',
         'verduras agro': 'Verduras',
         'verduleria': 'Verduras',
+        'hongos': 'Hongos',
+        'hongo': 'Hongos',
         'lacteos': 'Lácteos',
         'lacteo': 'Lácteos',
         'artesanias': 'Artesanías',
@@ -332,6 +334,7 @@
 
     getCategoryDefaultEmoji(catName) {
       const key = String(catName || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      if (key.includes('hongo') || key.includes('girgol')) return '🍄';
       if (key.includes('fruta')) return '🍎';
       if (key.includes('verdul') || key.includes('verdur')) return '🥬';
       if (key.includes('lact')) return '🧀';

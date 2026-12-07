@@ -92,6 +92,9 @@ const EXCEL_CATEGORY_TREE = {
   "HUEVOS": [
     "POR BULTO"
   ],
+  "Hongos": [
+    "Gírgolas Frescas"
+  ],
   "Inciensos": [
     "Conitos"
   ],
@@ -28822,6 +28825,129 @@ const STOCK_LOCAL_PRODUCTS = [
     "inSemanal": false,
     "inMensual": false,
     "inNodo": true
+  },
+  {
+    "id": "PROV-CELIO-girgolas-frescas-agroecologicas-x-1-kg",
+    "providerId": "PROV-CELIO",
+    "sheetTab": "CELIO",
+    "name": "Gírgolas Frescas (1 kg)",
+    "cleanName": "Gírgolas Frescas (1 kg)",
+    "producer": "Celio",
+    "provider": "Celio",
+    "category": "Hongos",
+    "categoryName": "Hongos",
+    "subcat": "Gírgolas Frescas",
+    "certificacion": "Agroecológico",
+    "unit": "1 kg",
+    "unitLabel": "1 kg",
+    "costVRDE": 20000,
+    "priceSocio": 20000,
+    "priceRetail": 20000,
+    "price": 20000,
+    "precioSemanal": 20000,
+    "precioLocal": 20000,
+    "prices": {
+      "minorista": 20000,
+      "mayorista": 20000,
+      "distribuidor": 20000
+    },
+    "stock": 1,
+    "emoji": "🍄",
+    "img": "public/assets/products/girgolas.png",
+    "subtitle": "Gírgolas frescas agroecológicas recién cosechadas · Productor: Celio",
+    "notes": "46363",
+    "enabled": true,
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": false
+  },
+  {
+    "id": "PROV-CELIO-girgolas-frescas-agroecologicas-x-1-2-kg",
+    "providerId": "PROV-CELIO",
+    "sheetTab": "CELIO",
+    "name": "Gírgolas Frescas (1/2 kg)",
+    "cleanName": "Gírgolas Frescas (1/2 kg)",
+    "producer": "Celio",
+    "provider": "Celio",
+    "category": "Hongos",
+    "categoryName": "Hongos",
+    "subcat": "Gírgolas Frescas",
+    "certificacion": "Agroecológico",
+    "unit": "1/2 kg",
+    "unitLabel": "1/2 kg",
+    "costVRDE": 11000,
+    "priceSocio": 11000,
+    "priceRetail": 11000,
+    "price": 11000,
+    "precioSemanal": 11000,
+    "precioLocal": 11000,
+    "prices": {
+      "minorista": 11000,
+      "mayorista": 11000,
+      "distribuidor": 11000
+    },
+    "stock": 0.5,
+    "emoji": "🍄",
+    "img": "public/assets/products/girgolas.png",
+    "subtitle": "Gírgolas frescas agroecológicas recién cosechadas · Productor: Celio",
+    "notes": "46363",
+    "enabled": true,
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": false
+  },
+  {
+    "id": "PROV-CELIO-girgolas-frescas-agroecologicas-x-1-3-kg",
+    "providerId": "PROV-CELIO",
+    "sheetTab": "CELIO",
+    "name": "Gírgolas Frescas (1/3 kg)",
+    "cleanName": "Gírgolas Frescas (1/3 kg)",
+    "producer": "Celio",
+    "provider": "Celio",
+    "category": "Hongos",
+    "categoryName": "Hongos",
+    "subcat": "Gírgolas Frescas",
+    "certificacion": "Agroecológico",
+    "unit": "1/3 kg",
+    "unitLabel": "1/3 kg",
+    "costVRDE": 8000,
+    "priceSocio": 8000,
+    "priceRetail": 8000,
+    "price": 8000,
+    "precioSemanal": 8000,
+    "precioLocal": 8000,
+    "prices": {
+      "minorista": 8000,
+      "mayorista": 8000,
+      "distribuidor": 8000
+    },
+    "stock": 0.33,
+    "emoji": "🍄",
+    "img": "public/assets/products/girgolas.png",
+    "subtitle": "Gírgolas frescas agroecológicas recién cosechadas · Productor: Celio",
+    "notes": "46363",
+    "enabled": true,
+    "esCajon": false,
+    "mostrarEn": "Semanal",
+    "tipoCompra": "Semanal",
+    "stores": [
+      "semanal"
+    ],
+    "inSemanal": true,
+    "inMensual": false,
+    "inNodo": false
   }
 ];
 

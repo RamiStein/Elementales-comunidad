@@ -1166,7 +1166,7 @@ function renderOrderCatalog() {
   const allProdsList = AppState.getActiveProducts();
   if (categoriesContainer) {
     const EXCEL_CAT_ORDER = [
-      'Frutas', 'Verduras', 'Almacén', 'Salud', 'Artesanías', 'Lácteos',
+      'Frutas', 'Verduras', 'Hongos', 'Almacén', 'Salud', 'Artesanías', 'Lácteos',
       'Bebidas', 'Plantas', 'Inciensos', 'Juguetes', 'Librería'
     ];
     const catIconMap = {
@@ -1175,6 +1175,7 @@ function renderOrderCatalog() {
       'Verdulería': '🥬 Verduras',
       'Frutas': '🍎 Frutas',
       'Verduras': '🥬 Verduras',
+      'Hongos': '🍄 Hongos',
       'Salud': '🌿 Salud',
       'Artesanías': '🎨 Artesanías',
       'Lácteos': '🧀 Lácteos',
