@@ -257,6 +257,7 @@
     <div id="load-more-wrap" class="hidden pt-2 text-center">
       <button 
         type="button" 
+        id="load-more-btn"
         onclick="loadMoreProducts()" 
         class="px-6 py-3 rounded-2xl bg-white hover:bg-stone-50 border-2 border-stone-200 hover:border-tierra-500 text-stone-800 font-black text-xs sm:text-sm shadow-xs cursor-pointer transition-all"
       >
@@ -500,7 +501,9 @@
     let activeCategory = 'Todos';
     let activeSubcategory = 'Todos';
     let searchQuery = '';
-    let visibleLimit = 36;
+    const WEEKLY_PAGE_SIZE = 60; // Múltiplo exacto de 2, 3, 4 y 5 columnas (filas siempre completas)
+    const WEEKLY_AUTO_SHOW_REMAINDER = 20; // Si quedan <= 20 productos, se muestran todos de una vez
+    let visibleLimit = WEEKLY_PAGE_SIZE;
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, m => ({
@@ -802,7 +805,7 @@
       if (cd) cd.classList.toggle('hidden', !searchQuery);
       if (cm) cm.classList.toggle('hidden', !searchQuery);
 
-      visibleLimit = 36;
+      visibleLimit = WEEKLY_PAGE_SIZE;
       renderProductsGrid();
     }
 
@@ -813,14 +816,14 @@
     function selectCategory(cat) {
       activeCategory = cat;
       activeSubcategory = 'Todos';
-      visibleLimit = 36;
+      visibleLimit = WEEKLY_PAGE_SIZE;
       renderCategoryPills();
       renderProductsGrid();
     }
 
     function selectSubcategory(sub) {
       activeSubcategory = sub;
-      visibleLimit = 36;
+      visibleLimit = WEEKLY_PAGE_SIZE;
       renderCategoryPills();
       renderProductsGrid();
     }
@@ -963,7 +966,7 @@
     }
 
     function loadMoreProducts() {
-      visibleLimit += 36;
+      visibleLimit += WEEKLY_PAGE_SIZE;
       renderProductsGrid();
     }
 
@@ -971,6 +974,7 @@
       const grid = document.getElementById('products-grid');
       const countLabel = document.getElementById('catalog-count-label');
       const loadMoreWrap = document.getElementById('load-more-wrap');
+      const loadMoreBtn = document.getElementById('load-more-btn');
       if (!grid) return;
 
       const list = getFilteredProducts();
@@ -990,9 +994,17 @@
         return;
       }
 
-      const slice = list.slice(0, visibleLimit);
+      const rawRemaining = list.length - visibleLimit;
+      const effectiveLimit = (rawRemaining > 0 && rawRemaining <= WEEKLY_AUTO_SHOW_REMAINDER)
+        ? list.length
+        : visibleLimit;
+      const slice = list.slice(0, effectiveLimit);
+      const remaining = Math.max(0, list.length - slice.length);
       if (loadMoreWrap) {
-        loadMoreWrap.classList.toggle('hidden', list.length <= visibleLimit);
+        loadMoreWrap.classList.toggle('hidden', remaining <= 0);
+      }
+      if (loadMoreBtn && remaining > 0) {
+        loadMoreBtn.textContent = `Mostrar más productos (quedan ${remaining}) ↓`;
       }
 
       grid.innerHTML = slice.map(p => {

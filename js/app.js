@@ -268,8 +268,8 @@ const AppState = {
   activeCategory: 'Todos',
   activeSubcategory: 'Todos',
   searchQuery: '',
-  catalogPageSize: 24,
-  catalogVisibleCount: 24,
+  catalogPageSize: 60,
+  catalogVisibleCount: 60,
   memberSearchQuery: '',
   memberRoleFilter: 'Todos',
   selectedMemberForContact: null,
@@ -753,7 +753,7 @@ function selectTierraModalidad(mode, updateUrl = true) {
   AppState.activeCategory = 'Todos';
   AppState.activeSubcategory = 'Todos';
   AppState.searchQuery = '';
-  AppState.catalogVisibleCount = AppState.catalogPageSize || 24;
+  AppState.catalogVisibleCount = AppState.catalogPageSize || 60;
   const searchInput = document.getElementById('catalog-search-input');
   if (searchInput) searchInput.value = '';
 
@@ -1331,7 +1331,12 @@ function renderOrderCatalog() {
   }
 
   const logoUrl = resolveAssetUrl('public/assets/brand/comunidad_emblem_clean.png');
-  const visibleCount = Math.min(filtered.length, AppState.catalogVisibleCount || AppState.catalogPageSize || 24);
+  const pageSize = AppState.catalogPageSize || 60;
+  const requestedCount = AppState.catalogVisibleCount || pageSize;
+  const rawRemaining = filtered.length - requestedCount;
+  const visibleCount = (rawRemaining > 0 && rawRemaining <= 20)
+    ? filtered.length
+    : Math.min(filtered.length, requestedCount);
   const visibleProds = filtered.slice(0, visibleCount);
   const remainingCount = filtered.length - visibleProds.length;
 
@@ -1557,6 +1562,7 @@ function renderOrderCatalog() {
     `;
   }).join('');
 
+  const nextBatchStep = (remainingCount - pageSize <= 20) ? remainingCount : Math.min(pageSize, remainingCount);
   const paginationHtml = remainingCount > 0 ? `
     <div class="col-span-full flex flex-col items-center justify-center gap-2.5 py-6 mt-2">
       <p class="text-xs font-semibold text-stone-500">
@@ -1564,14 +1570,14 @@ function renderOrderCatalog() {
       </p>
       <button
         type="button"
-        onclick="loadMoreCatalogProducts(24)"
+        onclick="loadMoreCatalogProducts(${pageSize})"
         class="px-6 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-black shadow-sm transition-all active:scale-95 cursor-pointer flex items-center gap-2"
       >
-        <span>Ver más productos</span>
-        <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px]">+${Math.min(24, remainingCount)}</span>
+        <span>Mostrar más productos</span>
+        <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px]">+${nextBatchStep}</span>
       </button>
     </div>
-  ` : (filtered.length > 24 ? `
+  ` : (filtered.length > pageSize ? `
     <div class="col-span-full text-center py-4">
       <p class="text-xs font-semibold text-stone-400">Mostrando todos los ${filtered.length} productos disponibles</p>
     </div>
@@ -1584,8 +1590,8 @@ function renderOrderCatalog() {
   }
 }
 
-function loadMoreCatalogProducts(step = 24) {
-  AppState.catalogVisibleCount = (AppState.catalogVisibleCount || AppState.catalogPageSize || 24) + step;
+function loadMoreCatalogProducts(step = 60) {
+  AppState.catalogVisibleCount = (AppState.catalogVisibleCount || AppState.catalogPageSize || 60) + step;
   if (typeof sounds !== 'undefined' && sounds.playPop) sounds.playPop();
   renderOrderCatalog();
 }
@@ -1610,7 +1616,7 @@ function setCatalogMode(mode) {
   }
 
   AppState.catalogMode = mode;
-  AppState.catalogVisibleCount = AppState.catalogPageSize || 24;
+  AppState.catalogVisibleCount = AppState.catalogPageSize || 60;
   localStorage.setItem('elementales_catalog_mode', mode);
   sounds.playPop();
   renderOrderCatalog();
@@ -1620,14 +1626,14 @@ function setCatalogMode(mode) {
 function setFilterCategory(category) {
   AppState.activeCategory = category;
   AppState.activeSubcategory = 'Todos';
-  AppState.catalogVisibleCount = AppState.catalogPageSize || 24;
+  AppState.catalogVisibleCount = AppState.catalogPageSize || 60;
   sounds.playPop();
   renderOrderCatalog();
 }
 
 function setFilterSubcategory(subcategory) {
   AppState.activeSubcategory = subcategory || 'Todos';
-  AppState.catalogVisibleCount = AppState.catalogPageSize || 24;
+  AppState.catalogVisibleCount = AppState.catalogPageSize || 60;
   sounds.playPop();
   renderOrderCatalog();
 }
@@ -1640,7 +1646,7 @@ function handleSearchProducts(value) {
     AppState.activeCategory = 'Todos';
     AppState.activeSubcategory = 'Todos';
   }
-  AppState.catalogVisibleCount = AppState.catalogPageSize || 24;
+  AppState.catalogVisibleCount = AppState.catalogPageSize || 60;
   renderOrderCatalog();
 }
 
