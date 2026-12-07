@@ -579,7 +579,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="/js/firebase-config.js?v=20261204c"></script>
-  <script src="/js/firebase-sync.js?v=20261207d"></script>
+  <script src="/js/firebase-sync.js?v=20261207e"></script>
   <script src="/js/stock-local-data.js?v=20261207a" charset="UTF-8"></script>
 
   <script>
@@ -1706,13 +1706,21 @@
         syncSource: 'comprasemanal-web'
       };
 
-      // 1. Guardar en Firebase Cloud Firestore (entra directo a Gestión -> Compra Semanal)
+      // 1. Guardar en Firebase Cloud Firestore + Google Sheets Webhook (con timeout de seguridad para nunca colgar el botón)
       try {
         if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.saveOrder) {
-          await ElementalesFirebase.saveOrder(newOrder);
+          await Promise.race([
+            ElementalesFirebase.saveOrder(newOrder),
+            new Promise(resolve => setTimeout(resolve, 4500))
+          ]);
         }
       } catch (err) {
         console.warn('Error guardando pedido semanal en Firebase:', err);
+        try {
+          if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.syncOrderToSheetsWebhook) {
+            ElementalesFirebase.syncOrderToSheetsWebhook(newOrder).catch(() => {});
+          }
+        } catch (e2) {}
       }
 
       // 2. Respaldo en localStorage (compatible con Gestión) y actualización inmediata de participantes

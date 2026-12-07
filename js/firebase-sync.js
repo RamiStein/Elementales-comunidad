@@ -18,6 +18,7 @@
   const SHEETS_CONFIG_COLLECTION = 'config';
   const SHEETS_CONFIG_DOC = 'google_sheets';
   const DEFAULT_SPREADSHEET_ID = '1DgNJUNT3HiWlExjDQiVtIMVhQgp4GdWIvFi3qZrTFi8';
+  const LEGACY_SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzDpQ5gMUa_n36gsTSxY9UUaNw63tUHxWCNsCHohakbeneQIaR8qRSUJgbf8wEJxvo/exec';
   const DEFAULT_SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyZeTxQ2gWFUF5nKn2cOB_J_a_CX1PgJeJnXJCqxLVOY5IB6T4aedkBbo2C03xR9j4/exec';
 
   const ElementalesFirebase = {
@@ -82,8 +83,13 @@
         // Cargar caché local y configuración global del Webhook de Google Sheets
         try {
           if (typeof localStorage !== 'undefined') {
-            const cachedUrl = localStorage.getItem('elementales_sheets_webhook_url');
-            if (cachedUrl) this.sheetsWebhookUrl = cachedUrl.trim();
+            const cachedUrl = (localStorage.getItem('elementales_sheets_webhook_url') || '').trim();
+            if (cachedUrl && cachedUrl !== LEGACY_SHEETS_WEBHOOK_URL) {
+              this.sheetsWebhookUrl = cachedUrl;
+            } else {
+              this.sheetsWebhookUrl = DEFAULT_SHEETS_WEBHOOK_URL;
+              localStorage.setItem('elementales_sheets_webhook_url', DEFAULT_SHEETS_WEBHOOK_URL);
+            }
           }
         } catch (eCache) {}
         this.loadSheetsWebhookConfig().catch(() => {});
@@ -132,34 +138,53 @@
     async saveOrder(order, options = {}) {
       if (!order) return { success: false, error: 'Pedido vacío' };
 
+      const docId = this.normalizeDocId(order);
+      const orderToSave = this.cleanData(order);
+      orderToSave.id = orderToSave.id || docId;
+      orderToSave.updatedAt = Date.now();
+      orderToSave.syncSource = orderToSave.syncSource || 'elementales-web';
+      if (!orderToSave.timestamp) orderToSave.timestamp = Date.now();
+
+      // 1. Disparar envío inmediato a Google Sheets (PEDIDOS + Email automático) en paralelo,
+      //    sin quedar bloqueado si Firebase demora o alcanza cuota diaria (HTTP 429).
+      let sheetsPromise = Promise.resolve(false);
+      if (!options.skipSheetsSync) {
+        sheetsPromise = this.syncOrderToSheetsWebhook(orderToSave).catch(() => false);
+      }
+
       if (!this.init()) {
-        console.warn('[Firebase] No se pudo guardar en Firestore (servicio no listo). Se mantiene copia local.');
-        return { success: false, error: 'Firebase no inicializado' };
+        console.warn('[Firebase] No se pudo guardar en Firestore (servicio no listo). Enviado a Google Sheets y copia local.');
+        await Promise.race([sheetsPromise, new Promise(r => setTimeout(r, 2500))]);
+        return { success: false, error: 'Firebase no inicializado', id: docId, order: orderToSave };
       }
 
       try {
-        const docId = this.normalizeDocId(order);
-        const orderToSave = this.cleanData(order);
+        // 2. Guardar en Firestore con timeout de seguridad de 3.5s para nunca colgar el botón de checkout
+        const firestoreWrite = this.db.collection(COLLECTION_NAME).doc(docId).set(orderToSave, { merge: true });
+        const writeOutcome = await Promise.race([
+          firestoreWrite.then(() => 'ok').catch(err => ({ err })),
+          new Promise(resolve => setTimeout(() => resolve('timeout'), 3500))
+        ]);
 
-        // Enriquecer con metadata de sincronización
-        orderToSave.id = orderToSave.id || docId;
-        orderToSave.updatedAt = Date.now();
-        orderToSave.syncSource = 'elementales-web';
-        if (!orderToSave.timestamp) orderToSave.timestamp = Date.now();
+        // Dar hasta 1.5s para que termine el POST al Webhook (no-cors)
+        await Promise.race([sheetsPromise, new Promise(resolve => setTimeout(resolve, 1500))]);
 
-        await this.db.collection(COLLECTION_NAME).doc(docId).set(orderToSave, { merge: true });
-        console.log(`[Firebase] ✓ Pedido #${docId} guardado/actualizado con éxito en Firestore`);
-
-        // Enviar automáticamente al Google Sheet (solapa PEDIDOS) si hay Webhook configurado
-        if (!options.skipSheetsSync) {
-          this.syncOrderToSheetsWebhook(orderToSave).catch(() => {});
+        if (writeOutcome && writeOutcome.err) {
+          console.warn('[Firebase] Error guardando pedido en Firestore (respaldado en Google Sheets):', writeOutcome.err);
+          this.emitOrderEvent('order_saved', orderToSave);
+          return { success: false, error: writeOutcome.err.message || writeOutcome.err, id: docId, order: orderToSave };
+        }
+        if (writeOutcome === 'timeout') {
+          console.warn(`[Firebase] Firestore demoró >3.5s para #${docId}; continúa en segundo plano y ya se envió a Google Sheets.`);
+        } else {
+          console.log(`[Firebase] ✓ Pedido #${docId} guardado/actualizado con éxito en Firestore`);
         }
 
         this.emitOrderEvent('order_saved', orderToSave);
-        return { success: true, id: docId, order: orderToSave };
+        return { success: true, id: docId, order: orderToSave, timedOut: writeOutcome === 'timeout' };
       } catch (err) {
         console.error('[Firebase] Error guardando pedido en Firestore:', err);
-        return { success: false, error: err.message || err };
+        return { success: false, error: err.message || err, id: docId, order: orderToSave };
       }
     },
 
