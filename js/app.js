@@ -1166,13 +1166,13 @@ function renderOrderCatalog() {
   const allProdsList = AppState.getActiveProducts();
   if (categoriesContainer) {
     const EXCEL_CAT_ORDER = [
-      'Almacén', 'Verdulería', 'Salud', 'Artesanías', 'Lácteos',
+      'Frutas', 'Verduras', 'Almacén', 'Salud', 'Artesanías', 'Lácteos',
       'Bebidas', 'Plantas', 'Inciensos', 'Juguetes', 'Librería'
     ];
     const catIconMap = {
       'Todos': '🧺 Todos',
       'Almacén': '🌾 Almacén',
-      'Verdulería': '🥬 Verdulería',
+      'Verdulería': '🥬 Verduras',
       'Frutas': '🍎 Frutas',
       'Verduras': '🥬 Verduras',
       'Salud': '🌿 Salud',
@@ -1187,14 +1187,18 @@ function renderOrderCatalog() {
 
     let activeCategories = ['Todos'];
     if (isSemanalOnlyFV) {
-      // Compra Semanal muestra exclusivamente Frutas y Verduras (subcategorías de Verdulería)
-      const subSet = new Set();
+      // Compra Semanal muestra Frutas y Verduras como categorías principales separadas
+      const catSet = new Set();
       allProdsList.forEach(p => {
-        const sc = p.subcat || p.categoria || p.category;
-        if (sc === 'Frutas' || sc === 'Verduras') subSet.add(sc);
+        const c = (p.categoria || p.category || '').trim();
+        const sc = (p.subcat || '').trim();
+        if (c === 'Frutas' || sc === 'Frutas') catSet.add('Frutas');
+        else if (c === 'Verduras' || sc === 'Verduras') catSet.add('Verduras');
+        else if (c) catSet.add(c);
       });
-      if (subSet.has('Frutas')) activeCategories.push('Frutas');
-      if (subSet.has('Verduras')) activeCategories.push('Verduras');
+      if (catSet.has('Verduras')) activeCategories.push('Verduras');
+      if (catSet.has('Frutas')) activeCategories.push('Frutas');
+      Array.from(catSet).filter(c => c !== 'Verduras' && c !== 'Frutas').sort((a, b) => a.localeCompare(b, 'es')).forEach(c => activeCategories.push(c));
     } else {
       const catCounts = new Map();
       allProdsList.forEach(p => {

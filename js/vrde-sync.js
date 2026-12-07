@@ -370,14 +370,15 @@ const VrdeSync = {
     let nextSub = rawSub;
 
     if (ck === 'frutas' || ck === 'frutas agroecologicas' || ck.includes('fruta')) {
-      nextCat = 'Verdulería';
-      nextSub = 'Frutas';
+      nextCat = 'Frutas';
+      if (!nextSub || normKey(nextSub) === 'frutas') nextSub = 'Frutas de Estación';
     } else if (ck === 'verduras' || ck === 'verduras & huerta' || ck.includes('verdura') || ck === 'verduleria') {
-      nextCat = 'Verdulería';
       if (sk === 'frutas' || /\b(anana|arandano|banana|cereza|ciruela|damasco|durazno|frambuesa|frutilla|higo|kiwi|lima|limon|mandarina|mango|manzana|maracuya|melon|membrillo|mora|naranja|palta|papaya|pelon|pera|pomelo|sandia|uva|cayote|quinoto|granada|tuna)s?\b/.test(nk)) {
-        nextSub = 'Frutas';
+        nextCat = 'Frutas';
+        if (!nextSub || normKey(nextSub) === 'frutas') nextSub = 'Frutas de Estación';
       } else {
-        nextSub = 'Verduras';
+        nextCat = 'Verduras';
+        if (!nextSub || normKey(nextSub) === 'verduras') nextSub = 'Huerta';
       }
     } else if (ck === 'aceite oliva' || ck === 'aceites') {
       nextCat = 'Almacén';

@@ -295,8 +295,17 @@
       const c = String(rawCat || '').trim();
       const map = {
         'almacen': 'Almacén',
-        'verduleria': 'Verdulería',
+        'fruta': 'Frutas',
+        'frutas': 'Frutas',
+        'frutas agro': 'Frutas',
+        'fruta organica': 'Frutas',
+        'frutas agroecologicas': 'Frutas',
+        'verdura': 'Verduras',
+        'verduras': 'Verduras',
+        'verduras agro': 'Verduras',
+        'verduleria': 'Verduras',
         'lacteos': 'Lácteos',
+        'lacteo': 'Lácteos',
         'artesanias': 'Artesanías',
         'libreria': 'Librería',
         'salud': 'Salud',
@@ -306,7 +315,10 @@
         'juguetes': 'Juguetes'
       };
       const key = c.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      return map[key] || c || 'Almacén';
+      if (map[key]) return map[key];
+      if (key.includes('fruta')) return 'Frutas';
+      if (key.includes('verdur')) return 'Verduras';
+      return c || 'Almacén';
     },
 
     slugifySheetProductId(name) {
@@ -320,7 +332,8 @@
 
     getCategoryDefaultEmoji(catName) {
       const key = String(catName || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      if (key.includes('verdul')) return '🥬';
+      if (key.includes('fruta')) return '🍎';
+      if (key.includes('verdul') || key.includes('verdur')) return '🥬';
       if (key.includes('lact')) return '🧀';
       if (key.includes('bebid')) return '🧃';
       if (key.includes('salud')) return '🌿';
