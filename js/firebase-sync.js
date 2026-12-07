@@ -18,7 +18,7 @@
   const SHEETS_CONFIG_COLLECTION = 'config';
   const SHEETS_CONFIG_DOC = 'google_sheets';
   const DEFAULT_SPREADSHEET_ID = '1DgNJUNT3HiWlExjDQiVtIMVhQgp4GdWIvFi3qZrTFi8';
-  const DEFAULT_SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzDpQ5gMUa_n36gsTSxY9UUaNw63tUHxWCNsCHohakbeneQIaR8qRSUJgbf8wEJxvo/exec';
+  const DEFAULT_SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyZeTxQ2gWFUF5nKn2cOB_J_a_CX1PgJeJnXJCqxLVOY5IB6T4aedkBbo2C03xR9j4/exec';
 
   const ElementalesFirebase = {
     isReady: false,
