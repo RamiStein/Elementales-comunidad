@@ -450,37 +450,34 @@
     },
 
     async fetchCompraSemanalFromGoogleSheet(spreadsheetId) {
-      const rows = await this.fetchGvizTable(spreadsheetId, 'COMPRA SEMANAL', 'select A,B,C,D,E,F,G,H,I,J,K,L,M,N');
+      const rows = await this.fetchGvizTable(spreadsheetId, 'COMPRA SEMANAL', 'select A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P');
       const parsed = [];
       rows.forEach((row, idx) => {
         const cells = (row && Array.isArray(row.c)) ? row.c : [];
         const val = (i) => (cells[i] && cells[i].v !== undefined && cells[i].v !== null) ? cells[i].v : '';
-        const name = String(val(6) || '').trim();
+        const name = String(val(4) || '').trim();
         if (!name || name.toLowerCase() === 'producto') return;
 
         const rawId = String(val(0) || '').trim();
+        const providerId = String(val(1) || 'PROV-LOCALES').trim();
         const rawSlug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-        const id = rawId || ('semanal-' + (rawSlug || ('item-' + idx)));
-        const category = this.normalizeSheetCategory(val(1) || 'Verdulería');
-        const subcat = String(val(2) || '').trim() || 'Frutas y Verduras';
-        const producer = String(val(3) || '').trim() || 'Productor Agroecológico';
-        const provider = String(val(4) || '').trim() || producer;
-        const certificacion = String(val(5) || '').trim() || 'Agroecológico';
-        const unit = String(val(7) || '').trim() || 'Kg / Atado';
-        const costBase = this.parseSheetNumber(val(8));
-        const margenRaw = this.parseSheetNumber(val(9));
-        const laborPct = margenRaw > 5 ? (margenRaw / 100) : margenRaw;
-        const costoLabor = this.parseSheetNumber(val(10));
-        let precioFinal = this.parseSheetNumber(val(11));
-        if (!precioFinal && costBase > 0) {
-          precioFinal = Math.round(costBase * (1 + (laborPct || 0.4)));
-        }
-        const esCajonRaw = String(val(12) || '').trim().toLowerCase();
-        const esCajon = esCajonRaw === 'sí' || esCajonRaw === 'si' || esCajonRaw === 'true' || esCajonRaw === '1';
-        const isPaused = this.isSheetStatePaused(val(13));
+        const id = rawId || (`${providerId}-${rawSlug || ('item-' + idx)}`);
+        const category = this.normalizeSheetCategory(val(2) || 'Verdulería');
+        const subcat = String(val(3) || '').trim() || 'Frutas y Verduras';
+        const producer = String(val(5) || '').trim() || 'Productor Agroecológico';
+        const provider = String(val(6) || '').trim() || producer;
+        const certificacion = String(val(7) || '').trim() || 'Agroecológico';
+        const unit = String(val(8) || '').trim() || 'Kg / Atado';
+        const costBase = this.parseSheetNumber(val(9));
+        const precioFinal = this.parseSheetNumber(val(10)) || costBase;
+        const precioCajon = this.parseSheetNumber(val(11)) || precioFinal;
+        const isPaused = this.isSheetStatePaused(val(12));
+        const imgUrl = String(val(13) || '').trim();
+        const descripcionFicha = String(val(14) || '').trim();
 
         parsed.push({
           id,
+          providerId,
           sheetTab: 'COMPRA SEMANAL',
           sheetRow: idx + 2,
           name,
@@ -493,12 +490,12 @@
           certificacion,
           unit,
           costVRDE: Math.round(costBase),
-          laborPct,
-          costoLabor: Math.round(costoLabor),
           price: Math.round(precioFinal),
           priceRetail: Math.round(precioFinal),
-          priceSocio: Math.round(precioFinal),
-          esCajon,
+          priceSocio: Math.round(precioCajon),
+          img: imgUrl,
+          descripcionFicha,
+          esCajon: false,
           estadoSheet: isPaused ? 'Pausado' : 'Activo',
           enabled: !isPaused
         });
@@ -512,38 +509,30 @@
       rows.forEach((row, idx) => {
         const cells = (row && Array.isArray(row.c)) ? row.c : [];
         const val = (i) => (cells[i] && cells[i].v !== undefined && cells[i].v !== null) ? cells[i].v : '';
-        const name = String(val(6) || '').trim();
+        const name = String(val(4) || '').trim();
         if (!name || name.toLowerCase() === 'producto') return;
 
         const rawId = String(val(0) || '').trim();
+        const providerId = String(val(1) || 'PROV-VRDE').trim();
         const rawSlug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-        const id = rawId || ('lunar-' + (rawSlug || ('item-' + idx)));
-        const category = this.normalizeSheetCategory(val(1) || 'Almacén');
-        const subcat = String(val(2) || '').trim() || category;
-        const producer = String(val(3) || '').trim() || 'Productor Cooperativo';
-        const provider = String(val(4) || '').trim() || 'VRDE Club';
-        const certificacion = String(val(5) || '').trim() || 'Agroecológico';
-        const unit = String(val(7) || '').trim() || 'Unidad';
-        const costBase = this.parseSheetNumber(val(8));
-        const mMinRaw = this.parseSheetNumber(val(9));
-        const mMin = mMinRaw > 5 ? (mMinRaw / 100) : mMinRaw;
-        let pMin = this.parseSheetNumber(val(10));
-        if (!pMin && costBase > 0) pMin = Math.round(costBase * (1 + mMin));
-
-        const mMayRaw = this.parseSheetNumber(val(11));
-        const mMay = mMayRaw > 5 ? (mMayRaw / 100) : mMayRaw;
-        let pMay = this.parseSheetNumber(val(12));
-        if (!pMay && costBase > 0) pMay = Math.round(costBase * (1 + mMay));
-
-        const mDistRaw = this.parseSheetNumber(val(13));
-        const mDist = mDistRaw > 5 ? (mDistRaw / 100) : mDistRaw;
-        let pDist = this.parseSheetNumber(val(14));
-        if (!pDist && costBase > 0) pDist = Math.round(costBase * (1 + mDist));
-
-        const isPaused = this.isSheetStatePaused(val(15));
+        const id = rawId || (`${providerId}-${rawSlug || ('item-' + idx)}`);
+        const category = this.normalizeSheetCategory(val(2) || 'Almacén');
+        const subcat = String(val(3) || '').trim() || category;
+        const producer = String(val(5) || '').trim() || 'Productor Cooperativo';
+        const provider = String(val(6) || '').trim() || 'VRDE Club';
+        const certificacion = String(val(7) || '').trim() || 'Agroecológico';
+        const unit = String(val(8) || '').trim() || 'Unidad';
+        const costBase = this.parseSheetNumber(val(9));
+        const pMin = this.parseSheetNumber(val(10)) || costBase;
+        const pMay = this.parseSheetNumber(val(11)) || pMin;
+        const pDist = this.parseSheetNumber(val(12)) || costBase;
+        const isPaused = this.isSheetStatePaused(val(13));
+        const imgUrl = String(val(14) || '').trim();
+        const descripcionFicha = String(val(15) || '').trim();
 
         parsed.push({
           id,
+          providerId,
           sheetTab: 'COMPRA LUNAR',
           sheetRow: idx + 2,
           name,
@@ -560,8 +549,34 @@
           priceRetail: Math.round(pMin),
           priceSocio: Math.round(pMay || pMin),
           priceDist: Math.round(pDist || costBase),
+          img: imgUrl,
+          descripcionFicha,
           estadoSheet: isPaused ? 'Pausado' : 'Activo',
           enabled: !isPaused
+        });
+      });
+      return parsed;
+    },
+
+    async fetchProvidersFromGoogleSheet(spreadsheetId) {
+      const sheetId = spreadsheetId || DEFAULT_SPREADSHEET_ID;
+      const rows = await this.fetchGvizTable(sheetId, 'PROVEEDORES', 'select A,B,C,D,E,F,G');
+      const parsed = [];
+      rows.forEach((row, idx) => {
+        const cells = (row && Array.isArray(row.c)) ? row.c : [];
+        const val = (i) => (cells[i] && cells[i].v !== undefined && cells[i].v !== null) ? String(cells[i].v).trim() : '';
+        const id = val(0);
+        const name = val(1);
+        if (!id || !name || id.toLowerCase() === 'id_proveedor') return;
+        parsed.push({
+          id,
+          name,
+          solapaOrigen: val(2),
+          canalHabitual: val(3),
+          contacto: val(4),
+          estado: val(5) || 'Activo',
+          notas: val(6),
+          sheetRow: idx + 2
         });
       });
       return parsed;
@@ -834,50 +849,61 @@
       return ['nodo'];
     },
 
+    isSheetFlagYes(v) {
+      const s = String(v || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      return s === 'si' || s === 'yes' || s === 'true' || s === '1' || s === 'x';
+    },
+
     async fetchUnifiedCatalogFromGoogleSheet(spreadsheetId) {
       const rows = await this.fetchGvizTable(
         spreadsheetId,
         'BASE DE DATOS UNIFICADA',
-        'select A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P'
+        'select A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V'
       );
       const parsed = [];
+      const seenIds = new Set();
       rows.forEach((row, idx) => {
         const cells = (row && Array.isArray(row.c)) ? row.c : [];
         const val = (i) => (cells[i] && cells[i].v !== undefined && cells[i].v !== null) ? cells[i].v : '';
-        const name = String(val(4) || '').trim();
+        const name = String(val(8) || '').trim();
         if (!name || name.toLowerCase() === 'producto') return;
 
-        const solapaOrigen = String(val(0) || 'BASE DE DATOS UNIFICADA').trim();
-        const tiendaDestino = String(val(1) || '').trim();
-        const stores = this.parseUnifiedStores(tiendaDestino, solapaOrigen);
-        const category = this.normalizeSheetCategory(val(2) || 'Almacén');
-        const subcat = String(val(3) || '').trim();
-        const producer = String(val(5) || '').trim() || 'Productor Local';
-        const provider = String(val(6) || '').trim() || producer;
-        const certificacion = String(val(7) || '').trim() || 'Agroecológico';
-        const unit = String(val(8) || '').trim() || 'Unidad';
-        const stock = this.parseSheetNumber(val(9));
-        const costBase = this.parseSheetNumber(val(10));
-        const precioFinal = this.parseSheetNumber(val(11)) || costBase;
-        const precioMayorista = this.parseSheetNumber(val(12)) || precioFinal;
-        const precioDist = this.parseSheetNumber(val(13)) || costBase || Math.round(precioFinal * 0.8);
-        const isPaused = this.isSheetStatePaused(val(14));
-        const notas = String(val(15) || '').trim();
+        const rawId = String(val(0) || '').trim();
+        const providerId = String(val(1) || 'PROV-LOCALES').trim();
+        const solapaOrigen = String(val(2) || 'BASE DE DATOS UNIFICADA').trim();
+        const enTienda = this.isSheetFlagYes(val(3));
+        const enSemanal = this.isSheetFlagYes(val(4));
+        const enLunar = this.isSheetFlagYes(val(5));
 
-        const origUpper = solapaOrigen.toUpperCase();
-        let id = '';
-        if (origUpper === 'STOCK LOCAL') {
-          id = this.slugifySheetProductId(name);
-        } else if (origUpper === 'COMPRA LUNAR' && notas && /^[a-z0-9-]+$/i.test(notas)) {
-          id = notas.toLowerCase();
-        } else {
-          const origSlug = solapaOrigen.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-          const nameSlug = name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-          id = `${origSlug || 'prov'}-${nameSlug || ('item-' + idx)}`;
-        }
+        const stores = [];
+        if (enTienda) stores.push('nodo');
+        if (enSemanal) stores.push('semanal');
+        if (enLunar) stores.push('mensual');
+        const tiendaDestino = [enTienda ? 'Local' : '', enSemanal ? 'Semanal' : '', enLunar ? 'Mensual' : ''].filter(Boolean).join(' / ') || 'Pausado';
+
+        const category = this.normalizeSheetCategory(val(6) || 'Almacén');
+        const subcat = String(val(7) || '').trim();
+        const producer = String(val(9) || '').trim() || 'Productor Local';
+        const provider = String(val(10) || '').trim() || producer;
+        const certificacion = String(val(11) || '').trim() || 'Agroecológico';
+        const unit = String(val(12) || '').trim() || 'Unidad';
+        const stock = this.parseSheetNumber(val(13));
+        const costBase = this.parseSheetNumber(val(14));
+        const precioFinal = this.parseSheetNumber(val(15)) || costBase;
+        const precioMayorista = this.parseSheetNumber(val(16)) || precioFinal;
+        const precioDist = this.parseSheetNumber(val(17)) || costBase || Math.round(precioFinal * 0.8);
+        const isPaused = this.isSheetStatePaused(val(18));
+        const imgUrl = String(val(19) || '').trim();
+        const descripcionFicha = String(val(20) || '').trim();
+        const notas = String(val(21) || '').trim();
+
+        const id = rawId || `${providerId}-${name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+        if (seenIds.has(id)) return;
+        seenIds.add(id);
 
         parsed.push({
           id,
+          providerId,
           sheetTab: solapaOrigen,
           sheetRow: idx + 2,
           tiendaDestino,
@@ -898,7 +924,9 @@
           priceSocio: Math.round(precioMayorista),
           priceDist: Math.round(precioDist),
           estadoSheet: isPaused ? 'Pausado' : 'Activo',
-          enabled: !isPaused,
+          enabled: !isPaused && stores.length > 0,
+          img: imgUrl,
+          descripcionFicha,
           notas
         });
       });
@@ -966,9 +994,12 @@
           match.categoryName = sp.category;
           match.categoryId = catId;
           match.subcat = sp.subcat || match.subcat || '';
+          match.providerId = sp.providerId || match.providerId || 'PROV-LOCALES';
           match.producer = sp.producer;
           match.provider = sp.provider;
           match.certificacion = sp.certificacion || match.certificacion || '';
+          match.descripcionFicha = sp.descripcionFicha || match.descripcionFicha || '';
+          if (sp.descripcionFicha) match.story = sp.descripcionFicha;
           match.subtitle = (sp.producer ? sp.producer + ' · ' : '') + (sp.subcat || sp.category) + (sp.notas ? ' · ' + sp.notas : '');
           if (sp.unit) {
             match.unit = sp.unit;
@@ -997,7 +1028,9 @@
           match.sheetTab = sp.sheetTab;
           match.sheetRow = sp.sheetRow;
           match.syncSource = 'google_sheet_unified';
-          if ((!match.img || match.img.includes('unsplash')) && refMeta && refMeta.img) {
+          if (sp.img) {
+            match.img = sp.img;
+          } else if ((!match.img || match.img.includes('unsplash')) && refMeta && refMeta.img) {
             match.img = refMeta.img;
           }
           updatedCount++;
@@ -1005,6 +1038,7 @@
           if (!sp.enabled) pausedCount++;
           const newItem = {
             id: sp.id,
+            providerId: sp.providerId || 'PROV-LOCALES',
             name: sp.name,
             cleanName: sp.cleanName,
             subtitle: (sp.producer ? sp.producer + ' · ' : '') + (sp.subcat || sp.category) + (sp.notas ? ' · ' + sp.notas : ''),
@@ -1015,13 +1049,14 @@
             provider: sp.provider,
             producer: sp.producer,
             certificacion: sp.certificacion,
+            descripcionFicha: sp.descripcionFicha || '',
             location: `${sp.sheetTab} · Google Sheets`,
             practice: sp.certificacion || 'Agroecológico / Natural',
-            story: `Producto sincronizado desde ${sp.sheetTab} vía BASE DE DATOS UNIFICADA.`,
+            story: sp.descripcionFicha || `Producto sincronizado desde ${sp.sheetTab} vía BASE DE DATOS UNIFICADA.`,
             unit: sp.unit || 'Unidad',
             unitLabel: sp.unit || 'Unidad',
             emoji: (refMeta && refMeta.emoji) || this.getCategoryDefaultEmoji(sp.category),
-            img: (refMeta && refMeta.img) || 'public/assets/brand/comunidad_emblem_clean.png',
+            img: sp.img || (refMeta && refMeta.img) || 'public/assets/brand/comunidad_emblem_clean.png',
             prices: pricesObj,
             price: pricesObj.minorista,
             priceRetail: pricesObj.minorista,
