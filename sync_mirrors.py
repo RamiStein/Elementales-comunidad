@@ -33,6 +33,7 @@ root_files_to_mirror = [
     "favicon-48x48.png",
     "apple-touch-icon.png",
     "site.webmanifest",
+    "sw.js",
     os.path.join("lucila", "index.html"),
     os.path.join("lomaverde", "index.html"),
     os.path.join("lomaverde", "tierra", "lunar", "index.html"),
