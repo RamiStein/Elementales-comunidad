@@ -1513,6 +1513,180 @@
     },
 
     // -----------------------------------------------------------------------
+    // 5.B LEER PEDIDOS EN VIVO DESDE GOOGLE SHEETS (SOLAPA PEDIDOS - ZERO FIREBASE QUOTA)
+    // -----------------------------------------------------------------------
+    parsePedidosSheetTimestamp(dateCell, timeStr) {
+      const AR_OFFSET_MS = -3 * 60 * 60 * 1000;
+      let year = 0, month = 0, day = 0;
+
+      const rawV = dateCell && dateCell.v !== undefined && dateCell.v !== null ? String(dateCell.v) : '';
+      const rawF = dateCell && dateCell.f !== undefined && dateCell.f !== null ? String(dateCell.f) : '';
+      const mGviz = rawV.match(/^Date\((\d+),(\d+),(\d+)/);
+      if (mGviz) {
+        year = Number(mGviz[1]);
+        month = Number(mGviz[2]); // 0-indexed en gviz
+        day = Number(mGviz[3]);
+      } else {
+        const dStr = (rawF || rawV).trim();
+        const mDMY = dStr.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+        if (mDMY) {
+          day = Number(mDMY[1]);
+          month = Number(mDMY[2]) - 1;
+          year = Number(mDMY[3]);
+          if (year < 100) year += 2000;
+        }
+      }
+
+      if (!year) return 0;
+
+      let hour = 12, minute = 0;
+      const tClean = String(timeStr || '').trim().toLowerCase();
+      const mTime = tClean.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(a\.?\s*m\.?|p\.?\s*m\.?)?/);
+      if (mTime) {
+        hour = Number(mTime[1]);
+        minute = Number(mTime[2]);
+        const ampm = (mTime[4] || '').replace(/\s+/g, '');
+        if (ampm.startsWith('p') && hour < 12) hour += 12;
+        if (ampm.startsWith('a') && hour === 12) hour = 0;
+      }
+
+      const utcMs = Date.UTC(year, month, day, hour, minute, 0, 0) - AR_OFFSET_MS;
+      return isFinite(utcMs) ? utcMs : 0;
+    },
+
+    async fetchOrdersFromGoogleSheet(spreadsheetId) {
+      const sheetId = String(spreadsheetId || this.spreadsheetId || DEFAULT_SPREADSHEET_ID).trim();
+      if (!sheetId) return [];
+      try {
+        const rows = await this.fetchGvizTable(sheetId, 'PEDIDOS', 'select A,B,C,D,E,F,G,H,I,J,K,L,M,N');
+        const parsed = [];
+        rows.forEach((row) => {
+          const cells = (row && Array.isArray(row.c)) ? row.c : [];
+          const val = (i) => (cells[i] && cells[i].v !== undefined && cells[i].v !== null) ? cells[i].v : '';
+          const fmt = (i) => (cells[i] && cells[i].f !== undefined && cells[i].f !== null) ? String(cells[i].f) : String(val(i) || '');
+
+          const id = String(val(0) || '').trim();
+          const clientName = String(val(3) || '').trim();
+          if (!id || id.toLowerCase() === 'id pedido' || !clientName) return;
+
+          const dateStr = fmt(1).trim();
+          const timeStr = fmt(2).trim();
+          const timestamp = this.parsePedidosSheetTimestamp(cells[1], timeStr) || Date.now();
+          const clientPhone = fmt(4).replace(/\.0$/, '').trim();
+          const rawChannel = String(val(5) || '').trim().toLowerCase();
+          const rawItemsStr = String(val(6) || '').trim();
+          const totalItemsNum = this.parseSheetNumber(val(7));
+          const totalNum = Math.round(this.parseSheetNumber(val(8)));
+          const paymentMethod = String(val(9) || 'Efectivo / Transferencia').trim();
+          const status = String(val(10) || 'Pendiente').trim();
+          const nodoNombre = String(val(11) || 'Nodo Loma Verde (Escobar)').trim();
+          const notes = String(val(12) || '').trim();
+          const clientEmail = String(val(13) || '').trim();
+
+          // Normalizar canal / tienda
+          let storeType = 'semanal';
+          if (rawChannel.includes('mensual') || rawChannel.includes('lunar') || id.toUpperCase().startsWith('LUN-') || id.toUpperCase().startsWith('OLIV-')) {
+            storeType = 'mensual';
+          } else if (rawChannel.includes('nodo') || rawChannel.includes('mostrador') || id.toUpperCase().startsWith('LOC-')) {
+            storeType = 'nodo';
+          }
+
+          // Normalizar nodoId
+          const nodoLow = nodoNombre.toLowerCase();
+          let nodoId = 'nodo-lomaverde';
+          if (nodoLow.includes('lucila')) nodoId = 'nodo-lucila';
+
+          // Parsear items desde "1x Boniato | 2x Bolsón..."
+          const items = [];
+          let countedQty = 0;
+          if (rawItemsStr) {
+            rawItemsStr.split('|').map(s => s.trim()).filter(Boolean).forEach(seg => {
+              const m = seg.match(/^(\d+)\s*x\s*(.+)$/i);
+              const qty = m ? (Number(m[1]) || 1) : 1;
+              const name = m ? m[2].trim() : seg;
+              countedQty += qty;
+              items.push({
+                name,
+                qty,
+                price: 0,
+                total: 0,
+                unit: 'Unidad',
+                emoji: storeType === 'semanal' ? '🥦' : '🌾'
+              });
+            });
+          }
+
+          const isSemanal = storeType === 'semanal';
+          const subtotal = isSemanal ? Math.round(totalNum / 1.21) : totalNum;
+          const managementFee = isSemanal ? Math.max(0, totalNum - subtotal) : 0;
+
+          parsed.push({
+            id,
+            number: id,
+            timestamp,
+            updatedAt: timestamp,
+            dateStr,
+            timeStr,
+            clientName,
+            clientPhone,
+            clientEmail,
+            email: clientEmail,
+            nodoId,
+            nodoNombre,
+            paymentMethod,
+            status,
+            items,
+            totalItems: totalItemsNum || countedQty || items.length,
+            subtotal,
+            managementFeePct: isSemanal ? 21 : 0,
+            managementFee,
+            communityContribution: managementFee,
+            subtotalWithManagement: totalNum,
+            total: totalNum,
+            notes,
+            storeType,
+            type: storeType,
+            channel: rawChannel || (isSemanal ? 'comprasemanal' : storeType),
+            fromGoogleSheet: true,
+            syncSource: 'google-sheets-pedidos'
+          });
+        });
+
+        parsed.sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
+        console.log(`[GoogleSheets] ✓ ${parsed.length} pedidos leídos en vivo desde solapa PEDIDOS`);
+        return parsed;
+      } catch (err) {
+        console.warn('[GoogleSheets] No se pudo leer solapa PEDIDOS en vivo:', err);
+        return [];
+      }
+    },
+
+    mergeOrdersWithSheetOrders(cloudOrders, sheetOrders, deletedIdsSet) {
+      const deleted = deletedIdsSet instanceof Set ? deletedIdsSet : new Set();
+      const mergedMap = new Map();
+
+      (Array.isArray(cloudOrders) ? cloudOrders : []).forEach(o => {
+        if (!o) return;
+        const key = String(o.id || o.number || '').trim();
+        if (!key || deleted.has(key)) return;
+        mergedMap.set(key, o);
+      });
+
+      (Array.isArray(sheetOrders) ? sheetOrders : []).forEach(so => {
+        if (!so) return;
+        const key = String(so.id || so.number || '').trim();
+        if (!key || deleted.has(key)) return;
+        if (!mergedMap.has(key) && !mergedMap.has('ORD-' + key) && !mergedMap.has(key.replace(/^ORD-/, ''))) {
+          mergedMap.set(key, so);
+        }
+      });
+
+      const result = Array.from(mergedMap.values());
+      result.sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
+      return result;
+    },
+
+    // -----------------------------------------------------------------------
     // 5. OBTENER TODOS LOS PEDIDOS (Lectura única)
     // -----------------------------------------------------------------------
     async getAllOrders() {

@@ -579,7 +579,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="/js/firebase-config.js?v=20261204c"></script>
-  <script src="/js/firebase-sync.js?v=20261208a"></script>
+  <script src="/js/firebase-sync.js?v=20261208b"></script>
   <script src="/js/stock-local-data.js?v=20261207a" charset="UTF-8"></script>
 
   <script>
@@ -1027,6 +1027,20 @@
       return store === 'semanal' || store === 'comprasemanal' || idStr.startsWith('SEM-');
     }
 
+    function makeParticipantKey(rawName, rawPhone) {
+      const cleanName = normalizeText(rawName);
+      const firstName = cleanName.split(/\s+/).filter(Boolean)[0] || '';
+      const phoneDigits = String(rawPhone || '').replace(/\D+/g, '');
+      // Combinar teléfono + primer nombre para que distintas personas que comparten teléfono
+      // (ej. familia o pruebas como Sol vs Ramiro) NO se pisen el nombre entre sí.
+      if (phoneDigits.length >= 6 && firstName) {
+        return `tel:${phoneDigits.slice(-8)}::${firstName}`;
+      }
+      if (cleanName) return 'name:' + cleanName;
+      if (phoneDigits.length >= 6) return 'tel:' + phoneDigits.slice(-8);
+      return '';
+    }
+
     function syncWeeklyParticipantsFromOrders(ordersList) {
       if (!Array.isArray(ordersList)) return;
       const cycleStart = getCurrentWeeklyCycleStartMs();
@@ -1038,15 +1052,22 @@
         if (ts > 0 && ts < cycleStart) return;
         const rawName = String(o.clientName || o.customerName || o.nombre || '').trim();
         if (!rawName) return;
-        const phoneDigits = String(o.clientPhone || o.phone || o.telefono || '').replace(/\D+/g, '');
-        const key = phoneDigits.length >= 6 ? ('tel:' + phoneDigits.slice(-8)) : ('name:' + normalizeText(rawName));
+        const key = makeParticipantKey(rawName, o.clientPhone || o.phone || o.telefono || '');
+        if (!key) return;
         const existing = byKey.get(key);
-        if (!existing || (ts > 0 && ts < existing.timestamp)) {
+        const formattedName = formatParticipantPublicName(rawName);
+        if (!existing) {
           byKey.set(key, {
             key,
-            displayName: formatParticipantPublicName(rawName),
+            displayName: formattedName,
             timestamp: ts || Date.now()
           });
+        } else {
+          // Conservar el orden de llegada más antiguo, pero usar el nombre más reciente/completo
+          if (ts > 0 && ts < existing.timestamp) existing.timestamp = ts;
+          if (formattedName.length >= existing.displayName.length) {
+            existing.displayName = formattedName;
+          }
         }
       });
 
@@ -1068,16 +1089,38 @@
       }
     }
 
+    let _weeklyCloudOrdersCache = [];
+    let _weeklySheetOrdersCache = [];
+
+    function _applyMergedWeeklyOrders() {
+      const merged = (typeof ElementalesFirebase !== 'undefined' && typeof ElementalesFirebase.mergeOrdersWithSheetOrders === 'function')
+        ? ElementalesFirebase.mergeOrdersWithSheetOrders(_weeklyCloudOrdersCache, _weeklySheetOrdersCache)
+        : [..._weeklyCloudOrdersCache];
+      try {
+        localStorage.setItem('elementales_orders', JSON.stringify(merged));
+      } catch (e) {}
+      syncWeeklyParticipantsFromOrders(merged);
+    }
+
     function initFirebaseOrdersSync() {
-      if (typeof ElementalesFirebase === 'undefined' || !ElementalesFirebase.listenToOrders) return;
-      ElementalesFirebase.listenToOrders((cloudOrders) => {
-        if (Array.isArray(cloudOrders)) {
-          try {
-            localStorage.setItem('elementales_orders', JSON.stringify(cloudOrders));
-          } catch (e) {}
-          syncWeeklyParticipantsFromOrders(cloudOrders);
-        }
-      });
+      if (typeof ElementalesFirebase === 'undefined') return;
+      // Leer en paralelo desde Google Sheets (PEDIDOS) para que quienes se sumaron aparezcan incluso si Firebase llega a cuota
+      if (typeof ElementalesFirebase.fetchOrdersFromGoogleSheet === 'function') {
+        ElementalesFirebase.fetchOrdersFromGoogleSheet().then((sheetOrders) => {
+          if (Array.isArray(sheetOrders)) {
+            _weeklySheetOrdersCache = sheetOrders;
+            _applyMergedWeeklyOrders();
+          }
+        }).catch(() => {});
+      }
+      if (ElementalesFirebase.listenToOrders) {
+        ElementalesFirebase.listenToOrders((cloudOrders) => {
+          if (Array.isArray(cloudOrders)) {
+            _weeklyCloudOrdersCache = cloudOrders;
+            _applyMergedWeeklyOrders();
+          }
+        });
+      }
     }
 
     function renderParticipantsBoard() {
@@ -1468,13 +1511,10 @@
 
     function getEstimatedParticipantsIncludingCurrentBuyer() {
       const baseCount = currentCycleParticipants.length;
-      const inputPhone = String(document.getElementById('buyer-phone')?.value || '').replace(/\D+/g, '');
-      const inputName = normalizeText(document.getElementById('buyer-name')?.value || '');
-      const alreadyInList = currentCycleParticipants.some(p => {
-        if (inputPhone.length >= 6 && p.key === ('tel:' + inputPhone.slice(-8))) return true;
-        if (inputName && p.key === ('name:' + inputName)) return true;
-        return false;
-      });
+      const inputPhone = document.getElementById('buyer-phone')?.value || '';
+      const inputName = document.getElementById('buyer-name')?.value || '';
+      const candidateKey = makeParticipantKey(inputName, inputPhone);
+      const alreadyInList = candidateKey ? currentCycleParticipants.some(p => p.key === candidateKey) : false;
       return Math.max(1, alreadyInList ? baseCount : baseCount + 1);
     }
 

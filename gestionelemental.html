@@ -5048,7 +5048,7 @@ function doPost(e) {
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="/js/firebase-config.js?v=20261205c"></script>
-  <script src="/js/firebase-sync.js?v=20261208a"></script>
+  <script src="/js/firebase-sync.js?v=20261208b"></script>
   <script src="/js/stock-local-data.js?v=20261207a" charset="UTF-8"></script>
   <script src="/js/vrde-sync.js?v=20261207a"></script>
   <script src="/js/db.js?v=20261205d"></script>
@@ -8005,6 +8005,7 @@ function doPost(e) {
       }
 
       // Eliminar de adminOrders
+      if (typeof markOrdersDeletedLocally === 'function') markOrdersDeletedLocally([orderIdStr]);
       adminOrders = adminOrders.filter(item => String(item.id) !== orderIdStr && String(item.number) !== orderIdStr);
       selectedOrderIds.delete(orderIdStr);
 
@@ -8070,6 +8071,7 @@ function doPost(e) {
       }
 
       const idsToDelete = Array.from(selectedOrderIds);
+      if (typeof markOrdersDeletedLocally === 'function') markOrdersDeletedLocally(idsToDelete);
 
       adminOrders = adminOrders.filter(o => {
         const idStr = String(o.id || o.number);
@@ -14743,22 +14745,42 @@ Más info en https://elementales.store/talleres`);
         });
       }
 
-      // Escuchar pedidos en tiempo real: cualquier pedido nuevo en la nube actualiza el panel al instante
-      ElementalesFirebase.listenToOrders((cloudOrders) => {
-        if (!Array.isArray(cloudOrders)) return;
-        // Filtrar duplicados redundantes con prefijo ORD-
-        const cloudIdSet = new Set(cloudOrders.map(o => String(o.id || '')));
-        cloudOrders = cloudOrders.filter(o => {
-          const str = String(o.id || '');
-          if (str.startsWith('ORD-OLIV-') && cloudIdSet.has(str.replace('ORD-', ''))) return false;
-          return true;
-        });
-        console.log(`[Firebase Live] ${cloudOrders.length} pedidos recibidos de Firestore`);
+      // Escuchar pedidos en tiempo real desde Firestore + respaldo en vivo desde Google Sheets (PEDIDOS)
+      // Si Firebase llega a cuota diaria (HTTP 429), los pedidos de Google Sheets siguen apareciendo al instante.
+      const DELETED_ORDERS_STORAGE_KEY = 'elementales_deleted_order_ids_v1';
+      window.getDeletedOrderIdsSet = function() {
+        try {
+          const raw = localStorage.getItem(DELETED_ORDERS_STORAGE_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return new Set(Array.isArray(arr) ? arr.map(String) : []);
+        } catch (e) { return new Set(); }
+      };
+      window.markOrdersDeletedLocally = function(ids) {
+        if (!Array.isArray(ids) || ids.length === 0) return;
+        try {
+          const set = window.getDeletedOrderIdsSet();
+          ids.forEach(id => {
+            const s = String(id || '').trim();
+            if (!s) return;
+            set.add(s);
+            if (s.startsWith('ORD-')) set.add(s.replace(/^ORD-/, ''));
+            else set.add('ORD-' + s);
+          });
+          localStorage.setItem(DELETED_ORDERS_STORAGE_KEY, JSON.stringify(Array.from(set)));
+        } catch (e) {}
+      };
 
-        // Firestore es la fuente de verdad en vivo: reflejar exactamente el estado de la nube
-        // (incluyendo cuando quedan 0 pedidos tras un borrado, para no resucitar pedidos eliminados)
-        adminOrders = [...cloudOrders];
-        adminOrders.sort((a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0));
+      window._lastCloudOrders = [];
+      window._lastSheetOrders = [];
+      window._firestoreOrdersOnline = false;
+
+      function applyMergedOrdersToAdminPanel(sourceLabel) {
+        const deletedSet = window.getDeletedOrderIdsSet();
+        const merged = (typeof ElementalesFirebase.mergeOrdersWithSheetOrders === 'function')
+          ? ElementalesFirebase.mergeOrdersWithSheetOrders(window._lastCloudOrders, window._lastSheetOrders, deletedSet)
+          : [...window._lastCloudOrders];
+
+        adminOrders = merged;
 
         // Persistir en local de forma diferida para no bloquear interacciones
         setTimeout(() => {
@@ -14775,7 +14797,6 @@ Más info en https://elementales.store/talleres`);
         }, 200);
 
         updateAdminKPIs();
-        // Renderizar únicamente la pestaña activa en pantalla para respuesta instantánea
         if (currentManagementPanel === 'hub') {
           updateHubKPIs();
         } else {
@@ -14790,10 +14811,43 @@ Más info en https://elementales.store/talleres`);
           renderCompiledProductsTable();
         }
 
-        updateFirebaseStatusBadge(`Firebase En Vivo (${cloudOrders.length})`, true);
+        const badgeText = sourceLabel || (window._firestoreOrdersOnline
+          ? `Firebase + Sheets (${adminOrders.length})`
+          : `Google Sheets En Vivo (${adminOrders.length})`);
+        updateFirebaseStatusBadge(badgeText, true);
+      }
+
+      // 1. Leer pedidos en vivo desde Google Sheets (solapa PEDIDOS) en paralelo (0 cuota Firebase)
+      if (typeof ElementalesFirebase.fetchOrdersFromGoogleSheet === 'function') {
+        ElementalesFirebase.fetchOrdersFromGoogleSheet().then((sheetOrders) => {
+          if (Array.isArray(sheetOrders)) {
+            window._lastSheetOrders = sheetOrders;
+            applyMergedOrdersToAdminPanel();
+          }
+        }).catch(() => {});
+      }
+
+      // 2. Escuchar pedidos en tiempo real desde Firebase Cloud Firestore
+      ElementalesFirebase.listenToOrders((cloudOrders) => {
+        if (!Array.isArray(cloudOrders)) return;
+        const cloudIdSet = new Set(cloudOrders.map(o => String(o.id || '')));
+        cloudOrders = cloudOrders.filter(o => {
+          const str = String(o.id || '');
+          if (str.startsWith('ORD-OLIV-') && cloudIdSet.has(str.replace('ORD-', ''))) return false;
+          return true;
+        });
+        console.log(`[Firebase Live] ${cloudOrders.length} pedidos recibidos de Firestore`);
+        window._lastCloudOrders = cloudOrders;
+        window._firestoreOrdersOnline = true;
+        applyMergedOrdersToAdminPanel();
       }, (err) => {
         console.warn('[Firebase] Escucha en tiempo real desconectada:', err);
-        updateFirebaseStatusBadge('Firebase Offline', false);
+        window._firestoreOrdersOnline = false;
+        if (window._lastSheetOrders.length > 0) {
+          applyMergedOrdersToAdminPanel(`Sheets En Vivo (${window._lastSheetOrders.length})`);
+        } else {
+          updateFirebaseStatusBadge('Firebase Offline', false);
+        }
       });
     }
 
@@ -14812,6 +14866,9 @@ Más info en https://elementales.store/talleres`);
         return;
       }
 
+      if (typeof markOrdersDeletedLocally === 'function') {
+        markOrdersDeletedLocally((adminOrders || []).map(o => o.id || o.number));
+      }
       adminOrders = [];
       adminFrutillaOrders = [];
       try {
@@ -14858,19 +14915,32 @@ Más info en https://elementales.store/talleres`);
         return;
       }
       updateFirebaseStatusBadge('Sincronizando...', true);
-      const orders = await ElementalesFirebase.getAllOrders();
-      if (orders && orders.length > 0) {
-        adminOrders = orders;
+      const [cloudOrders, sheetOrders] = await Promise.all([
+        ElementalesFirebase.getAllOrders().catch(() => []),
+        typeof ElementalesFirebase.fetchOrdersFromGoogleSheet === 'function'
+          ? ElementalesFirebase.fetchOrdersFromGoogleSheet().catch(() => [])
+          : Promise.resolve([])
+      ]);
+      window._lastCloudOrders = Array.isArray(cloudOrders) ? cloudOrders : [];
+      window._lastSheetOrders = Array.isArray(sheetOrders) ? sheetOrders : [];
+      const deletedSet = typeof window.getDeletedOrderIdsSet === 'function' ? window.getDeletedOrderIdsSet() : new Set();
+      const merged = (typeof ElementalesFirebase.mergeOrdersWithSheetOrders === 'function')
+        ? ElementalesFirebase.mergeOrdersWithSheetOrders(window._lastCloudOrders, window._lastSheetOrders, deletedSet)
+        : window._lastCloudOrders;
+
+      if (merged && merged.length > 0) {
+        adminOrders = merged;
         saveAdminOrders();
         updateAdminKPIs();
         renderAdminOrdersTable();
         if (typeof renderAdminOliva === 'function') renderAdminOliva();
         if (typeof renderAdminFrutillas === 'function') renderAdminFrutillas();
         if (typeof renderAdminDatabaseTable === 'function') renderAdminDatabaseTable();
-        alert(`✓ Sincronización exitosa con Firebase: ${orders.length} pedidos actualizados.`);
+        updateFirebaseStatusBadge(`Firebase + Sheets (${merged.length})`, true);
+        alert(`✓ Sincronización exitosa: ${merged.length} pedidos actualizados (${window._lastCloudOrders.length} en Firebase · ${window._lastSheetOrders.length} en Google Sheets).`);
       } else {
-        const res = await ElementalesFirebase.syncLocalOrdersToFirebase(adminOrders);
-        alert(`✓ Se sincronizaron ${res.uploaded || 0} pedidos con Firebase Cloud Firestore.`);
+        updateFirebaseStatusBadge('Sincronizado (0)', true);
+        alert('✓ No hay pedidos pendientes en Firebase ni en Google Sheets.');
       }
     }
 
