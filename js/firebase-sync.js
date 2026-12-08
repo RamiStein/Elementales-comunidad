@@ -1606,18 +1606,71 @@
     // -----------------------------------------------------------------------
     // 8. GESTIÓN DEL CATÁLOGO UNIFICADO DE PRODUCTOS (FIRESTORE)
     // -----------------------------------------------------------------------
+    _latestCatalogCache: null,
+
+    async saveCatalogSnapshot(products) {
+      if (!Array.isArray(products) || products.length === 0) return { success: false };
+      if (!this.init()) return { success: false, error: 'Firebase no listo' };
+      try {
+        const cleaned = products.filter(p => p && p.id).map(p => this.cleanData(p));
+        this._latestCatalogCache = cleaned;
+        const jsonStr = JSON.stringify(cleaned);
+        // Si pesa <= 850 KB entra en 1 solo documento (1 escritura / 1 lectura por visita!)
+        const MAX_CHARS = 850000;
+        if (jsonStr.length <= MAX_CHARS) {
+          await this.db.collection('catalog_snapshots').doc('all').set({
+            version: 2,
+            chunked: false,
+            count: cleaned.length,
+            payload: jsonStr,
+            updatedAt: Date.now()
+          });
+        } else {
+          const mid = Math.ceil(cleaned.length / 2);
+          const p1 = JSON.stringify(cleaned.slice(0, mid));
+          const p2 = JSON.stringify(cleaned.slice(mid));
+          await this.db.collection('catalog_snapshots').doc('part2').set({
+            payload: p2,
+            updatedAt: Date.now()
+          });
+          await this.db.collection('catalog_snapshots').doc('all').set({
+            version: 2,
+            chunked: true,
+            count: cleaned.length,
+            payload: p1,
+            updatedAt: Date.now()
+          });
+        }
+        console.log(`[Firebase] Snapshot compacto del catálogo guardado (${cleaned.length} productos en 1 doc).`);
+        return { success: true, count: cleaned.length };
+      } catch (err) {
+        console.warn('[Firebase] Error guardando snapshot compacto del catálogo:', err);
+        return { success: false, error: err.message || err };
+      }
+    },
+
     async saveProduct(product) {
       if (!product || !product.id) return { success: false, error: 'Producto inválido' };
       if (!this.init()) return { success: false, error: 'Firebase no listo' };
-
       const docId = String(product.id).trim();
-      const payload = this.cleanData({
-        ...product,
-        updatedAt: Date.now()
-      });
-
       try {
-        await this.db.collection('productos').doc(docId).set(payload, { merge: true });
+        const payload = this.cleanData({ ...product, id: docId, updatedAt: Date.now() });
+        // Actualizar también el snapshot compacto para que las tiendas lean 1 solo doc
+        let baseList = Array.isArray(this._latestCatalogCache) ? [...this._latestCatalogCache] : null;
+        if (!baseList && typeof localStorage !== 'undefined') {
+          try {
+            const raw = localStorage.getItem('elementales_master_catalog_v2');
+            if (raw) baseList = JSON.parse(raw);
+          } catch (e) {}
+        }
+        if (Array.isArray(baseList) && baseList.length > 0) {
+          const idx = baseList.findIndex(p => p && String(p.id) === docId);
+          if (idx >= 0) baseList[idx] = payload;
+          else baseList.unshift(payload);
+          await this.saveCatalogSnapshot(baseList);
+        } else {
+          await this.db.collection('productos').doc(docId).set(payload, { merge: true });
+        }
         console.log(`[Firebase] Producto ${docId} guardado con éxito en la nube.`);
         return { success: true, id: docId };
       } catch (err) {
@@ -1629,43 +1682,24 @@
     async saveEntireCatalog(products) {
       if (!Array.isArray(products) || products.length === 0) return { success: false };
       if (!this.init()) return { success: false, error: 'Firebase no listo' };
-
-      try {
-        // Firestore permite máximo 500 escrituras por batch: dividir en lotes de 400
-        const CHUNK_SIZE = 400;
-        let savedCount = 0;
-        for (let i = 0; i < products.length; i += CHUNK_SIZE) {
-          const chunk = products.slice(i, i + CHUNK_SIZE);
-          const batch = this.db.batch();
-          chunk.forEach(p => {
-            if (!p || !p.id) return;
-            const docRef = this.db.collection('productos').doc(String(p.id).trim());
-            const payload = this.cleanData({
-              ...p,
-              updatedAt: Date.now()
-            });
-            batch.set(docRef, payload, { merge: true });
-            savedCount++;
-          });
-          await batch.commit();
-        }
-        console.log(`[Firebase] Catálogo unificado respaldado en Firestore (${savedCount} productos).`);
-        return { success: true, count: savedCount };
-      } catch (err) {
-        console.error('[Firebase] Error guardando catálogo unificado en Firestore:', err);
-        return { success: false, error: err.message || err };
-      }
+      // Guardar todo el catálogo en 1 solo documento snapshot (ahorra 99.8% de cuota Firestore)
+      return await this.saveCatalogSnapshot(products);
     },
 
     async deleteProduct(productId) {
       if (!productId) return false;
       if (!this.init()) return false;
+      const docId = String(productId).trim();
       try {
-        await this.db.collection('productos').doc(String(productId).trim()).delete();
-        console.log(`[Firebase] Producto ${productId} eliminado de Firestore.`);
+        if (Array.isArray(this._latestCatalogCache)) {
+          const next = this._latestCatalogCache.filter(p => p && String(p.id) !== docId);
+          await this.saveCatalogSnapshot(next);
+        }
+        this.db.collection('productos').doc(docId).delete().catch(() => {});
+        console.log(`[Firebase] Producto ${docId} eliminado de Firestore.`);
         return true;
       } catch (err) {
-        console.error(`[Firebase] Error eliminando producto ${productId}:`, err);
+        console.error(`[Firebase] Error eliminando producto ${docId}:`, err);
         return false;
       }
     },
@@ -1767,17 +1801,37 @@
     async getAllProducts() {
       if (!this.init()) return [];
       try {
+        // 1. Leer primero el snapshot compacto (1 sola lectura en lugar de 700!)
+        const snapDoc = await this.db.collection('catalog_snapshots').doc('all').get();
+        if (snapDoc.exists) {
+          const data = snapDoc.data() || {};
+          let prods = data.payload ? JSON.parse(data.payload) : [];
+          if (data.chunked) {
+            const p2Doc = await this.db.collection('catalog_snapshots').doc('part2').get();
+            if (p2Doc.exists && p2Doc.data().payload) {
+              prods = prods.concat(JSON.parse(p2Doc.data().payload));
+            }
+          }
+          prods.forEach(prod => {
+            this.sanitizeProductImage(prod);
+            this.sanitizeProductTaxonomy(prod);
+          });
+          this._latestCatalogCache = prods;
+          return prods;
+        }
+        // 2. Migración única si todavía no existe el snapshot compacto
         const snap = await this.db.collection('productos').get();
         const prods = [];
         snap.forEach(doc => {
           const prod = { id: doc.id, ...doc.data() };
-          const imgFixed = this.sanitizeProductImage(prod);
-          const taxFixed = this.sanitizeProductTaxonomy(prod);
-          if (imgFixed || taxFixed) {
-            this.saveProduct(prod).catch(() => {});
-          }
+          this.sanitizeProductImage(prod);
+          this.sanitizeProductTaxonomy(prod);
           prods.push(prod);
         });
+        if (prods.length > 0) {
+          this._latestCatalogCache = prods;
+          this.saveCatalogSnapshot(prods).catch(() => {});
+        }
         return prods;
       } catch (err) {
         console.error('[Firebase] Error obteniendo productos:', err);
@@ -1791,22 +1845,35 @@
         return null;
       }
       try {
-        return this.db.collection('productos').onSnapshot(snap => {
-          const prods = [];
-          snap.forEach(doc => {
-            const prod = { id: doc.id, ...doc.data() };
-            const imgFixed = this.sanitizeProductImage(prod);
-            const taxFixed = this.sanitizeProductTaxonomy(prod);
-            if (imgFixed || taxFixed) {
-              this.saveProduct(prod).catch(() => {});
+        // Escuchar 1 SOLO documento (catalog_snapshots/all) en vez de 700 documentos sueltos.
+        // Reduce el consumo de cuota gratuita de Firebase en un 99.8% (de 700 lecturas a 1 lectura por visita).
+        return this.db.collection('catalog_snapshots').doc('all').onSnapshot(async (snapDoc) => {
+          try {
+            if (snapDoc.exists) {
+              const data = snapDoc.data() || {};
+              let prods = data.payload ? JSON.parse(data.payload) : [];
+              if (data.chunked) {
+                const p2Doc = await this.db.collection('catalog_snapshots').doc('part2').get();
+                if (p2Doc.exists && p2Doc.data().payload) {
+                  prods = prods.concat(JSON.parse(p2Doc.data().payload));
+                }
+              }
+              prods.forEach(prod => {
+                this.sanitizeProductImage(prod);
+                this.sanitizeProductTaxonomy(prod);
+              });
+              this._latestCatalogCache = prods;
+              if (typeof onUpdateCallback === 'function') onUpdateCallback(prods);
+              return;
             }
-            prods.push(prod);
-          });
-          if (typeof onUpdateCallback === 'function') {
-            onUpdateCallback(prods);
+            // Primera vez antes de migrar: leer colección productos 1 sola vez y crear snapshot compacto
+            const prods = await this.getAllProducts();
+            if (typeof onUpdateCallback === 'function') onUpdateCallback(prods);
+          } catch (innerErr) {
+            console.warn('[Firebase] Error procesando snapshot del catálogo:', innerErr);
           }
         }, err => {
-          console.warn('[Firebase] Error escuchando productos:', err);
+          console.warn('[Firebase] Error escuchando snapshot del catálogo:', err);
           if (typeof onErrorCallback === 'function') onErrorCallback(err);
         });
       } catch (err) {
