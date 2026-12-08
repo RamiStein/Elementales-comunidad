@@ -27,6 +27,19 @@ root_files_to_mirror = [
     "miembroelemental.html",
     "prosumidores.html",
     "404.html",
+    "favicon.ico",
+    "favicon-16x16.png",
+    "favicon-32x32.png",
+    "favicon-48x48.png",
+    "apple-touch-icon.png",
+    "site.webmanifest",
+    os.path.join("lucila", "index.html"),
+    os.path.join("lomaverde", "index.html"),
+    os.path.join("lomaverde", "tierra", "lunar", "index.html"),
+    os.path.join("cooperativa", "index.html"),
+    os.path.join("miembroelemental", "index.html"),
+    os.path.join("public", "assets", "brand", "og_elementales_comunidad.jpg"),
+    os.path.join("public", "assets", "brand", "og_compra_semanal.jpg"),
 ]
 
 if os.path.exists(primary) and os.path.exists(mirror):
@@ -34,8 +47,21 @@ if os.path.exists(primary) and os.path.exists(mirror):
         src = os.path.join(primary, rf)
         dst = os.path.join(mirror, rf)
         if os.path.exists(src):
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
             shutil.copy2(src, dst)
             print(f"Mirrored {rf} to scratch repo")
+
+    # Mirroring icons PWA/Favicon
+    src_icons = os.path.join(primary, "public", "assets", "icons")
+    dst_icons = os.path.join(mirror, "public", "assets", "icons")
+    if os.path.exists(src_icons):
+        os.makedirs(dst_icons, exist_ok=True)
+        for item in os.listdir(src_icons):
+            s_item = os.path.join(src_icons, item)
+            d_item = os.path.join(dst_icons, item)
+            if os.path.isfile(s_item):
+                shutil.copy2(s_item, d_item)
+        print("Mirrored icons assets to scratch repo")
 
     # Mirroring scripts en js/
     src_js = os.path.join(primary, "js")
