@@ -1797,6 +1797,15 @@
         <div class="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            onclick="ElementalesSupplierUpdater && ElementalesSupplierUpdater.openModal()"
+            title="Actualizar precios de un proveedor subiendo PDF, Imagen/Foto, Web (Tiendas Chasqui) o Texto/WhatsApp"
+            class="px-4 py-2.5 rounded-2xl bg-[#a6634f] hover:bg-[#8d5240] active:scale-98 text-white font-black text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer font-heading"
+          >
+            <span>⚡</span>
+            <span>Actualizar Lista Proveedor</span>
+          </button>
+          <button
+            type="button"
             id="btn-sync-catalog-google-sheet"
             onclick="syncCatalogFromGoogleSheetUI()"
             title="Leer catálogo unificado en vivo desde BASE DE DATOS UNIFICADA en Google Sheets (Stock Local + Proveedores)"
@@ -2960,7 +2969,7 @@
               </summary>
               <div class="mt-3 p-3 bg-stone-900 text-stone-100 rounded-xl space-y-2 text-[11px] font-mono overflow-x-auto">
                 <div class="flex items-center justify-between pb-1 border-b border-stone-700 text-stone-400 font-sans text-xs">
-                  <span>Apps Script (PEDIDOS + USUARIOS GESTION + Email Automático al Cliente)</span>
+                  <span>Apps Script (PEDIDOS + USUARIOS + ACTUALIZADOR DE PROVEEDORES + Email)</span>
                   <button type="button" onclick="copyAppsScriptCode()" class="text-emerald-400 hover:text-emerald-300 font-bold underline cursor-pointer">
                     Copiar Código
                   </button>
@@ -2970,13 +2979,26 @@ var SENDER_DISPLAY_NAME = "Elementales Comunidad · Nodo La Lucila";
 
 function doGet() {
   return ContentService
-    .createTextOutput(JSON.stringify({ status: "ok", sheets: ["PEDIDOS", "USUARIOS GESTION"], emailEnabled: true }))
+    .createTextOutput(JSON.stringify({ status: "ok", sheets: ["PEDIDOS", "USUARIOS GESTION", "PROVEEDORES (update_supplier_prices)"], emailEnabled: true }))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
 function formatMoneyARS(n) {
   var num = Math.round(Number(n || 0));
   return "$" + String(num).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+
+function normalizeProductNameKey(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/[áàäâ]/g, "a")
+    .replace(/[éèëê]/g, "e")
+    .replace(/[íìïî]/g, "i")
+    .replace(/[óòöô]/g, "o")
+    .replace(/[úùüû]/g, "u")
+    .replace(/ñ/g, "n")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
 }
 
 function sendOrderConfirmationEmail(data, orderId) {
@@ -3119,12 +3141,120 @@ function upsertAdminUsersToSheet(ss, usersList) {
   }
 }
 
+function updateSupplierPricesInSheet(ss, payload) {
+  var tabName = String(payload.sheetTab || "").trim();
+  if (!tabName) return { updated: 0, added: 0, paused: 0, deleted: 0 };
+
+  var schema = String(payload.schema || "standard_12").trim();
+  var items = Array.isArray(payload.items) ? payload.items : [];
+  var missingNames = Array.isArray(payload.missingNames) ? payload.missingNames : [];
+  var missingAction = String(payload.missingAction || "pause").trim();
+  var vigenciaStr = String(payload.vigencia || Utilities.formatDate(new Date(), "America/Argentina/Buenos_Aires", "dd/MM/yyyy"));
+
+  var sheet = ss.getSheetByName(tabName);
+  if (!sheet) {
+    sheet = ss.insertSheet(tabName);
+    if (schema === "central_14") {
+      sheet.appendRow(["Categoria", "Subcategoría / Aviso", "Producto", "Origen / Productor", "Unidad", "Cantidad (Aprox)", "Certificacion", "Valor Unitario (Costo)", "Valor Cajon / Bulto", "Valor 6+ Unid", "Vigencia", "Estado", "Es Bulto / Cajon", "Precio Nodo (+40% Bulto)"]);
+    } else {
+      sheet.appendRow(["Categoria", "Subcategoría / Aviso", "Producto", "Origen / Productor", "Unidad", "Cantidad (Aprox)", "Certificacion", "Valor Unitario (Costo)", "Valor Cajon / Bulto", "Valor 6+ Unid", "Vigencia", "Estado"]);
+    }
+  }
+
+  var nameColIdx = (schema === "vrde_16") ? 7 : ((schema === "stock_local") ? 6 : 3);
+  var statusColIdx = (schema === "vrde_16") ? 16 : ((schema === "stock_local") ? 14 : 12);
+  var lastRow = sheet.getLastRow();
+  var rowMap = {};
+
+  if (lastRow &gt; 1) {
+    var existingNames = sheet.getRange(2, nameColIdx, lastRow - 1, 1).getValues();
+    for (var i = 0; i &lt; existingNames.length; i++) {
+      var nk = normalizeProductNameKey(existingNames[i][0]);
+      if (nk &amp;&amp; !rowMap[nk]) rowMap[nk] = i + 2;
+    }
+  }
+
+  var updated = 0, added = 0, paused = 0, deleted = 0;
+  for (var j = 0; j &lt; items.length; j++) {
+    var it = items[j] || {};
+    var matchKey = normalizeProductNameKey(it.matchedName || it.name);
+    var rowNum = rowMap[matchKey] || rowMap[normalizeProductNameKey(it.name)];
+
+    if (schema === "stock_local") {
+      if (rowNum) {
+        if (Number(it.unitPrice || 0) &gt; 0) sheet.getRange(rowNum, 8).setValue(Number(it.unitPrice));
+        sheet.getRange(rowNum, 14).setValue("Activo");
+        sheet.getRange(rowNum, 15).setValue(vigenciaStr);
+        updated++;
+      } else {
+        var newR = sheet.getLastRow() + 1;
+        sheet.getRange(newR, 1, 1, 15).setValues([[it.category || "Almacén", it.note || "", it.producer || "", payload.providerName || it.producer || "", it.certification || "Agroecológico", it.name, Number(it.qtyAprox || 0), Number(it.unitPrice || 0), 0.6, "", "=H" + newR + "*I" + newR, "=H" + newR + "+K" + newR, "", "Activo", vigenciaStr]]);
+        rowMap[matchKey] = newR;
+        added++;
+      }
+      continue;
+    }
+
+    if (schema === "vrde_16") {
+      if (rowNum) {
+        if (Number(it.unitPrice || 0) &gt; 0) sheet.getRange(rowNum, 9).setValue(Number(it.unitPrice));
+        sheet.getRange(rowNum, 16).setValue("Activo");
+        updated++;
+      } else {
+        var slugId = "vrde-" + normalizeProductNameKey(it.name).replace(/\s+/g, "-");
+        sheet.appendRow([slugId, it.category || "Almacén", it.note || "", it.producer || "VRDE Club", "VRDE Club", it.certification || "Agroecológico", it.name, it.unit || "Unidad", Number(it.unitPrice || 0), 0.1, Math.round(Number(it.unitPrice || 0) * 1.1), 0.05, Math.round(Number(it.unitPrice || 0) * 1.05), 0, Number(it.unitPrice || 0), "Activo"]);
+        added++;
+      }
+      continue;
+    }
+
+    var isCentral = (schema === "central_14");
+    var isBulkStr = (it.isBulk === "Sí" || (Number(it.cratePrice || 0) &gt; Number(it.unitPrice || 0))) ? "Sí" : "No";
+    var baseCols = [it.category || "Almacén", it.note || "", it.name || "", it.producer || payload.providerName || "", it.unit || "KG", it.qtyAprox !== undefined ? it.qtyAprox : "", it.certification || "AGRO", Number(it.unitPrice || 0), Number(it.cratePrice || 0) &gt; 0 ? Number(it.cratePrice) : "", "", it.vigencia || vigenciaStr, "Activo"];
+
+    if (rowNum) {
+      if (isCentral) { baseCols.push(isBulkStr); baseCols.push(isBulkStr === "Sí" ? ("=I" + rowNum + "*140/100") : ""); }
+      sheet.getRange(rowNum, 1, 1, baseCols.length).setValues([baseCols]);
+      updated++;
+    } else {
+      var targetRow = sheet.getLastRow() + 1;
+      if (isCentral) { baseCols.push(isBulkStr); baseCols.push(isBulkStr === "Sí" ? ("=I" + targetRow + "*140/100") : ""); }
+      sheet.getRange(targetRow, 1, 1, baseCols.length).setValues([baseCols]);
+      rowMap[matchKey] = targetRow;
+      added++;
+    }
+  }
+
+  if (missingNames.length &gt; 0 &amp;&amp; missingAction !== "keep") {
+    var rowsToDelete = [];
+    for (var m = 0; m &lt; missingNames.length; m++) {
+      var mk = normalizeProductNameKey(missingNames[m]);
+      var mRow = rowMap[mk];
+      if (!mRow) continue;
+      if (missingAction === "delete") rowsToDelete.push(mRow);
+      else { sheet.getRange(mRow, statusColIdx).setValue("Pausado"); paused++; }
+    }
+    if (rowsToDelete.length &gt; 0) {
+      rowsToDelete.sort(function(a, b) { return b - a; });
+      for (var d = 0; d &lt; rowsToDelete.length; d++) { sheet.deleteRow(rowsToDelete[d]); deleted++; }
+    }
+  }
+  return { sheet: tabName, updated: updated, added: added, paused: paused, deleted: deleted };
+}
+
 function doPost(e) {
   var lock = LockService.getScriptLock();
-  lock.waitLock(15000);
+  lock.waitLock(20000);
   try {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var payload = JSON.parse(e.postData.contents || "{}");
+
+    if (payload.action === "update_supplier_prices") {
+      var supplierRes = updateSupplierPricesInSheet(ss, payload);
+      return ContentService
+        .createTextOutput(JSON.stringify({ result: "success", data: supplierRes }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
 
     if (payload.action === "upsert_admin_user" &amp;&amp; payload.user) {
       upsertAdminUsersToSheet(ss, [payload.user]);
@@ -3208,12 +3338,285 @@ function doPost(e) {
       </div>
 
       <!-- Pie del Modal -->
-      <div class="p-4 sm:p-5 border-t border-stone-200 bg-stone-50 flex items-center justify-end gap-3 shrink-0">
+      <div class="p-4 sm:p-5 border-t border-stone-200 bg-stone-50 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <button type="button" onclick="closeExcelSyncModal(); ElementalesSupplierUpdater && ElementalesSupplierUpdater.openModal();" class="px-4 py-2 rounded-xl bg-[#a6634f] hover:bg-[#8d5240] text-white font-black text-xs cursor-pointer shadow-xs active:scale-95 flex items-center gap-1.5">
+          <span>⚡</span>
+          <span>Actualizar Precios por PDF / Imagen / Web</span>
+        </button>
         <button type="button" onclick="closeExcelSyncModal()" class="px-5 py-2 rounded-xl bg-stone-900 hover:bg-black text-white font-black text-xs cursor-pointer shadow-xs active:scale-95">
           Entendido
         </button>
       </div>
 
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: ACTUALIZADOR AUTOMÁTICO DE LISTAS DE PROVEEDORES (PDF/IMG/WEB)     -->
+  <!-- ========================================================================= -->
+  <div id="modal-supplier-price-updater" class="hidden fixed inset-0 z-50 bg-stone-900/55 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white border border-stone-200 rounded-3xl max-w-6xl w-full max-h-[94vh] flex flex-col text-stone-900 shadow-2xl overflow-hidden animate-fade-in">
+      <!-- Encabezado -->
+      <div class="px-5 py-4 border-b border-stone-200 bg-gradient-to-r from-[#fcf4f0] via-white to-emerald-50/70 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-[#a6634f] text-white flex items-center justify-center text-xl shadow-sm shrink-0">
+            ⚡
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-base sm:text-lg font-black text-stone-900 font-heading leading-tight">
+              Actualizador Automático de Listas de Proveedores
+            </h3>
+            <p class="text-[11px] sm:text-xs text-stone-600 mt-0.5">
+              Subí un <strong>PDF</strong>, una <strong>Imagen/Foto</strong>, extraé desde <strong>Web</strong> (ej. Tiendas Chasqui) o pegá texto de WhatsApp → compará cambios → publicá directo en Google Sheets y la Web.
+            </p>
+          </div>
+        </div>
+        <button type="button" onclick="ElementalesSupplierUpdater.closeModal()" class="w-9 h-9 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-600 font-black cursor-pointer shrink-0">✕</button>
+      </div>
+
+      <!-- Cuerpo scrollable -->
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-5 flex-1">
+        <!-- Paso 1: Proveedor + Motor IA opcional -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+          <div class="lg:col-span-2 bg-[#fcfaf8] border border-stone-200 rounded-2xl p-4 space-y-2.5">
+            <label class="block text-[11px] font-black uppercase tracking-wider text-stone-600">
+              1. Elegí el Proveedor / Solapa de Google Sheets
+            </label>
+            <div class="flex flex-wrap items-center gap-2">
+              <select
+                id="spu-supplier-select"
+                onchange="ElementalesSupplierUpdater.onSupplierChange(this.value)"
+                class="flex-1 min-w-[220px] bg-white border border-stone-300 focus:border-[#a6634f] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-black text-stone-900 outline-none cursor-pointer"
+              ></select>
+              <div id="spu-custom-tab-wrap" class="hidden flex-1 min-w-[180px]">
+                <input
+                  type="text"
+                  id="spu-custom-tab-input"
+                  placeholder="Nombre exacto de la solapa (ej. FINCA SUR)"
+                  class="w-full bg-white border border-stone-300 focus:border-[#a6634f] rounded-xl px-3 py-2.5 text-xs font-bold text-stone-900 outline-none"
+                />
+              </div>
+            </div>
+            <p id="spu-current-sheet-info" class="text-[11px] text-stone-600">
+              Seleccioná un proveedor para cargar su lista actual...
+            </p>
+          </div>
+
+          <!-- Configuración opcional Gemini Vision IA -->
+          <div class="bg-[#fcfaf8] border border-stone-200 rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-black uppercase tracking-wider text-stone-600">Lectura con IA (Opcional)</span>
+              <span id="spu-gemini-status-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-stone-100 text-stone-600 border border-stone-200">⚙️ Local</span>
+            </div>
+            <p class="text-[11px] text-stone-500 leading-snug">
+              Sin clave usa PDF.js + OCR gratis en tu navegador. Con una clave gratuita de <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="underline font-bold text-[#a6634f]">Google AI Studio</a> lee fotos y PDFs complejos con precisión ~99%.
+            </p>
+            <div class="flex items-center gap-1.5">
+              <input
+                type="password"
+                id="spu-gemini-key-input"
+                placeholder="Pegá tu Gemini API Key (AIza...)"
+                class="flex-1 min-w-0 bg-white border border-stone-300 rounded-xl px-2.5 py-1.5 text-xs font-mono outline-none focus:border-emerald-500"
+              />
+              <button type="button" onclick="ElementalesSupplierUpdater.saveGeminiKeyFromUI()" class="px-3 py-1.5 rounded-xl bg-stone-900 hover:bg-black text-white text-[11px] font-black cursor-pointer shrink-0">
+                Guardar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paso 2: Elegir Fuente (PDF / Imagen / Web / Texto) -->
+        <div class="bg-white border border-stone-200 rounded-2xl p-4 space-y-4 shadow-2xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-black uppercase tracking-wider text-stone-600">
+              2. Cargá la nueva lista de precios
+            </span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="spu-tab-btn-pdf" onclick="ElementalesSupplierUpdater.switchInputTab('pdf')" class="px-3.5 py-2 rounded-xl text-xs font-black bg-stone-900 text-white cursor-pointer">
+                <span>📄</span><span>Subir PDF</span>
+              </button>
+              <button type="button" id="spu-tab-btn-image" onclick="ElementalesSupplierUpdater.switchInputTab('image')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 cursor-pointer">
+                <span>🖼️</span><span>Imagen / Foto</span>
+              </button>
+              <button type="button" id="spu-tab-btn-web" onclick="ElementalesSupplierUpdater.switchInputTab('web')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 cursor-pointer">
+                <span>🌐</span><span>Web / Script</span>
+              </button>
+              <button type="button" id="spu-tab-btn-text" onclick="ElementalesSupplierUpdater.switchInputTab('text')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 cursor-pointer">
+                <span>📋</span><span>Texto / WhatsApp / JSON</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel PDF -->
+          <div id="spu-tab-panel-pdf" class="space-y-3">
+            <label class="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-stone-300 hover:border-[#a6634f] bg-[#fcfaf8] hover:bg-[#fcf4f0]/40 rounded-2xl p-6 cursor-pointer transition-all text-center">
+              <span class="text-3xl">📄</span>
+              <span class="text-sm font-black text-stone-900">Hacé clic para elegir el PDF del proveedor (ej. Rumbo Orgánico)</span>
+              <span class="text-xs text-stone-500">Detecta categorías, productos, precio unitario, precio cajón y certificaciones automáticamente</span>
+              <input type="file" accept="application/pdf,.pdf" class="hidden" onchange="if(this.files&&this.files[0]) ElementalesSupplierUpdater.handlePdfSelected(this.files[0]); this.value='';" />
+            </label>
+          </div>
+
+          <!-- Panel Imagen -->
+          <div id="spu-tab-panel-image" class="hidden space-y-3">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-center">
+              <label class="md:col-span-2 flex flex-col items-center justify-center gap-2 border-2 border-dashed border-stone-300 hover:border-[#a6634f] bg-[#fcfaf8] hover:bg-[#fcf4f0]/40 rounded-2xl p-6 cursor-pointer transition-all text-center">
+                <span class="text-3xl">🖼️</span>
+                <span class="text-sm font-black text-stone-900">Subí una foto / captura de pantalla o pegala directo con Ctrl + V</span>
+                <span class="text-xs text-stone-500">Soporta JPG, PNG y WebP · Ideal para flyers de precios y capturas de WhatsApp</span>
+                <input type="file" accept="image/*" class="hidden" onchange="if(this.files&&this.files[0]) ElementalesSupplierUpdater.handleImageSelected(this.files[0]); this.value='';" />
+              </label>
+              <div id="spu-image-preview-wrap" class="hidden border border-stone-200 rounded-2xl p-2 bg-stone-50 text-center">
+                <img id="spu-image-preview" src="" alt="Vista previa" class="max-h-36 mx-auto rounded-xl object-contain" />
+                <span class="block text-[10px] text-stone-500 mt-1">Imagen cargada</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel Web / Script -->
+          <div id="spu-tab-panel-web" class="hidden space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                type="url"
+                id="spu-web-url-input"
+                placeholder="https://tiendaschasqui.ar/centralcooperativa (o URL de CSV / Google Sheet)"
+                class="flex-1 bg-[#fcfaf8] border border-stone-300 focus:border-emerald-500 focus:bg-white rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-stone-900 outline-none"
+              />
+              <button
+                type="button"
+                onclick="ElementalesSupplierUpdater.runWebExtraction()"
+                class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-sm cursor-pointer transition-all flex items-center justify-center gap-1.5 shrink-0"
+              >
+                <span>🌐</span>
+                <span>Extraer precios en vivo</span>
+              </button>
+            </div>
+            <p class="text-[11px] text-stone-500">
+              ✅ <strong>Tiendas Chasqui</strong> (ej. <code>tiendaschasqui.ar/centralcooperativa</code>) funciona en <strong>1 clic directo</strong> sin scripts externos. También lee URLs de Google Sheets o CSV públicos.
+            </p>
+            <details class="bg-stone-50 border border-stone-200 rounded-xl p-3 text-xs">
+              <summary class="font-bold text-stone-800 cursor-pointer flex items-center justify-between select-none">
+                <span>🧩 Script Web Universal (para cualquier otra tienda online con CORS/JavaScript)</span>
+                <span class="text-[11px] text-emerald-700 underline">Ver script</span>
+              </summary>
+              <div class="mt-2.5 space-y-2">
+                <p class="text-[11px] text-stone-600">
+                  1) Copiá el script · 2) Abrí la tienda web del proveedor → presioná <kbd class="px-1 bg-white border rounded font-mono">F12</kbd> → pestaña <strong>Consola</strong> → pegá y presioná Enter · 3) Pegá el JSON copiado en la pestaña <strong>"Texto / WhatsApp / JSON"</strong>.
+                </p>
+                <div class="flex justify-end">
+                  <button type="button" onclick="ElementalesSupplierUpdater.copyUniversalWebScript()" class="px-3 py-1 rounded-lg bg-stone-900 hover:bg-black text-white font-black text-[11px] cursor-pointer">
+                    📋 Copiar Script Web
+                  </button>
+                </div>
+                <pre id="spu-universal-script-code" class="bg-stone-900 text-emerald-300 p-2.5 rounded-xl text-[10px] font-mono overflow-x-auto max-h-28"></pre>
+              </div>
+            </details>
+          </div>
+
+          <!-- Panel Texto / WhatsApp / CSV / JSON -->
+          <div id="spu-tab-panel-text" class="hidden space-y-2.5">
+            <textarea
+              id="spu-raw-text-input"
+              rows="5"
+              placeholder="Pegá acá un mensaje de WhatsApp con precios (ej. Gírgolas 1 kg $20.000), filas copiadas de Excel o el JSON del Script Web..."
+              class="w-full bg-[#fcfaf8] border border-stone-300 focus:border-[#a6634f] focus:bg-white rounded-2xl p-3 text-xs font-mono text-stone-800 outline-none"
+            ></textarea>
+            <div class="flex justify-end">
+              <button
+                type="button"
+                onclick="ElementalesSupplierUpdater.runRawTextExtraction()"
+                class="px-5 py-2 rounded-xl bg-stone-900 hover:bg-black text-white font-black text-xs cursor-pointer flex items-center gap-1.5"
+              >
+                <span>🔍</span>
+                <span>Analizar y comparar precios</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner de Estado -->
+        <div id="spu-status-banner" class="hidden">
+          <span id="spu-status-text"></span>
+        </div>
+
+        <!-- Paso 3: Comparador Visual (Diff Antes vs Después) -->
+        <div id="spu-diff-section" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="spu-filter-all" onclick="ElementalesSupplierUpdater.setDiffFilter('all')" class="px-3 py-1.5 rounded-xl bg-stone-100 text-stone-900 text-xs font-black cursor-pointer">
+                Todos (<span id="spu-count-all">0</span>)
+              </button>
+              <button type="button" id="spu-filter-changed" onclick="ElementalesSupplierUpdater.setDiffFilter('changed')" class="px-3 py-1.5 rounded-xl bg-amber-100 text-amber-950 text-xs font-black cursor-pointer">
+                🟡 Cambios (<span id="spu-count-changed">0</span>)
+              </button>
+              <button type="button" id="spu-filter-new" onclick="ElementalesSupplierUpdater.setDiffFilter('new')" class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-950 text-xs font-black cursor-pointer">
+                🟢 Nuevos (<span id="spu-count-new">0</span>)
+              </button>
+              <button type="button" id="spu-filter-missing" onclick="ElementalesSupplierUpdater.setDiffFilter('missing')" class="px-3 py-1.5 rounded-xl bg-rose-100 text-rose-950 text-xs font-black cursor-pointer">
+                🔴 Faltantes (<span id="spu-count-missing">0</span>)
+              </button>
+              <button type="button" id="spu-filter-unchanged" onclick="ElementalesSupplierUpdater.setDiffFilter('unchanged')" class="px-3 py-1.5 rounded-xl bg-stone-100 text-stone-600 text-xs font-bold cursor-pointer">
+                ⚪ Iguales (<span id="spu-count-unchanged">0</span>)
+              </button>
+              <span id="spu-engine-badge" class="hidden px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-[10px] font-black"></span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <label class="font-bold text-stone-600">Con los faltantes:</label>
+              <select onchange="ElementalesSupplierUpdater.setMissingAction(this.value)" class="bg-white border border-stone-300 rounded-xl px-2.5 py-1.5 text-xs font-bold text-stone-800 outline-none cursor-pointer">
+                <option value="pause" selected>⚪ Pausar en el Sheet (recomendado)</option>
+                <option value="keep">⏭️ Dejar como están</option>
+                <option value="delete">🗑️ Eliminar filas del Sheet</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="border border-stone-200 rounded-2xl overflow-hidden bg-white">
+            <div class="overflow-x-auto max-h-[38vh]">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="sticky top-0 z-10 bg-stone-50 border-b border-stone-200 text-[10px] font-black uppercase tracking-wider text-stone-500">
+                  <tr>
+                    <th class="py-2.5 px-2 text-center w-9">✓</th>
+                    <th class="py-2.5 px-2">Cambio</th>
+                    <th class="py-2.5 px-2">Producto (editable)</th>
+                    <th class="py-2.5 px-2">Unidad</th>
+                    <th class="py-2.5 px-2 text-right">Anterior</th>
+                    <th class="py-2.5 px-2 text-right">Nuevo Unit.</th>
+                    <th class="py-2.5 px-2 text-right">Cajón / Bulto</th>
+                  </tr>
+                </thead>
+                <tbody id="spu-diff-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pie de acciones -->
+      <div class="px-5 py-4 border-t border-stone-200 bg-stone-50 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="ElementalesSupplierUpdater.copyDiffAsTsv()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-stone-100 border border-stone-300 text-stone-700 font-bold text-xs cursor-pointer">
+            📋 Copiar tabla (TSV)
+          </button>
+          <button type="button" onclick="ElementalesSupplierUpdater.closeModal(); openExcelSyncModal();" class="px-3.5 py-2 rounded-xl bg-white hover:bg-stone-100 border border-stone-300 text-stone-700 font-bold text-xs cursor-pointer" title="Ver/actualizar el código Apps Script del Webhook">
+            ⚙️ Código Apps Script
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="ElementalesSupplierUpdater.closeModal()" class="px-4 py-2.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold text-xs cursor-pointer">
+            Cerrar
+          </button>
+          <button
+            type="button"
+            id="spu-publish-btn"
+            onclick="ElementalesSupplierUpdater.publishChanges()"
+            class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-black text-xs shadow-md cursor-pointer transition-all flex items-center gap-1.5 active:scale-95"
+          >
+            <span>🚀</span>
+            <span id="spu-publish-btn-label">Aplicar cambios en Google Sheets y Web</span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -5072,6 +5475,7 @@ function doPost(e) {
   <script src="/js/stock-local-data.js?v=20261207a" charset="UTF-8"></script>
   <script src="/js/vrde-sync.js?v=20261207a"></script>
   <script src="/js/db.js?v=20261205d"></script>
+  <script src="/js/supplier-price-updater.js?v=20261211a"></script>
   <script>
     // =========================================================================
     // 1. GESTIÓN DE ACCESO Y AUTENTICACIÓN (USUARIO Y CONTRASEÑA)

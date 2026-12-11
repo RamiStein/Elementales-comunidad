@@ -739,11 +739,18 @@
       const isKg = !isBolson && (lowUnit === 'kg' || lowUnit === 'kilo' || lowUnit === '1 kg');
       const hasCrate = cratePriceVal > priceVal && priceVal > 0 && !isBolson;
       const crateQty = hasCrate ? Math.max(2, Math.round(cratePriceVal / priceVal)) : 0;
+      const providerStr = String(p.provider || '').trim();
+      const sheetTabStr = String(p.sheetTab || '').trim();
+      const isCentral = normalizeText(sheetTabStr).includes('central') || normalizeText(providerStr).includes('central cooperativa');
+      // En Central Cooperativa las filas con precio de cajón son presentaciones exclusivas "Por bulto" (ya existe su par x 1 kg/atado)
+      const isCrateOnly = hasCrate && isCentral;
 
       return {
         id: String(p.id),
         name: nameStr,
-        producer: p.producer || p.provider || 'Productor Agroecológico',
+        producer: p.producer || providerStr || 'Productor Agroecológico',
+        provider: providerStr || p.producer || '',
+        sheetTab: sheetTabStr,
         category: p.categoryName || p.category || 'Almacén',
         subcat: p.subcat || '',
         certification: formatCertificationLabel(p.certificacion || p.certification || p.practice || ''),
@@ -751,6 +758,7 @@
         price: priceVal,
         precioCajon: hasCrate ? cratePriceVal : 0,
         hasCrate,
+        isCrateOnly,
         crateQty,
         isKg,
         fracciones: String(p.fracciones || '').trim(),
@@ -823,6 +831,24 @@
       if (!p) return [];
       const lowUnit = normalizeText(p.unit);
       const list = [];
+
+      if (p.isCrateOnly && p.hasCrate && p.precioCajon > p.price) {
+        const crateNoun = lowUnit === 'uni' ? 'Bulto' : 'Cajón';
+        const crateUnitSuffix = p.isKg ? `~${p.crateQty} kg` : (lowUnit === 'atado' ? `${p.crateQty} atados` : (lowUnit === 'planta' ? `${p.crateQty} plantas` : `${p.crateQty} uni`));
+        const fullCrateLabel = `${crateNoun} (${crateUnitSuffix})`;
+        const perUnitHint = p.price > 0 ? ` · ${formatARS(p.price)}/${p.isKg ? 'kg' : lowUnit}` : '';
+        list.push({
+          key: 'cajon',
+          shortLabel: `📦 ${crateNoun}`,
+          priceLabel: `${fullCrateLabel.toUpperCase()}${perUnitHint}`,
+          cartLabel: fullCrateLabel,
+          price: p.precioCajon,
+          multiplier: p.crateQty,
+          isFraction: false,
+          isCrate: true
+        });
+        return list;
+      }
 
       const fractionOpts = getAllowedFractionOptions(p);
       fractionOpts.forEach(opt => list.push(opt));
@@ -920,6 +946,7 @@
           btnCrate.className = 'px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] font-black cursor-pointer transition-all text-stone-600 hover:text-stone-900';
         }
       }
+      renderCategoryPills();
       renderProductsGrid();
     }
 
@@ -1229,13 +1256,21 @@
       renderProductsGrid();
     }
 
+    function getProductsForActiveBuyMode() {
+      return allWeeklyProducts.filter(p => {
+        if (weeklyBuyMode === 'cajon') return !!p.hasCrate;
+        return !p.isCrateOnly;
+      });
+    }
+
     function renderCategoryPills() {
       const container = document.getElementById('category-pills');
       const subWrap = document.getElementById('subcategory-pills');
       if (!container) return;
 
+      const modeProducts = getProductsForActiveBuyMode();
       const counts = {};
-      allWeeklyProducts.forEach(p => {
+      modeProducts.forEach(p => {
         counts[p.category] = (counts[p.category] || 0) + 1;
       });
       const cats = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
@@ -1246,7 +1281,7 @@
       if (cats.length <= 1) {
         activeCategory = 'Todos';
         const subCounts = {};
-        allWeeklyProducts.forEach(p => {
+        modeProducts.forEach(p => {
           const s = (p.subcat || '').trim();
           if (s) subCounts[s] = (subCounts[s] || 0) + 1;
         });
@@ -1256,7 +1291,7 @@
           activeSubcategory = 'Todos';
         }
 
-        const items = [{ key: 'Todos', label: `Todos (${allWeeklyProducts.length})` }].concat(
+        const items = [{ key: 'Todos', label: `Todos (${modeProducts.length})` }].concat(
           subs.length > 1 ? subs.map(s => ({ key: s, label: `${s} (${subCounts[s]})` })) : []
         );
 
@@ -1285,7 +1320,7 @@
         activeCategory = 'Todos';
       }
 
-      const items = [{ key: 'Todos', label: `Todos (${allWeeklyProducts.length})` }].concat(
+      const items = [{ key: 'Todos', label: `Todos (${modeProducts.length})` }].concat(
         cats.map(c => ({ key: c, label: `${c} (${counts[c]})` }))
       );
 
@@ -1316,7 +1351,7 @@
         return;
       }
 
-      const scoped = allWeeklyProducts.filter(p => p.category === activeCategory);
+      const scoped = getProductsForActiveBuyMode().filter(p => p.category === activeCategory);
 
       const subCounts = {};
       scoped.forEach(p => {
@@ -1355,13 +1390,12 @@
 
     function getFilteredProducts() {
       const q = normalizeText(searchQuery.trim());
-      return allWeeklyProducts.filter(p => {
-        if (weeklyBuyMode === 'cajon' && !p.hasCrate) return false;
+      return getProductsForActiveBuyMode().filter(p => {
         if (activeCategory !== 'Todos' && p.category !== activeCategory) return false;
         if (activeSubcategory !== 'Todos' && (p.subcat || '').trim() !== activeSubcategory) return false;
         if (q) {
           const crateTag = p.hasCrate ? 'cajon bulto mayorista' : '';
-          const hay = normalizeText(`${p.name} ${p.producer} ${p.category} ${p.subcat} ${p.certification} ${p.unit} ${p.subtitle} ${crateTag}`);
+          const hay = normalizeText(`${p.name} ${p.producer} ${p.provider} ${p.category} ${p.subcat} ${p.certification} ${p.unit} ${p.subtitle} ${crateTag}`);
           return hay.includes(q);
         }
         return true;
