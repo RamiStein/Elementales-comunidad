@@ -751,6 +751,7 @@
         producer: p.producer || providerStr || 'Productor Agroecológico',
         provider: providerStr || p.producer || '',
         sheetTab: sheetTabStr,
+        isCentral,
         category: p.categoryName || p.category || 'Almacén',
         subcat: p.subcat || '',
         certification: formatCertificationLabel(p.certificacion || p.certification || p.practice || ''),
@@ -766,6 +767,207 @@
         img: resolveImg(p.img),
         subtitle: p.subtitle || ''
       };
+    }
+
+    // -------------------------------------------------------------------------
+    // 1.A HORARIOS DE CIERRE POR PROVEEDOR + DEDUPLICACIÓN POR MENOR PRECIO
+    // -------------------------------------------------------------------------
+    function getProductDeadlineInfo(p, nowMs = Date.now()) {
+      const cycleStart = getCurrentWeeklyCycleStartMs(); // Lunes 15:00 hs ART
+      const HOUR = 3600 * 1000;
+      const DAY = 24 * HOUR;
+      const isCentral = !!(p && (p.isCentral || normalizeText(p.sheetTab).includes('central') || normalizeText(p.provider).includes('central cooperativa')));
+      const isHuerta = normalizeText((p && p.subcat) || '') === 'huerta';
+
+      let deadlineMs, shortLabel, fullLabel, tone;
+      if (isCentral && isHuerta) {
+        // Central Cooperativa · Huerta: hasta Sábado 22:00 hs ART (Lunes 15hs + 5d 7h)
+        deadlineMs = cycleStart + 5 * DAY + 7 * HOUR;
+        shortLabel = 'Sáb 22hs';
+        fullLabel = 'Hasta Sáb 22hs';
+        tone = 'sat';
+      } else if (isCentral) {
+        // Central Cooperativa · resto (Frutas, Pesados, etc.): hasta Domingo 22:00 hs ART (Lunes 15hs + 6d 7h)
+        deadlineMs = cycleStart + 6 * DAY + 7 * HOUR;
+        shortLabel = 'Dom 22hs';
+        fullLabel = 'Hasta Dom 22hs';
+        tone = 'sun';
+      } else {
+        // Rumbo Orgánico / Celio: hasta Lunes 15:00 hs ART (Lunes 15hs + 7d)
+        deadlineMs = cycleStart + 7 * DAY;
+        shortLabel = 'Lun 15hs';
+        fullLabel = 'Hasta Lun 15hs';
+        tone = 'mon';
+      }
+
+      const remainingMs = deadlineMs - nowMs;
+      const isClosed = remainingMs <= 0;
+      const isUrgent = !isClosed && remainingMs <= 48 * HOUR;
+      return { deadlineMs, remainingMs, isClosed, isUrgent, shortLabel, fullLabel, tone };
+    }
+
+    function formatCountdownParts(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const hh = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const mm = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const ss = String(totalSec % 60).padStart(2, '0');
+      return { hh, mm, ss };
+    }
+
+    function getCanonicalProductKey(p) {
+      let n = normalizeText((p && p.name) || '');
+      if (n.includes('bolson')) return 'bolson-verdura';
+      // Quitar productor entre paréntesis: (Finca Don Luis), (Quintas El Oso-Sergio), etc.
+      n = n.replace(/\([^)]*\)/g, ' ');
+      // Quitar palabras de empaque, peso y relleno
+      n = n.replace(/\b(cajon de|cajon|jaula de|jaula|bolsa|agranel|aprox|apr0x|x|por|de|el|la|los|las|kg|1kg|1k|k|gr|g|atado|atados|unidad|unidades|uni|planta|plantas|mediana|mediano|chico|chica)\b/g, ' ');
+      n = n.replace(/\b\d+(?:[.,]\d+)?\s*(?:kg|k|g|gr)?\b/g, ' ');
+      // Quitar certificaciones del nombre (las distinguimos aparte por columna Certificación)
+      n = n.replace(/\b(agroecologic[oa]s?|agroecoogic[oa]s?|organico|organica|organicos|organicas|certificado|certificada|agro|org)\b/g, ' ');
+      // Normalizar plurales, variantes equivalentes y typos sin mezclar variedades distintas
+      const repls = [
+        [/\bbananas\b/g, 'banana'],
+        [/\bfrutillas\b/g, 'frutilla'],
+        [/\bberenjenas\b/g, 'berenjena'],
+        [/\bzuchini\b/g, 'zucchini'],
+        [/\bdelicius\b/g, 'red'],
+        [/\bred\s+red\b/g, 'red'],
+        [/\bcon\s+hojas\b/g, 'con hoja'],
+        [/\bsin\s+hojas\b/g, ''],
+        [/\bcolorada\b/g, ''],
+        [/\bcobriza\b/g, ''],
+        [/\bvalenciana\b/g, ''],
+        [/\bdonato\b/g, ''],
+        [/\bmaycorest\b/g, ''],
+        [/\bgenova\b/g, ''],
+        [/\bmurcott\b/g, ''],
+        [/\boro\b/g, ''],
+        [/\bprata\b/g, ''],
+        [/\bredondo\b/g, ''],
+        [/\bsalustiana\b/g, ''],
+        [/\bpomelo\s+rojo\b/g, 'pomelo'],
+        [/\bkale\s+verde\b/g, 'kale']
+      ];
+      repls.forEach(([re, rep]) => { n = n.replace(re, rep); });
+      n = n.replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+      const certNorm = normalizeText((p && p.certification) || '');
+      const certTag = certNorm.includes('organic') ? 'org' : 'agro';
+      let u = normalizeText((p && p.unit) || '');
+      if (u === '1 kg' || u === 'kilo') u = 'kg';
+      return `${n}|${u}|${certTag}`;
+    }
+
+    function deduplicateCheapestProducts(list, isCrateMode = false) {
+      const nowMs = Date.now();
+      const byKey = new Map();
+      (list || []).forEach(p => {
+        const key = getCanonicalProductKey(p);
+        const dl = getProductDeadlineInfo(p, nowMs);
+        const effPrice = isCrateMode
+          ? (p.crateQty > 0 && p.precioCajon > 0 ? p.precioCajon / p.crateQty : p.precioCajon || p.price)
+          : p.price;
+        const candidate = { p, dl, effPrice };
+        const existing = byKey.get(key);
+        if (!existing) {
+          byKey.set(key, candidate);
+          return;
+        }
+        // 1. Siempre priorizar el que todavía está ABIERTO sobre uno cerrado
+        if (!candidate.dl.isClosed && existing.dl.isClosed) {
+          byKey.set(key, candidate);
+          return;
+        }
+        if (candidate.dl.isClosed && !existing.dl.isClosed) {
+          return;
+        }
+        // 2. Entre productos con mismo estado, gana el más barato
+        if (candidate.effPrice < existing.effPrice) {
+          byKey.set(key, candidate);
+          return;
+        }
+        // 3. Empate de precio: gana el que cierra más tarde (más margen para pedir)
+        if (candidate.effPrice === existing.effPrice && candidate.dl.deadlineMs > existing.dl.deadlineMs) {
+          byKey.set(key, candidate);
+        }
+      });
+      return Array.from(byKey.values()).map(x => x.p);
+    }
+
+    function renderProductOverlayBadges(p, dl) {
+      const subLow = normalizeText((p && p.subtitle) || '');
+      let alertHtml = '';
+      if (subLow.includes('muy poca')) {
+        alertHtml = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-orange-50/95 border border-orange-200/90 text-orange-800 font-black text-[9px] sm:text-[10px] tracking-tight shadow-xs uppercase"><span>🔥</span><span>Poca cantidad</span></span>`;
+      } else if (subLow.includes('cosecha nueva')) {
+        alertHtml = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50/95 border border-emerald-200/90 text-emerald-800 font-black text-[9px] sm:text-[10px] tracking-tight shadow-xs uppercase"><span>✨</span><span>Cosecha nueva</span></span>`;
+      } else if (subLow.includes('10% off')) {
+        alertHtml = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50/95 border border-amber-300/90 text-amber-900 font-black text-[9px] sm:text-[10px] tracking-tight shadow-xs uppercase"><span>🏷️</span><span>10% OFF x6+</span></span>`;
+      }
+
+      let deadlineHtml = '';
+      if (dl.isClosed) {
+        deadlineHtml = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-stone-900/85 text-white font-black text-[9px] sm:text-[10px] shadow-xs"><span>🔒</span><span>Cerró ${escapeHtml(dl.shortLabel)}</span></span>`;
+      } else if (dl.isUrgent) {
+        const { hh, mm, ss } = formatCountdownParts(dl.remainingMs);
+        deadlineHtml = `
+          <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-amber-400 text-stone-950 font-black text-[9px] sm:text-[10px] shadow-sm border border-amber-500/70" data-countdown-target="${dl.deadlineMs}" data-countdown-label="${escapeHtml(dl.shortLabel)}" title="Disponible hasta ${escapeHtml(dl.shortLabel)}">
+            <span>⚡</span>
+            <span class="inline-flex items-center gap-0.5 font-mono">
+              <span class="bg-white/95 text-stone-950 px-1 rounded-[3px] leading-tight" data-cd-hh>${hh}</span><span>:</span><span class="bg-white/95 text-stone-950 px-1 rounded-[3px] leading-tight" data-cd-mm>${mm}</span><span>:</span><span class="bg-white/95 text-stone-950 px-1 rounded-[3px] leading-tight" data-cd-ss>${ss}</span>
+            </span>
+            <span class="hidden sm:inline text-[9px] font-extrabold opacity-85">· ${escapeHtml(dl.shortLabel)}</span>
+          </span>
+        `;
+      } else {
+        const pillCls = dl.tone === 'sat'
+          ? 'bg-amber-100/95 border-amber-300 text-amber-950'
+          : (dl.tone === 'sun'
+            ? 'bg-orange-50/95 border-orange-200 text-orange-950'
+            : 'bg-white/95 border-tierra-200 text-tierra-900');
+        const icon = dl.tone === 'sat' ? '⚡' : '🕒';
+        deadlineHtml = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border font-black text-[9px] sm:text-[10px] shadow-xs ${pillCls}" data-countdown-target="${dl.deadlineMs}" title="Disponible ${escapeHtml(dl.fullLabel)}"><span>${icon}</span><span>${escapeHtml(dl.fullLabel)}</span></span>`;
+      }
+
+      return `
+        <div class="absolute bottom-1.5 left-1.5 sm:bottom-2 sm:left-2 right-1.5 flex flex-col items-start gap-1 pointer-events-none">
+          ${alertHtml}
+          ${deadlineHtml}
+        </div>
+      `;
+    }
+
+    let _weeklyCountdownTimer = null;
+    function startWeeklyCountdownTicker() {
+      if (_weeklyCountdownTimer) return;
+      _weeklyCountdownTimer = setInterval(() => {
+        const now = Date.now();
+        let needsRerender = false;
+        document.querySelectorAll('[data-countdown-target]').forEach(el => {
+          const targetMs = Number(el.getAttribute('data-countdown-target') || 0);
+          if (!targetMs) return;
+          const rem = targetMs - now;
+          if (rem <= 0) {
+            needsRerender = true;
+            return;
+          }
+          const hhEl = el.querySelector('[data-cd-hh]');
+          const mmEl = el.querySelector('[data-cd-mm]');
+          const ssEl = el.querySelector('[data-cd-ss]');
+          if (hhEl && mmEl && ssEl) {
+            const { hh, mm, ss } = formatCountdownParts(rem);
+            hhEl.textContent = hh;
+            mmEl.textContent = mm;
+            ssEl.textContent = ss;
+          } else if (rem <= 48 * 3600 * 1000) {
+            // Entró en las últimas 48hs → re-renderizar para activar el contador HH:MM:SS
+            needsRerender = true;
+          }
+        });
+        if (needsRerender) {
+          renderCategoryPills();
+          renderProductsGrid();
+        }
+      }, 1000);
     }
 
     function parseFractionOptionToken(token, p) {
@@ -1257,10 +1459,9 @@
     }
 
     function getProductsForActiveBuyMode() {
-      return allWeeklyProducts.filter(p => {
-        if (weeklyBuyMode === 'cajon') return !!p.hasCrate;
-        return !p.isCrateOnly;
-      });
+      const isCrateMode = weeklyBuyMode === 'cajon';
+      const scoped = allWeeklyProducts.filter(p => (isCrateMode ? !!p.hasCrate : !p.isCrateOnly));
+      return deduplicateCheapestProducts(scoped, isCrateMode);
     }
 
     function renderCategoryPills() {
@@ -1455,6 +1656,7 @@
         const activeQty = cart[activeCartKey] || 0;
         const totalProdQtyInCart = presentations.reduce((acc, pr) => acc + (cart[makeCartKey(p.id, pr.key)] || 0), 0);
         const isCrateActive = !!activePres.isCrate;
+        const dl = getProductDeadlineInfo(p);
 
         const selectorHtml = presentations.length > 1 ? `
           <div class="pt-1">
@@ -1504,6 +1706,7 @@
                   ${escapeHtml(p.subcat || p.category)}
                 </span>
                 ${totalProdQtyInCart > 0 ? `<span class="absolute top-1.5 right-1.5 sm:top-2.5 sm:right-2.5 bg-tierra-600 text-white text-[9px] sm:text-[10px] font-mono font-black px-1.5 sm:px-2 py-0.5 rounded-full shadow-sm">${totalProdQtyInCart}<span class="hidden sm:inline"> en pedido</span></span>` : ''}
+                ${renderProductOverlayBadges(p, dl)}
               </div>
 
               <div class="p-2.5 sm:p-4 space-y-1.5">
@@ -1525,7 +1728,17 @@
                 <span class="font-mono font-black text-sm sm:text-lg ${isCrateActive ? 'text-amber-950' : 'text-stone-900'} block truncate">${formatARS(activePres.price)}</span>
               </div>
 
-              ${activeQty > 0 ? `
+              ${dl.isClosed && activeQty === 0 ? `
+                <button
+                  type="button"
+                  disabled
+                  class="w-full sm:w-auto justify-center px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl bg-stone-200 text-stone-500 font-black text-[11px] sm:text-xs cursor-not-allowed flex items-center gap-1"
+                  title="El pedido de este producto cerró (${escapeHtml(dl.shortLabel)})"
+                >
+                  <span>🔒</span>
+                  <span>Cerrado</span>
+                </button>
+              ` : activeQty > 0 ? `
                 <div class="inline-flex items-center justify-between sm:justify-center gap-1 ${isCrateActive ? 'bg-amber-50 border-amber-300' : 'bg-tierra-50 border-tierra-300'} border rounded-xl sm:rounded-2xl p-0.5 sm:p-1 w-full sm:w-auto">
                   <button type="button" onclick="changeCartQty('${escapeHtml(activeCartKey)}', -1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-white hover:bg-tierra-100 text-tierra-900 font-black text-sm flex items-center justify-center cursor-pointer shadow-2xs">−</button>
                   <span class="font-mono font-black text-xs sm:text-sm text-tierra-950 min-w-[20px] text-center">${activeQty}</span>
@@ -1976,6 +2189,7 @@
       renderCartUI();
       initFirebaseProductsSync();
       initFirebaseOrdersSync();
+      startWeeklyCountdownTicker();
 
       // Precargar nombre, teléfono y email si ya compró antes
       try {
