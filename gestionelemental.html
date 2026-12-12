@@ -272,6 +272,20 @@
             </button>
 
             <a 
+              href="/mostrador" 
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full flex items-center justify-between text-xs font-bold text-emerald-800 hover:text-emerald-950 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl px-3 py-2 transition-all text-decoration-none group"
+              title="Abrir caja interna del local para pedidos con decimales"
+            >
+              <div class="flex items-center gap-2">
+                <span>🏪</span>
+                <span>Mostrador Interno (/mostrador)</span>
+              </div>
+              <span class="text-[10px] text-emerald-600">↗</span>
+            </a>
+
+            <a 
               href="/" 
               class="w-full flex items-center justify-between text-xs font-bold text-stone-700 hover:text-stone-900 bg-stone-50 hover:bg-stone-100 border border-stone-200/90 rounded-xl px-3 py-2 transition-all text-decoration-none group"
               title="Ir a la tienda pública"
@@ -7279,7 +7293,7 @@ function doPost(e) {
     // Helper: Determina a qué tienda pertenece un pedido
     function getOrderStore(o) {
       if (!o) return 'semanal';
-      if (o.storeType === 'local') {
+      if (o.storeType === 'local' || o.storeType === 'mostrador') {
         o.storeType = 'nodo';
         return 'nodo';
       }
@@ -7287,7 +7301,7 @@ function doPost(e) {
         return o.storeType;
       }
       const idStr = String(o.id || '');
-      if (o.type === 'mostrador' || o.type === 'local' || o.channel === 'nodo' || o.channel === 'local' || idStr.startsWith('ORD-MOST-') || idStr.startsWith('LOC-')) {
+      if (o.type === 'mostrador' || o.type === 'local' || o.channel === 'mostrador' || o.channel === 'nodo' || o.channel === 'local' || idStr.startsWith('ORD-MOST-') || idStr.startsWith('LOC-')) {
         o.storeType = 'nodo';
         return 'nodo';
       }

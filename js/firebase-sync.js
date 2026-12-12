@@ -1317,6 +1317,12 @@
         const rawVal = (cells[1] && cells[1].v !== undefined && cells[1].v !== null) ? cells[1].v : '';
         if (!label || rawVal === '') return;
 
+        if (label.includes('pin') || label.includes('mostrador')) {
+          const pinClean = String(rawVal).replace(/\D+/g, '');
+          if (pinClean.length >= 4) cfg.mostradorPin = pinClean.slice(0, 6);
+          return;
+        }
+
         if (label.includes('apertura') || label.includes('inicio') || label.includes('fecha')) {
           const parsedMs = this.parseConfigDateMs(cells[1]);
           if (parsedMs > 0) {

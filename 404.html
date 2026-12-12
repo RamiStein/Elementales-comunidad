@@ -85,7 +85,11 @@
         return;
       }
 
-      // 2. Landings Exclusivas de Gestión, Miembro Elemental y Prosumidores
+      // 2. Landings Exclusivas de Gestión, Mostrador Interno, Miembro Elemental y Prosumidores
+      if (first === 'mostrador' || first === 'mostrador.html') {
+        window.location.replace('/mostrador.html' + (search || '') + (hash || ''));
+        return;
+      }
       if (first === 'gestionelemental' || first === 'gestionelemental.html') {
         window.location.replace('/gestionelemental.html' + (search || '') + (hash || ''));
         return;
@@ -166,7 +170,7 @@
       // Lista de nombres de páginas y vistas reservadas del sistema que NUNCA deben interpretarse como círculos
       var reservedPages = [
         'talleres', 'oliva', 'aceite', 'eventos', 'salud', 'carlos', 
-        'frutilla', 'compralunar', 'gestionelemental', 'miembroelemental', 
+        'frutilla', 'compralunar', 'comprasemanal', 'mostrador', 'gestionelemental', 'miembroelemental', 
         'prosumidores', 'lomaverde', 'lucila', 'cooperativa', 'chasqui',
         'barrio', 'landing', 'login', 'tierra', 'agua', 'fuego', 'aire', 'eter',
         'tienda', 'local', 'tiendalocal'

@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <base href="/" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>Mostrador Interno · Caja y Pedidos con Decimales | Elementales Comunidad</title>
+
+  <link rel="icon" type="image/png" href="/public/assets/brand/comunidad_emblem_clean.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Outfit', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            tierra: {
+              50: '#f4f6f0',
+              100: '#e6ecdc',
+              200: '#cddab9',
+              300: '#adc28f',
+              400: '#8ea86a',
+              500: '#6f8b4a',
+              600: '#5a723c',
+              700: '#485831',
+              800: '#3b4829',
+              900: '#323c24',
+              950: '#192011',
+            },
+            arcilla: {
+              50: '#fcf4f0',
+              100: '#f7e5dc',
+              500: '#c07152',
+              600: '#a65d42',
+              700: '#894b35',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #faf8f4;
+      color: #1c1917;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-heading { font-family: 'Outfit', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .bg-grid-dots {
+      background-image: radial-gradient(rgba(120, 113, 108, 0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] { -moz-appearance: textfield; }
+  </style>
+
+  <!-- Firebase SDK + Config + Sincronizador + Catálogo Stock Local -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/firebase-sync.js"></script>
+  <script src="js/stock-local-data.js"></script>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-tierra-100 selection:text-tierra-900">
+
+  <div class="fixed inset-0 bg-grid-dots pointer-events-none z-0 opacity-65"></div>
+
+  <!-- ========================================================================= -->
+  <!-- PANTALLA DE ACCESO CON PIN RÁPIDO                                         -->
+  <!-- ========================================================================= -->
+  <div id="pin-gate" class="fixed inset-0 z-50 bg-[#faf8f4]/98 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white border border-stone-200 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5 text-center">
+      <div class="flex flex-col items-center gap-2">
+        <div class="w-14 h-14 rounded-2xl bg-tierra-50 border border-tierra-200 flex items-center justify-center shadow-2xs">
+          <img src="/public/assets/brand/comunidad_emblem_clean.png" alt="Elementales" class="w-10 h-10 object-contain" />
+        </div>
+        <span class="text-[10px] font-black uppercase tracking-widest text-tierra-700 bg-tierra-50 border border-tierra-200 px-2.5 py-0.5 rounded-full font-mono">
+          Uso Interno · Mostrador
+        </span>
+        <h1 class="text-xl font-black text-stone-900 font-heading">Ingresá el PIN de Caja</h1>
+        <p class="text-xs text-stone-500">Acceso rápido para atención presencial en el local (Stock Local con decimales).</p>
+      </div>
+
+      <!-- Puntos del PIN -->
+      <div class="flex items-center justify-center gap-3 py-1" id="pin-dots">
+        <span class="w-4 h-4 rounded-full border-2 border-stone-300 bg-stone-50 transition-all"></span>
+        <span class="w-4 h-4 rounded-full border-2 border-stone-300 bg-stone-50 transition-all"></span>
+        <span class="w-4 h-4 rounded-full border-2 border-stone-300 bg-stone-50 transition-all"></span>
+        <span class="w-4 h-4 rounded-full border-2 border-stone-300 bg-stone-50 transition-all"></span>
+      </div>
+      <p id="pin-error-msg" class="hidden text-xs font-bold text-rose-600">PIN incorrecto. Probá de nuevo.</p>
+
+      <!-- Teclado numérico táctil -->
+      <div class="grid grid-cols-3 gap-2.5 max-w-[260px] mx-auto">
+        <button type="button" onclick="pinPress('1')" class="h-13 py-3 rounded-2xl bg-[#fcfaf8] hover:bg-tierra-50 border border-stone-200 hover:border-tierra-400 text-lg font-black text-stone-900 cursor-pointer active:scale-95 transition-all">1</button>
+        <button type="button" onclick="pinPress('2')" class="h-13 py-3 rounded-2xl bg-[#fcfaf8] hover:bg-tierra-50 border border-stone-200 hover:border-tierra-400 text-lg font-black text-stone-900 cursor-pointer active:scale-95 transition-all">2</button>
+        <button type="button" onclick="pinPress('3')" class="h-13 py-3 rounded-2xl bg-[#fcfaf8] hover:bg-tierra-50 border border-stone-200 hover:border-tierra-400 text-lg font-black text-stone-900 cursor-pointer active:scale-95 transition-all">3</button>
+        <button type="button" onclick="pinPress('4')" class="h-13 py-3 rounded-2xl bg-[#fcfaf8] hover:bg-tierra-50 border border-stone-200 hover:border-tierra-400 text-lg font-black text-stone-900 cursor-pointer active:scale-95 transition-all">4</button>
+        <button type="button" onclick="pinPress('5')" class="h-13 py-3 rounded-2xl bg-[#fcfaf8] hover:bg-tierra-50 border border-stone-200 hover:border-tierra-400 text-lg font-black text-stone-900 cursor-pointer active:scale-95 transition-all">5</button>
+        <button type="button" onclick="pinPress('6')" class="h-13 py-3 rounded-2xl bg-[#fcfaf8] hover:bg-tierra-50 border border-stone-200 hover:border-tierra-400 text-lg font-black text-stone-900 cursor-pointer active:scale-95 transition-all">6</button>
+        <button type="button" onclick="pinPress('7')" class="h-13 py-3 rounded-2xl bg-[#fcfaf8] hover:bg-tierra-50 border border-stone-200 hover:border-tierra-400 text-lg font-black text-stone-900 cursor-pointer active:scale-95 transition-all">7</button>
+        <button type="button" onclick="pinPress('8')" class="h-13 py-3 rounded-2xl bg-[#fcfaf8] hover:bg-tierra-50 border border-stone-200 hover:border-tierra-400 text-lg font-black text-stone-900 cursor-pointer active:scale-95 transition-all">8</button>
+        <button type="button" onclick="pinPress('9')" class="h-13 py-3 rounded-2xl bg-[#fcfaf8] hover:bg-tierra-50 border border-stone-200 hover:border-tierra-400 text-lg font-black text-stone-900 cursor-pointer active:scale-95 transition-all">9</button>
+        <button type="button" onclick="pinClear()" class="h-13 py-3 rounded-2xl bg-stone-100 hover:bg-stone-200 text-xs font-black text-stone-600 cursor-pointer active:scale-95 transition-all">Borrar</button>
+        <button type="button" onclick="pinPress('0')" class="h-13 py-3 rounded-2xl bg-[#fcfaf8] hover:bg-tierra-50 border border-stone-200 hover:border-tierra-400 text-lg font-black text-stone-900 cursor-pointer active:scale-95 transition-all">0</button>
+        <button type="button" onclick="pinBackspace()" class="h-13 py-3 rounded-2xl bg-stone-100 hover:bg-stone-200 text-base font-black text-stone-700 cursor-pointer active:scale-95 transition-all" title="Retroceso">⌫</button>
+      </div>
+
+      <p class="text-[11px] text-stone-400">
+        El PIN se puede cambiar en cualquier momento desde <span class="font-mono font-bold text-stone-600">ASIGNACION!O9</span>.
+      </p>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- HEADER INTERNO DEL MOSTRADOR                                              -->
+  <!-- ========================================================================= -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/90 shadow-2xs">
+    <div class="max-w-[1520px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+
+      <!-- Identidad -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-2xl bg-tierra-50 border border-tierra-200 flex items-center justify-center shrink-0">
+          <img src="/public/assets/brand/comunidad_emblem_clean.png" alt="Elementales" class="w-7 h-7 object-contain" />
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-black uppercase tracking-wider text-tierra-700 bg-tierra-50 border border-tierra-200 px-2 py-0.5 rounded-full font-mono">
+              🏪 Mostrador Interno
+            </span>
+            <span id="live-sync-pill" class="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold text-stone-500 font-mono">
+              <span class="w-1.5 h-1.5 rounded-full bg-tierra-500"></span>
+              <span>Stock Local</span>
+            </span>
+          </div>
+          <h1 class="text-sm sm:text-base font-black text-stone-900 font-heading truncate leading-tight">
+            Caja & Pedidos con Decimales
+          </h1>
+        </div>
+      </div>
+
+      <!-- Buscador Central -->
+      <div class="hidden md:flex flex-1 max-w-md relative">
+        <input
+          type="text"
+          id="search-desktop"
+          oninput="onSearchInput(this.value)"
+          placeholder="Buscar producto de Stock Local..."
+          class="w-full bg-[#fcfaf8] border border-stone-200 focus:border-tierra-500 focus:bg-white rounded-2xl pl-9 pr-8 py-2 text-sm font-medium text-stone-900 placeholder:text-stone-400 outline-none transition-all"
+        />
+        <span class="absolute left-3 top-2.5 text-stone-400 text-sm">🔍</span>
+        <button type="button" id="clear-search-desktop" onclick="clearSearch()" class="hidden absolute right-3 top-2.5 text-stone-400 hover:text-stone-700 text-xs font-black cursor-pointer">✕</button>
+      </div>
+
+      <!-- Controles de Caja -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <select
+          id="pos-node-select"
+          onchange="onPosNodeChange(this.value)"
+          class="bg-[#fcfaf8] border border-stone-200 rounded-xl px-2.5 py-2 text-xs font-bold text-stone-800 outline-none cursor-pointer max-w-[165px] sm:max-w-none"
+          title="Nodo / Local activo"
+        >
+          <option value="nodo-lomaverde">📍 Loma Verde</option>
+          <option value="nodo-lucila">📍 La Lucila</option>
+          <option value="nodo-zarate">📍 Semillero Zárate</option>
+        </select>
+
+        <button
+          type="button"
+          onclick="openCustomItemModal()"
+          class="px-2.5 sm:px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 font-black text-xs cursor-pointer transition-all flex items-center gap-1"
+          title="Agregar un producto libre o peso manual fuera de catálogo"
+        >
+          <span>⚖️</span>
+          <span class="hidden sm:inline">Ítem libre</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openTodaySalesModal()"
+          class="px-2.5 sm:px-3 py-2 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-stone-800 font-bold text-xs cursor-pointer transition-all flex items-center gap-1"
+          title="Ver ventas de mostrador de hoy"
+        >
+          <span>🧾</span>
+          <span class="hidden lg:inline">Hoy</span>
+          <span id="today-sales-count-pill" class="font-mono font-black text-[11px] bg-tierra-100 text-tierra-900 px-1.5 py-0.5 rounded-md">0</span>
+        </button>
+
+        <a
+          href="/gestionelemental.html"
+          class="hidden xl:inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-xs transition-all"
+          title="Ir al panel de Gestión"
+        >
+          <span>📊</span>
+          <span>Gestión</span>
+        </a>
+
+        <button
+          type="button"
+          onclick="lockPinGate()"
+          class="p-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 hover:text-stone-900 text-xs font-bold cursor-pointer transition-all"
+          title="Bloquear mostrador con PIN"
+        >🔒</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast -->
+  <div id="toast-container" class="fixed bottom-20 sm:bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-2 items-center"></div>
+
+  <!-- ========================================================================= -->
+  <!-- LAYOUT PRINCIPAL: CATÁLOGO IZQUIERDA + TICKET DE CAJA STICKY DERECHA      -->
+  <!-- ========================================================================= -->
+  <main class="relative z-10 flex-1 w-full max-w-[1520px] mx-auto px-3 sm:px-5 pt-4 pb-28 lg:pb-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- COLUMNA IZQUIERDA: BUSCADOR MOBILE + FILTROS + GRILLA STOCK LOCAL -->
+      <div class="lg:col-span-8 xl:col-span-8 space-y-4">
+
+        <!-- Buscador Mobile -->
+        <div class="md:hidden relative">
+          <input
+            type="text"
+            id="search-mobile"
+            oninput="onSearchInput(this.value)"
+            placeholder="Buscar producto de Stock Local..."
+            class="w-full bg-white border border-stone-200 focus:border-tierra-500 rounded-2xl pl-9 pr-8 py-2.5 text-sm font-medium text-stone-900 outline-none shadow-2xs"
+          />
+          <span class="absolute left-3 top-3 text-stone-400 text-sm">🔍</span>
+          <button type="button" id="clear-search-mobile" onclick="clearSearch()" class="hidden absolute right-3 top-3 text-stone-400 text-xs font-black cursor-pointer">✕</button>
+        </div>
+
+        <!-- Categorías + Contador -->
+        <section class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="category-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full"></div>
+            <span id="catalog-count-label" class="text-xs font-bold text-stone-500 font-mono shrink-0">Cargando catálogo...</span>
+          </div>
+          <div id="subcategory-pills" class="hidden flex-wrap items-center gap-1.5"></div>
+        </section>
+
+        <!-- Grilla de Productos Stock Local -->
+        <section id="products-grid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-3.5"></section>
+
+        <!-- Cargar más -->
+        <div id="load-more-wrap" class="hidden pt-2 text-center">
+          <button
+            type="button"
+            id="load-more-btn"
+            onclick="loadMoreProducts()"
+            class="px-5 py-2.5 rounded-2xl bg-white hover:bg-stone-50 border-2 border-stone-200 hover:border-tierra-500 text-stone-800 font-black text-xs sm:text-sm cursor-pointer transition-all"
+          >Mostrar más productos ↓</button>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: TICKET DE MOSTRADOR STICKY (DESKTOP) / DRAWER (MOBILE) -->
+      <aside id="ticket-panel" class="lg:col-span-4 xl:col-span-4 lg:sticky lg:top-20">
+        <div class="bg-white border border-stone-200 rounded-3xl shadow-sm overflow-hidden flex flex-col">
+
+          <!-- Cabecera Ticket -->
+          <div class="px-4 py-3.5 bg-[#fcfaf8] border-b border-stone-200 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-tierra-600 text-white flex items-center justify-center text-sm font-black">🧾</span>
+              <div>
+                <h2 class="text-sm font-black text-stone-900 font-heading leading-tight">Ticket de Mostrador</h2>
+                <span id="ticket-subtitle" class="text-[11px] font-medium text-stone-500">0 ítems cargados</span>
+              </div>
+            </div>
+            <button
+              type="button"
+              id="btn-clear-ticket"
+              onclick="clearTicket()"
+              class="hidden text-[11px] font-bold text-stone-400 hover:text-rose-600 cursor-pointer px-2 py-1 rounded-lg hover:bg-rose-50 transition-all"
+            >Vaciar</button>
+          </div>
+
+          <!-- Ítems del Ticket (con edición decimal directa) -->
+          <div id="ticket-items-list" class="p-3.5 space-y-2 max-h-[38vh] lg:max-h-[34vh] overflow-y-auto divide-y divide-stone-100/80"></div>
+
+          <!-- Formulario de Cobro Rápido -->
+          <form id="pos-checkout-form" onsubmit="handleSubmitMostradorSale(event)" class="hidden p-4 border-t border-stone-200 bg-[#fcfaf8]/70 space-y-3">
+
+            <!-- Datos rápidos -->
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="pos-seller" class="block text-[10px] font-bold uppercase text-stone-500 mb-0.5">Atiende</label>
+                <input type="text" id="pos-seller" placeholder="Ej. Rami / Agus" class="w-full bg-white border border-stone-200 focus:border-tierra-500 rounded-xl px-2.5 py-1.5 text-xs font-bold text-stone-900 outline-none" />
+              </div>
+              <div>
+                <label for="pos-status" class="block text-[10px] font-bold uppercase text-stone-500 mb-0.5">Estado</label>
+                <select id="pos-status" class="w-full bg-white border border-stone-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-stone-900 outline-none cursor-pointer">
+                  <option value="Cobrado">✓ Cobrado / Entregado</option>
+                  <option value="Pendiente">🕒 Pendiente (retira luego)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Cliente opcional -->
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="pos-client-name" class="block text-[10px] font-bold uppercase text-stone-500 mb-0.5">Cliente (opcional)</label>
+                <input type="text" id="pos-client-name" placeholder="Venta Mostrador" class="w-full bg-white border border-stone-200 focus:border-tierra-500 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-stone-900 outline-none" />
+              </div>
+              <div>
+                <label for="pos-client-phone" class="block text-[10px] font-bold uppercase text-stone-500 mb-0.5">WhatsApp (opcional)</label>
+                <input type="tel" id="pos-client-phone" placeholder="11 2345 6789" class="w-full bg-white border border-stone-200 focus:border-tierra-500 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-stone-900 outline-none" />
+              </div>
+            </div>
+
+            <!-- Forma de pago -->
+            <div>
+              <label for="pos-payment" class="block text-[10px] font-bold uppercase text-stone-500 mb-0.5">Forma de Pago</label>
+              <select id="pos-payment" onchange="renderTicketUI()" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-xs font-bold text-stone-900 outline-none cursor-pointer">
+                <option value="Efectivo">💵 Efectivo</option>
+                <option value="Transferencia digital con alias">📲 Transferencia digital con alias</option>
+                <option value="Tarjeta de débito o crédito">💳 Tarjeta de débito o crédito (+8% impuestos)</option>
+              </select>
+            </div>
+
+            <!-- Calculadora de vuelto solo para Efectivo -->
+            <div id="cash-change-box" class="grid grid-cols-2 gap-2 items-center bg-white border border-stone-200 rounded-xl px-3 py-2">
+              <div>
+                <label for="pos-cash-received" class="block text-[10px] font-bold uppercase text-stone-400">Paga con ($)</label>
+                <input type="number" id="pos-cash-received" min="0" step="any" oninput="renderCashChange()" placeholder="Ej. 20000" class="w-full font-mono font-bold text-xs text-stone-900 outline-none" />
+              </div>
+              <div class="text-right">
+                <span class="block text-[10px] font-bold uppercase text-stone-400">Vuelto</span>
+                <span id="pos-cash-change" class="font-mono font-black text-sm text-tierra-700">$0</span>
+              </div>
+            </div>
+
+            <!-- Ajuste / Descuento opcional y Notas -->
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="pos-discount" class="block text-[10px] font-bold uppercase text-stone-500 mb-0.5">Descuento ($)</label>
+                <input type="number" id="pos-discount" min="0" step="any" oninput="renderTicketUI()" placeholder="0" class="w-full bg-white border border-stone-200 focus:border-tierra-500 rounded-xl px-2.5 py-1.5 text-xs font-mono font-bold text-stone-900 outline-none" />
+              </div>
+              <div>
+                <label for="pos-notes" class="block text-[10px] font-bold uppercase text-stone-500 mb-0.5">Nota</label>
+                <input type="text" id="pos-notes" placeholder="Opcional..." class="w-full bg-white border border-stone-200 focus:border-tierra-500 rounded-xl px-2.5 py-1.5 text-xs font-medium text-stone-900 outline-none" />
+              </div>
+            </div>
+
+            <!-- Totales -->
+            <div class="pt-2.5 border-t border-stone-200 space-y-1">
+              <div class="flex items-center justify-between text-xs text-stone-600 font-semibold">
+                <span>Subtotal</span>
+                <span id="pos-subtotal" class="font-mono font-bold text-stone-800">$0</span>
+              </div>
+              <div id="pos-discount-row" class="hidden flex items-center justify-between text-xs text-tierra-700 font-semibold">
+                <span>Descuento</span>
+                <span id="pos-discount-val" class="font-mono font-bold">-$0</span>
+              </div>
+              <div id="pos-card-tax-row" class="hidden flex items-center justify-between text-xs text-amber-800 font-semibold">
+                <span id="pos-card-tax-label">Recargo tarjeta (+8%)</span>
+                <span id="pos-card-tax-val" class="font-mono font-bold">+$0</span>
+              </div>
+              <div class="flex items-center justify-between text-lg font-black text-stone-900 pt-1.5 border-t border-stone-200">
+                <span>TOTAL</span>
+                <span id="pos-grand-total" class="font-mono text-tierra-700">$0</span>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              id="btn-submit-sale"
+              class="w-full py-3.5 px-4 rounded-2xl bg-tierra-600 hover:bg-tierra-700 text-white font-black text-sm shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-98"
+            >
+              <span>✓</span>
+              <span>Registrar Venta Mostrador</span>
+            </button>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Barra Flotante Mobile para saltar al Ticket -->
+  <div id="mobile-floating-ticket" class="hidden fixed bottom-3 inset-x-3 z-30 lg:hidden">
+    <button
+      type="button"
+      onclick="scrollToTicketMobile()"
+      class="w-full bg-tierra-600 hover:bg-tierra-700 text-white rounded-2xl px-4 py-3 shadow-xl flex items-center justify-between font-black text-sm cursor-pointer"
+    >
+      <span id="mobile-ticket-label">🧾 Ver Ticket (0)</span>
+      <span id="mobile-ticket-total" class="font-mono bg-black/15 px-2.5 py-1 rounded-xl">$0</span>
+    </button>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: AGREGAR CON CANTIDAD DECIMAL / BALANZA                             -->
+  <!-- ========================================================================= -->
+  <div id="modal-decimal-qty" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-stone-200 rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <span class="text-[10px] font-black uppercase tracking-wider text-tierra-700 font-mono">⚖️ Cantidad / Peso exacto</span>
+          <h3 id="dec-modal-title" class="text-base font-black text-stone-900 font-heading leading-snug mt-0.5">Producto</h3>
+          <p id="dec-modal-price-unit" class="text-xs text-stone-500 font-mono mt-0.5">$0 / unidad</p>
+        </div>
+        <button type="button" onclick="closeDecimalModal()" class="w-8 h-8 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 font-black cursor-pointer shrink-0">✕</button>
+      </div>
+
+      <!-- Atajos rápidos de balanza -->
+      <div class="grid grid-cols-4 gap-1.5">
+        <button type="button" onclick="setDecimalQuick(0.25)" class="py-2 rounded-xl bg-[#fcfaf8] hover:bg-tierra-50 border border-stone-200 hover:border-tierra-400 text-xs font-black text-stone-800 cursor-pointer">0,25</button>
+        <button type="button" onclick="setDecimalQuick(0.5)" class="py-2 rounded-xl bg-[#fcfaf8] hover:bg-tierra-50 border border-stone-200 hover:border-tierra-400 text-xs font-black text-stone-800 cursor-pointer">0,5</button>
+        <button type="button" onclick="setDecimalQuick(0.75)" class="py-2 rounded-xl bg-[#fcfaf8] hover:bg-tierra-50 border border-stone-200 hover:border-tierra-400 text-xs font-black text-stone-800 cursor-pointer">0,75</button>
+        <button type="button" onclick="setDecimalQuick(1)" class="py-2 rounded-xl bg-[#fcfaf8] hover:bg-tierra-50 border border-stone-200 hover:border-tierra-400 text-xs font-black text-stone-800 cursor-pointer">1</button>
+      </div>
+
+      <form onsubmit="confirmDecimalModal(event)" class="space-y-3">
+        <div>
+          <label for="dec-modal-input" class="block text-xs font-bold text-stone-700 mb-1">Ingresá cantidad (acepta decimales, ej. 0,35 o 1,25)</label>
+          <input
+            type="text"
+            inputmode="decimal"
+            id="dec-modal-input"
+            oninput="updateDecimalPreview()"
+            placeholder="Ej. 0,35"
+            required
+            class="w-full bg-[#fcfaf8] border-2 border-stone-300 focus:border-tierra-600 focus:bg-white rounded-2xl px-4 py-3 text-lg font-mono font-black text-stone-900 outline-none text-center"
+          />
+        </div>
+
+        <div class="flex items-center justify-between bg-tierra-50 border border-tierra-200 rounded-2xl px-4 py-2.5">
+          <span class="text-xs font-bold text-tierra-900">Importe calculado</span>
+          <span id="dec-modal-total" class="font-mono font-black text-lg text-tierra-800">$0</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="closeDecimalModal()" class="py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-xs cursor-pointer">Cancelar</button>
+          <button type="submit" class="py-2.5 rounded-xl bg-tierra-600 hover:bg-tierra-700 text-white font-black text-xs cursor-pointer shadow-xs">Sumar al ticket</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: ÍTEM LIBRE / MANUAL CON DECIMAL                                    -->
+  <!-- ========================================================================= -->
+  <div id="modal-custom-item" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-stone-200 rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-wider text-amber-800 font-mono">⚖️ Carga manual</span>
+          <h3 class="text-base font-black text-stone-900 font-heading">Agregar ítem libre</h3>
+        </div>
+        <button type="button" onclick="closeCustomItemModal()" class="w-8 h-8 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 font-black cursor-pointer">✕</button>
+      </div>
+
+      <form onsubmit="submitCustomItem(event)" class="space-y-3 text-xs">
+        <div>
+          <label for="custom-name" class="block font-bold text-stone-700 mb-1">Nombre del producto *</label>
+          <input type="text" id="custom-name" required placeholder="Ej. Almendras sueltas / Verdura balanza" class="w-full bg-[#fcfaf8] border border-stone-300 focus:border-tierra-500 rounded-xl px-3 py-2 font-semibold text-stone-900 outline-none" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label for="custom-qty" class="block font-bold text-stone-700 mb-1">Cantidad *</label>
+            <input type="text" inputmode="decimal" id="custom-qty" required value="1" oninput="updateCustomPreview()" class="w-full bg-[#fcfaf8] border border-stone-300 focus:border-tierra-500 rounded-xl px-2.5 py-2 font-mono font-bold text-stone-900 outline-none" />
+          </div>
+          <div>
+            <label for="custom-unit" class="block font-bold text-stone-700 mb-1">Unidad</label>
+            <input type="text" id="custom-unit" value="kg" class="w-full bg-[#fcfaf8] border border-stone-300 rounded-xl px-2.5 py-2 font-bold text-stone-900 outline-none" />
+          </div>
+          <div>
+            <label for="custom-price" class="block font-bold text-stone-700 mb-1">Precio u. ($) *</label>
+            <input type="number" id="custom-price" required min="1" step="any" oninput="updateCustomPreview()" placeholder="5000" class="w-full bg-[#fcfaf8] border border-stone-300 focus:border-tierra-500 rounded-xl px-2.5 py-2 font-mono font-bold text-stone-900 outline-none" />
+          </div>
+        </div>
+        <div class="flex items-center justify-between bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+          <span class="font-bold text-amber-900">Subtotal ítem</span>
+          <span id="custom-subtotal-preview" class="font-mono font-black text-base text-amber-950">$0</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="closeCustomItemModal()" class="py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold cursor-pointer">Cancelar</button>
+          <button type="submit" class="py-2.5 rounded-xl bg-tierra-600 hover:bg-tierra-700 text-white font-black cursor-pointer">Agregar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: VENTA REGISTRADA                                                   -->
+  <!-- ========================================================================= -->
+  <div id="modal-sale-confirmed" class="hidden fixed inset-0 z-50 bg-stone-900/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-stone-200 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="text-center space-y-1.5">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-tierra-50 border border-tierra-200 flex items-center justify-center text-3xl">✅</div>
+        <span id="confirmed-sale-id" class="inline-block font-mono text-xs font-black text-tierra-800 bg-tierra-50 border border-tierra-200 px-3 py-0.5 rounded-full">#LOC-0000</span>
+        <h3 class="text-xl font-black text-stone-900 font-heading">Venta registrada</h3>
+        <p class="text-xs text-stone-500">Guardada en Firebase, Gestión y solapa <strong>VENTAS MOSTRADOR</strong> del Excel.</p>
+      </div>
+
+      <div id="confirmed-sale-summary" class="bg-[#fcfaf8] border border-stone-200 rounded-2xl p-3.5 text-xs space-y-1.5 max-h-56 overflow-y-auto"></div>
+
+      <div class="space-y-2 pt-1">
+        <a
+          id="confirmed-wa-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-3 px-4 rounded-2xl bg-[#25D366] hover:bg-[#1ebd5a] text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-xs"
+        >
+          <span>💬</span>
+          <span>Enviar ticket por WhatsApp (opcional)</span>
+        </a>
+        <button
+          type="button"
+          onclick="closeSaleConfirmedModal()"
+          class="w-full py-3 rounded-2xl bg-tierra-600 hover:bg-tierra-700 text-white font-black text-sm cursor-pointer"
+        >
+          + Nueva Venta
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: VENTAS DE MOSTRADOR DE HOY                                         -->
+  <!-- ========================================================================= -->
+  <div id="modal-today-sales" class="hidden fixed inset-0 z-50 bg-stone-900/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-stone-200 rounded-3xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-[#fcfaf8] border-b border-stone-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-black text-stone-900 font-heading">🧾 Ventas de Mostrador · Hoy</h3>
+          <p id="today-sales-total-label" class="text-xs font-mono font-bold text-tierra-700">Total hoy: $0</p>
+        </div>
+        <button type="button" onclick="closeTodaySalesModal()" class="w-8 h-8 rounded-xl bg-white border border-stone-200 text-stone-600 font-black cursor-pointer">✕</button>
+      </div>
+      <div id="today-sales-list" class="p-4 space-y-2.5 overflow-y-auto flex-1 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- LÓGICA DE MOSTRADOR INTERNO                                               -->
+  <!-- ========================================================================= -->
+  <script>
+    const POS_STORAGE_KEY = 'elementales_mostrador_ticket_v1';
+    const POS_PIN_SESSION_KEY = 'elementales_mostrador_unlocked_v1';
+    const POS_PAGE_SIZE = 60;
+    const POS_AUTO_REMAINDER = 20;
+
+    let activePinCode = '1320'; // Configurable en vivo desde ASIGNACION!O9
+    let pinBuffer = '';
+    let CARD_TAX_PCT = 8;
+
+    let allLocalProducts = [];
+    let activeCategory = 'Todos';
+    let activeSubcategory = 'Todos';
+    let searchQuery = '';
+    let visibleLimit = POS_PAGE_SIZE;
+    let ticketItems = []; // [{ key, baseProductId, name, unit, price, qty, isCustom }]
+    let activeDecimalProduct = null;
+    let todayMostradorSales = [];
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[m]);
+    }
+
+    function normalizeText(str) {
+      return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function formatARS(num) {
+      return '$' + Math.round(Number(num || 0)).toLocaleString('es-AR');
+    }
+
+    function parseDecimalInput(raw) {
+      const cleaned = String(raw || '').trim().replace(/\s+/g, '').replace(',', '.');
+      const val = parseFloat(cleaned);
+      if (!isFinite(val) || val <= 0) return 0;
+      return Math.round(val * 1000) / 1000;
+    }
+
+    function formatQty(q) {
+      const num = Math.round(Number(q || 0) * 1000) / 1000;
+      if (Number.isInteger(num)) return String(num);
+      return num.toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 3 });
+    }
+
+    function resolveImg(img) {
+      if (!img) return '/public/assets/brand/comunidad_emblem_clean.png';
+      const s = String(img).trim();
+      if (s.startsWith('http://') || s.startsWith('https://') || s.startsWith('data:') || s.startsWith('/')) return s;
+      return '/' + s.replace(/^\.?\//, '');
+    }
+
+    function showToast(msg, type = 'ok') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const bg = type === 'warning' ? 'bg-amber-900 text-amber-50' : 'bg-stone-900 text-white';
+      el.className = `${bg} text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl transition-all`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 200);
+      }, 2200);
+    }
+
+    // -------------------------------------------------------------------------
+    // 1. ACCESO CON PIN RÁPIDO
+    // -------------------------------------------------------------------------
+    function renderPinDots() {
+      const dots = document.querySelectorAll('#pin-dots span');
+      dots.forEach((d, idx) => {
+        if (idx < pinBuffer.length) {
+          d.className = 'w-4 h-4 rounded-full border-2 border-tierra-600 bg-tierra-600 scale-110 transition-all';
+        } else {
+          d.className = 'w-4 h-4 rounded-full border-2 border-stone-300 bg-stone-50 transition-all';
+        }
+      });
+    }
+
+    function pinPress(digit) {
+      if (pinBuffer.length >= activePinCode.length) return;
+      pinBuffer += String(digit);
+      document.getElementById('pin-error-msg')?.classList.add('hidden');
+      renderPinDots();
+      if (pinBuffer.length === activePinCode.length) {
+        if (pinBuffer === activePinCode) {
+          unlockPinGate();
+        } else {
+          document.getElementById('pin-error-msg')?.classList.remove('hidden');
+          setTimeout(() => {
+            pinBuffer = '';
+            renderPinDots();
+          }, 420);
+        }
+      }
+    }
+
+    function pinBackspace() {
+      pinBuffer = pinBuffer.slice(0, -1);
+      renderPinDots();
+    }
+
+    function pinClear() {
+      pinBuffer = '';
+      document.getElementById('pin-error-msg')?.classList.add('hidden');
+      renderPinDots();
+    }
+
+    function unlockPinGate() {
+      try { sessionStorage.setItem(POS_PIN_SESSION_KEY, '1'); } catch (e) {}
+      document.getElementById('pin-gate')?.classList.add('hidden');
+      pinBuffer = '';
+      renderPinDots();
+    }
+
+    function lockPinGate() {
+      try { sessionStorage.removeItem(POS_PIN_SESSION_KEY); } catch (e) {}
+      pinBuffer = '';
+      renderPinDots();
+      document.getElementById('pin-gate')?.classList.remove('hidden');
+    }
+
+    function isPinGateOpen() {
+      const el = document.getElementById('pin-gate');
+      return el && !el.classList.contains('hidden');
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. CARGA DE CATÁLOGO STOCK LOCAL + CONFIG EN VIVO (PIN / TARJETA)
+    // -------------------------------------------------------------------------
+    function isProductInStockLocal(p) {
+      if (!p || p.enabled === false) return false;
+      if (String(p.sheetTab || '').toUpperCase().includes('STOCK LOCAL')) return true;
+      if (Array.isArray(p.stores) && p.stores.includes('nodo')) return true;
+      if (p.inNodo === true) return true;
+      const mostrar = normalizeText(p.mostrarEn || p.tipoCompra || '');
+      return mostrar.includes('local') || mostrar.includes('nodo') || mostrar.includes('tienda');
+    }
+
+    function normalizeLocalProduct(p) {
+      const priceVal = Math.round(Number(
+        (p.prices && p.prices.minorista) || p.precioLocal || p.priceRetail || p.price || 0
+      ));
+      return {
+        id: String(p.id),
+        name: String(p.name || p.cleanName || 'Producto').trim(),
+        producer: String(p.producer || p.provider || 'Productor Local').trim(),
+        category: String(p.categoryName || p.category || 'Almacén').trim(),
+        subcat: String(p.subcat || '').trim(),
+        unit: String(p.unitLabel || p.unit || 'Unidad').trim(),
+        stock: Number(p.stockNodo !== undefined ? p.stockNodo : (p.stock || 0)),
+        price: priceVal,
+        img: resolveImg(p.img)
+      };
+    }
+
+    function loadInitialLocalProducts() {
+      const map = new Map();
+      if (typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS)) {
+        STOCK_LOCAL_PRODUCTS.forEach(p => {
+          if (isProductInStockLocal(p)) {
+            const norm = normalizeLocalProduct(p);
+            if (norm.price > 0) map.set(norm.id, norm);
+          }
+        });
+      }
+      allLocalProducts = Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+      renderCategoryPills();
+      renderProductsGrid();
+    }
+
+    async function loadLiveConfigAndCatalog() {
+      if (typeof ElementalesFirebase === 'undefined') return;
+      try {
+        if (typeof ElementalesFirebase.fetchWeeklyConfigFromGoogleSheet === 'function') {
+          const cfg = await ElementalesFirebase.fetchWeeklyConfigFromGoogleSheet();
+          if (cfg && cfg.mostradorPin) activePinCode = String(cfg.mostradorPin);
+          if (cfg && typeof cfg.cardTaxPct === 'number') {
+            CARD_TAX_PCT = cfg.cardTaxPct;
+            const opt = document.querySelector('#pos-payment option[value="Tarjeta de débito o crédito"]');
+            if (opt) opt.textContent = `💳 Tarjeta de débito o crédito (+${CARD_TAX_PCT}% impuestos)`;
+          }
+        }
+      } catch (e) {}
+
+      try {
+        if (typeof ElementalesFirebase.fetchUnifiedCatalogFromGoogleSheet === 'function') {
+          const unified = await ElementalesFirebase.fetchUnifiedCatalogFromGoogleSheet();
+          if (Array.isArray(unified) && unified.length > 0) {
+            const liveLocal = unified
+              .filter(p => p.enabled !== false && Array.isArray(p.stores) && p.stores.includes('nodo'))
+              .map(normalizeLocalProduct)
+              .filter(p => p.price > 0)
+              .sort((a, b) => a.name.localeCompare(b.name, 'es'));
+            if (liveLocal.length > 0) {
+              allLocalProducts = liveLocal;
+              renderCategoryPills();
+              renderProductsGrid();
+              const pill = document.getElementById('live-sync-pill');
+              if (pill) pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-tierra-500"></span><span>Stock Local en vivo (${liveLocal.length})</span>`;
+            }
+          }
+        }
+      } catch (err) {
+        console.warn('[Mostrador] Usando respaldo local de STOCK LOCAL:', err);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. FILTROS Y GRILLA
+    // -------------------------------------------------------------------------
+    function onSearchInput(val) {
+      searchQuery = val || '';
+      const d = document.getElementById('search-desktop');
+      const m = document.getElementById('search-mobile');
+      if (d && d.value !== searchQuery) d.value = searchQuery;
+      if (m && m.value !== searchQuery) m.value = searchQuery;
+      document.getElementById('clear-search-desktop')?.classList.toggle('hidden', !searchQuery);
+      document.getElementById('clear-search-mobile')?.classList.toggle('hidden', !searchQuery);
+      visibleLimit = POS_PAGE_SIZE;
+      renderProductsGrid();
+    }
+
+    function clearSearch() { onSearchInput(''); }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      activeSubcategory = 'Todos';
+      visibleLimit = POS_PAGE_SIZE;
+      renderCategoryPills();
+      renderProductsGrid();
+    }
+
+    function selectSubcategory(sub) {
+      activeSubcategory = sub;
+      visibleLimit = POS_PAGE_SIZE;
+      renderCategoryPills();
+      renderProductsGrid();
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      const subWrap = document.getElementById('subcategory-pills');
+      if (!container) return;
+
+      const counts = {};
+      allLocalProducts.forEach(p => { counts[p.category] = (counts[p.category] || 0) + 1; });
+      const cats = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+      if (activeCategory !== 'Todos' && !counts[activeCategory]) activeCategory = 'Todos';
+
+      const items = [{ key: 'Todos', label: `Todos (${allLocalProducts.length})` }].concat(
+        cats.map(c => ({ key: c, label: `${c} (${counts[c]})` }))
+      );
+
+      container.innerHTML = items.map(it => {
+        const active = activeCategory === it.key;
+        return `<button type="button" onclick="selectCategory('${escapeHtml(it.key)}')" class="px-3 py-1.5 rounded-2xl text-xs font-black shrink-0 cursor-pointer transition-all border ${active ? 'bg-stone-900 text-white border-stone-900' : 'bg-white hover:bg-stone-50 text-stone-700 border-stone-200'}">${escapeHtml(it.label)}</button>`;
+      }).join('');
+
+      if (!subWrap) return;
+      if (activeCategory === 'Todos') {
+        subWrap.classList.add('hidden');
+        subWrap.classList.remove('flex');
+        return;
+      }
+      const subCounts = {};
+      allLocalProducts.filter(p => p.category === activeCategory).forEach(p => {
+        if (p.subcat) subCounts[p.subcat] = (subCounts[p.subcat] || 0) + 1;
+      });
+      const subs = Object.keys(subCounts).sort((a, b) => subCounts[b] - subCounts[a]);
+      if (subs.length <= 1) {
+        subWrap.classList.add('hidden');
+        subWrap.classList.remove('flex');
+        return;
+      }
+      subWrap.classList.remove('hidden');
+      subWrap.classList.add('flex');
+      const subItems = [{ key: 'Todos', label: 'Todas' }].concat(subs.map(s => ({ key: s, label: `${s} (${subCounts[s]})` })));
+      subWrap.innerHTML = subItems.map(it => {
+        const active = activeSubcategory === it.key;
+        return `<button type="button" onclick="selectSubcategory('${escapeHtml(it.key)}')" class="px-2.5 py-1 rounded-xl text-[11px] font-bold cursor-pointer border ${active ? 'bg-tierra-600 text-white border-tierra-600' : 'bg-white text-stone-600 border-stone-200'}">${escapeHtml(it.label)}</button>`;
+      }).join('');
+    }
+
+    function getFilteredProducts() {
+      const q = normalizeText(searchQuery.trim());
+      return allLocalProducts.filter(p => {
+        if (activeCategory !== 'Todos' && p.category !== activeCategory) return false;
+        if (activeSubcategory !== 'Todos' && p.subcat !== activeSubcategory) return false;
+        if (q) {
+          const hay = normalizeText(`${p.name} ${p.producer} ${p.category} ${p.subcat} ${p.unit}`);
+          return hay.includes(q);
+        }
+        return true;
+      });
+    }
+
+    function loadMoreProducts() {
+      visibleLimit += POS_PAGE_SIZE;
+      renderProductsGrid();
+    }
+
+    function renderProductsGrid() {
+      const grid = document.getElementById('products-grid');
+      const countLabel = document.getElementById('catalog-count-label');
+      const loadMoreWrap = document.getElementById('load-more-wrap');
+      const loadMoreBtn = document.getElementById('load-more-btn');
+      if (!grid) return;
+
+      const list = getFilteredProducts();
+      if (countLabel) countLabel.textContent = `${list.length} productos`;
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white border border-stone-200 rounded-3xl p-8 text-center space-y-2">
+            <span class="text-3xl block">🔍</span>
+            <p class="font-black text-stone-800 text-sm">No encontramos ese producto en Stock Local.</p>
+            <button type="button" onclick="openCustomItemModal()" class="mt-1 px-4 py-2 rounded-xl bg-amber-100 border border-amber-300 text-amber-950 text-xs font-black cursor-pointer">
+              ⚖️ Cargar como ítem libre
+            </button>
+          </div>
+        `;
+        loadMoreWrap?.classList.add('hidden');
+        return;
+      }
+
+      const rawRem = list.length - visibleLimit;
+      const effLimit = (rawRem > 0 && rawRem <= POS_AUTO_REMAINDER) ? list.length : visibleLimit;
+      const slice = list.slice(0, effLimit);
+      const remaining = Math.max(0, list.length - slice.length);
+      loadMoreWrap?.classList.toggle('hidden', remaining <= 0);
+      if (loadMoreBtn && remaining > 0) loadMoreBtn.textContent = `Mostrar más productos (quedan ${remaining}) ↓`;
+
+      grid.innerHTML = slice.map(p => {
+        const inTicket = ticketItems.find(it => it.key === p.id);
+        const qtyInTicket = inTicket ? inTicket.qty : 0;
+        return `
+          <article class="bg-white border ${qtyInTicket > 0 ? 'border-tierra-500 ring-2 ring-tierra-100' : 'border-stone-200/90'} rounded-2xl overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="relative h-28 sm:h-32 bg-[#fcfaf8] border-b border-stone-100 flex items-center justify-center overflow-hidden">
+                <img src="${p.img}" loading="lazy" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='/public/assets/brand/comunidad_emblem_clean.png';this.className='w-12 h-12 object-contain opacity-50'" class="w-full h-full object-cover" />
+                <span class="absolute top-1.5 left-1.5 bg-white/90 border border-stone-200 text-[9px] font-black text-stone-700 px-2 py-0.5 rounded-full max-w-[72%] truncate">${escapeHtml(p.subcat || p.category)}</span>
+                ${qtyInTicket > 0 ? `<span class="absolute top-1.5 right-1.5 bg-tierra-600 text-white text-[10px] font-mono font-black px-2 py-0.5 rounded-full shadow-xs">${formatQty(qtyInTicket)}</span>` : ''}
+              </div>
+              <div class="p-2.5 space-y-1">
+                <h3 class="font-black text-stone-900 text-xs leading-snug font-heading line-clamp-2">${escapeHtml(p.name)}</h3>
+                <div class="flex items-center justify-between gap-1 text-[10px] text-stone-500">
+                  <span class="truncate">${escapeHtml(p.producer)}</span>
+                  <span class="bg-stone-100 px-1.5 py-0.5 rounded font-bold text-stone-700 shrink-0">${escapeHtml(p.unit)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-2.5 pb-2.5 pt-2 border-t border-stone-100 space-y-1.5">
+              <div class="flex items-baseline justify-between">
+                <span class="font-mono font-black text-sm sm:text-base text-stone-900">${formatARS(p.price)}</span>
+                ${p.stock > 0 ? `<span class="text-[10px] font-mono text-stone-400">stk ${p.stock}</span>` : ''}
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button
+                  type="button"
+                  onclick="addProductQuick('${escapeHtml(p.id)}', 1)"
+                  class="py-1.5 px-2 rounded-xl bg-tierra-600 hover:bg-tierra-700 text-white font-black text-[11px] cursor-pointer active:scale-95 transition-all"
+                  title="Sumar 1 unidad/kg"
+                >+ 1</button>
+                <button
+                  type="button"
+                  onclick="openDecimalModal('${escapeHtml(p.id)}')"
+                  class="py-1.5 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 font-black text-[11px] cursor-pointer active:scale-95 transition-all"
+                  title="Cargar peso o cantidad con decimales"
+                >⚖️ 0,5</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. TICKET CON DECIMALES
+    // -------------------------------------------------------------------------
+    function loadTicket() {
+      try {
+        const raw = localStorage.getItem(POS_STORAGE_KEY);
+        if (raw) ticketItems = JSON.parse(raw) || [];
+      } catch (e) { ticketItems = []; }
+    }
+
+    function saveTicket() {
+      try { localStorage.setItem(POS_STORAGE_KEY, JSON.stringify(ticketItems)); } catch (e) {}
+    }
+
+    function addProductQuick(productId, qtyToAdd) {
+      const p = allLocalProducts.find(x => x.id === productId);
+      if (!p) return;
+      const q = Math.round(Number(qtyToAdd || 0) * 1000) / 1000;
+      if (q <= 0) return;
+
+      const existing = ticketItems.find(it => it.key === p.id);
+      if (existing) {
+        existing.qty = Math.round((existing.qty + q) * 1000) / 1000;
+      } else {
+        ticketItems.push({
+          key: p.id,
+          baseProductId: p.id,
+          name: p.name,
+          unit: p.unit,
+          price: p.price,
+          qty: q,
+          isCustom: false
+        });
+      }
+      saveTicket();
+      renderProductsGrid();
+      renderTicketUI();
+      showToast(`+ ${formatQty(q)} ${p.name}`);
+    }
+
+    function updateTicketItemQty(key, rawValue) {
+      const item = ticketItems.find(it => it.key === key);
+      if (!item) return;
+      const val = parseDecimalInput(rawValue);
+      if (val <= 0) return;
+      item.qty = val;
+      saveTicket();
+      renderProductsGrid();
+      renderTicketTotalsOnly();
+    }
+
+    function stepTicketItemQty(key, delta) {
+      const idx = ticketItems.findIndex(it => it.key === key);
+      if (idx === -1) return;
+      const next = Math.round((ticketItems[idx].qty + delta) * 1000) / 1000;
+      if (next <= 0) {
+        ticketItems.splice(idx, 1);
+      } else {
+        ticketItems[idx].qty = next;
+      }
+      saveTicket();
+      renderProductsGrid();
+      renderTicketUI();
+    }
+
+    function removeTicketItem(key) {
+      ticketItems = ticketItems.filter(it => it.key !== key);
+      saveTicket();
+      renderProductsGrid();
+      renderTicketUI();
+    }
+
+    function clearTicket() {
+      ticketItems = [];
+      saveTicket();
+      renderProductsGrid();
+      renderTicketUI();
+    }
+
+    function getTicketSummary() {
+      const items = ticketItems.filter(it => it.qty > 0).map(it => {
+        const lineTotal = Math.round(it.price * it.qty);
+        return {
+          ...it,
+          total: lineTotal
+        };
+      });
+      const subtotal = items.reduce((acc, it) => acc + it.total, 0);
+      const rawDiscount = Math.max(0, Math.round(Number(document.getElementById('pos-discount')?.value || 0)));
+      const discount = Math.min(subtotal, rawDiscount);
+      const afterDiscount = Math.max(0, subtotal - discount);
+      const paymentMethod = document.getElementById('pos-payment')?.value || 'Efectivo';
+      const isCard = paymentMethod === 'Tarjeta de débito o crédito';
+      const cardTaxFee = isCard ? Math.round((afterDiscount * CARD_TAX_PCT) / 100) : 0;
+      const grandTotal = afterDiscount + cardTaxFee;
+      return {
+        items,
+        subtotal,
+        discount,
+        afterDiscount,
+        paymentMethod,
+        isCard,
+        cardTaxPct: isCard ? CARD_TAX_PCT : 0,
+        cardTaxFee,
+        grandTotal,
+        lineCount: items.length
+      };
+    }
+
+    function renderCashChange() {
+      const { grandTotal } = getTicketSummary();
+      const paid = Number(document.getElementById('pos-cash-received')?.value || 0);
+      const changeEl = document.getElementById('pos-cash-change');
+      if (!changeEl) return;
+      if (!paid || paid <= 0) {
+        changeEl.textContent = '$0';
+        changeEl.className = 'font-mono font-black text-sm text-stone-400';
+        return;
+      }
+      const diff = Math.round(paid - grandTotal);
+      if (diff < 0) {
+        changeEl.textContent = `Falta ${formatARS(Math.abs(diff))}`;
+        changeEl.className = 'font-mono font-black text-xs text-rose-600';
+      } else {
+        changeEl.textContent = formatARS(diff);
+        changeEl.className = 'font-mono font-black text-sm text-tierra-700';
+      }
+    }
+
+    function renderTicketTotalsOnly() {
+      const s = getTicketSummary();
+      document.getElementById('ticket-subtitle').textContent = `${s.lineCount} ${s.lineCount === 1 ? 'ítem' : 'ítems'} en ticket`;
+      document.getElementById('pos-subtotal').textContent = formatARS(s.subtotal);
+      document.getElementById('pos-discount-row')?.classList.toggle('hidden', s.discount <= 0);
+      document.getElementById('pos-discount-val').textContent = `-${formatARS(s.discount)}`;
+      document.getElementById('pos-card-tax-row')?.classList.toggle('hidden', !s.isCard);
+      document.getElementById('pos-card-tax-label').textContent = `Recargo tarjeta (+${CARD_TAX_PCT}%)`;
+      document.getElementById('pos-card-tax-val').textContent = `+${formatARS(s.cardTaxFee)}`;
+      document.getElementById('pos-grand-total').textContent = formatARS(s.grandTotal);
+
+      // Actualizar subtotales de línea sin perder foco del input decimal
+      s.items.forEach(it => {
+        const el = document.querySelector(`[data-line-total="${CSS.escape(it.key)}"]`);
+        if (el) el.textContent = formatARS(it.total);
+      });
+
+      document.getElementById('cash-change-box')?.classList.toggle('hidden', s.paymentMethod !== 'Efectivo');
+      renderCashChange();
+
+      const mBar = document.getElementById('mobile-floating-ticket');
+      if (mBar) {
+        mBar.classList.toggle('hidden', s.lineCount === 0);
+        document.getElementById('mobile-ticket-label').textContent = `🧾 Ver Ticket (${s.lineCount})`;
+        document.getElementById('mobile-ticket-total').textContent = formatARS(s.grandTotal);
+      }
+    }
+
+    function renderTicketUI() {
+      const s = getTicketSummary();
+      const listEl = document.getElementById('ticket-items-list');
+      const formEl = document.getElementById('pos-checkout-form');
+      const clearBtn = document.getElementById('btn-clear-ticket');
+
+      clearBtn?.classList.toggle('hidden', s.items.length === 0);
+
+      if (s.items.length === 0) {
+        formEl?.classList.add('hidden');
+        listEl.innerHTML = `
+          <div class="py-10 text-center space-y-1.5">
+            <span class="text-3xl block">⚖️</span>
+            <p class="font-black text-stone-800 text-xs">Ticket vacío</p>
+            <p class="text-[11px] text-stone-500">Tocá <strong>+ 1</strong> o <strong>⚖️ 0,5</strong> en cualquier producto para cargar con decimales.</p>
+          </div>
+        `;
+        renderTicketTotalsOnly();
+        return;
+      }
+
+      formEl?.classList.remove('hidden');
+      listEl.innerHTML = s.items.map(it => `
+        <div class="pt-2 first:pt-0 flex items-center justify-between gap-2">
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-black text-stone-900 truncate">${escapeHtml(it.name)}</p>
+            <div class="flex items-center gap-1.5 text-[11px] font-mono text-stone-500">
+              <span>${formatARS(it.price)}/${escapeHtml(it.unit)}</span>
+              <span>·</span>
+              <strong class="text-tierra-700" data-line-total="${escapeHtml(it.key)}">${formatARS(it.total)}</strong>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="stepTicketItemQty('${escapeHtml(it.key)}', -0.5)" class="w-6 h-7 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 font-black text-xs cursor-pointer" title="-0,5">−</button>
+            <input
+              type="text"
+              inputmode="decimal"
+              value="${formatQty(it.qty)}"
+              onchange="updateTicketItemQty('${escapeHtml(it.key)}', this.value)"
+              oninput="updateTicketItemQty('${escapeHtml(it.key)}', this.value)"
+              class="w-14 h-7 text-center font-mono font-black text-xs bg-[#fcfaf8] border border-stone-300 focus:border-tierra-600 rounded-lg outline-none"
+              title="Cantidad decimal (ej. 0,35 o 1,25)"
+            />
+            <button type="button" onclick="stepTicketItemQty('${escapeHtml(it.key)}', 0.5)" class="w-6 h-7 rounded-lg bg-tierra-50 hover:bg-tierra-100 text-tierra-800 font-black text-xs cursor-pointer" title="+0,5">+</button>
+            <button type="button" onclick="removeTicketItem('${escapeHtml(it.key)}')" class="w-6 h-7 rounded-lg hover:bg-rose-50 text-stone-400 hover:text-rose-600 font-black text-xs cursor-pointer" title="Quitar">✕</button>
+          </div>
+        </div>
+      `).join('');
+
+      renderTicketTotalsOnly();
+    }
+
+    function scrollToTicketMobile() {
+      document.getElementById('ticket-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. MODAL DECIMAL + MODAL ÍTEM LIBRE
+    // -------------------------------------------------------------------------
+    function openDecimalModal(productId) {
+      const p = allLocalProducts.find(x => x.id === productId);
+      if (!p) return;
+      activeDecimalProduct = p;
+      document.getElementById('dec-modal-title').textContent = p.name;
+      document.getElementById('dec-modal-price-unit').textContent = `${formatARS(p.price)} / ${p.unit}`;
+      const inp = document.getElementById('dec-modal-input');
+      inp.value = '0,5';
+      document.getElementById('modal-decimal-qty')?.classList.remove('hidden');
+      updateDecimalPreview();
+      setTimeout(() => { inp.focus(); inp.select(); }, 40);
+    }
+
+    function closeDecimalModal() {
+      activeDecimalProduct = null;
+      document.getElementById('modal-decimal-qty')?.classList.add('hidden');
+    }
+
+    function setDecimalQuick(val) {
+      const inp = document.getElementById('dec-modal-input');
+      if (inp) {
+        inp.value = String(val).replace('.', ',');
+        updateDecimalPreview();
+        inp.focus();
+      }
+    }
+
+    function updateDecimalPreview() {
+      if (!activeDecimalProduct) return;
+      const q = parseDecimalInput(document.getElementById('dec-modal-input')?.value);
+      document.getElementById('dec-modal-total').textContent = formatARS(Math.round(q * activeDecimalProduct.price));
+    }
+
+    function confirmDecimalModal(e) {
+      e.preventDefault();
+      if (!activeDecimalProduct) return;
+      const q = parseDecimalInput(document.getElementById('dec-modal-input')?.value);
+      if (q <= 0) {
+        showToast('Ingresá una cantidad mayor a 0.', 'warning');
+        return;
+      }
+      addProductQuick(activeDecimalProduct.id, q);
+      closeDecimalModal();
+    }
+
+    function openCustomItemModal() {
+      document.getElementById('custom-name').value = '';
+      document.getElementById('custom-qty').value = '1';
+      document.getElementById('custom-unit').value = 'kg';
+      document.getElementById('custom-price').value = '';
+      document.getElementById('custom-subtotal-preview').textContent = '$0';
+      document.getElementById('modal-custom-item')?.classList.remove('hidden');
+      setTimeout(() => document.getElementById('custom-name')?.focus(), 40);
+    }
+
+    function closeCustomItemModal() {
+      document.getElementById('modal-custom-item')?.classList.add('hidden');
+    }
+
+    function updateCustomPreview() {
+      const q = parseDecimalInput(document.getElementById('custom-qty')?.value);
+      const p = Number(document.getElementById('custom-price')?.value || 0);
+      document.getElementById('custom-subtotal-preview').textContent = formatARS(Math.round(q * p));
+    }
+
+    function submitCustomItem(e) {
+      e.preventDefault();
+      const name = (document.getElementById('custom-name')?.value || '').trim();
+      const q = parseDecimalInput(document.getElementById('custom-qty')?.value);
+      const unit = (document.getElementById('custom-unit')?.value || 'unid').trim();
+      const price = Math.round(Number(document.getElementById('custom-price')?.value || 0));
+      if (!name || q <= 0 || price <= 0) {
+        showToast('Completá nombre, cantidad y precio.', 'warning');
+        return;
+      }
+      const key = 'custom-' + Date.now().toString(36);
+      ticketItems.push({ key, baseProductId: key, name, unit, price, qty: q, isCustom: true });
+      saveTicket();
+      renderTicketUI();
+      closeCustomItemModal();
+      showToast(`+ ${formatQty(q)} ${name}`);
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. REGISTRAR VENTA MOSTRADOR → FIREBASE + GOOGLE SHEETS (PEDIDOS / VENTAS MOSTRADOR)
+    // -------------------------------------------------------------------------
+    function onPosNodeChange(val) {
+      try { localStorage.setItem('elementales_mostrador_node', val); } catch (e) {}
+    }
+
+    function getNodeDisplayName(nodoId) {
+      const map = {
+        'nodo-lomaverde': 'Nodo Loma Verde (Escobar)',
+        'nodo-lucila': 'Nodo La Lucila (Vicente López)',
+        'nodo-lalucila': 'Nodo La Lucila (Vicente López)',
+        'nodo-zarate': 'Nodo Semillero Galáctico Zárate'
+      };
+      return map[nodoId] || 'Nodo Loma Verde (Escobar)';
+    }
+
+    async function handleSubmitMostradorSale(e) {
+      if (e) e.preventDefault();
+      const s = getTicketSummary();
+      if (s.items.length === 0) {
+        showToast('Agregá al menos un producto.', 'warning');
+        return;
+      }
+
+      const btn = document.getElementById('btn-submit-sale');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>Registrando venta...</span>';
+      }
+
+      const nodoId = document.getElementById('pos-node-select')?.value || 'nodo-lomaverde';
+      const nodoNombre = getNodeDisplayName(nodoId);
+      const seller = (document.getElementById('pos-seller')?.value || '').trim();
+      const clientName = (document.getElementById('pos-client-name')?.value || '').trim() || 'Venta Mostrador';
+      const clientPhone = (document.getElementById('pos-client-phone')?.value || '').trim();
+      const status = document.getElementById('pos-status')?.value || 'Cobrado';
+      const notesRaw = (document.getElementById('pos-notes')?.value || '').trim();
+
+      if (seller) {
+        try { localStorage.setItem('elementales_mostrador_seller', seller); } catch (e) {}
+      }
+
+      const now = new Date();
+      const suffix = now.getTime().toString(36).slice(-4).toUpperCase();
+      const orderId = 'LOC-' + suffix;
+
+      const noteParts = [];
+      if (seller) noteParts.push(`Atiende: ${seller}`);
+      if (s.discount > 0) noteParts.push(`Desc: -${formatARS(s.discount)}`);
+      if (s.cardTaxFee > 0) noteParts.push(`Tarjeta +${s.cardTaxPct}%: +${formatARS(s.cardTaxFee)}`);
+      if (notesRaw) noteParts.push(notesRaw);
+      const fullNotes = noteParts.join(' · ');
+
+      const orderItems = s.items.map(it => ({
+        id: it.baseProductId,
+        name: `${it.name} (${it.unit})`,
+        unit: it.unit,
+        price: it.price,
+        qty: it.qty,
+        qtyFormatted: formatQty(it.qty),
+        total: it.total
+      }));
+
+      const newOrder = {
+        id: orderId,
+        number: orderId,
+        timestamp: now.getTime(),
+        dateStr: now.toLocaleDateString('es-AR'),
+        timeStr: now.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }),
+        clientName,
+        clientPhone,
+        nodoId,
+        nodoNombre,
+        serElemental: seller || 'Mostrador',
+        paymentMethod: s.paymentMethod,
+        status,
+        items: orderItems,
+        totalItems: s.lineCount,
+        subtotal: s.subtotal,
+        discount: s.discount,
+        cardTaxPct: s.cardTaxPct,
+        cardTaxFee: s.cardTaxFee,
+        total: s.grandTotal,
+        notes: fullNotes,
+        storeType: 'mostrador',
+        type: 'mostrador',
+        channel: 'mostrador',
+        syncSource: 'mostrador-web'
+      };
+
+      try {
+        if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.saveOrder) {
+          await ElementalesFirebase.saveOrder(newOrder);
+        }
+      } catch (err) {
+        console.warn('[Mostrador] Error guardando en Firebase:', err);
+      }
+
+      try {
+        const prev = JSON.parse(localStorage.getItem('elementales_orders') || '[]');
+        prev.unshift(newOrder);
+        localStorage.setItem('elementales_orders', JSON.stringify(prev));
+        localStorage.setItem('elementales_orders_db_v1', JSON.stringify(prev));
+      } catch (e) {}
+
+      // Limpiar ticket para siguiente cliente
+      ticketItems = [];
+      saveTicket();
+      document.getElementById('pos-client-name').value = '';
+      document.getElementById('pos-client-phone').value = '';
+      document.getElementById('pos-discount').value = '';
+      document.getElementById('pos-notes').value = '';
+      document.getElementById('pos-cash-received').value = '';
+      renderProductsGrid();
+      renderTicketUI();
+
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = '<span>✓</span><span>Registrar Venta Mostrador</span>';
+      }
+
+      openSaleConfirmedModal(newOrder);
+    }
+
+    function openSaleConfirmedModal(order) {
+      document.getElementById('confirmed-sale-id').textContent = `#${order.id}`;
+      const linesHtml = order.items.map(i =>
+        `<div class="flex justify-between gap-2"><span><strong>${formatQty(i.qty)}x</strong> ${escapeHtml(i.name)}</span><span class="font-mono font-bold shrink-0">${formatARS(i.total)}</span></div>`
+      ).join('');
+      document.getElementById('confirmed-sale-summary').innerHTML = `
+        <div class="flex justify-between font-black text-stone-900 pb-1.5 border-b border-stone-200">
+          <span>${escapeHtml(order.clientName)}</span>
+          <span class="font-mono text-tierra-700">${formatARS(order.total)}</span>
+        </div>
+        <div class="space-y-1 text-stone-700 pt-1">${linesHtml}</div>
+        <div class="pt-1.5 mt-1 border-t border-stone-200 text-[11px] text-stone-500">
+          📍 ${escapeHtml(order.nodoNombre)} · 💳 ${escapeHtml(order.paymentMethod)} · ${escapeHtml(order.status)}
+        </div>
+      `;
+
+      const itemsText = order.items.map(i => `• ${formatQty(i.qty)}x ${i.name} (${formatARS(i.total)})`).join('\n');
+      const waText = [
+        `🌿 *COMPROBANTE ELEMENTALES · MOSTRADOR*`,
+        `Ticket: *#${order.id}* · ${order.dateStr} ${order.timeStr}`,
+        `📍 ${order.nodoNombre}`,
+        `────────────────────`,
+        itemsText,
+        `────────────────────`,
+        `*TOTAL: ${formatARS(order.total)}* (${order.paymentMethod})`,
+        `¡Gracias por apoyar la producción agroecológica! 🌱`
+      ].join('\n');
+      const cleanPhone = String(order.clientPhone || '').replace(/\D+/g, '');
+      const waUrl = cleanPhone.length >= 8
+        ? `https://wa.me/${cleanPhone.startsWith('54') ? cleanPhone : '549' + cleanPhone}?text=${encodeURIComponent(waText)}`
+        : `https://wa.me/?text=${encodeURIComponent(waText)}`;
+      document.getElementById('confirmed-wa-link').href = waUrl;
+
+      document.getElementById('modal-sale-confirmed')?.classList.remove('hidden');
+    }
+
+    function closeSaleConfirmedModal() {
+      document.getElementById('modal-sale-confirmed')?.classList.add('hidden');
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. VENTAS DE HOY (EN VIVO DESDE FIREBASE)
+    // -------------------------------------------------------------------------
+    function syncTodaySales(orders) {
+      const todayStr = new Date().toLocaleDateString('es-AR');
+      const list = (orders || []).filter(o => {
+        if (!o) return false;
+        const ch = String(o.storeType || o.type || o.channel || '').toLowerCase();
+        const isPos = ch === 'mostrador' || String(o.id || '').toUpperCase().startsWith('LOC-');
+        if (!isPos) return false;
+        const st = String(o.status || '').toLowerCase();
+        if (st.includes('cancel') || st.includes('elimin')) return false;
+        return o.dateStr === todayStr;
+      });
+      todayMostradorSales = list;
+      const pill = document.getElementById('today-sales-count-pill');
+      if (pill) pill.textContent = String(list.length);
+    }
+
+    function openTodaySalesModal() {
+      const listEl = document.getElementById('today-sales-list');
+      const totalEl = document.getElementById('today-sales-total-label');
+      const sum = todayMostradorSales.reduce((acc, o) => acc + Number(o.total || 0), 0);
+      if (totalEl) totalEl.textContent = `${todayMostradorSales.length} ventas · Total hoy: ${formatARS(sum)}`;
+
+      if (todayMostradorSales.length === 0) {
+        listEl.innerHTML = `<p class="text-center text-stone-400 py-8">Todavía no hay ventas de mostrador registradas hoy.</p>`;
+      } else {
+        listEl.innerHTML = todayMostradorSales.map(o => `
+          <div class="p-3 rounded-2xl bg-[#fcfaf8] border border-stone-200 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono font-black text-tierra-800">#${escapeHtml(o.id)} · ${escapeHtml(o.timeStr || '')}</span>
+              <span class="font-mono font-black text-stone-900">${formatARS(o.total)}</span>
+            </div>
+            <p class="font-bold text-stone-700">${escapeHtml(o.clientName || 'Venta Mostrador')} · <span class="font-normal text-stone-500">${escapeHtml(o.paymentMethod || '')}</span></p>
+            <p class="text-[11px] text-stone-500">${(o.items || []).map(i => `${formatQty(i.qty)}x ${escapeHtml(i.name)}`).join(' | ')}</p>
+          </div>
+        `).join('');
+      }
+      document.getElementById('modal-today-sales')?.classList.remove('hidden');
+    }
+
+    function closeTodaySalesModal() {
+      document.getElementById('modal-today-sales')?.classList.add('hidden');
+    }
+
+    // Teclado físico para PIN y Escape para cerrar modales
+    document.addEventListener('keydown', (e) => {
+      if (isPinGateOpen()) {
+        if (/^[0-9]$/.test(e.key)) { e.preventDefault(); pinPress(e.key); }
+        else if (e.key === 'Backspace') { e.preventDefault(); pinBackspace(); }
+        else if (e.key === 'Escape') { e.preventDefault(); pinClear(); }
+        return;
+      }
+      if (e.key === 'Escape') {
+        closeDecimalModal();
+        closeCustomItemModal();
+        closeSaleConfirmedModal();
+        closeTodaySalesModal();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (sessionStorage.getItem(POS_PIN_SESSION_KEY) === '1') {
+          document.getElementById('pin-gate')?.classList.add('hidden');
+        }
+        const savedNode = localStorage.getItem('elementales_mostrador_node');
+        if (savedNode && document.getElementById('pos-node-select')) {
+          document.getElementById('pos-node-select').value = savedNode;
+        }
+        const savedSeller = localStorage.getItem('elementales_mostrador_seller');
+        if (savedSeller && document.getElementById('pos-seller')) {
+          document.getElementById('pos-seller').value = savedSeller;
+        }
+      } catch (e) {}
+
+      loadTicket();
+      loadInitialLocalProducts();
+      renderTicketUI();
+      loadLiveConfigAndCatalog();
+
+      if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.listenToOrders) {
+        ElementalesFirebase.listenToOrders(orders => syncTodaySales(orders));
+      }
+    });
+  </script>
+</body>
+</html>
