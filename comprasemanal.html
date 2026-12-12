@@ -620,7 +620,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="/js/firebase-config.js?v=20261204c"></script>
-  <script src="/js/firebase-sync.js?v=20261208b"></script>
+  <script src="/js/firebase-sync.js?v=20261212a"></script>
   <script src="/js/stock-local-data.js?v=20261207a" charset="UTF-8"></script>
 
   <script>
@@ -629,6 +629,7 @@
     let MANAGEMENT_FEE_PCT = 21;
     let CARD_TAX_PCT = 8;
     let FUEL_TOTAL_ARS = 70000;
+    let WEEKLY_PURCHASE_OPENING_MS = 0; // Configurable en vivo desde ASIGNACION!N9:O9 (si está vencida >6 días, reinicia auto cada Sábado 00:00 hs ART)
 
     let allWeeklyProducts = [];
     let currentCycleParticipants = []; // [{ key, displayName, timestamp }]
@@ -1185,6 +1186,14 @@
         if (typeof cfg.managementFeePct === 'number') MANAGEMENT_FEE_PCT = cfg.managementFeePct;
         if (typeof cfg.cardTaxPct === 'number') CARD_TAX_PCT = cfg.cardTaxPct;
         if (typeof cfg.fuelTotal === 'number') FUEL_TOTAL_ARS = cfg.fuelTotal;
+        if (typeof cfg.purchaseOpeningMs === 'number' && cfg.purchaseOpeningMs > 0) {
+          WEEKLY_PURCHASE_OPENING_MS = cfg.purchaseOpeningMs;
+          if (_weeklyCloudOrdersCache.length > 0 || _weeklySheetOrdersCache.length > 0) {
+            _applyMergedWeeklyOrders();
+          } else {
+            loadInitialWeeklyParticipants();
+          }
+        }
         renderProductsGrid();
         renderCartUI();
         console.log('[CompraSemanal] ✓ Configuración cargada EN VIVO desde ASIGNACION!N:O:', cfg);
@@ -1309,15 +1318,70 @@
       return '';
     }
 
+    function getAutoWeeklyOpeningMs() {
+      // Cada nueva Compra Semanal abre los Sábados a las 00:00 hs hora Argentina (UTC-3).
+      // Al abrir la nueva compra, la división de nafta y lista de participantes empieza en 0
+      // sin borrar ningún pedido histórico de la base de datos ni de PEDIDOS.
+      const now = Date.now();
+      const AR_OFFSET_MS = -3 * 60 * 60 * 1000;
+      const arNow = new Date(now + AR_OFFSET_MS);
+      const day = arNow.getUTCDay(); // 0=Dom, 1=Lun, ... 6=Sab
+      const daysBack = (day - 6 + 7) % 7; // Sáb=0, Dom=1, Lun=2, ... Vie=6
+      const startAr = new Date(Date.UTC(
+        arNow.getUTCFullYear(),
+        arNow.getUTCMonth(),
+        arNow.getUTCDate() - daysBack,
+        0, 0, 0, 0
+      ));
+      return startAr.getTime() - AR_OFFSET_MS;
+    }
+
+    function getActivePurchaseOpeningMs() {
+      const autoOpening = getAutoWeeklyOpeningMs();
+      const SIX_DAYS_MS = 6 * 24 * 60 * 60 * 1000;
+      // Si en ASIGNACION!O9 hay una fecha de apertura reciente (<= 6 días), se respeta exactamente;
+      // si pasó más de 6 días sin actualizarla, avanza automáticamente al último Sábado 00:00 hs ART.
+      if (WEEKLY_PURCHASE_OPENING_MS > 0 && (Date.now() - WEEKLY_PURCHASE_OPENING_MS) <= SIX_DAYS_MS) {
+        return WEEKLY_PURCHASE_OPENING_MS;
+      }
+      return autoOpening;
+    }
+
+    function getOrderTimestampMs(o) {
+      if (!o) return 0;
+      const directTs = Number(o.timestamp || 0);
+      if (directTs > 0 && isFinite(directTs)) return directTs;
+      const dateStr = String(o.dateStr || '').trim();
+      const mDMY = dateStr.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+      if (!mDMY) return 0;
+      const day = Number(mDMY[1]);
+      const month = Number(mDMY[2]) - 1;
+      let year = Number(mDMY[3]);
+      if (year < 100) year += 2000;
+      let hour = 12, minute = 0;
+      const tClean = String(o.timeStr || '').trim().toLowerCase();
+      const mTime = tClean.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(a\.?\s*m\.?|p\.?\s*m\.?)?/);
+      if (mTime) {
+        hour = Number(mTime[1]);
+        minute = Number(mTime[2]);
+        const ampm = (mTime[4] || '').replace(/\s+/g, '');
+        if (ampm.startsWith('p') && hour < 12) hour += 12;
+        if (ampm.startsWith('a') && hour === 12) hour = 0;
+      }
+      const AR_OFFSET_MS = -3 * 60 * 60 * 1000;
+      const ms = Date.UTC(year, month, day, hour, minute, 0, 0) - AR_OFFSET_MS;
+      return isFinite(ms) ? ms : 0;
+    }
+
     function syncWeeklyParticipantsFromOrders(ordersList) {
       if (!Array.isArray(ordersList)) return;
-      const cycleStart = getCurrentWeeklyCycleStartMs();
+      const openingMs = getActivePurchaseOpeningMs();
       const byKey = new Map();
 
       ordersList.forEach(o => {
         if (!isWeeklyOrder(o)) return;
-        const ts = Number(o.timestamp || 0);
-        if (ts > 0 && ts < cycleStart) return;
+        const ts = getOrderTimestampMs(o);
+        if (!ts || ts < openingMs) return;
         const rawName = String(o.clientName || o.customerName || o.nombre || '').trim();
         if (!rawName) return;
         const key = makeParticipantKey(rawName, o.clientPhone || o.phone || o.telefono || '');
@@ -1328,11 +1392,11 @@
           byKey.set(key, {
             key,
             displayName: formattedName,
-            timestamp: ts || Date.now()
+            timestamp: ts
           });
         } else {
           // Conservar el orden de llegada más antiguo, pero usar el nombre más reciente/completo
-          if (ts > 0 && ts < existing.timestamp) existing.timestamp = ts;
+          if (ts < existing.timestamp) existing.timestamp = ts;
           if (formattedName.length >= existing.displayName.length) {
             existing.displayName = formattedName;
           }
