@@ -70,6 +70,36 @@ const NODOS_COMUNIDAD = [
       showAire: true,
       showEter: true
     }
+  },
+  {
+    id: 'nodo-zarate',
+    name: 'Nodo Semillero Galáctico Zárate',
+    shortName: 'Semillero Galáctico Zárate',
+    zone: 'Zárate',
+    address: 'Semillero Galáctico, Zárate',
+    time: 'A coordinar al cierre del pedido',
+    pickupInfo: 'Punto de retiro en Nodo Semillero Galáctico Zárate',
+    guardian: 'Equipo Semillero Galáctico Zárate',
+    phone: '5491127452476',
+    desc: 'Nodo comunitario Semillero Galáctico en Zárate: compras colectivas agroecológicas y entregas comunitarias.',
+    cover: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=1200&h=400',
+    slug: 'zarate',
+    lat: -34.0981,
+    lng: -59.0286,
+    circulosEnabled: true,
+    cajonesMode: true,
+    modalidades: ['local', 'semanal', 'lunar'],
+    features: {
+      showTienda: true,
+      showLocal: true,
+      showSemanal: true,
+      showLunar: true,
+      showCirculos: true,
+      showAgua: true,
+      showFuego: true,
+      showAire: true,
+      showEter: true
+    }
   }
 ];
 

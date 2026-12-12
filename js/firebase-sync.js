@@ -1267,6 +1267,44 @@
       return parsed;
     },
 
+    parseConfigDateMs(cell) {
+      if (!cell) return 0;
+      const AR_OFFSET_MS = -3 * 60 * 60 * 1000;
+      const rawV = cell.v !== undefined && cell.v !== null ? String(cell.v).trim() : '';
+      const rawF = cell.f !== undefined && cell.f !== null ? String(cell.f).trim() : '';
+      let year = 0, month = 0, day = 0, hour = 0, minute = 0;
+
+      const mGviz = rawV.match(/^Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+))?/);
+      if (mGviz) {
+        year = Number(mGviz[1]);
+        month = Number(mGviz[2]); // 0-indexed en gviz
+        day = Number(mGviz[3]);
+        hour = mGviz[4] !== undefined ? Number(mGviz[4]) : 0;
+        minute = mGviz[5] !== undefined ? Number(mGviz[5]) : 0;
+      } else {
+        const txt = (rawF || rawV).trim();
+        const mDMY = txt.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})(?:\s+(\d{1,2}):(\d{2}))?/);
+        const mYMD = !mDMY ? txt.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})(?:[T\s]+(\d{1,2}):(\d{2}))?/) : null;
+        if (mDMY) {
+          day = Number(mDMY[1]);
+          month = Number(mDMY[2]) - 1;
+          year = Number(mDMY[3]);
+          if (year < 100) year += 2000;
+          hour = mDMY[4] !== undefined ? Number(mDMY[4]) : 0;
+          minute = mDMY[5] !== undefined ? Number(mDMY[5]) : 0;
+        } else if (mYMD) {
+          year = Number(mYMD[1]);
+          month = Number(mYMD[2]) - 1;
+          day = Number(mYMD[3]);
+          hour = mYMD[4] !== undefined ? Number(mYMD[4]) : 0;
+          minute = mYMD[5] !== undefined ? Number(mYMD[5]) : 0;
+        }
+      }
+      if (!year) return 0;
+      const utcMs = Date.UTC(year, month, day, hour, minute, 0, 0) - AR_OFFSET_MS;
+      return isFinite(utcMs) ? utcMs : 0;
+    },
+
     async fetchWeeklyConfigFromGoogleSheet(spreadsheetId) {
       const sid = String(spreadsheetId || this.spreadsheetId || DEFAULT_SPREADSHEET_ID).trim();
       const rows = await this.fetchGvizTable(sid, 'ASIGNACION', 'select N,O');
@@ -1278,6 +1316,16 @@
           : '';
         const rawVal = (cells[1] && cells[1].v !== undefined && cells[1].v !== null) ? cells[1].v : '';
         if (!label || rawVal === '') return;
+
+        if (label.includes('apertura') || label.includes('inicio') || label.includes('fecha')) {
+          const parsedMs = this.parseConfigDateMs(cells[1]);
+          if (parsedMs > 0) {
+            cfg.purchaseOpeningMs = parsedMs;
+            cfg.purchaseOpeningLabel = (cells[1].f ? String(cells[1].f) : String(rawVal)).trim();
+          }
+          return;
+        }
+
         const num = this.parseSheetNumber(rawVal);
         if (!isFinite(num)) return;
         if (label.includes('umbral')) cfg.fractionMinPrice = Math.max(0, Math.round(num));
@@ -2376,6 +2424,7 @@
         const stateRaw = val(9) || 'Activo';
         const isPaused = this.isSheetStatePaused(stateRaw);
         const isLucila = id.includes('lucila') || slug.includes('lucila');
+        const isZarate = id.includes('zarate') || slug.includes('zarate') || name.toLowerCase().includes('zarate') || name.toLowerCase().includes('semillero');
         parsed.push({
           id,
           slug,
@@ -2391,10 +2440,12 @@
           modalidades: modsRaw ? modsRaw.split(',').map(s => s.trim()).filter(Boolean) : ['Tienda Local', 'Compra Semanal', 'Compra Lunar'],
           badge: isPaused ? 'Pausado' : '● Sede Activa',
           badgeColor: isPaused ? 'stone' : 'emerald',
-          icon: isLucila ? '🏡' : '🌿',
+          icon: isLucila ? '🏡' : (isZarate ? '✨' : '🌿'),
           desc: isLucila
             ? 'Espacio Comunitario Elementales La Lucila · Vicente López.'
-            : 'Red Comunitaria Loma Verde · Tienda local, compra semanal y compras comunitarias.',
+            : (isZarate
+              ? 'Nodo Comunitario Semillero Galáctico Zárate · Compras colectivas agroecológicas y entregas comunitarias.'
+              : 'Red Comunitaria Loma Verde · Tienda local, compra semanal y compras comunitarias.'),
           enabled: !isPaused,
           estadoSheet: isPaused ? 'Pausado' : 'Activo',
           sheetRow: idx + 2,

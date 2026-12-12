@@ -1271,6 +1271,24 @@
         phone: '5491127452476',
         guardian: 'Equipo Elementales La Lucila',
         enabled: true
+      },
+      {
+        id: 'nodo-zarate',
+        slug: 'zarate',
+        name: 'Nodo Semillero Galáctico Zárate',
+        shortName: 'Semillero Galáctico Zárate',
+        zone: 'Zárate',
+        badge: '● Sede Activa',
+        badgeColor: 'emerald',
+        icon: '✨',
+        desc: 'Nodo Comunitario Semillero Galáctico Zárate · Compras colectivas agroecológicas y entregas comunitarias.',
+        location: 'Semillero Galáctico, Zárate',
+        address: 'Semillero Galáctico, Zárate',
+        deliveryDate: 'A coordinar al cierre del pedido',
+        cierreDate: 'Lunes 15:00 hs',
+        phone: '5491127452476',
+        guardian: 'Equipo Semillero Galáctico Zárate',
+        enabled: true
       }
     ];
 
@@ -1284,9 +1302,11 @@
             const cleaned = parsed.filter(n => n && !REMOVED_NODE_IDS.has(String(n.id || '').toLowerCase()) && !REMOVED_NODE_IDS.has(String(n.slug || '').toLowerCase()));
             const hasLV = cleaned.some(n => n.id === 'nodo-lomaverde' || n.slug === 'lomaverde');
             const hasLL = cleaned.some(n => n.id === 'nodo-lucila' || n.id === 'nodo-lalucila' || n.slug === 'lalucila' || n.slug === 'lucila');
+            const hasZG = cleaned.some(n => n.id === 'nodo-zarate' || n.slug === 'zarate');
             if (!hasLV) cleaned.unshift(JSON.parse(JSON.stringify(DEFAULT_LUNAR_NODOS[0])));
             if (!hasLL) cleaned.push(JSON.parse(JSON.stringify(DEFAULT_LUNAR_NODOS[1])));
-            if (cleaned.length !== parsed.length || !hasLV || !hasLL) {
+            if (!hasZG) cleaned.push(JSON.parse(JSON.stringify(DEFAULT_LUNAR_NODOS[2])));
+            if (cleaned.length !== parsed.length || !hasLV || !hasLL || !hasZG) {
               localStorage.setItem('elementales_lunar_nodos_v1', JSON.stringify(cleaned));
             }
             return cleaned;
