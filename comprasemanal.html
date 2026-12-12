@@ -850,11 +850,9 @@
       ];
       repls.forEach(([re, rep]) => { n = n.replace(re, rep); });
       n = n.replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
-      const certNorm = normalizeText((p && p.certification) || '');
-      const certTag = certNorm.includes('organic') ? 'org' : 'agro';
       let u = normalizeText((p && p.unit) || '');
       if (u === '1 kg' || u === 'kilo') u = 'kg';
-      return `${n}|${u}|${certTag}`;
+      return `${n}|${u}`;
     }
 
     function deduplicateCheapestProducts(list, isCrateMode = false) {
