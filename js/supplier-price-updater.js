@@ -278,21 +278,28 @@
         // standard_12 y central_14 (RUMBO ORGANICO, CENTRAL COOPERATIVA, CELIO, etc.)
         const name = String(val(2) || '').trim();
         if (!name || name.toLowerCase() === 'producto') return;
+        const noteStr = String(val(1) || '').trim();
+        const qtyVal = val(5) !== '' ? val(5) : '';
+        const crateVal = parseArPrice(val(8));
+        const rawBulkCol = schema === 'central_14' ? String(val(12) || '').trim() : '';
+        const inferredBulk = rawBulkCol
+          ? (/^s[ií]|true|1/i.test(rawBulkCol) ? 'Sí' : 'No')
+          : ((Number(qtyVal) > 1 || crateVal > 0 || /por\s+bulto|caj[oó]n|jaula/i.test(noteStr + ' ' + name)) ? 'Sí' : 'No');
         parsed.push({
           rowNumber: idx + 2,
           category: String(val(0) || '').trim(),
-          note: String(val(1) || '').trim(),
+          note: noteStr,
           name,
           producer: String(val(3) || '').trim(),
           unit: String(val(4) || 'KG').trim(),
-          qtyAprox: val(5) !== '' ? val(5) : '',
+          qtyAprox: qtyVal,
           certification: String(val(6) || 'AGRO').trim(),
           unitPrice: parseArPrice(val(7)),
-          cratePrice: parseArPrice(val(8)),
+          cratePrice: crateVal,
           bulk6Price: parseArPrice(val(9)),
           vigencia: fmt(10).trim(),
           status: String(val(11) || 'Activo').trim() || 'Activo',
-          isBulk: schema === 'central_14' ? String(val(12) || 'No').trim() : 'No'
+          isBulk: inferredBulk
         });
       });
 
@@ -335,13 +342,18 @@
     let isBulk = false;
     const low = name.toLowerCase();
 
+    const mPack = low.match(/(?:pack|caja|bulto)?\s*x\s*(\d+)\s*(?:unidades|unid\.?|botellas|paquetes|frascos|latas)\b/);
     const mKg = low.match(/x\s*(\d+(?:[.,]\d+)?)\s*kg|(\d+(?:[.,]\d+)?)\s*kg/);
     const mAt = low.match(/x\s*atado\s*(\d+)|(\d+)\s*atados|x\s*atado/);
     const mGr = low.match(/(\d+)\s*(?:gr|g)\b/);
     const mMl = low.match(/(\d+)\s*(?:ml|cc)\b/);
     const mL = low.match(/(\d+(?:[.,]\d+)?)\s*l\b/);
 
-    if (mAt) {
+    if (mPack && Number(mPack[1]) > 1) {
+      unit = 'Unidad';
+      qtyAprox = Number(mPack[1]);
+      isBulk = true;
+    } else if (mAt) {
       unit = 'ATADO';
       const q = Number(mAt[1] || mAt[2] || 1);
       if (q > 1) { qtyAprox = q; isBulk = true; }
@@ -939,29 +951,49 @@ Reglas importantes:
   // -------------------------------------------------------------------------
   // MOTOR DE COMPARACIÓN (DIFF ANTES VS DESPUÉS)
   // -------------------------------------------------------------------------
+  function isItemBulkRow(row) {
+    if (!row) return false;
+    if (row.isBulk === true || /^s[ií]$/i.test(String(row.isBulk || '').trim())) return true;
+    const qty = Number(String(row.qtyAprox || '').replace(',', '.'));
+    if (isFinite(qty) && qty > 1) return true;
+    if (Number(row.cratePrice || 0) > 0 && Number(row.cratePrice || 0) > Number(row.unitPrice || 0)) return true;
+    const txt = `${row.note || ''} ${row.name || ''}`.toLowerCase();
+    if (/por\s+bulto|caj[oó]n|jaula|\b\d{2,}\s*(?:kg|atados?)\b/.test(txt)) return true;
+    return false;
+  }
+
   function findBestExistingMatch(item, currentRows, usedIndices) {
     const targetKey = normKey(item.name);
     if (!targetKey) return null;
+    const targetBulk = isItemBulkRow(item);
+    const targetQty = Number(String(item.qtyAprox || '').replace(',', '.')) || 0;
 
-    // 1. Coincidencia exacta normalizada
+    // 1. Coincidencia exacta normalizada (respetando bulto vs unidad)
     for (let i = 0; i < currentRows.length; i++) {
       if (usedIndices.has(i)) continue;
+      if (isItemBulkRow(currentRows[i]) !== targetBulk) continue;
       if (normKey(currentRows[i].name) === targetKey) {
         usedIndices.add(i);
         return currentRows[i];
       }
     }
 
-    // 2. Coincidencia por inclusión fuerte o tokens (evitar duplicados por tildes o sufijos menores)
-    const targetTokens = targetKey.split(' ').filter(t => t.length >= 3);
+    // 2. Coincidencia por tokens conservando números (1 kg NO puede cruzar con 15 kg ni 18 kg)
+    const keepToken = (t) => t.length >= 3 || /^\d+$/.test(t);
+    const targetTokens = targetKey.split(' ').filter(keepToken);
     if (targetTokens.length === 0) return null;
 
     let bestIdx = -1;
     let bestScore = 0;
     for (let i = 0; i < currentRows.length; i++) {
       if (usedIndices.has(i)) continue;
-      const candKey = normKey(currentRows[i].name);
-      const candTokens = candKey.split(' ').filter(t => t.length >= 3);
+      const cand = currentRows[i];
+      if (isItemBulkRow(cand) !== targetBulk) continue;
+      const candQty = Number(String(cand.qtyAprox || '').replace(',', '.')) || 0;
+      if (targetQty > 0 && candQty > 0 && Math.abs(targetQty - candQty) > 2) continue;
+
+      const candKey = normKey(cand.name);
+      const candTokens = candKey.split(' ').filter(keepToken);
       if (candTokens.length === 0) continue;
       const overlap = targetTokens.filter(t => candTokens.includes(t)).length;
       const score = (2 * overlap) / (targetTokens.length + candTokens.length);
@@ -1128,21 +1160,51 @@ Reglas importantes:
       missingNames
     };
 
-    await fetch(webhookUrl, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
-    });
+    // Enviamos con CORS normal (Content-Type text/plain evita preflight OPTIONS y Apps Script devuelve JSON legible)
+    let serverData = null;
+    try {
+      const resp = await fetch(webhookUrl, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const rawText = await resp.text();
+      let parsed = null;
+      try { parsed = JSON.parse(rawText); } catch (e) { parsed = null; }
+
+      if (!resp.ok) {
+        throw new Error(`Google Apps Script devolvió error HTTP ${resp.status}. Verificá la implementación del script.`);
+      }
+      if (!parsed || parsed.result !== 'success' || !parsed.data || typeof parsed.data.updated === 'undefined') {
+        throw new Error(
+          'Tu Google Apps Script publicado todavía tiene una versión anterior (no soporta "update_supplier_prices"), por eso no se modificó el Excel. ' +
+          'Abrí "Sincronizar Excel / Google Sheets" → copiá el nuevo Código Apps Script → en Google Sheets (Extensiones → Apps Script) pegalo y tocá "Implementar → Administrar implementaciones → ✏️ → Nueva versión → Implementar".'
+        );
+      }
+      serverData = parsed.data;
+    } catch (err) {
+      if (err && err.message && err.message.includes('Google Apps Script')) {
+        throw err;
+      }
+      throw new Error(
+        'No se pudo confirmar la escritura en Google Sheets (' + (err.message || err) + '). ' +
+        'Verificá que el Webhook en "Sincronizar Excel" tenga el código Apps Script actualizado y esté implementado como "Cualquier persona".'
+      );
+    }
 
     saveSourceOverride(profile.sheetTab, {
       lastUpdatedAt: Date.now(),
       lastUpdatedStr: todayArStr(),
-      lastUpsertedCount: upsertItems.length,
-      lastMissingCount: missingNames.length
+      lastUpsertedCount: (serverData.updated || 0) + (serverData.added || 0),
+      lastMissingCount: (serverData.paused || 0) + (serverData.deleted || 0)
     });
 
-    return { upsertedCount: upsertItems.length, missingCount: missingNames.length };
+    return {
+      upsertedCount: upsertItems.length,
+      missingCount: missingNames.length,
+      serverData
+    };
   }
 
   // -------------------------------------------------------------------------
@@ -1614,17 +1676,22 @@ Reglas importantes:
         setStatus(`⏳ Enviando ${selectedCount} actualización(es) a la solapa "${profile.sheetTab}" en Google Sheets...`, 'info');
         const res = await pushDiffToGoogleSheetsWebhook(profile, state.diffRows, state.missingAction);
 
-        setStatus(`⏳ Solapa "${profile.sheetTab}" enviada (${res.upsertedCount} act./nuevos · ${res.missingCount} faltantes). Sincronizando BASE DE DATOS UNIFICADA y web...`, 'info');
-        await new Promise(r => setTimeout(r, 2600));
+        const sd = res.serverData || {};
+        const detailTxt = `${sd.updated || 0} actualizados · ${sd.added || 0} nuevos${sd.paused ? ` · ${sd.paused} pausados` : ''}${sd.deleted ? ` · ${sd.deleted} eliminados` : ''}`;
+        setStatus(`⏳ Google Sheets confirmó cambios en "${profile.sheetTab}" (${detailTxt}). Sincronizando BASE DE DATOS UNIFICADA y web...`, 'info');
+        await new Promise(r => setTimeout(r, 2200));
 
         if (typeof root.syncCatalogFromGoogleSheetUI === 'function') {
           await root.syncCatalogFromGoogleSheetUI();
         }
+        if (typeof root._adminComparisonCache !== 'undefined') {
+          root._adminComparisonCache = null;
+        }
         await loadCurrentSupplierPreview();
 
-        setStatus(`✅ ¡Listo! Se enviaron ${res.upsertedCount} producto(s) y ${res.missingCount} baja(s)/pausa(s) a "${profile.sheetTab}" y se sincronizó la web.`, 'success');
+        setStatus(`✅ ¡Listo! Confirmado en Google Sheets "${profile.sheetTab}" (${detailTxt}) y sincronizado en la web.`, 'success');
         if (typeof root.showElementalesToast === 'function') {
-          root.showElementalesToast(`✓ Precios de ${profile.name} actualizados y sincronizados en la web.`, 'success');
+          root.showElementalesToast(`✓ ${profile.name} actualizado en Excel (${detailTxt}) y en la web.`, 'success');
         }
       } catch (err) {
         console.error('[SupplierUpdater] Publish error:', err);

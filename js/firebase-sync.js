@@ -226,7 +226,8 @@
         const doc = await this.db.collection(SHEETS_CONFIG_COLLECTION).doc(SHEETS_CONFIG_DOC).get();
         if (doc.exists) {
           const data = doc.data() || {};
-          const url = String(data.webhookUrl || DEFAULT_SHEETS_WEBHOOK_URL).trim();
+          const rawUrl = String(data.webhookUrl || '').trim();
+          const url = (rawUrl && rawUrl !== LEGACY_SHEETS_WEBHOOK_URL) ? rawUrl : DEFAULT_SHEETS_WEBHOOK_URL;
           this.sheetsWebhookUrl = url;
           if (data.spreadsheetId) this.spreadsheetId = String(data.spreadsheetId).trim();
           this._sheetsConfigLoaded = true;
@@ -285,6 +286,36 @@
       }
     },
 
+    async checkSheetsWebhookHealth(overrideUrl) {
+      const url = String(overrideUrl || this.sheetsWebhookUrl || DEFAULT_SHEETS_WEBHOOK_URL).trim();
+      if (!url || !url.startsWith('http')) {
+        return { ok: false, reason: 'No hay URL de Webhook configurada.' };
+      }
+      try {
+        const resp = await fetch(url, { method: 'GET', redirect: 'follow' });
+        const text = await resp.text();
+        let data = null;
+        try { data = JSON.parse(text); } catch (e) { data = null; }
+        if (resp.ok && data && data.status === 'ok') {
+          const sheetsList = Array.isArray(data.sheets) ? data.sheets : [];
+          const hasSupplierUpdater = sheetsList.some(s => String(s).toLowerCase().includes('update_supplier_prices') || String(s).toLowerCase().includes('proveedores'));
+          return { ok: true, sheets: sheetsList, hasSupplierUpdater, emailEnabled: Boolean(data.emailEnabled) };
+        }
+        if (/No se encontr[oó] la funci[oó]n|Script function not found/i.test(text)) {
+          return {
+            ok: false,
+            reason: 'El Google Apps Script publicado no tiene las funciones doGet/doPost activas. Copiá el código completo de abajo, pegalo en Extensiones → Apps Script y publicá una Nueva versión.'
+          };
+        }
+        return {
+          ok: false,
+          reason: 'El Webhook respondió pero no devolvió JSON válido (revisá que esté implementado como Aplicación web con acceso "Cualquier persona").'
+        };
+      } catch (err) {
+        return { ok: false, reason: 'No se pudo verificar el Webhook (' + (err.message || err) + ').' };
+      }
+    },
+
     async syncAllOrdersToSheetsWebhook(orders) {
       if (!Array.isArray(orders) || orders.length === 0) return { success: false, count: 0, error: 'No hay pedidos para enviar.' };
       let webhookUrl = this.sheetsWebhookUrl;
@@ -299,14 +330,27 @@
         return { success: false, count: 0, error: 'Primero guarda la URL del Webhook de Apps Script.' };
       }
       try {
-        await fetch(webhookUrl, {
+        const resp = await fetch(webhookUrl, {
           method: 'POST',
-          mode: 'no-cors',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action: 'sync_all', orders: orders.map(o => this.cleanData(o)) })
         });
-        console.log(`[GoogleSheets] ✓ Volcado masivo de ${orders.length} pedidos enviado a solapa PEDIDOS`);
-        return { success: true, count: orders.length };
+        const raw = await resp.text();
+        let parsed = null;
+        try { parsed = JSON.parse(raw); } catch (e) { parsed = null; }
+        if (!resp.ok || !parsed || parsed.result !== 'success') {
+          const isMissingDoPost = /No se encontr[oó] la funci[oó]n.*doPost|Script function not found.*doPost/i.test(raw);
+          return {
+            success: false,
+            count: 0,
+            error: isMissingDoPost
+              ? 'Tu Google Apps Script publicado NO tiene la función doPost activa. Pegá el código completo en Extensiones → Apps Script y tocá Implementar → Administrar implementaciones → ✏️ → Nueva versión → Implementar.'
+              : 'Google Apps Script no confirmó la escritura en PEDIDOS. Revisá el código publicado en Apps Script.'
+          };
+        }
+        console.log(`[GoogleSheets] ✓ Volcado masivo confirmado de ${parsed.count || orders.length} pedidos en solapa PEDIDOS`);
+        return { success: true, count: parsed.count || orders.length };
       } catch (err) {
         console.warn('[GoogleSheets] Error en envío masivo:', err);
         return { success: false, count: 0, error: err.message || String(err) };
@@ -1343,6 +1387,207 @@
         else if (label.includes('nafta')) cfg.fuelTotal = Math.max(0, Math.round(num));
       });
       return cfg;
+    },
+
+    async fetchPriceComparisonFromGoogleSheets(spreadsheetId) {
+      const sid = String(spreadsheetId || this.spreadsheetId || DEFAULT_SPREADSHEET_ID).trim();
+      const [rumboRaw, centralRaw] = await Promise.all([
+        this.fetchGvizTable(sid, 'RUMBO ORGANICO', 'select A,B,C,D,E,F,G,H,I,J,K,L'),
+        this.fetchGvizTable(sid, 'CENTRAL COOPERATIVA', 'select A,B,C,D,E,F,G,H,I,J,K,L')
+      ]);
+
+      const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+      const normUnit = (u) => {
+        const up = norm(u).toUpperCase();
+        if (up === 'KG' || up === 'KGS' || up === 'KILO') return 'KG';
+        if (up === 'ATADO' || up === 'ATADOS') return 'ATADO';
+        if (up === 'MAPLE') return 'MAPLE';
+        if (up === 'GR' || up === 'G' || up === 'GRS') return 'GR';
+        if (up === 'UNI' || up === 'UN' || up === 'UNIDAD' || up === 'PLANTA') return 'UNI';
+        return up || 'KG';
+      };
+      const niceCat = (rawCat) => {
+        const c = norm(rawCat);
+        if (c.includes('fruta')) return 'Frutas';
+        if (c.includes('pesad')) return 'Pesados';
+        if (c.includes('huevo') || c.includes('otro')) return 'Huevos y Otros';
+        if (c.includes('verdur') || c.includes('huerta')) return 'Verduras';
+        return String(rawCat || '').trim() || 'Otros';
+      };
+      const canonicalBase = (name, unit) => {
+        let n = norm(name);
+        if (n.includes('bolson')) return { base: 'bolson de verdura', pretty: 'Bolsón de verdura', forcedCat: 'Verduras' };
+        if (n.includes('maple') && n.includes('huevo')) return { base: 'maple huevos', pretty: 'Maple de huevos', forcedCat: 'Huevos y Otros' };
+        const hasConHoja = n.includes('con hoja');
+        n = n.replace(/\([^)]*\)/g, ' ');
+        n = n.replace(/\b(cajon de|cajon|jaula de|jaula|bolsa de|bolsa|agranel|aprox|apr0x|x|por|de|el|la|los|las|kg|1kg|1k|k|gr|grs|g|atado|atados|unidad|unidades|uni|planta|plantas|mediana|mediano|chico|chica|chicos|chicas|grande|grandes|ristra|donato|bulto|sin hojas|sin hoja|con hojas|con hoja|n1)\b/g, ' ');
+        n = n.replace(/\b\d+(?:[.,]\d+)?\s*(?:kg|k|g|gr|grs|cc|ml|l)?\b/g, ' ');
+        n = n.replace(/\b(agroecologic[oa]s?|agroecoogic[oa]s?|agroec|organico|organica|organicos|organicas|certificado|certificada|agro|org)\b/g, ' ');
+        const repls = [
+          [/\bbananas\b/g, 'banana'], [/\bprata\b/g, ''],
+          [/\bfrutillas\b/g, 'frutilla'], [/\bberenjenas\b/g, 'berenjena'],
+          [/\bzuchini\b/g, 'zucchini'], [/\bdelicius\b/g, ''], [/\bdelicious\b/g, ''],
+          [/\bmanzanas\b/g, 'manzana'], [/\bperas\b/g, 'pera'],
+          [/\bnaranjas\b/g, 'naranja'], [/\bsalustiana\b/g, ''], [/\bombligo\b/g, ''], [/\bvalencia\b/g, ''],
+          [/\blimones\b/g, 'limon'], [/\bgenova\b/g, ''],
+          [/\bpomelos\b/g, 'pomelo'], [/\bmangos\b/g, 'mango'], [/\boro\b/g, ''],
+          [/\bduraznos\b/g, 'durazno'], [/\bmaycorest\b/g, ''],
+          [/\bkiwis\b/g, 'kiwi'], [/\bhayward\b/g, ''],
+          [/\bpaltas\b/g, 'palta'], [/\btomates\b/g, 'tomate'],
+          [/\bzanahorias\b/g, 'zanahoria'], [/\bcebollas\b/g, 'cebolla'],
+          [/\bpapas\b/g, 'papa'], [/\bbatatas\b/g, 'batata'], [/\bboniatos\b/g, 'boniato'],
+          [/\bchauchas\b/g, 'chaucha'], [/\bzapallitos\b/g, 'zapallito'],
+          [/\bpepinos\b/g, 'pepino'], [/\bmorrones\b/g, 'morron'], [/\bpimientos?\b/g, 'morron'],
+          [/\bvalenciana\b/g, 'cobriza'], [/\bdorada\b/g, 'cobriza'], [/\bredondo\b/g, ''],
+          [/\bkale verde\b/g, 'kale'], [/\bpomelo rojo\b/g, 'pomelo'],
+          [/\bcripps\s+pink\b/g, 'pink'], [/\bgranny\s+smith\b/g, 'verde'],
+          [/\bmanzana red\b/g, 'manzana roja']
+        ];
+        repls.forEach(([pat, rep]) => { n = n.replace(pat, rep); });
+        n = n.replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+        const words = [];
+        n.split(' ').forEach(w => { if (w && (!words.length || words[words.length - 1] !== w)) words.push(w); });
+        let base = words.join(' ');
+        if (base === 'zanahoria' && (hasConHoja || unit === 'ATADO')) base = 'zanahoria con hoja';
+        const pretty = base ? (base.charAt(0).toUpperCase() + base.slice(1)) : String(name || '').trim();
+        return { base, pretty, forcedCat: '' };
+      };
+
+      const parseProviderRows = (rows, providerName) => {
+        const list = [];
+        (rows || []).forEach(row => {
+          const cells = (row && Array.isArray(row.c)) ? row.c : [];
+          const val = (i) => (cells[i] && cells[i].v !== undefined && cells[i].v !== null) ? cells[i].v : '';
+          const rawCat = String(val(0) || '').trim();
+          const name = String(val(2) || '').trim();
+          if (!rawCat || rawCat.toUpperCase() === 'CONDICIONES' || !name || name.toLowerCase() === 'producto') return;
+          if (this.isSheetStatePaused(val(11))) return;
+          const price = Math.round(this.parseSheetNumber(val(7)));
+          if (price <= 0) return;
+          const unit = normUnit(val(4));
+          const cert = norm(val(6)).includes('org') ? 'ORG' : 'AGRO';
+          const info = canonicalBase(name, unit);
+          const cat = info.forcedCat || niceCat(rawCat);
+          if (providerName === 'Central' && !['Frutas', 'Verduras', 'Pesados', 'Huevos y Otros'].includes(cat)) return;
+          if ((info.base === 'curcuma' || info.base === 'jengibre') && unit === 'GR') return;
+          list.push({
+            provider: providerName,
+            cat,
+            note: String(val(1) || '').trim(),
+            name,
+            origin: String(val(3) || '').trim(),
+            unit,
+            qty: this.parseSheetNumber(val(5)) || 1,
+            cert,
+            price,
+            crate: Math.round(this.parseSheetNumber(val(8))),
+            vigencia: String(val(10) || '').trim(),
+            base: info.base,
+            pretty: info.pretty,
+            key: `${info.base}||${cert}`
+          });
+        });
+        return list;
+      };
+
+      const rumboItems = parseProviderRows(rumboRaw, 'Rumbo');
+      const centralItems = parseProviderRows(centralRaw, 'Central');
+
+      const rMap = new Map();
+      rumboItems.forEach(p => {
+        const prev = rMap.get(p.key);
+        if (!prev || p.price < prev.price) rMap.set(p.key, p);
+      });
+
+      const cGroup = new Map();
+      centralItems.forEach(p => {
+        if (!cGroup.has(p.key)) cGroup.set(p.key, []);
+        cGroup.get(p.key).push(p);
+      });
+
+      const cMap = new Map();
+      cGroup.forEach((items, key) => {
+        const rMatch = rMap.get(key);
+        let pool = items;
+        if (rMatch) {
+          const sameUnit = items.filter(x => x.unit === rMatch.unit);
+          if (sameUnit.length > 0) pool = sameUnit;
+        }
+        pool.sort((a, b) => a.price - b.price);
+        cMap.set(key, { best: pool[0], all: pool });
+      });
+
+      const allKeys = Array.from(new Set([...rMap.keys(), ...cMap.keys()]));
+      const rows = [];
+      let comparable = 0, winsRumbo = 0, winsCentral = 0, ties = 0, onlyRumbo = 0, onlyCentral = 0, unitMismatch = 0;
+      let pctSum = 0;
+
+      allKeys.forEach(key => {
+        const r = rMap.get(key) || null;
+        const cObj = cMap.get(key) || null;
+        const c = cObj ? cObj.best : null;
+        const extraCentral = cObj ? cObj.all.slice(1) : [];
+        const ref = r || c;
+        let status = 'only_rumbo';
+        let winner = 'Solo Rumbo';
+        let diff = null;
+        let savingsPct = 0;
+        let unitDiff = false;
+
+        if (r && c) {
+          if (r.unit !== c.unit) {
+            status = 'unit_mismatch';
+            winner = 'Revisar unidad';
+            unitDiff = true;
+            unitMismatch++;
+          } else {
+            comparable++;
+            diff = c.price - r.price;
+            savingsPct = Math.max(r.price, c.price) > 0 ? (Math.abs(diff) / Math.max(r.price, c.price)) * 100 : 0;
+            pctSum += savingsPct;
+            if (r.price < c.price) { status = 'win_rumbo'; winner = 'Rumbo Orgánico'; winsRumbo++; }
+            else if (c.price < r.price) { status = 'win_central'; winner = 'Central Cooperativa'; winsCentral++; }
+            else { status = 'tie'; winner = 'Empate'; ties++; }
+          }
+        } else if (r) {
+          status = 'only_rumbo'; winner = 'Solo Rumbo'; onlyRumbo++;
+        } else {
+          status = 'only_central'; winner = 'Solo Central'; onlyCentral++;
+        }
+
+        rows.push({
+          key,
+          cat: ref.cat,
+          pretty: ref.pretty,
+          cert: ref.cert,
+          unit: unitDiff ? `${r.unit} vs ${c.unit}` : ref.unit,
+          unitDiff,
+          rumbo: r,
+          central: c,
+          extraCentral,
+          diff,
+          savingsPct,
+          status,
+          winner
+        });
+      });
+
+      return {
+        rows,
+        stats: {
+          comparable,
+          winsRumbo,
+          winsCentral,
+          ties,
+          unitMismatch,
+          onlyRumbo,
+          onlyCentral,
+          avgSavingsPct: comparable > 0 ? (pctSum / comparable) : 0,
+          totalRumbo: rumboItems.length,
+          totalCentral: centralItems.length
+        },
+        updatedAt: Date.now()
+      };
     },
 
     async fetchLiveLunarFromGoogleSheet(spreadsheetId) {

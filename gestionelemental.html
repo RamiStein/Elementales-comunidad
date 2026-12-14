@@ -900,6 +900,16 @@
           <span class="text-xs font-black text-stone-900 group-hover:text-[#a6634f] block">Administradores</span>
           <span class="text-[11px] text-stone-500 block mt-0.5">Crear accesos y permisos</span>
         </button>
+
+        <button 
+          type="button" 
+          onclick="navigateToPanel('semanal'); switchAdminTab('comparativa');" 
+          class="p-4 rounded-2xl bg-emerald-50/70 hover:bg-emerald-50 border border-emerald-200 hover:border-emerald-400 text-left transition-all group cursor-pointer"
+        >
+          <span class="text-2xl block mb-1">⚖️</span>
+          <span class="text-xs font-black text-stone-900 group-hover:text-emerald-800 block">Comparativa Precios</span>
+          <span class="text-[11px] text-stone-500 block mt-0.5">Rumbo vs Central en vivo</span>
+        </button>
       </div>
     </div>
 
@@ -2754,6 +2764,149 @@
 
     </div>
 
+    <!-- ========================================================================= -->
+    <!-- PANEL: COMPARATIVA DE PRECIOS (RUMBO ORGÁNICO vs CENTRAL COOPERATIVA)     -->
+    <!-- ========================================================================= -->
+    <div id="admin-panel-comparativa" class="admin-panel-content hidden space-y-5 animate-fade-in">
+
+      <!-- Encabezado & Acciones -->
+      <div class="bg-white border border-stone-200 rounded-3xl p-5 sm:p-6 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-start gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-2xl shrink-0 shadow-2xs">
+            ⚖️
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[10px] font-black uppercase tracking-widest text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full font-mono">
+                Google Sheets En Vivo
+              </span>
+              <span id="comp-last-updated" class="text-[11px] font-mono text-stone-400">Listo para comparar</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black text-stone-900 font-heading mt-1">
+              Comparativa: Rumbo Orgánico vs Central Cooperativa
+            </h3>
+            <p class="text-xs text-stone-600 mt-0.5 max-w-2xl">
+              Cruza automáticamente los precios unitarios y por cajón de las solapas <strong>RUMBO ORGANICO</strong> y <strong>CENTRAL COOPERATIVA</strong> en la misma unidad y certificación para elegir siempre la opción más conveniente.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            id="btn-refresh-comparison"
+            onclick="renderAdminPriceComparison(true)"
+            class="px-4 py-2.5 rounded-2xl bg-stone-900 hover:bg-black text-white text-xs font-black shadow-xs cursor-pointer transition-all flex items-center gap-1.5"
+          >
+            <span>🔄</span>
+            <span>Actualizar en vivo</span>
+          </button>
+          <a
+            href="https://docs.google.com/spreadsheets/d/1DgNJUNT3HiWlExjDQiVtIMVhQgp4GdWIvFi3qZrTFi8/edit?gid=867919371#gid=867919371"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 text-xs font-black transition-all flex items-center gap-1.5 text-decoration-none"
+          >
+            <span>📊</span>
+            <span>Abrir COMPARATIVA en Excel ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- KPIs Comparativa -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-2xs flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-wider text-stone-400 font-mono">Comparables</span>
+            <h4 id="comp-kpi-both" class="text-2xl font-black text-stone-900 font-heading">—</h4>
+            <span class="text-[10px] text-stone-500">Misma unidad y cert.</span>
+          </div>
+          <span class="text-2xl">⚖️</span>
+        </div>
+        <div class="bg-white border border-emerald-200 bg-emerald-50/30 rounded-2xl p-4 shadow-2xs flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-wider text-emerald-800 font-mono">Gana Rumbo</span>
+            <h4 id="comp-kpi-rumbo" class="text-2xl font-black text-emerald-700 font-heading">—</h4>
+            <span id="comp-kpi-only-rumbo" class="text-[10px] text-emerald-700/80">+ 0 exclusivos</span>
+          </div>
+          <span class="text-2xl">🌿</span>
+        </div>
+        <div class="bg-white border border-amber-200 bg-amber-50/30 rounded-2xl p-4 shadow-2xs flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-wider text-amber-900 font-mono">Gana Central</span>
+            <h4 id="comp-kpi-central" class="text-2xl font-black text-amber-800 font-heading">—</h4>
+            <span id="comp-kpi-only-central" class="text-[10px] text-amber-800/80">+ 0 exclusivos</span>
+          </div>
+          <span class="text-2xl">🌾</span>
+        </div>
+        <div class="bg-white border border-stone-200 rounded-2xl p-4 shadow-2xs flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-wider text-stone-500 font-mono">Ahorro Promedio</span>
+            <h4 id="comp-kpi-savings" class="text-2xl font-black text-stone-900 font-heading">—</h4>
+            <span class="text-[10px] text-stone-500">Eligiendo menor precio</span>
+          </div>
+          <span class="text-2xl">💰</span>
+        </div>
+      </div>
+
+      <!-- Barra de Filtros y Búsqueda -->
+      <div class="bg-white border border-stone-200 rounded-3xl p-4 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-1.5" id="comp-filter-pills">
+          <button type="button" data-comp-filter="both" onclick="setComparisonFilter('both')" class="px-3 py-1.5 rounded-xl text-xs font-black bg-stone-900 text-white cursor-pointer transition-all">⚖️ En ambos</button>
+          <button type="button" data-comp-filter="win_rumbo" onclick="setComparisonFilter('win_rumbo')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 hover:bg-emerald-50 text-stone-700 cursor-pointer transition-all">🌿 Gana Rumbo</button>
+          <button type="button" data-comp-filter="win_central" onclick="setComparisonFilter('win_central')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 hover:bg-amber-50 text-stone-700 cursor-pointer transition-all">🌾 Gana Central</button>
+          <button type="button" data-comp-filter="only_rumbo" onclick="setComparisonFilter('only_rumbo')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-700 cursor-pointer transition-all">Solo Rumbo</button>
+          <button type="button" data-comp-filter="only_central" onclick="setComparisonFilter('only_central')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-700 cursor-pointer transition-all">Solo Central</button>
+          <button type="button" data-comp-filter="all" onclick="setComparisonFilter('all')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-700 cursor-pointer transition-all">Todos</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            type="search"
+            id="comp-search-input"
+            oninput="renderComparisonTableRows()"
+            placeholder="Buscar producto..."
+            class="bg-[#fcfaf8] border border-stone-200 focus:border-emerald-500 focus:bg-white rounded-xl px-3 py-2 text-xs font-semibold text-stone-900 outline-none w-48"
+          />
+          <select
+            id="comp-sort-select"
+            onchange="renderComparisonTableRows()"
+            class="bg-white border border-stone-200 rounded-xl px-3 py-2 text-xs font-bold text-stone-700 outline-none cursor-pointer"
+          >
+            <option value="savings_desc">Orden: Mayor ahorro (%)</option>
+            <option value="diff_desc">Orden: Mayor diferencia ($)</option>
+            <option value="cat">Orden: Categoría</option>
+            <option value="alpha">Orden: Alfabético (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Tabla Comparativa -->
+      <div class="bg-white border border-stone-200 rounded-3xl overflow-hidden shadow-xs">
+        <div class="overflow-x-auto max-h-[68vh]">
+          <table class="w-full text-xs text-left border-collapse min-w-[920px]">
+            <thead class="sticky top-0 z-10 bg-stone-50 shadow-2xs">
+              <tr class="border-b border-stone-200 text-[10px] font-black uppercase tracking-wider text-stone-500">
+                <th class="py-3.5 px-4">Producto & Cert.</th>
+                <th class="py-3.5 px-3">🌿 Rumbo Orgánico</th>
+                <th class="py-3.5 px-3">🌾 Central Cooperativa</th>
+                <th class="py-3.5 px-3 text-right">Diferencia</th>
+                <th class="py-3.5 px-4 text-center">Más Conveniente</th>
+              </tr>
+            </thead>
+            <tbody id="admin-comparison-tbody" class="divide-y divide-stone-100">
+              <tr>
+                <td colspan="5" class="py-12 text-center text-stone-500 font-semibold">
+                  ⏳ Cargando comparativa en vivo desde Google Sheets...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
   </main>
 
   <!-- ========================================================================= -->
@@ -3180,12 +3333,23 @@ function updateSupplierPricesInSheet(ss, payload) {
   var statusColIdx = (schema === "vrde_16") ? 16 : ((schema === "stock_local") ? 14 : 12);
   var lastRow = sheet.getLastRow();
   var rowMap = {};
+  var rowMapWithBulk = {};
 
   if (lastRow &gt; 1) {
-    var existingNames = sheet.getRange(2, nameColIdx, lastRow - 1, 1).getValues();
-    for (var i = 0; i &lt; existingNames.length; i++) {
-      var nk = normalizeProductNameKey(existingNames[i][0]);
-      if (nk &amp;&amp; !rowMap[nk]) rowMap[nk] = i + 2;
+    var existingVals = sheet.getRange(2, 1, lastRow - 1, Math.min(14, Math.max(sheet.getLastColumn(), nameColIdx))).getValues();
+    for (var i = 0; i &lt; existingVals.length; i++) {
+      var rVals = existingVals[i];
+      var nk = normalizeProductNameKey(rVals[nameColIdx - 1]);
+      if (!nk) continue;
+      if (!rowMap[nk]) rowMap[nk] = i + 2;
+      if (schema === "central_14") {
+        var colM = String(rVals[12] || "").toLowerCase();
+        var colI = Number(rVals[8] || 0);
+        var colF = Number(rVals[5] || 0);
+        var isRowBulk = (colM === "si" || colM === "sí" || colI &gt; 0 || colF &gt; 1) ? "bulk" : "unit";
+        var bk = nk + "|" + isRowBulk;
+        if (!rowMapWithBulk[bk]) rowMapWithBulk[bk] = i + 2;
+      }
     }
   }
 
@@ -3193,7 +3357,13 @@ function updateSupplierPricesInSheet(ss, payload) {
   for (var j = 0; j &lt; items.length; j++) {
     var it = items[j] || {};
     var matchKey = normalizeProductNameKey(it.matchedName || it.name);
-    var rowNum = rowMap[matchKey] || rowMap[normalizeProductNameKey(it.name)];
+    var nameKey = normalizeProductNameKey(it.name);
+    var isCentral = (schema === "central_14");
+    var isBulkStr = (it.isBulk === "Sí" || (Number(it.cratePrice || 0) &gt; Number(it.unitPrice || 0))) ? "Sí" : "No";
+    var bulkTag = isBulkStr === "Sí" ? "bulk" : "unit";
+    var rowNum = isCentral
+      ? (rowMapWithBulk[matchKey + "|" + bulkTag] || rowMapWithBulk[nameKey + "|" + bulkTag] || rowMap[matchKey] || rowMap[nameKey])
+      : (rowMap[matchKey] || rowMap[nameKey]);
 
     if (schema === "stock_local") {
       if (rowNum) {
@@ -3223,19 +3393,24 @@ function updateSupplierPricesInSheet(ss, payload) {
       continue;
     }
 
-    var isCentral = (schema === "central_14");
-    var isBulkStr = (it.isBulk === "Sí" || (Number(it.cratePrice || 0) &gt; Number(it.unitPrice || 0))) ? "Sí" : "No";
-    var baseCols = [it.category || "Almacén", it.note || "", it.name || "", it.producer || payload.providerName || "", it.unit || "KG", it.qtyAprox !== undefined ? it.qtyAprox : "", it.certification || "AGRO", Number(it.unitPrice || 0), Number(it.cratePrice || 0) &gt; 0 ? Number(it.cratePrice) : "", "", it.vigencia || vigenciaStr, "Activo"];
+    var targetRow = rowNum || (sheet.getLastRow() + 1);
+    var qtyVal = it.qtyAprox !== undefined &amp;&amp; it.qtyAprox !== null ? it.qtyAprox : "";
+    var crateVal = Number(it.cratePrice || 0) &gt; 0 ? Number(it.cratePrice) : "";
+    var unitPriceVal = (isCentral &amp;&amp; isBulkStr === "Sí" &amp;&amp; crateVal &gt; 0 &amp;&amp; Number(qtyVal || 0) &gt; 0)
+      ? ("=I" + targetRow + "/F" + targetRow)
+      : Number(it.unitPrice || 0);
+    var baseCols = [it.category || "Almacén", it.note || "", it.name || "", it.producer || payload.providerName || "", it.unit || "KG", qtyVal, it.certification || "AGRO", unitPriceVal, crateVal, "", it.vigencia || vigenciaStr, "Activo"];
 
+    if (isCentral) {
+      baseCols.push(isBulkStr);
+      baseCols.push(isBulkStr === "Sí" ? ("=I" + targetRow + "*140/100") : "");
+    }
+    sheet.getRange(targetRow, 1, 1, baseCols.length).setValues([baseCols]);
     if (rowNum) {
-      if (isCentral) { baseCols.push(isBulkStr); baseCols.push(isBulkStr === "Sí" ? ("=I" + rowNum + "*140/100") : ""); }
-      sheet.getRange(rowNum, 1, 1, baseCols.length).setValues([baseCols]);
       updated++;
     } else {
-      var targetRow = sheet.getLastRow() + 1;
-      if (isCentral) { baseCols.push(isBulkStr); baseCols.push(isBulkStr === "Sí" ? ("=I" + targetRow + "*140/100") : ""); }
-      sheet.getRange(targetRow, 1, 1, baseCols.length).setValues([baseCols]);
       rowMap[matchKey] = targetRow;
+      if (isCentral) rowMapWithBulk[matchKey + "|" + bulkTag] = targetRow;
       added++;
     }
   }
@@ -5489,11 +5664,11 @@ function doPost(e) {
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="/js/firebase-config.js?v=20261205c"></script>
-  <script src="/js/firebase-sync.js?v=20261208b"></script>
+  <script src="/js/firebase-sync.js?v=20261214a"></script>
   <script src="/js/stock-local-data.js?v=20261207a" charset="UTF-8"></script>
   <script src="/js/vrde-sync.js?v=20261207a"></script>
   <script src="/js/db.js?v=20261205d"></script>
-  <script src="/js/supplier-price-updater.js?v=20261211a"></script>
+  <script src="/js/supplier-price-updater.js?v=20261214a"></script>
   <script>
     // =========================================================================
     // 1. GESTIÓN DE ACCESO Y AUTENTICACIÓN (USUARIO Y CONTRASEÑA)
@@ -6049,6 +6224,7 @@ function doPost(e) {
         'semanal': [
           { id: 'pedidos', icon: '📦', label: 'Pedidos Semanales', badge: ordersCount, badgeClass: 'bg-emerald-600 text-white' },
           { id: 'catalogo', icon: '🌾', label: 'Catálogo & Stock' },
+          { id: 'comparativa', icon: '⚖️', label: 'Comparativa Precios' },
           { id: 'basedatos', icon: '🗄️', label: 'Base de Datos', badge: ordersCount, badgeClass: 'bg-indigo-100 text-indigo-800' },
           { id: 'recordatorios', icon: '⏰', label: 'Recordatorios' }
         ],
@@ -6062,6 +6238,7 @@ function doPost(e) {
         'nodo': [
           { id: 'pedidos', icon: '📦', label: 'Pedidos & Retiros', badge: ordersCount, badgeClass: 'bg-emerald-600 text-white' },
           { id: 'catalogo', icon: '🌾', label: 'Catálogo & Stock' },
+          { id: 'comparativa', icon: '⚖️', label: 'Comparativa Precios' },
           { id: 'finanzas', icon: '💰', label: 'Caja & Finanzas' },
           { id: 'nodos', icon: '📍', label: 'Sedes y Horarios', badge: nodesCount, badgeClass: 'bg-emerald-100 text-emerald-800' }
         ]
@@ -7242,6 +7419,205 @@ function doPost(e) {
       if (tabName === 'nodos') renderAdminNodosTable();
       if (tabName === 'elementos') renderNodeElementManager();
       if (tabName === 'admins') renderAdminAccountsTable();
+      if (tabName === 'comparativa') renderAdminPriceComparison();
+    }
+
+    // =========================================================================
+    // COMPARATIVA EN VIVO: RUMBO ORGÁNICO vs CENTRAL COOPERATIVA
+    // =========================================================================
+    let _comparisonCache = null;
+    let _comparisonFilter = 'both';
+
+    function setComparisonFilter(filterKey) {
+      _comparisonFilter = filterKey || 'both';
+      document.querySelectorAll('#comp-filter-pills button[data-comp-filter]').forEach(btn => {
+        const isAct = btn.getAttribute('data-comp-filter') === _comparisonFilter;
+        btn.className = isAct
+          ? 'px-3 py-1.5 rounded-xl text-xs font-black bg-stone-900 text-white cursor-pointer transition-all shadow-2xs'
+          : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-700 cursor-pointer transition-all';
+      });
+      renderComparisonTableRows();
+    }
+
+    async function renderAdminPriceComparison(forceReload) {
+      const tbody = document.getElementById('admin-comparison-tbody');
+      const btn = document.getElementById('btn-refresh-comparison');
+      const updEl = document.getElementById('comp-last-updated');
+      if (!tbody) return;
+
+      if (!forceReload && _comparisonCache && (Date.now() - _comparisonCache.updatedAt) < 120000) {
+        renderComparisonTableRows();
+        return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>⏳</span><span>Leyendo Sheets...</span>';
+      }
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="5" class="py-12 text-center text-stone-500 font-semibold">
+            ⏳ Leyendo precios en vivo de <strong>RUMBO ORGANICO</strong> y <strong>CENTRAL COOPERATIVA</strong>...
+          </td>
+        </tr>
+      `;
+
+      try {
+        if (typeof ElementalesFirebase === 'undefined' || typeof ElementalesFirebase.fetchPriceComparisonFromGoogleSheets !== 'function') {
+          throw new Error('Módulo de Google Sheets no cargado.');
+        }
+        const data = await ElementalesFirebase.fetchPriceComparisonFromGoogleSheets();
+        _comparisonCache = data;
+        const st = data.stats || {};
+        const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setTxt('comp-kpi-both', st.comparable || 0);
+        setTxt('comp-kpi-rumbo', st.winsRumbo || 0);
+        setTxt('comp-kpi-central', st.winsCentral || 0);
+        setTxt('comp-kpi-only-rumbo', `+ ${st.onlyRumbo || 0} exclusivos`);
+        setTxt('comp-kpi-only-central', `+ ${st.onlyCentral || 0} exclusivos`);
+        setTxt('comp-kpi-savings', `${(st.avgSavingsPct || 0).toFixed(1)}%`);
+        if (updEl) {
+          const tStr = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+          updEl.textContent = `Actualizado ${tStr} · Rumbo (${st.totalRumbo}) vs Central (${st.totalCentral})`;
+        }
+        renderComparisonTableRows();
+      } catch (err) {
+        console.warn('[Comparativa] Error:', err);
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-12 text-center text-rose-700 font-bold">
+              ⚠️ No se pudieron leer las solapas del Google Sheet: ${escapeHtml(err.message || err)}
+            </td>
+          </tr>
+        `;
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '<span>🔄</span><span>Actualizar en vivo</span>';
+        }
+      }
+    }
+
+    function renderComparisonTableRows() {
+      const tbody = document.getElementById('admin-comparison-tbody');
+      if (!tbody || !_comparisonCache) return;
+
+      const q = String(document.getElementById('comp-search-input')?.value || '')
+        .toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+      const sortBy = document.getElementById('comp-sort-select')?.value || 'savings_desc';
+
+      let list = (_comparisonCache.rows || []).filter(row => {
+        if (_comparisonFilter === 'both') {
+          if (!(row.rumbo && row.central)) return false;
+        } else if (_comparisonFilter === 'win_rumbo') {
+          if (row.status !== 'win_rumbo') return false;
+        } else if (_comparisonFilter === 'win_central') {
+          if (row.status !== 'win_central') return false;
+        } else if (_comparisonFilter === 'only_rumbo') {
+          if (row.status !== 'only_rumbo') return false;
+        } else if (_comparisonFilter === 'only_central') {
+          if (row.status !== 'only_central') return false;
+        }
+        if (q) {
+          const hay = [
+            row.pretty, row.cat, row.cert, row.unit,
+            row.rumbo?.name, row.rumbo?.origin,
+            row.central?.name, row.central?.origin
+          ].filter(Boolean).join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (sortBy === 'savings_desc') {
+          const sa = a.unitDiff ? -1 : (a.savingsPct || 0);
+          const sb = b.unitDiff ? -1 : (b.savingsPct || 0);
+          if (sb !== sa) return sb - sa;
+          return a.pretty.localeCompare(b.pretty, 'es');
+        }
+        if (sortBy === 'diff_desc') {
+          const da = a.diff !== null ? Math.abs(a.diff) : -1;
+          const db = b.diff !== null ? Math.abs(b.diff) : -1;
+          if (db !== da) return db - da;
+          return a.pretty.localeCompare(b.pretty, 'es');
+        }
+        if (sortBy === 'cat') {
+          const c = a.cat.localeCompare(b.cat, 'es');
+          return c !== 0 ? c : a.pretty.localeCompare(b.pretty, 'es');
+        }
+        return a.pretty.localeCompare(b.pretty, 'es');
+      });
+
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-12 text-center text-stone-500 font-semibold">
+              No hay productos para el filtro seleccionado.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const fmtMoney = (n) => '$' + Math.round(Number(n || 0)).toLocaleString('es-AR');
+
+      tbody.innerHTML = list.map(row => {
+        const r = row.rumbo;
+        const c = row.central;
+        const isWinR = row.status === 'win_rumbo';
+        const isWinC = row.status === 'win_central';
+
+        let winnerBadge = `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold bg-stone-100 text-stone-600 border border-stone-200">${escapeHtml(row.winner)}</span>`;
+        if (isWinR) {
+          winnerBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-black bg-emerald-100 text-emerald-900 border border-emerald-300">🌿 Rumbo (-${row.savingsPct.toFixed(0)}%)</span>`;
+        } else if (isWinC) {
+          winnerBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-black bg-amber-100 text-amber-950 border border-amber-300">🌾 Central (-${row.savingsPct.toFixed(0)}%)</span>`;
+        } else if (row.unitDiff) {
+          winnerBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">⚠️ Distinta unidad</span>`;
+        }
+
+        const diffHtml = (row.diff !== null && !row.unitDiff) ? `
+          <span class="block font-mono font-black text-xs ${isWinR ? 'text-emerald-700' : (isWinC ? 'text-amber-800' : 'text-stone-600')}">
+            ${fmtMoney(Math.abs(row.diff))}/${escapeHtml(row.unit.toLowerCase())}
+          </span>
+          <span class="block text-[10px] font-bold text-stone-500">${row.savingsPct.toFixed(1)}% ahorro</span>
+        ` : `<span class="text-stone-400">—</span>`;
+
+        const extraCentralHtml = (row.extraCentral && row.extraCentral.length > 0)
+          ? `<span class="inline-block mt-1 px-1.5 py-0.5 rounded bg-stone-100 text-stone-600 text-[10px] font-semibold" title="${escapeHtml(row.extraCentral.map(x => `${x.name}: ${fmtMoney(x.price)}`).join(' | '))}">+${row.extraCentral.length} opción(es) más en Central</span>`
+          : '';
+
+        return `
+          <tr class="hover:bg-stone-50/80 transition-colors">
+            <td class="py-3 px-4">
+              <strong class="block font-black text-stone-900 text-xs sm:text-sm font-heading">${escapeHtml(row.pretty)}</strong>
+              <div class="flex flex-wrap items-center gap-1 mt-1">
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-stone-100 text-stone-700">${escapeHtml(row.cat)}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${row.cert === 'ORG' ? 'bg-amber-50 text-amber-900 border border-amber-200' : 'bg-emerald-50 text-emerald-800 border border-emerald-200'}">${escapeHtml(row.cert)}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-white border border-stone-200 text-stone-600">${escapeHtml(row.unit)}</span>
+              </div>
+            </td>
+            <td class="py-3 px-3 ${isWinR ? 'bg-emerald-50/40' : ''}">
+              ${r ? `
+                <div class="font-mono font-black text-sm ${isWinR ? 'text-emerald-800' : 'text-stone-900'}">${fmtMoney(r.price)} <span class="text-[10px] font-normal text-stone-500">/ ${escapeHtml(r.unit.toLowerCase())}</span></div>
+                ${r.crate > 0 ? `<div class="text-[10px] font-mono text-stone-500">Cajón (${r.qty}): <strong>${fmtMoney(r.crate)}</strong></div>` : ''}
+                <div class="text-[10px] text-stone-500 truncate max-w-[210px]" title="${escapeHtml(r.name)}">${escapeHtml(r.name)}${r.origin ? ' · ' + escapeHtml(r.origin) : ''}</div>
+              ` : '<span class="text-stone-300 font-semibold">— No disponible</span>'}
+            </td>
+            <td class="py-3 px-3 ${isWinC ? 'bg-amber-50/40' : ''}">
+              ${c ? `
+                <div class="font-mono font-black text-sm ${isWinC ? 'text-amber-900' : 'text-stone-900'}">${fmtMoney(c.price)} <span class="text-[10px] font-normal text-stone-500">/ ${escapeHtml(c.unit.toLowerCase())}</span></div>
+                ${c.crate > 0 ? `<div class="text-[10px] font-mono text-stone-500">Bulto (${c.qty}): <strong>${fmtMoney(c.crate)}</strong></div>` : ''}
+                <div class="text-[10px] text-stone-500 truncate max-w-[230px]" title="${escapeHtml(c.name)}">${escapeHtml(c.name)}</div>
+                ${extraCentralHtml}
+              ` : '<span class="text-stone-300 font-semibold">— No disponible</span>'}
+            </td>
+            <td class="py-3 px-3 text-right whitespace-nowrap">${diffHtml}</td>
+            <td class="py-3 px-4 text-center whitespace-nowrap">${winnerBadge}</td>
+          </tr>
+        `;
+      }).join('');
     }
 
     // =========================================================================
@@ -9716,6 +10092,8 @@ function doPost(e) {
 
     async function openExcelSyncModal() {
       const input = document.getElementById('input-sheets-webhook-url');
+      const msg = document.getElementById('sheets-sync-result-msg');
+      const badge = document.getElementById('badge-sheets-webhook-status');
       let currentUrl = (typeof ElementalesDB !== 'undefined') ? ElementalesDB.getSheetsWebhookUrl() : '';
       if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.loadSheetsWebhookConfig) {
         const cfg = await ElementalesFirebase.loadSheetsWebhookConfig();
@@ -9724,6 +10102,37 @@ function doPost(e) {
       if (input) input.value = currentUrl || '';
       updateSheetsWebhookBadge(currentUrl);
       document.getElementById('modal-excel-sync')?.classList.remove('hidden');
+
+      if (currentUrl && typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.checkSheetsWebhookHealth) {
+        if (badge) {
+          badge.textContent = 'Verificando script...';
+          badge.className = 'px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 font-mono text-[10px] font-bold';
+        }
+        const health = await ElementalesFirebase.checkSheetsWebhookHealth(currentUrl);
+        if (health.ok) {
+          if (badge) {
+            badge.textContent = health.hasSupplierUpdater ? 'Activo (Completo ✓)' : 'Activo (Actualizar código)';
+            badge.className = health.hasSupplierUpdater
+              ? 'px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[10px] font-bold'
+              : 'px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-mono text-[10px] font-bold';
+          }
+          if (msg && !health.hasSupplierUpdater) {
+            msg.className = 'text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-2.5';
+            msg.textContent = '⚠️ El Webhook funciona para pedidos, pero falta actualizar el código Apps Script para que también modifique los precios de proveedores (Central Cooperativa / Rumbo).';
+            msg.classList.remove('hidden');
+          }
+        } else {
+          if (badge) {
+            badge.textContent = 'Script roto / sin doPost';
+            badge.className = 'px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-mono text-[10px] font-bold';
+          }
+          if (msg) {
+            msg.className = 'text-xs font-semibold text-rose-800 bg-rose-50 border border-rose-200 rounded-xl p-2.5';
+            msg.textContent = '🚨 ' + (health.reason || 'El Google Apps Script no está respondiendo correctamente. Pegá el código completo de abajo y publicá una Nueva versión.');
+            msg.classList.remove('hidden');
+          }
+        }
+      }
     }
 
     function closeExcelSyncModal() {
