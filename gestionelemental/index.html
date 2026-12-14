@@ -3966,25 +3966,88 @@ function doPost(e) {
         </div>
       </div>
 
-      <!-- Tabla del Compilado (Scrollable) -->
-      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3">
-        <div class="border border-stone-200 rounded-2xl overflow-hidden shadow-xs bg-white">
-          <table class="w-full text-xs text-left border-collapse min-w-[680px]">
-            <thead>
-              <tr class="bg-stone-50 border-b border-stone-200 text-[10px] font-black uppercase tracking-wider text-stone-500">
-                <th class="py-3 px-3 w-10 text-center">#</th>
-                <th class="py-3 px-3">Alimento / Producto Solicitado</th>
-                <th class="py-3 px-3">Proveedor / Cat.</th>
-                <th class="py-3 px-3 text-center font-bold">Cantidad Total</th>
-                <th class="py-3 px-3 text-right">Monto Acumulado</th>
-                <th class="py-3 px-4">Pedidos & Vecin@s</th>
-              </tr>
-            </thead>
-            <tbody id="compiled-products-tbody" class="divide-y divide-stone-100">
-              <!-- Renderizado dinámico -->
-            </tbody>
-          </table>
+      <!-- Pestañas de Vista del Compilado (Qué pedir por proveedor / Tabla completa / Bolsas por vecin@) -->
+      <div class="px-4 sm:px-5 pt-2.5 pb-0 bg-white border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 overflow-x-auto">
+          <button
+            type="button"
+            id="compiled-tab-btn-suppliers"
+            onclick="setCompiledViewTab('suppliers')"
+            class="px-3.5 py-2 rounded-t-xl text-xs font-black border-b-2 border-emerald-600 text-emerald-900 bg-emerald-50/70 cursor-pointer transition-all whitespace-nowrap flex items-center gap-1.5"
+          >
+            <span>🛒</span>
+            <span>Qué pedir a cada proveedor</span>
+            <span id="compiled-tab-suppliers-badge" class="px-1.5 py-0.5 rounded-full bg-emerald-600 text-white font-mono text-[10px]">0</span>
+          </button>
+          <button
+            type="button"
+            id="compiled-tab-btn-table"
+            onclick="setCompiledViewTab('table')"
+            class="px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-stone-900 hover:bg-stone-50 cursor-pointer transition-all whitespace-nowrap flex items-center gap-1.5"
+          >
+            <span>📋</span>
+            <span>Tabla Completa por Producto</span>
+          </button>
+          <button
+            type="button"
+            id="compiled-tab-btn-bags"
+            onclick="setCompiledViewTab('bags')"
+            class="px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-stone-900 hover:bg-stone-50 cursor-pointer transition-all whitespace-nowrap flex items-center gap-1.5"
+          >
+            <span>🧺</span>
+            <span>Armado por Vecin@</span>
+          </button>
         </div>
+        <div id="compiled-supplier-override-reset-wrap" class="hidden pb-1.5">
+          <button
+            type="button"
+            onclick="resetCompiledProviderOverrides()"
+            class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-600 text-[11px] font-bold cursor-pointer"
+            title="Volver todos los productos a su proveedor original"
+          >
+            ↺ Restablecer proveedores
+          </button>
+        </div>
+      </div>
+
+      <!-- Contenido Scrollable del Compilado -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+
+        <!-- VISTA 1: QUÉ PEDIR A CADA PROVEEDOR (Tarjetas directas con kilos/unidades consolidadas + WhatsApp) -->
+        <div id="compiled-view-suppliers" class="space-y-4">
+          <div id="compiled-suppliers-cards-container" class="space-y-4">
+            <!-- Renderizado dinámico por proveedor -->
+          </div>
+        </div>
+
+        <!-- VISTA 2: TABLA COMPLETA POR PRODUCTO -->
+        <div id="compiled-view-table" class="hidden">
+          <div class="border border-stone-200 rounded-2xl overflow-hidden shadow-xs bg-white">
+            <table class="w-full text-xs text-left border-collapse min-w-[680px]">
+              <thead>
+                <tr class="bg-stone-50 border-b border-stone-200 text-[10px] font-black uppercase tracking-wider text-stone-500">
+                  <th class="py-3 px-3 w-10 text-center">#</th>
+                  <th class="py-3 px-3">Alimento / Producto Solicitado</th>
+                  <th class="py-3 px-3">Proveedor / Cat.</th>
+                  <th class="py-3 px-3 text-center font-bold">Cantidad Total</th>
+                  <th class="py-3 px-3 text-right">Monto Acumulado</th>
+                  <th class="py-3 px-4">Pedidos & Vecin@s</th>
+                </tr>
+              </thead>
+              <tbody id="compiled-products-tbody" class="divide-y divide-stone-100">
+                <!-- Renderizado dinámico -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- VISTA 3: ARMADO DE BOLSAS POR VECIN@ -->
+        <div id="compiled-view-bags" class="hidden space-y-3">
+          <div id="compiled-bags-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- Renderizado dinámico por vecin@ -->
+          </div>
+        </div>
+
       </div>
 
       <!-- Pie del Modal -->
@@ -10562,7 +10625,75 @@ function doPost(e) {
     let compiledDateFrom = ''; // YYYY-MM-DD
     let compiledDateTo = '';   // YYYY-MM-DD
     let compiledSortMode = 'provider'; // 'provider' | 'qty' | 'alpha'
+    let compiledViewTab = 'suppliers'; // 'suppliers' | 'table' | 'bags'
     let compiledSelectedOrderIds = new Set();
+    let compiledProviderOverrides = {}; // { baseProductKey: "Nuevo Proveedor" }
+    let compiledCheckedBuyKeys = new Set(); // Checklist visual temporal mientras hacés el pedido
+
+    try {
+      const rawProvOv = localStorage.getItem('elementales_compiled_provider_overrides_v1');
+      if (rawProvOv) {
+        const parsedOv = JSON.parse(rawProvOv);
+        if (parsedOv && typeof parsedOv === 'object') compiledProviderOverrides = parsedOv;
+      }
+    } catch (e) {}
+
+    function saveCompiledProviderOverrides() {
+      try {
+        localStorage.setItem('elementales_compiled_provider_overrides_v1', JSON.stringify(compiledProviderOverrides || {}));
+      } catch (e) {}
+    }
+
+    function setCompiledViewTab(tab) {
+      compiledViewTab = tab || 'suppliers';
+      ['suppliers', 'table', 'bags'].forEach(t => {
+        const btn = document.getElementById(`compiled-tab-btn-${t}`);
+        const view = document.getElementById(`compiled-view-${t}`);
+        if (view) view.classList.toggle('hidden', t !== compiledViewTab);
+        if (btn) {
+          btn.className = t === compiledViewTab
+            ? 'px-3.5 py-2 rounded-t-xl text-xs font-black border-b-2 border-emerald-600 text-emerald-900 bg-emerald-50/70 cursor-pointer transition-all whitespace-nowrap flex items-center gap-1.5'
+            : 'px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-stone-900 hover:bg-stone-50 cursor-pointer transition-all whitespace-nowrap flex items-center gap-1.5';
+        }
+      });
+    }
+
+    function changeCompiledItemProvider(baseKey, newProvider) {
+      if (!baseKey) return;
+      if (newProvider === '__custom__') {
+        const custom = window.prompt('Escribí el nombre del proveedor al que le vas a pedir este producto:', '');
+        if (!custom || !custom.trim()) {
+          renderCompiledProductsTable();
+          return;
+        }
+        compiledProviderOverrides[baseKey] = custom.trim();
+      } else if (!newProvider) {
+        delete compiledProviderOverrides[baseKey];
+      } else {
+        compiledProviderOverrides[baseKey] = newProvider;
+      }
+      saveCompiledProviderOverrides();
+      renderCompiledProductsTable();
+      if (typeof showElementalesToast === 'function') {
+        showElementalesToast(`✓ Producto reasignado a "${compiledProviderOverrides[baseKey]}".`, 'success');
+      }
+    }
+
+    function resetCompiledProviderOverrides() {
+      compiledProviderOverrides = {};
+      saveCompiledProviderOverrides();
+      renderCompiledProductsTable();
+      if (typeof showElementalesToast === 'function') {
+        showElementalesToast('✓ Todos los productos volvieron a su proveedor original.', 'info');
+      }
+    }
+
+    function toggleCompiledBuyCheck(buyKey, checked) {
+      if (!buyKey) return;
+      if (checked) compiledCheckedBuyKeys.add(buyKey);
+      else compiledCheckedBuyKeys.delete(buyKey);
+      renderCompiledProductsTable();
+    }
 
     function getOrderUniqueKey(o) {
       return String((o && (o.id || o.number)) || '').trim();
@@ -10719,6 +10850,7 @@ function doPost(e) {
       syncCompiledSelectionToCandidates(preselected);
 
       updateCompiledFilterPillsUI();
+      setCompiledViewTab(compiledViewTab || 'suppliers');
       renderCompiledProductsTable();
       document.getElementById('modal-compiled-products')?.classList.remove('hidden');
     }
@@ -10875,7 +11007,81 @@ function doPost(e) {
       }
 
       const category = (item && (item.category || item.categoria)) || (prod && (prod.subcategory || prod.category)) || 'General';
-      return { provider: String(provider).trim(), category: String(category).trim() };
+      const rawUnit = (item && (item.unit || item.unidad || item.presentation)) || (prod && (prod.unit || prod.presentation)) || '';
+      return {
+        provider: String(provider).trim(),
+        category: String(category).trim(),
+        rawUnit: String(rawUnit).trim()
+      };
+    }
+
+    function parseCompiledBuyingSpec(cleanName, item, meta) {
+      let baseName = String(cleanName || 'Alimento').trim();
+      let multiplier = 1;
+      let unitType = 'u'; // 'kg' | 'atado' | 'maple' | 'docena' | 'bandeja' | 'bolson' | 'litro' | 'u'
+      let presentationTag = '';
+
+      // 1. Detectar fracciones explícitas: (1/2 kg), (1/4 kg), (500 g)
+      const mHalf = baseName.match(/\(\s*1\/2\s*kg\s*\)/i);
+      const mQuarter = baseName.match(/\(\s*1\/4\s*kg\s*\)/i);
+      const mCrate = baseName.match(/\(\s*caj[oó]n\s*\(\s*(\d+(?:[.,]\d+)?)\s*(kg|atados?|unid(?:ades)?|u\.?)\s*\)\s*\)/i);
+
+      if (mHalf || (item && item.isFraction && Number(item.multiplier) === 0.5)) {
+        multiplier = 0.5;
+        unitType = 'kg';
+        presentationTag = '1/2 kg';
+        baseName = baseName.replace(/\s*\(\s*1\/2\s*kg\s*\)/i, '').trim();
+      } else if (mQuarter || (item && item.isFraction && Number(item.multiplier) === 0.25)) {
+        multiplier = 0.25;
+        unitType = 'kg';
+        presentationTag = '1/4 kg';
+        baseName = baseName.replace(/\s*\(\s*1\/4\s*kg\s*\)/i, '').trim();
+      } else if (mCrate) {
+        multiplier = parseFloat(mCrate[1].replace(',', '.')) || 1;
+        const cu = mCrate[2].toLowerCase();
+        unitType = cu.startsWith('kg') ? 'kg' : (cu.startsWith('atad') ? 'atado' : 'u');
+        presentationTag = `Cajón ${mCrate[1]} ${cu}`;
+        baseName = baseName.replace(mCrate[0], '').trim();
+      } else {
+        const uSrc = (meta.rawUnit + ' ' + baseName).toLowerCase();
+        if (/\bbols[oó]n\b/.test(uSrc)) unitType = 'bolson';
+        else if (/\bmaple\b/.test(uSrc)) unitType = 'maple';
+        else if (/\bdocena\b/.test(uSrc)) unitType = 'docena';
+        else if (/\bbandeja\b/.test(uSrc)) unitType = 'bandeja';
+        else if (/\batado\b|\batados\b/.test(uSrc)) unitType = 'atado';
+        else if (/\b(kg|kilo|kilos|1\s*kg)\b/.test(uSrc)) unitType = 'kg';
+        else if (/\b(litro|litros|1\s*l)\b/.test(uSrc)) unitType = 'litro';
+        else if (/\b(acelga|espinaca|kale|r[uú]cula|radicheta|perejil|cilantro|albahaca|verdeo|puerro|apio|lechuga|ciboulette)\b/.test(baseName.toLowerCase())) {
+          unitType = 'atado';
+        } else if (/\b(ajo|coliflor|br[oó]coli|repollo|hinojo|choclo|palta)\b/.test(baseName.toLowerCase())) {
+          unitType = (meta.rawUnit.toLowerCase().includes('kg')) ? 'kg' : 'u';
+        } else if (/fruta|verdura|huerta|pesado/i.test(meta.category)) {
+          unitType = 'kg';
+        } else {
+          unitType = 'u';
+        }
+      }
+
+      const baseKey = normalizeCompiledLookupName(baseName) || baseName.toLowerCase();
+      return { baseName, baseKey, multiplier, unitType, presentationTag };
+    }
+
+    function formatBuyingQtyWithUnit(amount, unitType) {
+      const n = Math.round(Number(amount || 0) * 100) / 100;
+      const numStr = (Math.abs(n - Math.round(n)) < 0.001)
+        ? String(Math.round(n))
+        : String(n).replace('.', ',');
+      const singular = Math.abs(n - 1) < 0.001;
+      switch (unitType) {
+        case 'kg': return `${numStr} kg`;
+        case 'atado': return `${numStr} ${singular ? 'atado' : 'atados'}`;
+        case 'maple': return `${numStr} ${singular ? 'maple' : 'maples'}`;
+        case 'docena': return `${numStr} ${singular ? 'docena' : 'docenas'}`;
+        case 'bandeja': return `${numStr} ${singular ? 'bandeja' : 'bandejas'}`;
+        case 'bolson': return `${numStr} ${singular ? 'bolsón' : 'bolsones'}`;
+        case 'litro': return `${numStr} ${singular ? 'litro' : 'litros'}`;
+        default: return `${numStr} ${singular ? 'unidad' : 'unidades'}`;
+      }
     }
 
     function formatQtyClean(q) {
@@ -10884,11 +11090,12 @@ function doPost(e) {
       return String(Math.round(n * 100) / 100);
     }
 
-    // FUENTE ÚNICA DE VERDAD: usada por la tabla en pantalla, la impresión, el Excel y el CSV
+    // FUENTE ÚNICA DE VERDAD: usada por Tarjetas por Proveedor, Tabla Completa, Bolsas, Impresión, Texto y CSV
     function buildCompiledProductsData() {
       const list = getCompiledActiveOrders();
       const lookup = buildAdminProductLookupMap();
       const summaryMap = {};
+      const buyingMap = {}; // Agrupación consolidada por (proveedor + producto base + unidad de compra)
 
       list.forEach(order => {
         const isLunar = isLunarOrder(order);
@@ -10913,13 +11120,21 @@ function doPost(e) {
 
             const cleanName = String(name || 'Alimento').trim();
             const meta = resolveCompiledProductMeta(typeof item === 'object' ? item : null, cleanName, lookup);
+            const buySpec = parseCompiledBuyingSpec(cleanName, typeof item === 'object' ? item : null, meta);
+            const effectiveProvider = compiledProviderOverrides[buySpec.baseKey] || meta.provider;
+
             if (!summaryMap[cleanName]) {
               summaryMap[cleanName] = {
                 name: cleanName,
-                provider: meta.provider,
+                baseName: buySpec.baseName,
+                baseKey: buySpec.baseKey,
+                provider: effectiveProvider,
+                originalProvider: meta.provider,
                 category: meta.category,
+                unitType: buySpec.unitType,
                 unitPrice: price || (qty > 0 ? Math.round(total / qty) : 0),
                 totalQty: 0,
+                totalBuyAmount: 0,
                 totalAmount: 0,
                 ordersList: [],
                 isLunar: false,
@@ -10927,7 +11142,9 @@ function doPost(e) {
               };
             }
 
+            summaryMap[cleanName].provider = effectiveProvider;
             summaryMap[cleanName].totalQty = Math.round((summaryMap[cleanName].totalQty + qty) * 1000) / 1000;
+            summaryMap[cleanName].totalBuyAmount = Math.round((summaryMap[cleanName].totalBuyAmount + (qty * buySpec.multiplier)) * 1000) / 1000;
             summaryMap[cleanName].totalAmount += total;
             if (!summaryMap[cleanName].unitPrice && price > 0) summaryMap[cleanName].unitPrice = price;
             summaryMap[cleanName].ordersList.push({
@@ -10941,6 +11158,30 @@ function doPost(e) {
 
             if (isLunar) summaryMap[cleanName].isLunar = true;
             else summaryMap[cleanName].isSemanal = true;
+
+            // Consolidado real de compra para el proveedor (ej: 1x Mango 1/2 kg + 1x Mango 1 kg = 1,5 kg de Mango)
+            const buyKey = `${effectiveProvider}||${buySpec.baseKey}||${buySpec.unitType}`;
+            if (!buyingMap[buyKey]) {
+              buyingMap[buyKey] = {
+                buyKey,
+                baseKey: buySpec.baseKey,
+                baseName: buySpec.baseName,
+                provider: effectiveProvider,
+                originalProvider: meta.provider,
+                category: meta.category,
+                unitType: buySpec.unitType,
+                totalBuyAmount: 0,
+                totalAmount: 0,
+                presentations: {},
+                clients: []
+              };
+            }
+            const bm = buyingMap[buyKey];
+            bm.totalBuyAmount = Math.round((bm.totalBuyAmount + (qty * buySpec.multiplier)) * 1000) / 1000;
+            bm.totalAmount += total;
+            const presLabel = buySpec.presentationTag || formatBuyingQtyWithUnit(buySpec.multiplier, buySpec.unitType);
+            bm.presentations[presLabel] = Math.round(((bm.presentations[presLabel] || 0) + qty) * 1000) / 1000;
+            bm.clients.push(`${formatQtyClean(qty)}x ${clientNameStr.split(' ')[0]}${buySpec.presentationTag ? ` (${buySpec.presentationTag})` : ''}`);
           });
         }
       });
@@ -10951,7 +11192,6 @@ function doPost(e) {
       } else if (compiledSortMode === 'alpha') {
         items.sort((a, b) => a.name.localeCompare(b.name, 'es'));
       } else {
-        // Agrupar por Proveedor → Categoría → Alimento (A-Z)
         items.sort((a, b) =>
           a.provider.localeCompare(b.provider, 'es')
           || a.category.localeCompare(b.category, 'es')
@@ -10969,7 +11209,23 @@ function doPost(e) {
         g.totalUnits = Math.round((g.totalUnits + p.totalQty) * 1000) / 1000;
         g.totalAmount += p.totalAmount;
       });
-      const groupsByProvider = Array.from(providerGroupsMap.values());
+      const groupsByProvider = Array.from(providerGroupsMap.values())
+        .sort((a, b) => b.items.length - a.items.length || a.provider.localeCompare(b.provider, 'es'));
+
+      // Construir grupos consolidados de COMPRA POR PROVEEDOR ("Qué pedir a cada proveedor")
+      const buyingByProviderMap = new Map();
+      Object.values(buyingMap)
+        .sort((a, b) => a.provider.localeCompare(b.provider, 'es') || a.category.localeCompare(b.category, 'es') || a.baseName.localeCompare(b.baseName, 'es'))
+        .forEach(bItem => {
+          if (!buyingByProviderMap.has(bItem.provider)) {
+            buyingByProviderMap.set(bItem.provider, { provider: bItem.provider, lines: [], totalAmount: 0 });
+          }
+          const grp = buyingByProviderMap.get(bItem.provider);
+          grp.lines.push(bItem);
+          grp.totalAmount += bItem.totalAmount;
+        });
+      const buyingGroups = Array.from(buyingByProviderMap.values())
+        .sort((a, b) => b.lines.length - a.lines.length || a.provider.localeCompare(b.provider, 'es'));
 
       const foodsCount = items.length;
       const totalUnits = Math.round(items.reduce((acc, p) => acc + p.totalQty, 0) * 1000) / 1000;
@@ -10980,7 +11236,239 @@ function doPost(e) {
           ? 'Compra Semanal'
           : (compiledProductsFilter === 'nodo' ? 'Compra en Nodo' : 'Todos los Pedidos'));
 
-      return { orders: list, items, groupsByProvider, foodsCount, totalUnits, totalMoney, scopeLabel };
+      return { orders: list, items, groupsByProvider, buyingGroups, foodsCount, totalUnits, totalMoney, scopeLabel };
+    }
+
+    function buildSingleSupplierOrderMessage(group) {
+      const todayStr = new Date().toLocaleDateString('es-AR');
+      const lines = [];
+      lines.push(`Hola ${group.provider}! Te paso el pedido de Elementales Comunidad (${todayStr}):`);
+      lines.push('');
+
+      // Agrupar por categoría dentro del mensaje para que sea súper claro
+      const byCat = new Map();
+      (group.lines || []).forEach(ln => {
+        const cat = ln.category || 'General';
+        if (!byCat.has(cat)) byCat.set(cat, []);
+        byCat.get(cat).push(ln);
+      });
+
+      const multiCat = byCat.size > 1;
+      byCat.forEach((catLines, catName) => {
+        if (multiCat) lines.push(`*${catName.toUpperCase()}*`);
+        catLines.forEach(ln => {
+          const qtyTxt = formatBuyingQtyWithUnit(ln.totalBuyAmount, ln.unitType);
+          lines.push(`• ${qtyTxt} de ${ln.baseName}`);
+        });
+        if (multiCat) lines.push('');
+      });
+
+      if (!multiCat) lines.push('');
+      lines.push('¡Muchas gracias!');
+      return lines.join('\n');
+    }
+
+    function copySupplierOrderMessage(providerName) {
+      const data = buildCompiledProductsData();
+      const group = (data.buyingGroups || []).find(g => g.provider === providerName);
+      if (!group) return;
+      const msg = buildSingleSupplierOrderMessage(group);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(() => {
+          if (typeof showElementalesToast === 'function') {
+            showElementalesToast(`✓ Pedido para ${providerName} copiado (${group.lines.length} ítems). Pegalo directo en WhatsApp.`, 'success');
+          }
+        }).catch(() => {
+          window.prompt(`Copiá el pedido para ${providerName}:`, msg);
+        });
+      } else {
+        window.prompt(`Copiá el pedido para ${providerName}:`, msg);
+      }
+    }
+
+    function sendSupplierOrderWhatsApp(providerName) {
+      const data = buildCompiledProductsData();
+      const group = (data.buyingGroups || []).find(g => g.provider === providerName);
+      if (!group) return;
+      const msg = buildSingleSupplierOrderMessage(group);
+      const url = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function renderCompiledSuppliersView(data) {
+      const container = document.getElementById('compiled-suppliers-cards-container');
+      const tabBadge = document.getElementById('compiled-tab-suppliers-badge');
+      const resetWrap = document.getElementById('compiled-supplier-override-reset-wrap');
+      if (tabBadge) tabBadge.textContent = (data.buyingGroups || []).length;
+      if (resetWrap) resetWrap.classList.toggle('hidden', Object.keys(compiledProviderOverrides || {}).length === 0);
+      if (!container) return;
+
+      if (!data.buyingGroups || data.buyingGroups.length === 0) {
+        container.innerHTML = `
+          <div class="py-12 text-center text-stone-500 bg-white border border-stone-200 rounded-2xl">
+            <span class="text-3xl block mb-2">🛒</span>
+            Seleccioná al menos 1 pedido arriba para ver qué pedirle a cada proveedor.
+          </div>
+        `;
+        return;
+      }
+
+      const knownProviders = Array.from(new Set([
+        'Rumbo Orgánico',
+        'Central Cooperativa',
+        'Celio',
+        'VRDE Club',
+        'Bendita Manteca',
+        ...(data.buyingGroups.map(g => g.provider))
+      ])).sort((a, b) => a.localeCompare(b, 'es'));
+
+      container.innerHTML = data.buyingGroups.map((g, gi) => {
+        const provEsc = escapeHtmlAttr(g.provider);
+        const provJs = g.provider.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const msgPreview = escapeHtmlAttr(buildSingleSupplierOrderMessage(g));
+
+        const rowsHtml = g.lines.map(ln => {
+          const isChecked = compiledCheckedBuyKeys.has(ln.buyKey);
+          const qtyStr = formatBuyingQtyWithUnit(ln.totalBuyAmount, ln.unitType);
+          const buyKeyJs = ln.buyKey.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+          const baseKeyJs = ln.baseKey.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+          const isMoved = ln.provider !== ln.originalProvider;
+
+          const presEntries = Object.entries(ln.presentations || {});
+          const presDetail = (presEntries.length > 1 || (presEntries.length === 1 && /1\/2|1\/4|caj[oó]n/i.test(presEntries[0][0])))
+            ? presEntries.map(([k, v]) => `${formatQtyClean(v)}x ${k}`).join(' + ')
+            : '';
+
+          const provOptions = knownProviders.map(pName =>
+            `<option value="${escapeHtmlAttr(pName)}" ${pName === ln.provider ? 'selected' : ''}>${escapeHtmlAttr(pName)}</option>`
+          ).join('') + `<option value="__custom__">➕ Otro proveedor...</option>`;
+
+          return `
+            <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 px-3.5 py-2.5 border-b border-stone-100 last:border-b-0 transition-colors ${isChecked ? 'bg-emerald-50/50 opacity-70' : 'hover:bg-amber-50/30'}">
+              <label class="flex items-center gap-2.5 flex-1 min-w-[220px] cursor-pointer">
+                <input
+                  type="checkbox"
+                  ${isChecked ? 'checked' : ''}
+                  onchange="toggleCompiledBuyCheck('${buyKeyJs}', this.checked)"
+                  class="w-4 h-4 rounded border-stone-300 text-emerald-600 cursor-pointer shrink-0"
+                />
+                <span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-950 font-black font-mono text-xs sm:text-sm whitespace-nowrap shadow-2xs min-w-[82px] text-center">
+                  ${escapeHtmlAttr(qtyStr)}
+                </span>
+                <div class="min-w-0">
+                  <div class="font-black text-stone-900 text-xs sm:text-sm ${isChecked ? 'line-through text-stone-500' : ''}">
+                    ${escapeHtmlAttr(ln.baseName)}
+                    ${isMoved ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 text-[9px] font-bold">Movido</span>` : ''}
+                  </div>
+                  <div class="text-[10px] text-stone-500 truncate">
+                    <span>${escapeHtmlAttr(ln.category)}</span>
+                    ${presDetail ? ` · <span class="font-mono text-amber-800 font-bold">${escapeHtmlAttr(presDetail)}</span>` : ''}
+                    · <span>${escapeHtmlAttr(ln.clients.join(', '))}</span>
+                  </div>
+                </div>
+              </label>
+
+              <div class="flex items-center gap-2 shrink-0 ml-auto">
+                <span class="font-mono font-bold text-xs text-emerald-800 whitespace-nowrap">$${Math.round(ln.totalAmount).toLocaleString('es-AR')}</span>
+                <select
+                  onchange="changeCompiledItemProvider('${baseKeyJs}', this.value)"
+                  title="Cambiar a qué proveedor pedir este producto"
+                  class="px-2 py-1 rounded-lg bg-stone-50 hover:bg-stone-100 border border-stone-200 text-[10px] font-bold text-stone-600 outline-none focus:border-emerald-500 cursor-pointer max-w-[140px]"
+                >
+                  ${provOptions}
+                </select>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white border-2 border-stone-200 rounded-2xl overflow-hidden shadow-xs">
+            <div class="px-4 py-3 bg-gradient-to-r from-emerald-900 to-emerald-800 text-white flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-lg">📦</span>
+                  <h4 class="font-black text-sm sm:text-base tracking-tight">Pedir a: ${provEsc}</h4>
+                  <span class="px-2 py-0.5 rounded-full bg-white/15 text-emerald-100 font-mono text-[10px] font-bold">${g.lines.length} producto${g.lines.length === 1 ? '' : 's'}</span>
+                </div>
+                <p class="text-[11px] text-emerald-200/90 mt-0.5 font-mono">
+                  Subtotal estimado: <strong class="text-white">$${Math.round(g.totalAmount).toLocaleString('es-AR')}</strong> · Podés tildar a medida que pedís o mover ítems a otro proveedor
+                </p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="copySupplierOrderMessage('${provJs}')"
+                  class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-950 font-black text-xs shadow-xs cursor-pointer transition-all flex items-center gap-1"
+                  title="Copiar mensaje listo para enviar a ${provEsc}"
+                >
+                  <span>📋</span>
+                  <span>Copiar pedido</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="sendSupplierOrderWhatsApp('${provJs}')"
+                  class="px-3 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-black text-xs shadow-xs cursor-pointer transition-all flex items-center gap-1"
+                  title="Abrir WhatsApp con el pedido listo para ${provEsc}"
+                >
+                  <span>💬</span>
+                  <span>WhatsApp</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="divide-y divide-stone-100">
+              ${rowsHtml}
+            </div>
+
+            <details class="bg-stone-50/80 border-t border-stone-200 px-4 py-2 text-xs">
+              <summary class="cursor-pointer font-bold text-stone-600 hover:text-stone-900 select-none text-[11px]">
+                👁️ Ver mensaje listo para enviar a ${provEsc}
+              </summary>
+              <pre class="mt-2 p-3 bg-white border border-stone-200 rounded-xl text-[11px] font-mono text-stone-800 whitespace-pre-wrap select-all">${msgPreview}</pre>
+            </details>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCompiledBagsView(data) {
+      const container = document.getElementById('compiled-bags-cards-container');
+      if (!container) return;
+
+      if (!data.orders || data.orders.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full py-10 text-center text-stone-500 bg-white border border-stone-200 rounded-2xl">
+            Seleccioná al menos 1 pedido arriba para ver el armado de bolsas.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = data.orders.map(o => {
+        const itemsArr = Array.isArray(o.items) ? o.items : [];
+        const itemsHtml = itemsArr.map(it => {
+          const n = typeof it === 'string' ? it : (it.name || it.nombre || '');
+          const q = typeof it === 'string' ? 1 : (Number(it.qty || it.cantidad || 1) || 1);
+          return `<li class="flex items-center gap-2 py-1 border-b border-stone-100 last:border-b-0 text-xs">
+            <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-950 font-mono font-black text-[11px]">${formatQtyClean(q)}x</span>
+            <span class="text-stone-800 font-semibold">${escapeHtmlAttr(n)}</span>
+          </li>`;
+        }).join('');
+
+        return `
+          <div class="bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-2xs">
+            <div class="px-4 py-2.5 bg-stone-50 border-b border-stone-200 flex items-center justify-between gap-2">
+              <div>
+                <h5 class="font-black text-stone-900 text-sm">${escapeHtmlAttr(o.clientName || 'Cliente')}</h5>
+                <p class="text-[10px] text-stone-500 font-mono">#${escapeHtmlAttr(getOrderUniqueKey(o))} · ${escapeHtmlAttr(o.dateStr || '')} · ${escapeHtmlAttr(o.nodoNombre || '')}</p>
+              </div>
+              <span class="font-mono font-black text-xs text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-xl border border-emerald-200">$${Math.round(Number(o.total || 0)).toLocaleString('es-AR')}</span>
+            </div>
+            <ul class="p-3">${itemsHtml}</ul>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderCompiledOrderChips() {
@@ -11024,6 +11512,8 @@ function doPost(e) {
 
       renderCompiledOrderChips();
       const data = buildCompiledProductsData();
+      renderCompiledSuppliersView(data);
+      renderCompiledBagsView(data);
 
       const mOrders = document.getElementById('compiled-metric-orders-count');
       if (mOrders) mOrders.textContent = data.orders.length;
@@ -11232,24 +11722,24 @@ function doPost(e) {
     function buildCompiledPlainTextReport(data) {
       const todayStr = new Date().toLocaleDateString('es-AR');
       const lines = [];
-      lines.push(`ELEMENTALES COMUNIDAD — COMPILADO POR PRODUCTO (${data.scopeLabel})`);
+      lines.push(`ELEMENTALES COMUNIDAD — QUÉ PEDIR A CADA PROVEEDOR (${data.scopeLabel})`);
       lines.push(`Fecha: ${todayStr} | Pedidos incluidos: ${data.orders.length}`);
       lines.push(`Vecin@s: ${data.orders.map(o => `${o.clientName || 'Cliente'} (#${getOrderUniqueKey(o)})`).join(', ')}`);
       lines.push('================================================================');
       lines.push('');
 
-      data.groupsByProvider.forEach(g => {
-        lines.push(`📦 PROVEEDOR: ${g.provider.toUpperCase()} (${g.items.length} productos · ${formatQtyClean(g.totalUnits)} u. · $${Math.round(g.totalAmount).toLocaleString('es-AR')})`);
+      (data.buyingGroups || []).forEach(g => {
+        lines.push(`📦 PEDIR A: ${g.provider.toUpperCase()} (${g.lines.length} productos · Subtotal est.: $${Math.round(g.totalAmount).toLocaleString('es-AR')})`);
         lines.push('----------------------------------------------------------------');
-        g.items.forEach(p => {
-          const buyers = p.ordersList.map(o => `${formatQtyClean(o.qty)}x ${o.clientName.split(' ')[0]}`).join(', ');
-          lines.push(`- ${formatQtyClean(p.totalQty)}x ${p.name}  [$${Math.round(p.totalAmount).toLocaleString('es-AR')}]  (${buyers})`);
+        g.lines.forEach(ln => {
+          const qtyTxt = formatBuyingQtyWithUnit(ln.totalBuyAmount, ln.unitType);
+          lines.push(`  [ ] ${qtyTxt} de ${ln.baseName}  ($${Math.round(ln.totalAmount).toLocaleString('es-AR')})  [${ln.clients.join(', ')}]`);
         });
         lines.push('');
       });
 
       lines.push('================================================================');
-      lines.push(`TOTAL GENERAL: ${data.foodsCount} alimentos distintos | ${formatQtyClean(data.totalUnits)} unidades | Subtotal productos: $${Math.round(data.totalMoney).toLocaleString('es-AR')}`);
+      lines.push(`TOTAL GENERAL: ${data.foodsCount} alimentos | ${formatQtyClean(data.totalUnits)} ítems | Subtotal productos: $${Math.round(data.totalMoney).toLocaleString('es-AR')}`);
       lines.push('================================================================');
       lines.push('');
       lines.push('ARMADO DE BOLSAS POR VECIN@:');
