@@ -3813,17 +3813,17 @@ function doPost(e) {
   <!-- ========================================================================= -->
   <!-- MODAL: COMPILADO DE PEDIDOS POR ALIMENTO                                   -->
   <!-- ========================================================================= -->
-  <div id="modal-compiled-products" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-white border border-stone-200 rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col text-stone-900 shadow-2xl overflow-hidden animate-fade-in">
+  <div id="modal-compiled-products" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white border border-stone-200 rounded-3xl max-w-5xl w-full max-h-[94vh] flex flex-col text-stone-900 shadow-2xl overflow-hidden animate-fade-in">
       
       <!-- Encabezado del Modal -->
-      <div class="p-5 sm:p-6 border-b border-stone-200 bg-amber-50/40 flex items-start justify-between gap-4 shrink-0">
+      <div class="p-4 sm:p-5 border-b border-stone-200 bg-amber-50/40 flex items-start justify-between gap-4 shrink-0">
         <div class="flex items-center gap-3">
-          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 border border-amber-300 flex items-center justify-center text-2xl font-bold shrink-0 shadow-2xs">
+          <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-800 border border-amber-300 flex items-center justify-center text-2xl font-bold shrink-0 shadow-2xs">
             📋
           </div>
           <div>
-            <div class="flex items-center gap-2 mb-0.5">
+            <div class="flex flex-wrap items-center gap-2 mb-0.5">
               <span class="text-[10px] font-black uppercase tracking-wider text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-300 font-mono">
                 Logística & Productores
               </span>
@@ -3831,103 +3831,144 @@ function doPost(e) {
                 Todos los pedidos
               </span>
             </div>
-            <h3 class="font-black text-xl text-stone-900 font-heading">
+            <h3 class="font-black text-lg sm:text-xl text-stone-900 font-heading">
               Compilado Consolidado por Producto
             </h3>
             <p class="text-xs text-stone-500 mt-0.5">
-              Resumen acumulado de alimentos para fraccionamiento, mesa de entrega y compras directas a productores.
+              Elegí los pedidos o fechas a compilar. Lo que ves acá es exactamente lo que se exporta a Excel, CSV o Impresión.
             </p>
           </div>
         </div>
         <button type="button" onclick="closeCompiledProductsModal()" class="text-stone-400 hover:text-stone-700 font-bold text-lg p-1.5 cursor-pointer">✕</button>
       </div>
 
-      <!-- Barra de Filtros y Métricas Rápidas del Compilado -->
-      <div class="p-4 sm:p-5 border-b border-stone-200 bg-stone-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+      <!-- Barra de Filtros, Selección de Pedidos y Acciones -->
+      <div class="p-3.5 sm:p-4 border-b border-stone-200 bg-stone-50/70 space-y-3 shrink-0">
         
-        <!-- Filtro rápido dentro del compilado (oculto cuando se gestiona una única tienda) -->
-        <div id="compiled-filter-container" class="hidden items-center gap-2">
-          <span class="text-xs font-bold text-stone-600">Ver:</span>
-          <div class="inline-flex rounded-xl bg-white border border-stone-300 p-0.5 shadow-2xs" id="compiled-filter-pills">
+        <!-- Fila 1: Filtros de Carpeta, Fechas, Orden y Botones de Exportación -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Filtro rápido de tienda (oculto cuando se gestiona una única tienda) -->
+            <div id="compiled-filter-container" class="hidden items-center gap-1.5">
+              <div class="inline-flex rounded-xl bg-white border border-stone-300 p-0.5 shadow-2xs" id="compiled-filter-pills">
+                <button type="button" onclick="setCompiledProductsFilter('todos')" id="compiled-pill-todos" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-900 text-white cursor-pointer transition-all">Todos</button>
+                <button type="button" onclick="setCompiledProductsFilter('lunar')" id="compiled-pill-lunar" class="px-2.5 py-1 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900 cursor-pointer transition-all">🌕 Lunar</button>
+                <button type="button" onclick="setCompiledProductsFilter('semanal')" id="compiled-pill-semanal" class="px-2.5 py-1 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900 cursor-pointer transition-all">🌱 Semanal</button>
+              </div>
+            </div>
+
+            <!-- Carpeta / Alcance -->
+            <select id="compiled-folder-select" onchange="onCompiledFolderFilterChange(this.value)" class="px-2.5 py-1.5 rounded-xl bg-white border border-stone-300 text-xs font-bold text-stone-700 outline-none focus:border-emerald-500 cursor-pointer" title="Elegir carpeta o pedidos activos">
+              <option value="active">📥 Solo activos (sin archivar)</option>
+              <option value="all">🗂️ Todos (incl. archivados)</option>
+            </select>
+
+            <!-- Rango de fechas -->
+            <div class="inline-flex items-center gap-1 bg-white border border-stone-300 rounded-xl px-2 py-1 text-xs">
+              <span class="text-stone-400 font-bold text-[10px]">Desde</span>
+              <input type="date" id="compiled-date-from" onchange="onCompiledDateFilterChange()" class="text-xs font-mono text-stone-700 outline-none bg-transparent" />
+              <span class="text-stone-300">→</span>
+              <input type="date" id="compiled-date-to" onchange="onCompiledDateFilterChange()" class="text-xs font-mono text-stone-700 outline-none bg-transparent" />
+            </div>
+
+            <button type="button" onclick="setCompiledThisWeekFilter()" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-bold cursor-pointer transition-all" title="Filtrar solo pedidos desde la apertura de esta semana (sábado)">
+              📅 Esta semana
+            </button>
+            <button type="button" onclick="clearCompiledDateFilter()" id="compiled-clear-dates-btn" class="hidden px-2 py-1.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-700 text-xs font-bold cursor-pointer transition-all" title="Quitar filtro de fechas">
+              ✕ Fechas
+            </button>
+
+            <!-- Orden / Agrupación -->
+            <select id="compiled-sort-select" onchange="onCompiledSortChange(this.value)" class="px-2.5 py-1.5 rounded-xl bg-white border border-stone-300 text-xs font-bold text-stone-700 outline-none focus:border-emerald-500 cursor-pointer" title="Cómo ordenar y agrupar el compilado">
+              <option value="provider">📦 Agrupar por Proveedor</option>
+              <option value="qty">🔢 Mayor Cantidad</option>
+              <option value="alpha">🔤 Alfabético (A-Z)</option>
+            </select>
+          </div>
+
+          <!-- Acciones del Compilado: Imprimir, Excel y CSV -->
+          <div class="flex flex-wrap items-center gap-1.5">
             <button 
               type="button" 
-              onclick="setCompiledProductsFilter('todos')" 
-              id="compiled-pill-todos"
-              class="px-3 py-1 rounded-lg text-xs font-bold bg-stone-900 text-white cursor-pointer transition-all"
+              onclick="printCompiledProductsReport()" 
+              class="px-3 py-1.5 rounded-xl bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 font-bold text-xs shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer"
+              title="Imprimir planilla organizada para mesa de armado y compra"
             >
-              Todos
+              <span>🖨️</span>
+              <span>Imprimir</span>
             </button>
             <button 
               type="button" 
-              onclick="setCompiledProductsFilter('lunar')" 
-              id="compiled-pill-lunar"
-              class="px-3 py-1 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900 cursor-pointer transition-all"
+              onclick="exportCompiledProductsExcel()" 
+              class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer"
+              title="Descargar planilla Excel (.xls) organizada por proveedor y por vecin@"
             >
-              🌕 Compra Lunar
+              <span>📊</span>
+              <span>Exportar Excel</span>
             </button>
             <button 
               type="button" 
-              onclick="setCompiledProductsFilter('semanal')" 
-              id="compiled-pill-semanal"
-              class="px-3 py-1 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900 cursor-pointer transition-all"
+              onclick="exportCompiledProductsCSV()" 
+              class="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-900 text-white font-bold text-xs shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer"
+              title="Descargar archivo CSV compatible con Excel en español"
             >
-              🌱 Compra Semanal
+              <span>📥</span>
+              <span>CSV</span>
             </button>
           </div>
         </div>
 
-        <!-- Acciones del Compilado: Imprimir y CSV -->
-        <div class="flex items-center gap-2">
-          <button 
-            type="button" 
-            onclick="printCompiledProductsReport()" 
-            class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 font-bold text-xs shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer"
-            title="Imprimir planilla para mesa de armado y fraccionamiento"
-          >
-            <span>🖨️</span>
-            <span>Imprimir Planilla</span>
-          </button>
-          <button 
-            type="button" 
-            onclick="exportCompiledProductsCSV()" 
-            class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer"
-            title="Descargar compilado en Excel / CSV"
-          >
-            <span>📥</span>
-            <span>Exportar CSV</span>
-          </button>
+        <!-- Fila 2: Selector Directo de Pedidos Incluidos (Checkboxes por pedido) -->
+        <div class="bg-white border border-stone-200 rounded-2xl p-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span id="compiled-orders-selector-label" class="text-[11px] font-black text-stone-700 uppercase tracking-wide flex items-center gap-1.5">
+              <span>🧾 Pedidos incluidos en el compilado:</span>
+              <span id="compiled-selected-orders-count" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[10px]">0 / 0</span>
+            </span>
+            <div class="flex items-center gap-1.5 text-[11px]">
+              <button type="button" onclick="selectAllCompiledOrders(true)" class="px-2 py-0.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold cursor-pointer">✓ Marcar todos</button>
+              <button type="button" onclick="selectAllCompiledOrders(false)" class="px-2 py-0.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold cursor-pointer">✕ Ninguno</button>
+            </div>
+          </div>
+          <div id="compiled-orders-chips" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto pr-1">
+            <!-- Chips de pedidos renderizados dinámicamente -->
+          </div>
         </div>
 
       </div>
 
       <!-- Resumen Numérico Superior -->
-      <div class="grid grid-cols-3 gap-2 px-5 py-3 bg-stone-100/50 border-b border-stone-200 text-center text-xs shrink-0">
+      <div class="grid grid-cols-4 gap-2 px-5 py-2.5 bg-stone-100/50 border-b border-stone-200 text-center text-xs shrink-0">
+        <div>
+          <span class="text-[10px] text-stone-400 font-bold uppercase tracking-wider block font-mono">Pedidos Elegidos</span>
+          <span id="compiled-metric-orders-count" class="font-black text-stone-900 text-base font-heading">0</span>
+        </div>
         <div>
           <span class="text-[10px] text-stone-400 font-bold uppercase tracking-wider block font-mono">Alimentos Diferentes</span>
           <span id="compiled-metric-foods-count" class="font-black text-stone-900 text-base font-heading">0</span>
         </div>
         <div>
-          <span class="text-[10px] text-stone-400 font-bold uppercase tracking-wider block font-mono">Unidades / Kilos Solicitados</span>
+          <span class="text-[10px] text-stone-400 font-bold uppercase tracking-wider block font-mono">Unidades / Kilos</span>
           <span id="compiled-metric-total-units" class="font-black text-amber-800 text-base font-heading">0</span>
         </div>
         <div>
-          <span class="text-[10px] text-stone-400 font-bold uppercase tracking-wider block font-mono">Facturación Consolidada</span>
+          <span class="text-[10px] text-stone-400 font-bold uppercase tracking-wider block font-mono">Subtotal Productos</span>
           <span id="compiled-metric-total-money" class="font-black text-emerald-800 text-base font-heading">$0</span>
         </div>
       </div>
 
       <!-- Tabla del Compilado (Scrollable) -->
-      <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3">
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3">
         <div class="border border-stone-200 rounded-2xl overflow-hidden shadow-xs bg-white">
-          <table class="w-full text-xs text-left border-collapse min-w-[640px]">
+          <table class="w-full text-xs text-left border-collapse min-w-[680px]">
             <thead>
               <tr class="bg-stone-50 border-b border-stone-200 text-[10px] font-black uppercase tracking-wider text-stone-500">
                 <th class="py-3 px-3 w-10 text-center">#</th>
-                <th class="py-3 px-4">Alimento / Producto Solicitado</th>
-                <th class="py-3 px-3 text-center">Tipo de Compra</th>
-                <th class="py-3 px-4 text-center font-bold">Cantidad Total</th>
-                <th class="py-3 px-4 text-right">Monto Acumulado</th>
-                <th class="py-3 px-4">Pedidos & Vecinos Solicitantes</th>
+                <th class="py-3 px-3">Alimento / Producto Solicitado</th>
+                <th class="py-3 px-3">Proveedor / Cat.</th>
+                <th class="py-3 px-3 text-center font-bold">Cantidad Total</th>
+                <th class="py-3 px-3 text-right">Monto Acumulado</th>
+                <th class="py-3 px-4">Pedidos & Vecin@s</th>
               </tr>
             </thead>
             <tbody id="compiled-products-tbody" class="divide-y divide-stone-100">
@@ -3938,8 +3979,8 @@ function doPost(e) {
       </div>
 
       <!-- Pie del Modal -->
-      <div class="p-4 border-t border-stone-200 bg-stone-50 flex items-center justify-between text-xs text-stone-500 shrink-0">
-        <span id="compiled-footer-summary">Calculado en base a los pedidos activos</span>
+      <div class="p-3.5 sm:p-4 border-t border-stone-200 bg-stone-50 flex items-center justify-between text-xs text-stone-500 shrink-0">
+        <span id="compiled-footer-summary">Calculado en base a los pedidos seleccionados</span>
         <button 
           type="button" 
           onclick="closeCompiledProductsModal()" 
@@ -10378,7 +10419,138 @@ function doPost(e) {
     // =========================================================================
     // 5.B COMPILADO CONSOLIDADO POR PRODUCTO (LOGÍSTICA Y ARMADO)
     // =========================================================================
-    let compiledProductsFilter = 'todos'; // 'todos' | 'lunar' | 'semanal'
+    let compiledProductsFilter = 'todos'; // 'todos' | 'lunar' | 'semanal' | 'mensual' | 'nodo'
+    let compiledModalFolderFilter = 'active'; // 'active' | 'all' | nombre carpeta
+    let compiledDateFrom = ''; // YYYY-MM-DD
+    let compiledDateTo = '';   // YYYY-MM-DD
+    let compiledSortMode = 'provider'; // 'provider' | 'qty' | 'alpha'
+    let compiledSelectedOrderIds = new Set();
+
+    function getOrderUniqueKey(o) {
+      return String((o && (o.id || o.number)) || '').trim();
+    }
+
+    function parseCompiledOrderDateMs(order) {
+      if (!order) return 0;
+      const ts = Number(order.timestamp || 0);
+      if (ts > 1000000000000) return ts;
+      const dStr = String(order.dateStr || '').trim();
+      const m = dStr.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (m) {
+        return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]), 12, 0, 0).getTime();
+      }
+      if (order.createdAt) {
+        const parsed = Date.parse(order.createdAt);
+        if (!isNaN(parsed)) return parsed;
+      }
+      return 0;
+    }
+
+    function getLatestSaturdayYmd() {
+      const now = new Date();
+      const day = now.getDay(); // 0=Dom..6=Sáb
+      const diff = (day - 6 + 7) % 7;
+      const sat = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diff);
+      const y = sat.getFullYear();
+      const m = String(sat.getMonth() + 1).padStart(2, '0');
+      const d = String(sat.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function populateCompiledFolderSelect() {
+      const sel = document.getElementById('compiled-folder-select');
+      if (!sel) return;
+      const folderSet = new Set();
+      if (typeof savedOrderFolders !== 'undefined' && Array.isArray(savedOrderFolders)) {
+        savedOrderFolders.forEach(f => { if (f) folderSet.add(String(f)); });
+      }
+      (adminOrders || []).forEach(o => { if (o && o.folder) folderSet.add(String(o.folder)); });
+
+      const options = [
+        `<option value="active" ${compiledModalFolderFilter === 'active' ? 'selected' : ''}>📥 Solo activos (sin archivar)</option>`,
+        `<option value="all" ${compiledModalFolderFilter === 'all' ? 'selected' : ''}>🗂️ Todos (incl. archivados)</option>`
+      ];
+      Array.from(folderSet).sort((a, b) => a.localeCompare(b, 'es')).forEach(folder => {
+        const esc = escapeHtmlAttr(folder);
+        options.push(`<option value="${esc}" ${compiledModalFolderFilter === folder ? 'selected' : ''}>📁 ${esc}</option>`);
+      });
+      sel.innerHTML = options.join('');
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function getCompiledCandidateOrders() {
+      let list = [...(adminOrders || [])];
+
+      // 1. Filtrar por sede si está seleccionada en el admin
+      if (adminSelectedNode !== 'todos') {
+        list = list.filter(o => o.nodoId === adminSelectedNode || !o.nodoId);
+      }
+
+      // 2. Filtrar ESTRICTAMENTE por la tienda del panel activo (semanal / mensual / nodo)
+      if (currentManagementPanel === 'semanal' || currentManagementPanel === 'mensual' || currentManagementPanel === 'nodo') {
+        list = list.filter(o => getOrderStore(o) === currentManagementPanel);
+      } else if (compiledProductsFilter === 'lunar' || compiledProductsFilter === 'mensual') {
+        list = list.filter(o => getOrderStore(o) === 'mensual');
+      } else if (compiledProductsFilter === 'semanal') {
+        list = list.filter(o => getOrderStore(o) === 'semanal');
+      } else if (compiledProductsFilter === 'nodo') {
+        list = list.filter(o => getOrderStore(o) === 'nodo');
+      }
+
+      // 3. Filtrar por Carpeta / Activos seleccionado dentro del modal
+      if (compiledModalFolderFilter === 'active') {
+        list = list.filter(o => !o.folder);
+      } else if (compiledModalFolderFilter !== 'all') {
+        list = list.filter(o => o.folder === compiledModalFolderFilter);
+      }
+
+      // 4. Filtrar por rango de fechas (Desde / Hasta)
+      if (compiledDateFrom) {
+        const [y, m, d] = compiledDateFrom.split('-').map(Number);
+        const fromMs = new Date(y, m - 1, d, 0, 0, 0, 0).getTime();
+        list = list.filter(o => parseCompiledOrderDateMs(o) >= fromMs);
+      }
+      if (compiledDateTo) {
+        const [y, m, d] = compiledDateTo.split('-').map(Number);
+        const toMs = new Date(y, m - 1, d, 23, 59, 59, 999).getTime();
+        list = list.filter(o => {
+          const ms = parseCompiledOrderDateMs(o);
+          return ms > 0 && ms <= toMs;
+        });
+      }
+
+      // Ordenar más recientes primero
+      list.sort((a, b) => parseCompiledOrderDateMs(b) - parseCompiledOrderDateMs(a));
+      return list;
+    }
+
+    function getCompiledActiveOrders() {
+      const candidates = getCompiledCandidateOrders();
+      return candidates.filter(o => compiledSelectedOrderIds.has(getOrderUniqueKey(o)));
+    }
+
+    function syncCompiledSelectionToCandidates(preferPreselectedIds) {
+      const candidates = getCompiledCandidateOrders();
+      const candidateKeys = new Set(candidates.map(getOrderUniqueKey).filter(Boolean));
+      compiledSelectedOrderIds.clear();
+
+      if (preferPreselectedIds && preferPreselectedIds.size > 0) {
+        let matchedAny = false;
+        preferPreselectedIds.forEach(id => {
+          const k = String(id);
+          if (candidateKeys.has(k)) {
+            compiledSelectedOrderIds.add(k);
+            matchedAny = true;
+          }
+        });
+        if (matchedAny) return;
+      }
+
+      candidateKeys.forEach(k => compiledSelectedOrderIds.add(k));
+    }
 
     function openCompiledProductsModal() {
       // Fijar el compilado ESTRICTAMENTE a la tienda del panel activo
@@ -10387,6 +10559,27 @@ function doPost(e) {
       } else {
         compiledProductsFilter = document.getElementById('admin-order-type-filter')?.value || 'todos';
       }
+
+      compiledModalFolderFilter = currentOrderFolderFilter || 'active';
+      compiledDateFrom = '';
+      compiledDateTo = '';
+      const fromInp = document.getElementById('compiled-date-from');
+      const toInp = document.getElementById('compiled-date-to');
+      if (fromInp) fromInp.value = '';
+      if (toInp) toInp.value = '';
+      document.getElementById('compiled-clear-dates-btn')?.classList.add('hidden');
+
+      const sortSel = document.getElementById('compiled-sort-select');
+      if (sortSel) sortSel.value = compiledSortMode;
+
+      populateCompiledFolderSelect();
+
+      // Si el usuario ya tildó pedidos específicos en la tabla principal, los preseleccionamos directo
+      const preselected = (typeof selectedOrderIds !== 'undefined' && selectedOrderIds instanceof Set && selectedOrderIds.size > 0)
+        ? new Set(Array.from(selectedOrderIds).map(String))
+        : null;
+      syncCompiledSelectionToCandidates(preselected);
+
       updateCompiledFilterPillsUI();
       renderCompiledProductsTable();
       document.getElementById('modal-compiled-products')?.classList.remove('hidden');
@@ -10398,7 +10591,76 @@ function doPost(e) {
 
     function setCompiledProductsFilter(filterType) {
       compiledProductsFilter = filterType;
+      syncCompiledSelectionToCandidates(null);
       updateCompiledFilterPillsUI();
+      renderCompiledProductsTable();
+    }
+
+    function onCompiledFolderFilterChange(val) {
+      compiledModalFolderFilter = val || 'active';
+      syncCompiledSelectionToCandidates(null);
+      updateCompiledFilterPillsUI();
+      renderCompiledProductsTable();
+    }
+
+    function onCompiledDateFilterChange() {
+      compiledDateFrom = document.getElementById('compiled-date-from')?.value || '';
+      compiledDateTo = document.getElementById('compiled-date-to')?.value || '';
+      const hasDates = Boolean(compiledDateFrom || compiledDateTo);
+      document.getElementById('compiled-clear-dates-btn')?.classList.toggle('hidden', !hasDates);
+      syncCompiledSelectionToCandidates(null);
+      updateCompiledFilterPillsUI();
+      renderCompiledProductsTable();
+    }
+
+    function setCompiledThisWeekFilter() {
+      compiledDateFrom = getLatestSaturdayYmd();
+      compiledDateTo = '';
+      const fromInp = document.getElementById('compiled-date-from');
+      const toInp = document.getElementById('compiled-date-to');
+      if (fromInp) fromInp.value = compiledDateFrom;
+      if (toInp) toInp.value = '';
+      document.getElementById('compiled-clear-dates-btn')?.classList.remove('hidden');
+      syncCompiledSelectionToCandidates(null);
+      updateCompiledFilterPillsUI();
+      renderCompiledProductsTable();
+    }
+
+    function clearCompiledDateFilter() {
+      compiledDateFrom = '';
+      compiledDateTo = '';
+      const fromInp = document.getElementById('compiled-date-from');
+      const toInp = document.getElementById('compiled-date-to');
+      if (fromInp) fromInp.value = '';
+      if (toInp) toInp.value = '';
+      document.getElementById('compiled-clear-dates-btn')?.classList.add('hidden');
+      syncCompiledSelectionToCandidates(null);
+      updateCompiledFilterPillsUI();
+      renderCompiledProductsTable();
+    }
+
+    function onCompiledSortChange(val) {
+      compiledSortMode = val || 'provider';
+      renderCompiledProductsTable();
+    }
+
+    function toggleCompiledOrderSelection(orderKey, checked) {
+      const k = String(orderKey || '');
+      if (!k) return;
+      if (checked) compiledSelectedOrderIds.add(k);
+      else compiledSelectedOrderIds.delete(k);
+      renderCompiledProductsTable();
+    }
+
+    function selectAllCompiledOrders(selectAll) {
+      const candidates = getCompiledCandidateOrders();
+      compiledSelectedOrderIds.clear();
+      if (selectAll) {
+        candidates.forEach(o => {
+          const k = getOrderUniqueKey(o);
+          if (k) compiledSelectedOrderIds.add(k);
+        });
+      }
       renderCompiledProductsTable();
     }
 
@@ -10407,80 +10669,118 @@ function doPost(e) {
         const btn = document.getElementById(`compiled-pill-${type}`);
         if (!btn) return;
         if (type === compiledProductsFilter) {
-          btn.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-stone-900 text-white shadow-xs cursor-pointer transition-all';
+          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-900 text-white shadow-xs cursor-pointer transition-all';
         } else {
-          btn.className = 'px-3 py-1 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900 cursor-pointer transition-all';
+          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900 cursor-pointer transition-all';
         }
       });
       const scopeBadge = document.getElementById('compiled-scope-badge');
       if (scopeBadge) {
         let folderLabel = '';
-        if (currentOrderFolderFilter !== 'active' && currentOrderFolderFilter !== 'all') {
-          folderLabel = ` • 📁 ${currentOrderFolderFilter}`;
+        if (compiledModalFolderFilter === 'active') folderLabel = ' · Activos';
+        else if (compiledModalFolderFilter === 'all') folderLabel = ' · Todos';
+        else folderLabel = ` · 📁 ${compiledModalFolderFilter}`;
+
+        let datePart = '';
+        if (compiledDateFrom || compiledDateTo) {
+          datePart = ` · 📅 ${compiledDateFrom || '...'} → ${compiledDateTo || 'hoy'}`;
         }
-        if (compiledProductsFilter === 'lunar' || compiledProductsFilter === 'mensual') scopeBadge.textContent = '🌕 Compra Mensual' + folderLabel;
-        else if (compiledProductsFilter === 'semanal') scopeBadge.textContent = '🥦 Compra Semanal' + folderLabel;
-        else if (compiledProductsFilter === 'nodo') scopeBadge.textContent = '🏪 Compra en Nodo' + folderLabel;
-        else scopeBadge.textContent = (currentOrderFolderFilter !== 'active' && currentOrderFolderFilter !== 'all' ? `📁 ${currentOrderFolderFilter}` : 'Todos los pedidos');
+
+        if (compiledProductsFilter === 'lunar' || compiledProductsFilter === 'mensual') scopeBadge.textContent = '🌕 Compra Mensual' + folderLabel + datePart;
+        else if (compiledProductsFilter === 'semanal') scopeBadge.textContent = '🥦 Compra Semanal' + folderLabel + datePart;
+        else if (compiledProductsFilter === 'nodo') scopeBadge.textContent = '🏪 Compra en Nodo' + folderLabel + datePart;
+        else scopeBadge.textContent = 'Todos los pedidos' + folderLabel + datePart;
       }
     }
 
-    function renderCompiledProductsTable() {
-      const tbody = document.getElementById('compiled-products-tbody');
-      if (!tbody) return;
+    function normalizeCompiledLookupName(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/\(\s*(?:1\/2\s*kg|1\/4\s*kg|cajon[^)]*|bulto[^)]*|unidad)\s*\)/gi, '')
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+    }
 
-      let list = [...adminOrders];
+    function buildAdminProductLookupMap() {
+      const byId = new Map();
+      const byName = new Map();
+      (adminProducts || []).forEach(p => {
+        if (!p) return;
+        if (p.id) byId.set(String(p.id).trim().toLowerCase(), p);
+        const nk = normalizeCompiledLookupName(p.name || p.cleanName || '');
+        if (nk && !byName.has(nk)) byName.set(nk, p);
+      });
+      return { byId, byName };
+    }
 
-      // Filtrar por sede si está seleccionada en el admin
-      if (adminSelectedNode !== 'todos') {
-        list = list.filter(o => o.nodoId === adminSelectedNode || !o.nodoId);
+    function resolveCompiledProductMeta(item, cleanName, lookup) {
+      const rawId = String((item && (item.baseProductId || item.productId || item.id)) || '').trim().toLowerCase();
+      let prod = rawId ? lookup.byId.get(rawId) : null;
+      if (!prod) {
+        const nk = normalizeCompiledLookupName(item && item.baseProductName ? item.baseProductName : cleanName);
+        if (nk) prod = lookup.byName.get(nk) || null;
       }
 
-      // Filtrar ESTRICTAMENTE por la tienda del panel activo (semanal / mensual / nodo)
-      if (currentManagementPanel === 'semanal' || currentManagementPanel === 'mensual' || currentManagementPanel === 'nodo') {
-        list = list.filter(o => getOrderStore(o) === currentManagementPanel);
-      } else if (compiledProductsFilter === 'lunar' || compiledProductsFilter === 'mensual') {
-        list = list.filter(o => getOrderStore(o) === 'mensual');
-      } else if (compiledProductsFilter === 'semanal') {
-        list = list.filter(o => getOrderStore(o) === 'semanal');
-      } else if (compiledProductsFilter === 'nodo') {
-        list = list.filter(o => getOrderStore(o) === 'nodo');
+      let provider = (item && (item.provider || item.proveedor)) || (prod && (prod.provider || prod.proveedor || prod.producer)) || '';
+      if (!provider && rawId) {
+        if (rawId.includes('rumbo')) provider = 'Rumbo Orgánico';
+        else if (rawId.includes('central') || rawId.includes('chasqui')) provider = 'Central Cooperativa';
+        else if (rawId.includes('celio')) provider = 'Celio';
+        else if (rawId.includes('vrde')) provider = 'VRDE Club';
+      }
+      if (!provider) {
+        const low = cleanName.toLowerCase();
+        if (low.includes('gírgola') || low.includes('girgola')) provider = 'Celio';
+        else if (/\([^)]{3,40}\)\s*$/.test(cleanName)) provider = 'Central Cooperativa';
+        else provider = 'Rumbo Orgánico / General';
       }
 
-      // Filtrar por Carpeta / Ciclo Lunar seleccionado
-      if (currentOrderFolderFilter === 'active') {
-        list = list.filter(o => !o.folder);
-      } else if (currentOrderFolderFilter !== 'all') {
-        list = list.filter(o => o.folder === currentOrderFolderFilter);
-      }
+      const category = (item && (item.category || item.categoria)) || (prod && (prod.subcategory || prod.category)) || 'General';
+      return { provider: String(provider).trim(), category: String(category).trim() };
+    }
 
-      // Consolidar por producto
+    function formatQtyClean(q) {
+      const n = Number(q || 0);
+      if (Math.abs(n - Math.round(n)) < 0.001) return String(Math.round(n));
+      return String(Math.round(n * 100) / 100);
+    }
+
+    // FUENTE ÚNICA DE VERDAD: usada por la tabla en pantalla, la impresión, el Excel y el CSV
+    function buildCompiledProductsData() {
+      const list = getCompiledActiveOrders();
+      const lookup = buildAdminProductLookupMap();
       const summaryMap = {};
 
       list.forEach(order => {
         const isLunar = isLunarOrder(order);
-        const orderIdStr = String(order.id || order.number);
-        const clientNameStr = order.clientName || 'Cliente';
+        const orderIdStr = getOrderUniqueKey(order) || 'SIN-ID';
+        const clientNameStr = String(order.clientName || 'Cliente').trim();
+        const nodoStr = String(order.nodoNombre || order.circuloNombre || '').trim();
 
         if (Array.isArray(order.items)) {
           order.items.forEach(item => {
             let name = typeof item === 'string' ? item : (item.name || item.nombre || 'Alimento');
             let qty = Number(item.qty || item.cantidad || 1) || 1;
             let price = Number(item.price || item.precio || 0) || 0;
-            let total = Number(item.total || (qty * price)) || 0;
+            let total = Number(item.total !== undefined ? item.total : (qty * price)) || 0;
 
             if (typeof item === 'string') {
-              const match = item.match(/^(\d+)\s*x\s*(.*)$/);
+              const match = item.match(/^(\d+(?:[.,]\d+)?)\s*x\s*(.*)$/i);
               if (match) {
-                qty = parseInt(match[1], 10) || 1;
+                qty = parseFloat(match[1].replace(',', '.')) || 1;
                 name = match[2].trim();
               }
             }
 
-            const cleanName = name.trim();
+            const cleanName = String(name || 'Alimento').trim();
+            const meta = resolveCompiledProductMeta(typeof item === 'object' ? item : null, cleanName, lookup);
             if (!summaryMap[cleanName]) {
               summaryMap[cleanName] = {
                 name: cleanName,
+                provider: meta.provider,
+                category: meta.category,
+                unitPrice: price || (qty > 0 ? Math.round(total / qty) : 0),
                 totalQty: 0,
                 totalAmount: 0,
                 ordersList: [],
@@ -10489,13 +10789,16 @@ function doPost(e) {
               };
             }
 
-            summaryMap[cleanName].totalQty += qty;
+            summaryMap[cleanName].totalQty = Math.round((summaryMap[cleanName].totalQty + qty) * 1000) / 1000;
             summaryMap[cleanName].totalAmount += total;
+            if (!summaryMap[cleanName].unitPrice && price > 0) summaryMap[cleanName].unitPrice = price;
             summaryMap[cleanName].ordersList.push({
               orderId: orderIdStr,
               clientName: clientNameStr,
-              qty: qty,
-              isLunar: isLunar
+              nodo: nodoStr,
+              qty,
+              total,
+              isLunar
             });
 
             if (isLunar) summaryMap[cleanName].isLunar = true;
@@ -10504,184 +10807,281 @@ function doPost(e) {
         }
       });
 
-      const compiledArray = Object.values(summaryMap).sort((a, b) => b.totalQty - a.totalQty);
+      const items = Object.values(summaryMap);
+      if (compiledSortMode === 'qty') {
+        items.sort((a, b) => (b.totalQty - a.totalQty) || a.name.localeCompare(b.name, 'es'));
+      } else if (compiledSortMode === 'alpha') {
+        items.sort((a, b) => a.name.localeCompare(b.name, 'es'));
+      } else {
+        // Agrupar por Proveedor → Categoría → Alimento (A-Z)
+        items.sort((a, b) =>
+          a.provider.localeCompare(b.provider, 'es')
+          || a.category.localeCompare(b.category, 'es')
+          || a.name.localeCompare(b.name, 'es')
+        );
+      }
 
-      // Calcular métricas
-      const foodsCount = compiledArray.length;
-      const totalUnits = compiledArray.reduce((acc, p) => acc + p.totalQty, 0);
-      const totalMoney = compiledArray.reduce((acc, p) => acc + p.totalAmount, 0);
+      const providerGroupsMap = new Map();
+      items.forEach(p => {
+        if (!providerGroupsMap.has(p.provider)) {
+          providerGroupsMap.set(p.provider, { provider: p.provider, items: [], totalUnits: 0, totalAmount: 0 });
+        }
+        const g = providerGroupsMap.get(p.provider);
+        g.items.push(p);
+        g.totalUnits = Math.round((g.totalUnits + p.totalQty) * 1000) / 1000;
+        g.totalAmount += p.totalAmount;
+      });
+      const groupsByProvider = Array.from(providerGroupsMap.values());
+
+      const foodsCount = items.length;
+      const totalUnits = Math.round(items.reduce((acc, p) => acc + p.totalQty, 0) * 1000) / 1000;
+      const totalMoney = items.reduce((acc, p) => acc + p.totalAmount, 0);
+      const scopeLabel = compiledProductsFilter === 'lunar' || compiledProductsFilter === 'mensual'
+        ? 'Compra Mensual'
+        : (compiledProductsFilter === 'semanal'
+          ? 'Compra Semanal'
+          : (compiledProductsFilter === 'nodo' ? 'Compra en Nodo' : 'Todos los Pedidos'));
+
+      return { orders: list, items, groupsByProvider, foodsCount, totalUnits, totalMoney, scopeLabel };
+    }
+
+    function renderCompiledOrderChips() {
+      const chipsWrap = document.getElementById('compiled-orders-chips');
+      const countBadge = document.getElementById('compiled-selected-orders-count');
+      if (!chipsWrap) return;
+
+      const candidates = getCompiledCandidateOrders();
+      const selectedCount = candidates.filter(o => compiledSelectedOrderIds.has(getOrderUniqueKey(o))).length;
+      if (countBadge) countBadge.textContent = `${selectedCount} / ${candidates.length}`;
+
+      if (candidates.length === 0) {
+        chipsWrap.innerHTML = '<span class="text-xs text-stone-400 italic py-1">No hay pedidos que coincidan con los filtros de carpeta/fecha.</span>';
+        return;
+      }
+
+      chipsWrap.innerHTML = candidates.map(o => {
+        const key = getOrderUniqueKey(o);
+        const isChecked = compiledSelectedOrderIds.has(key);
+        const name = escapeHtmlAttr(o.clientName || 'Cliente');
+        const datePart = escapeHtmlAttr(o.dateStr || '');
+        const totalStr = Number(o.total || 0).toLocaleString('es-AR');
+        const folderTag = o.folder ? ` · 📁 ${escapeHtmlAttr(o.folder)}` : '';
+        return `
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border text-[11px] font-bold cursor-pointer transition-all select-none ${
+            isChecked
+              ? 'bg-emerald-50 border-emerald-400 text-emerald-950 shadow-2xs'
+              : 'bg-stone-50 border-stone-200 text-stone-500 hover:bg-stone-100'
+          }">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCompiledOrderSelection('${escapeHtmlAttr(key)}', this.checked)" class="w-3.5 h-3.5 rounded border-stone-300 text-emerald-600 cursor-pointer" />
+            <span>${name}</span>
+            <span class="font-mono text-[10px] opacity-75">${datePart} · $${totalStr}${folderTag}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function renderCompiledProductsTable() {
+      const tbody = document.getElementById('compiled-products-tbody');
+      if (!tbody) return;
+
+      renderCompiledOrderChips();
+      const data = buildCompiledProductsData();
+
+      const mOrders = document.getElementById('compiled-metric-orders-count');
+      if (mOrders) mOrders.textContent = data.orders.length;
 
       const mCount = document.getElementById('compiled-metric-foods-count');
-      if (mCount) mCount.textContent = foodsCount;
+      if (mCount) mCount.textContent = data.foodsCount;
 
       const mUnits = document.getElementById('compiled-metric-total-units');
-      if (mUnits) mUnits.textContent = `${totalUnits} u.`;
+      if (mUnits) mUnits.textContent = `${formatQtyClean(data.totalUnits)} u.`;
 
       const mMoney = document.getElementById('compiled-metric-total-money');
-      if (mMoney) mMoney.textContent = `$${totalMoney.toLocaleString('es-AR')}`;
+      if (mMoney) mMoney.textContent = `$${Math.round(data.totalMoney).toLocaleString('es-AR')}`;
 
       const footerSummary = document.getElementById('compiled-footer-summary');
       if (footerSummary) {
-        footerSummary.textContent = `Mostrando ${foodsCount} alimentos compilados a partir de ${list.length} pedidos.`;
+        const clientNames = data.orders.map(o => o.clientName || 'Cliente').join(', ');
+        footerSummary.textContent = data.orders.length > 0
+          ? `Compilando ${data.foodsCount} alimentos de ${data.orders.length} pedido(s): ${clientNames}`
+          : 'Seleccioná al menos 1 pedido arriba para generar el compilado.';
       }
 
-      if (compiledArray.length === 0) {
+      if (data.items.length === 0) {
         tbody.innerHTML = `
           <tr>
             <td colspan="6" class="py-12 text-center text-stone-500">
               <span class="text-3xl block mb-2">🧺</span>
-              No hay alimentos pedidos para los filtros seleccionados.
+              No hay alimentos para los pedidos seleccionados. Tildá pedidos arriba o cambiá el filtro de carpeta/fecha.
             </td>
           </tr>
         `;
         return;
       }
 
-      tbody.innerHTML = compiledArray.map((prod, idx) => {
-        let typeBadge = '';
-        if (prod.isLunar && prod.isSemanal) {
-          typeBadge = '<span class="inline-flex text-[9px] font-black uppercase bg-stone-100 text-stone-700 px-2 py-0.5 rounded-full border border-stone-200">Ambas</span>';
-        } else if (prod.isLunar) {
-          typeBadge = '<span class="inline-flex text-[9px] font-black uppercase bg-purple-50 text-purple-800 px-2 py-0.5 rounded-full border border-purple-200">🌕 Lunar</span>';
-        } else {
-          typeBadge = '<span class="inline-flex text-[9px] font-black uppercase bg-emerald-50 text-emerald-800 px-2 py-0.5 rounded-full border border-emerald-200">🌱 Semanal</span>';
-        }
-
+      const renderItemRow = (prod, idx) => {
         const buyersDetails = prod.ordersList.map(o => `
-          <span class="inline-flex items-center gap-1 bg-stone-100 hover:bg-stone-200 text-stone-800 px-2 py-0.5 rounded-md text-[11px] font-mono transition-colors" title="${o.clientName} (${o.qty}x)">
-            <strong>${o.qty}x</strong> ${o.clientName.split(' ')[0]} <span class="text-stone-400">#${o.orderId.replace('LUNAR-', '').replace('ORD-', '')}</span>
+          <span class="inline-flex items-center gap-1 bg-stone-100 hover:bg-stone-200 text-stone-800 px-2 py-0.5 rounded-md text-[11px] font-mono transition-colors" title="${escapeHtmlAttr(o.clientName)} (${formatQtyClean(o.qty)}x)">
+            <strong>${formatQtyClean(o.qty)}x</strong> ${escapeHtmlAttr(o.clientName.split(' ')[0])} <span class="text-stone-400">#${escapeHtmlAttr(o.orderId.replace('LUNAR-', '').replace('ORD-', '').replace('SEM-', ''))}</span>
           </span>
         `).join(' ');
 
         return `
           <tr class="hover:bg-amber-50/20 transition-colors">
-            <td class="py-3 px-3 text-center font-mono font-bold text-stone-400 text-[11px]">${idx + 1}</td>
-            <td class="py-3 px-4">
-              <strong class="text-stone-900 block font-bold text-xs sm:text-sm">${prod.name}</strong>
+            <td class="py-2.5 px-3 text-center font-mono font-bold text-stone-400 text-[11px]">${idx}</td>
+            <td class="py-2.5 px-3">
+              <strong class="text-stone-900 block font-bold text-xs sm:text-sm">${escapeHtmlAttr(prod.name)}</strong>
+              ${prod.unitPrice > 0 ? `<span class="text-[10px] font-mono text-stone-400">Unit.: $${Math.round(prod.unitPrice).toLocaleString('es-AR')}</span>` : ''}
             </td>
-            <td class="py-3 px-3 text-center whitespace-nowrap">
-              ${typeBadge}
+            <td class="py-2.5 px-3 whitespace-nowrap">
+              <span class="inline-flex text-[10px] font-bold bg-emerald-50 text-emerald-800 px-2 py-0.5 rounded-full border border-emerald-200">${escapeHtmlAttr(prod.provider)}</span>
+              <span class="block text-[10px] text-stone-500 mt-0.5 pl-1">${escapeHtmlAttr(prod.category)}</span>
             </td>
-            <td class="py-3 px-4 text-center whitespace-nowrap">
+            <td class="py-2.5 px-3 text-center whitespace-nowrap">
               <span class="inline-block px-3 py-1 rounded-xl bg-amber-100 text-amber-950 font-black text-xs sm:text-sm shadow-2xs font-mono">
-                ${prod.totalQty} ${prod.totalQty === 1 ? 'unidad' : 'unidades'}
+                ${formatQtyClean(prod.totalQty)} ${prod.totalQty === 1 ? 'u.' : 'u.'}
               </span>
             </td>
-            <td class="py-3 px-4 text-right font-mono font-black text-emerald-800 text-xs sm:text-sm whitespace-nowrap">
-              $${prod.totalAmount.toLocaleString('es-AR')}
+            <td class="py-2.5 px-3 text-right font-mono font-black text-emerald-800 text-xs sm:text-sm whitespace-nowrap">
+              $${Math.round(prod.totalAmount).toLocaleString('es-AR')}
             </td>
-            <td class="py-3 px-4 text-stone-600 text-xs">
+            <td class="py-2.5 px-4 text-stone-600 text-xs">
               <div class="flex flex-wrap gap-1 max-w-sm">
                 ${buyersDetails}
               </div>
             </td>
           </tr>
         `;
-      }).join('');
+      };
+
+      if (compiledSortMode === 'provider') {
+        let rowNum = 0;
+        tbody.innerHTML = data.groupsByProvider.map(g => {
+          const headerRow = `
+            <tr class="bg-emerald-950/5 border-y border-emerald-200/80">
+              <td colspan="3" class="py-2 px-4 font-black text-xs text-emerald-950 uppercase tracking-wide">
+                📦 ${escapeHtmlAttr(g.provider)} <span class="font-normal text-stone-500 normal-case">(${g.items.length} productos)</span>
+              </td>
+              <td class="py-2 px-3 text-center font-mono font-black text-xs text-amber-900">${formatQtyClean(g.totalUnits)} u.</td>
+              <td class="py-2 px-3 text-right font-mono font-black text-xs text-emerald-900">$${Math.round(g.totalAmount).toLocaleString('es-AR')}</td>
+              <td class="py-2 px-4 text-[10px] font-bold text-stone-500">Subtotal proveedor</td>
+            </tr>
+          `;
+          return headerRow + g.items.map(prod => renderItemRow(prod, ++rowNum)).join('');
+        }).join('');
+      } else {
+        tbody.innerHTML = data.items.map((prod, idx) => renderItemRow(prod, idx + 1)).join('');
+      }
     }
 
     function printCompiledProductsReport() {
-      let list = [...adminOrders];
-      if (adminSelectedNode !== 'todos') {
-        list = list.filter(o => o.nodoId === adminSelectedNode || !o.nodoId);
-      }
-      if (compiledProductsFilter === 'lunar') {
-        list = list.filter(o => isLunarOrder(o));
-      } else if (compiledProductsFilter === 'semanal') {
-        list = list.filter(o => !isLunarOrder(o));
+      const data = buildCompiledProductsData();
+      if (data.items.length === 0) {
+        if (typeof showElementalesToast === 'function') showElementalesToast('No hay alimentos seleccionados para imprimir.', 'warning');
+        else alert('No hay alimentos seleccionados para imprimir.');
+        return;
       }
 
-      const summaryMap = {};
-      list.forEach(order => {
-        if (Array.isArray(order.items)) {
-          order.items.forEach(item => {
-            let name = typeof item === 'string' ? item : (item.name || item.nombre || 'Alimento');
-            let qty = Number(item.qty || item.cantidad || 1) || 1;
-            let price = Number(item.price || item.precio || 0) || 0;
-            let total = Number(item.total || (qty * price)) || 0;
-
-            if (typeof item === 'string') {
-              const match = item.match(/^(\d+)\s*x\s*(.*)$/);
-              if (match) {
-                qty = parseInt(match[1], 10) || 1;
-                name = match[2].trim();
-              }
-            }
-
-            const cleanName = name.trim();
-            if (!summaryMap[cleanName]) {
-              summaryMap[cleanName] = { name: cleanName, totalQty: 0, totalAmount: 0 };
-            }
-            summaryMap[cleanName].totalQty += qty;
-            summaryMap[cleanName].totalAmount += total;
-          });
-        }
-      });
-
-      const compiledArray = Object.values(summaryMap).sort((a, b) => b.totalQty - a.totalQty);
-      const totalUnits = compiledArray.reduce((acc, p) => acc + p.totalQty, 0);
-      const totalMoney = compiledArray.reduce((acc, p) => acc + p.totalAmount, 0);
-
-      const filterLabel = compiledProductsFilter === 'lunar' ? 'Compra Lunar' : (compiledProductsFilter === 'semanal' ? 'Compra Semanal' : 'Todos los Pedidos');
       const dateStr = new Date().toLocaleDateString('es-AR');
+      const ordersSummaryStr = data.orders.map(o => `${o.clientName || 'Cliente'} (#${getOrderUniqueKey(o)} · ${o.dateStr || ''})`).join(' · ');
 
       const printWindow = window.open('', '_blank');
       if (!printWindow) return;
+
+      let rowIdx = 0;
+      const tableBodyHtml = data.groupsByProvider.map(g => `
+        <tr class="group-row">
+          <td colspan="3">📦 ${escapeHtmlAttr(g.provider)} (${g.items.length} alimentos)</td>
+          <td class="qty">${formatQtyClean(g.totalUnits)} u.</td>
+          <td class="money">$${Math.round(g.totalAmount).toLocaleString('es-AR')}</td>
+          <td colspan="2"></td>
+        </tr>
+        ${g.items.map(p => `
+          <tr>
+            <td style="text-align: center; color: #78716c;">${++rowIdx}</td>
+            <td><strong>${escapeHtmlAttr(p.name)}</strong></td>
+            <td style="color:#57534e;">${escapeHtmlAttr(p.category)}</td>
+            <td class="qty">${formatQtyClean(p.totalQty)}</td>
+            <td class="money">$${Math.round(p.totalAmount).toLocaleString('es-AR')}</td>
+            <td style="font-size:11px;">${p.ordersList.map(o => `${formatQtyClean(o.qty)}x ${escapeHtmlAttr(o.clientName.split(' ')[0])}`).join(', ')}</td>
+            <td style="text-align: center;">[ &nbsp; ]</td>
+          </tr>
+        `).join('')}
+      `).join('');
+
+      const perClientHtml = data.orders.map(o => {
+        const itemsHtml = (Array.isArray(o.items) ? o.items : []).map(it => {
+          const n = typeof it === 'string' ? it : (it.name || it.nombre || '');
+          const q = typeof it === 'string' ? 1 : (Number(it.qty || it.cantidad || 1) || 1);
+          return `<li><strong>${formatQtyClean(q)}x</strong> ${escapeHtmlAttr(n)}</li>`;
+        }).join('');
+        return `
+          <div class="client-card">
+            <div class="client-head">
+              <strong>${escapeHtmlAttr(o.clientName || 'Cliente')}</strong> (#${escapeHtmlAttr(getOrderUniqueKey(o))}) — ${escapeHtmlAttr(o.nodoNombre || '')} — <strong>$${Math.round(Number(o.total || 0)).toLocaleString('es-AR')}</strong>
+            </div>
+            <ul>${itemsHtml}</ul>
+          </div>
+        `;
+      }).join('');
 
       printWindow.document.write(`
         <!DOCTYPE html>
         <html>
         <head>
-          <title>Planilla Compilado de Alimentos - Elementales</title>
+          <meta charset="utf-8" />
+          <title>Planilla Compilado - Elementales Comunidad</title>
           <style>
-            body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; padding: 24px; color: #1c1917; }
-            h1 { font-size: 20px; margin: 0 0 4px 0; font-weight: 800; }
-            .subtitle { font-size: 13px; color: #57534e; margin-bottom: 16px; }
-            .meta { display: flex; justify-content: space-between; border-bottom: 2px solid #e7e5e4; padding-bottom: 12px; margin-bottom: 16px; font-size: 12px; font-weight: 600; }
-            table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
-            th { text-align: left; padding: 8px; background: #f5f5f4; border-bottom: 2px solid #d6d3d1; font-weight: 700; text-transform: uppercase; font-size: 10px; }
-            td { padding: 8px; border-bottom: 1px solid #e7e5e4; }
+            body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; padding: 20px; color: #1c1917; }
+            h1 { font-size: 19px; margin: 0 0 4px 0; font-weight: 800; }
+            h2 { font-size: 15px; margin: 24px 0 10px 0; border-bottom: 2px solid #2c3e2d; padding-bottom: 4px; }
+            .subtitle { font-size: 12px; color: #57534e; margin-bottom: 12px; }
+            .meta { display: flex; justify-content: space-between; gap: 12px; border-bottom: 2px solid #e7e5e4; padding-bottom: 10px; margin-bottom: 14px; font-size: 11px; }
+            table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+            th { text-align: left; padding: 7px 6px; background: #2c3e2d; color: #fff; font-weight: 700; text-transform: uppercase; font-size: 10px; }
+            td { padding: 6px; border-bottom: 1px solid #e7e5e4; vertical-align: top; }
+            .group-row td { background: #ecfdf5; font-weight: 800; color: #064e3b; border-top: 2px solid #a7f3d0; }
             .qty { font-weight: 800; font-size: 13px; text-align: center; }
-            .money { text-align: right; font-weight: 700; font-family: monospace; }
-            .total-row { font-weight: 800; background: #fafaf9; font-size: 13px; }
+            .money { text-align: right; font-weight: 700; font-family: monospace; white-space: nowrap; }
+            .total-row td { font-weight: 800; background: #f5f5f4; font-size: 13px; border-top: 2px solid #1c1917; }
+            .client-card { border: 1px solid #d6d3d1; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; break-inside: avoid; }
+            .client-head { font-size: 12px; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #e7e5e4; }
+            .client-card ul { margin: 0; padding-left: 18px; columns: 2; font-size: 11px; line-height: 1.5; }
             @media print { button { display: none; } }
           </style>
         </head>
         <body>
           <h1>🌾 ELEMENTALES COMUNIDAD · PLANILLA DE COMPILADO</h1>
-          <div class="subtitle">Consolidado para armados, compras a productores y logística comunitaria</div>
+          <div class="subtitle"><strong>Pedidos incluidos (${data.orders.length}):</strong> ${escapeHtmlAttr(ordersSummaryStr)}</div>
           <div class="meta">
-            <div><strong>Filtro:</strong> ${filterLabel} | <strong>Fecha:</strong> ${dateStr}</div>
-            <div><strong>Pedidos analizados:</strong> ${list.length}</div>
+            <div><strong>Tienda:</strong> ${escapeHtmlAttr(data.scopeLabel)} | <strong>Fecha emisión:</strong> ${dateStr}</div>
+            <div><strong>Alimentos:</strong> ${data.foodsCount} | <strong>Total Unidades:</strong> ${formatQtyClean(data.totalUnits)} | <strong>Subtotal Productos:</strong> $${Math.round(data.totalMoney).toLocaleString('es-AR')}</div>
           </div>
           <table>
             <thead>
               <tr>
-                <th style="width: 30px; text-align: center;">#</th>
+                <th style="width: 28px; text-align: center;">#</th>
                 <th>Alimento / Presentación</th>
-                <th style="text-align: center; width: 120px;">Cantidad Total</th>
-                <th style="text-align: right; width: 120px;">Monto Total</th>
-                <th style="width: 80px; text-align: center;">Check Armado</th>
+                <th style="width: 95px;">Categoría</th>
+                <th style="text-align: center; width: 70px;">Cant.</th>
+                <th style="text-align: right; width: 95px;">Subtotal</th>
+                <th>Quién pidió</th>
+                <th style="width: 55px; text-align: center;">OK</th>
               </tr>
             </thead>
             <tbody>
-              ${compiledArray.map((p, i) => `
-                <tr>
-                  <td style="text-align: center; color: #78716c;">${i + 1}</td>
-                  <td><strong>${p.name}</strong></td>
-                  <td class="qty">${p.totalQty} u.</td>
-                  <td class="money">$${p.totalAmount.toLocaleString('es-AR')}</td>
-                  <td style="text-align: center;">[ &nbsp; ]</td>
-                </tr>
-              `).join('')}
+              ${tableBodyHtml}
               <tr class="total-row">
-                <td colspan="2" style="padding-top: 12px;">TOTALES CONSOLIDADOS (${compiledArray.length} alimentos)</td>
-                <td class="qty" style="padding-top: 12px;">${totalUnits} u.</td>
-                <td class="money" style="padding-top: 12px;">$${totalMoney.toLocaleString('es-AR')}</td>
-                <td></td>
+                <td colspan="3">TOTAL GENERAL (${data.foodsCount} alimentos)</td>
+                <td class="qty">${formatQtyClean(data.totalUnits)}</td>
+                <td class="money">$${Math.round(data.totalMoney).toLocaleString('es-AR')}</td>
+                <td colspan="2"></td>
               </tr>
             </tbody>
           </table>
+
+          <h2>🧺 ARMADO DE BOLSAS POR VECIN@ (${data.orders.length} pedidos)</h2>
+          ${perClientHtml}
         </bo` + `dy>
         </html>
       `);
@@ -10691,64 +11091,187 @@ function doPost(e) {
       }, 350);
     }
 
-    function exportCompiledProductsCSV() {
-      let list = [...adminOrders];
-      if (adminSelectedNode !== 'todos') {
-        list = list.filter(o => o.nodoId === adminSelectedNode || !o.nodoId);
-      }
-      if (compiledProductsFilter === 'lunar') {
-        list = list.filter(o => isLunarOrder(o));
-      } else if (compiledProductsFilter === 'semanal') {
-        list = list.filter(o => !isLunarOrder(o));
-      }
-
-      const summaryMap = {};
-      list.forEach(order => {
-        if (Array.isArray(order.items)) {
-          order.items.forEach(item => {
-            let name = typeof item === 'string' ? item : (item.name || item.nombre || 'Alimento');
-            let qty = Number(item.qty || item.cantidad || 1) || 1;
-            let price = Number(item.price || item.precio || 0) || 0;
-            let total = Number(item.total || (qty * price)) || 0;
-
-            if (typeof item === 'string') {
-              const match = item.match(/^(\d+)\s*x\s*(.*)$/);
-              if (match) {
-                qty = parseInt(match[1], 10) || 1;
-                name = match[2].trim();
-              }
-            }
-
-            const cleanName = name.trim();
-            if (!summaryMap[cleanName]) {
-              summaryMap[cleanName] = { name: cleanName, totalQty: 0, totalAmount: 0 };
-            }
-            summaryMap[cleanName].totalQty += qty;
-            summaryMap[cleanName].totalAmount += total;
-          });
-        }
-      });
-
-      const compiledArray = Object.values(summaryMap).sort((a, b) => b.totalQty - a.totalQty);
-      if (compiledArray.length === 0) {
-        alert('No hay alimentos para exportar.');
+    function exportCompiledProductsExcel() {
+      const data = buildCompiledProductsData();
+      if (data.items.length === 0) {
+        if (typeof showElementalesToast === 'function') showElementalesToast('No hay alimentos seleccionados para exportar.', 'warning');
+        else alert('No hay alimentos seleccionados para exportar.');
         return;
       }
 
-      let csv = 'Alimento,Cantidad_Total,Monto_Acumulado\n';
-      compiledArray.forEach(p => {
-        const cleanName = p.name.replace(/,/g, ' ');
-        csv += `${cleanName},${p.totalQty},${p.totalAmount}\n`;
-      });
+      const todayStr = new Date().toLocaleDateString('es-AR');
+      const ordersListText = data.orders.map(o => `${o.clientName || 'Cliente'} (#${getOrderUniqueKey(o)})`).join(', ');
 
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const rowsHtml = data.groupsByProvider.map(g => {
+        const groupBanner = `
+          <tr style="background:#d1fae5;font-weight:bold;color:#065f46;">
+            <td colspan="4" style="padding:6px;border:1px solid #a7f3d0;">PROVEEDOR: ${escapeHtmlAttr(g.provider)} (${g.items.length} productos)</td>
+            <td style="padding:6px;border:1px solid #a7f3d0;text-align:center;">${formatQtyClean(g.totalUnits)}</td>
+            <td style="padding:6px;border:1px solid #a7f3d0;"></td>
+            <td style="padding:6px;border:1px solid #a7f3d0;text-align:right;">$${Math.round(g.totalAmount).toLocaleString('es-AR')}</td>
+            <td style="padding:6px;border:1px solid #a7f3d0;">Subtotal proveedor</td>
+          </tr>
+        `;
+        const itemRows = g.items.map(p => {
+          const buyers = p.ordersList.map(o => `${formatQtyClean(o.qty)}x ${o.clientName}`).join(' | ');
+          return `
+            <tr>
+              <td style="padding:5px;border:1px solid #d6d3d1;">${escapeHtmlAttr(p.provider)}</td>
+              <td style="padding:5px;border:1px solid #d6d3d1;">${escapeHtmlAttr(p.category)}</td>
+              <td style="padding:5px;border:1px solid #d6d3d1;font-weight:bold;">${escapeHtmlAttr(p.name)}</td>
+              <td style="padding:5px;border:1px solid #d6d3d1;text-align:center;">${p.ordersList.length}</td>
+              <td style="padding:5px;border:1px solid #d6d3d1;text-align:center;font-weight:bold;background:#fef3c7;">${formatQtyClean(p.totalQty)}</td>
+              <td style="padding:5px;border:1px solid #d6d3d1;text-align:right;">${Math.round(p.unitPrice || 0)}</td>
+              <td style="padding:5px;border:1px solid #d6d3d1;text-align:right;font-weight:bold;">${Math.round(p.totalAmount)}</td>
+              <td style="padding:5px;border:1px solid #d6d3d1;">${escapeHtmlAttr(buyers)}</td>
+            </tr>
+          `;
+        }).join('');
+        return groupBanner + itemRows;
+      }).join('');
+
+      const clientsRowsHtml = data.orders.map(o => {
+        const itemsArr = Array.isArray(o.items) ? o.items : [];
+        const itemsDesc = itemsArr.map(it => {
+          const n = typeof it === 'string' ? it : (it.name || it.nombre || '');
+          const q = typeof it === 'string' ? 1 : (Number(it.qty || it.cantidad || 1) || 1);
+          return `${formatQtyClean(q)}x ${n}`;
+        }).join(' | ');
+        return `
+          <tr>
+            <td style="padding:5px;border:1px solid #d6d3d1;">${escapeHtmlAttr(getOrderUniqueKey(o))}</td>
+            <td style="padding:5px;border:1px solid #d6d3d1;">${escapeHtmlAttr(o.dateStr || '')}</td>
+            <td style="padding:5px;border:1px solid #d6d3d1;font-weight:bold;">${escapeHtmlAttr(o.clientName || 'Cliente')}</td>
+            <td style="padding:5px;border:1px solid #d6d3d1;">${escapeHtmlAttr(o.nodoNombre || '')}</td>
+            <td style="padding:5px;border:1px solid #d6d3d1;text-align:center;">${itemsArr.length}</td>
+            <td style="padding:5px;border:1px solid #d6d3d1;text-align:right;font-weight:bold;">${Math.round(Number(o.total || 0))}</td>
+            <td colspan="2" style="padding:5px;border:1px solid #d6d3d1;">${escapeHtmlAttr(itemsDesc)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const htmlDoc = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="UTF-8" /></head>
+        <body style="font-family:Calibri,Arial,sans-serif;">
+          <table>
+            <tr><td colspan="8" style="font-size:16px;font-weight:bold;background:#2c3e2d;color:#ffffff;padding:8px;">ELEMENTALES COMUNIDAD — COMPILADO POR PRODUCTO (${escapeHtmlAttr(data.scopeLabel)})</td></tr>
+            <tr><td colspan="8" style="background:#f5f5f4;padding:5px;">Fecha de emisión: ${todayStr} | Pedidos incluidos (${data.orders.length}): ${escapeHtmlAttr(ordersListText)}</td></tr>
+            <tr><td colspan="8"></td></tr>
+            <tr style="background:#44403c;color:#ffffff;font-weight:bold;">
+              <td style="padding:6px;border:1px solid #44403c;">Proveedor</td>
+              <td style="padding:6px;border:1px solid #44403c;">Categoría</td>
+              <td style="padding:6px;border:1px solid #44403c;">Alimento / Producto</td>
+              <td style="padding:6px;border:1px solid #44403c;text-align:center;">Cant. Pedidos</td>
+              <td style="padding:6px;border:1px solid #44403c;text-align:center;">Cantidad Total</td>
+              <td style="padding:6px;border:1px solid #44403c;text-align:right;">Precio Unit. ($)</td>
+              <td style="padding:6px;border:1px solid #44403c;text-align:right;">Monto Total ($)</td>
+              <td style="padding:6px;border:1px solid #44403c;">Detalle por Vecin@</td>
+            </tr>
+            ${rowsHtml}
+            <tr style="background:#e7e5e4;font-weight:bold;font-size:13px;">
+              <td colspan="4" style="padding:7px;border:1px solid #a8a29e;">TOTAL GENERAL (${data.foodsCount} alimentos distintos)</td>
+              <td style="padding:7px;border:1px solid #a8a29e;text-align:center;">${formatQtyClean(data.totalUnits)}</td>
+              <td style="padding:7px;border:1px solid #a8a29e;"></td>
+              <td style="padding:7px;border:1px solid #a8a29e;text-align:right;">${Math.round(data.totalMoney)}</td>
+              <td style="padding:7px;border:1px solid #a8a29e;">${data.orders.length} pedido(s)</td>
+            </tr>
+            <tr><td colspan="8"></td></tr>
+            <tr><td colspan="8" style="font-size:14px;font-weight:bold;background:#2c3e2d;color:#ffffff;padding:7px;">DETALLE DE PEDIDOS INCLUIDOS (PARA ARMADO DE BOLSAS)</td></tr>
+            <tr style="background:#44403c;color:#ffffff;font-weight:bold;">
+              <td style="padding:6px;border:1px solid #44403c;">ID Pedido</td>
+              <td style="padding:6px;border:1px solid #44403c;">Fecha</td>
+              <td style="padding:6px;border:1px solid #44403c;">Vecin@</td>
+              <td style="padding:6px;border:1px solid #44403c;">Nodo de Retiro</td>
+              <td style="padding:6px;border:1px solid #44403c;text-align:center;">Ítems</td>
+              <td style="padding:6px;border:1px solid #44403c;text-align:right;">Total Pedido ($)</td>
+              <td colspan="2" style="padding:6px;border:1px solid #44403c;">Lista de Alimentos</td>
+            </tr>
+            ${clientsRowsHtml}
+          </table>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['\uFEFF' + htmlDoc], { type: 'application/vnd.ms-excel;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.setAttribute('href', url);
-      link.setAttribute('download', `compilado_alimentos_${compiledProductsFilter}_${new Date().toISOString().slice(0, 10)}.csv`);
+      link.setAttribute('download', `compilado_${compiledProductsFilter}_${data.orders.length}pedidos_${new Date().toISOString().slice(0, 10)}.xls`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      if (typeof showElementalesToast === 'function') {
+        showElementalesToast(`✓ Planilla Excel exportada (${data.foodsCount} alimentos de ${data.orders.length} pedidos).`, 'success');
+      }
+    }
+
+    function exportCompiledProductsCSV() {
+      const data = buildCompiledProductsData();
+      if (data.items.length === 0) {
+        if (typeof showElementalesToast === 'function') showElementalesToast('No hay alimentos seleccionados para exportar.', 'warning');
+        else alert('No hay alimentos seleccionados para exportar.');
+        return;
+      }
+
+      const escCsv = (val) => {
+        const s = String(val === undefined || val === null ? '' : val).replace(/"/g, '""');
+        return /[;"\n\r]/.test(s) ? `"${s}"` : s;
+      };
+
+      const lines = [];
+      lines.push(`COMPILADO DE ALIMENTOS - ELEMENTALES COMUNIDAD (${data.scopeLabel});;;;;;`);
+      lines.push(`Fecha: ${new Date().toLocaleDateString('es-AR')};Pedidos incluidos (${data.orders.length}): ${escCsv(data.orders.map(o => o.clientName || 'Cliente').join(', '))};;;;;`);
+      lines.push('');
+      lines.push(['Proveedor', 'Categoría', 'Alimento / Producto', 'Cantidad Total', 'Precio Unitario ($)', 'Monto Total ($)', 'Vecin@s / Pedidos'].join(';'));
+
+      data.groupsByProvider.forEach(g => {
+        g.items.forEach(p => {
+          const buyers = p.ordersList.map(o => `${formatQtyClean(o.qty)}x ${o.clientName}`).join(' | ');
+          lines.push([
+            escCsv(p.provider),
+            escCsv(p.category),
+            escCsv(p.name),
+            formatQtyClean(p.totalQty).replace('.', ','),
+            Math.round(p.unitPrice || 0),
+            Math.round(p.totalAmount),
+            escCsv(buyers)
+          ].join(';'));
+        });
+        lines.push([
+          escCsv(`SUBTOTAL ${g.provider}`),
+          '',
+          `${g.items.length} productos`,
+          formatQtyClean(g.totalUnits).replace('.', ','),
+          '',
+          Math.round(g.totalAmount),
+          ''
+        ].join(';'));
+      });
+
+      lines.push('');
+      lines.push([
+        'TOTAL GENERAL',
+        '',
+        `${data.foodsCount} alimentos`,
+        formatQtyClean(data.totalUnits).replace('.', ','),
+        '',
+        Math.round(data.totalMoney),
+        `${data.orders.length} pedido(s)`
+      ].join(';'));
+
+      // BOM UTF-8 + separador ';' para que Excel en español abra columnas y acentos perfectamente
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.setAttribute('href', url);
+      link.setAttribute('download', `compilado_${compiledProductsFilter}_${data.orders.length}pedidos_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      if (typeof showElementalesToast === 'function') {
+        showElementalesToast(`✓ CSV exportado (${data.foodsCount} alimentos de ${data.orders.length} pedidos).`, 'success');
+      }
     }
 
     // =========================================================================
