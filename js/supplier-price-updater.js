@@ -127,6 +127,11 @@
     if (!s) return 0;
     s = s.replace(/\$/g, '').replace(/ars/ig, '').replace(/\s+/g, '');
     if (!s) return 0;
+    // Decimal con 4+ decimales (ej. "902.6666667" o "902,6666667") -> es decimal, no miles
+    if (/^\d+[.,]\d{4,}$/.test(s)) {
+      const f = parseFloat(s.replace(',', '.'));
+      return (isFinite(f) && f > 0) ? Math.round(f) : 0;
+    }
     // Formato argentino típico: 15.500,50 o 15.500 o 15500
     if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(s)) {
       s = s.replace(/\./g, '').replace(',', '.');
@@ -135,7 +140,7 @@
     } else if (/^\d{1,3}(,\d{3})+(\.\d{1,2})?$/.test(s)) {
       s = s.replace(/,/g, '');
     } else {
-      // Si tiene punto seguido de 3 dígitos (ej 20.000), quitar punto de miles
+      // Si tiene punto seguido de exactamente 3 dígitos (ej 20.000), quitar punto de miles
       if (/\.\d{3}($|\D)/.test(s)) s = s.replace(/\./g, '');
       s = s.replace(',', '.');
     }
@@ -279,16 +284,18 @@
         const name = String(val(2) || '').trim();
         if (!name || name.toLowerCase() === 'producto') return;
         const noteStr = String(val(1) || '').trim();
+        const mSku = noteStr.match(/sku:\s*([a-zA-Z0-9_-]+)/i);
         const qtyVal = val(5) !== '' ? val(5) : '';
         const crateVal = parseArPrice(val(8));
         const rawBulkCol = schema === 'central_14' ? String(val(12) || '').trim() : '';
         const inferredBulk = rawBulkCol
           ? (/^s[ií]|true|1/i.test(rawBulkCol) ? 'Sí' : 'No')
-          : ((Number(qtyVal) > 1 || crateVal > 0 || /por\s+bulto|caj[oó]n|jaula/i.test(noteStr + ' ' + name)) ? 'Sí' : 'No');
+          : ((Number(qtyVal) > 1 || crateVal > 0 || /por\s+bulto|jaula/i.test(noteStr + ' ' + name)) ? 'Sí' : 'No');
         parsed.push({
           rowNumber: idx + 2,
           category: String(val(0) || '').trim(),
           note: noteStr,
+          sku: mSku ? mSku[1].trim().toUpperCase() : '',
           name,
           producer: String(val(3) || '').trim(),
           unit: String(val(4) || 'KG').trim(),
@@ -331,7 +338,20 @@
     return 'Almacén';
   }
 
-  function parseChasquiUnitAndProducer(rawName) {
+  function cleanChasquiName(productName, variantName) {
+    let raw = String(variantName || productName || '').replace(/\s+/g, ' ').trim();
+    const pName = String(productName || '').replace(/\s+/g, ' ').trim();
+    if (pName && raw.length > pName.length + 10 && raw.toLowerCase().startsWith(pName.toLowerCase())) {
+      const tail = raw.slice(pName.length).trim();
+      if (tail.length >= 10 && pName.toLowerCase().includes(tail.toLowerCase().slice(0, 12))) {
+        raw = pName;
+      }
+    }
+    raw = raw.replace(/\)\s*\)+$/g, ')').trim();
+    return raw;
+  }
+
+  function parseChasquiUnitAndProducer(rawName, sku) {
     let name = String(rawName || '').replace(/\s+/g, ' ').trim();
     let producer = 'Central Cooperativa';
     const mProd = name.match(/\(([^()]{2,60})\)\s*$/);
@@ -340,14 +360,19 @@
     let unit = 'Unidad';
     let qtyAprox = 1;
     let isBulk = false;
-    const low = name.toLowerCase();
+    const skuUp = String(sku || '').trim().toUpperCase();
+    const isUnitSku = /COB$/.test(skuUp);
+    const isBulkSku = /(COA|COM)$/.test(skuUp);
+
+    // Corregir typos como "2O KG" (letra O en lugar de cero 0)
+    const low = name.toLowerCase().replace(/(\d)[oO]\s*(kg|atado)/g, '$10 $2');
 
     const mPack = low.match(/(?:pack|caja|bulto)?\s*x\s*(\d+)\s*(?:unidades|unid\.?|botellas|paquetes|frascos|latas)\b/);
-    const mKg = low.match(/x\s*(\d+(?:[.,]\d+)?)\s*kg|(\d+(?:[.,]\d+)?)\s*kg/);
-    const mAt = low.match(/x\s*atado\s*(\d+)|(\d+)\s*atados|x\s*atado/);
-    const mGr = low.match(/(\d+)\s*(?:gr|g)\b/);
+    const mAt = low.match(/(?:jaula\s+de\s+|x\s*)?(\d+)\s*atados?\b|x\s*atado\s*(\d+)|\bx\s*1?\s*atado\b|\b1\s*atado\b/);
+    const mKg = low.match(/(?:x\s*)?(\d+(?:[.,]\d+)?)\s*(?:kg|k\b)/);
+    const mGr = low.match(/(\d+)\s*(?:grs?|gs|g)\b/);
     const mMl = low.match(/(\d+)\s*(?:ml|cc)\b/);
-    const mL = low.match(/(\d+(?:[.,]\d+)?)\s*l\b/);
+    const mL = low.match(/(\d+(?:[.,]\d+)?)\s*(?:lt|l)\b/);
 
     if (mPack && Number(mPack[1]) > 1) {
       unit = 'Unidad';
@@ -356,11 +381,13 @@
     } else if (mAt) {
       unit = 'ATADO';
       const q = Number(mAt[1] || mAt[2] || 1);
-      if (q > 1) { qtyAprox = q; isBulk = true; }
+      qtyAprox = q > 0 ? q : 1;
+      if (qtyAprox > 1) isBulk = true;
     } else if (mKg) {
       unit = 'KG';
-      const q = parseFloat(String(mKg[1] || mKg[2] || '1').replace(',', '.'));
-      if (q > 1) { qtyAprox = q; isBulk = true; }
+      const q = parseFloat(String(mKg[1] || '1').replace(',', '.'));
+      qtyAprox = (isFinite(q) && q > 0) ? q : 1;
+      if (qtyAprox > 1) isBulk = true;
     } else if (mGr) {
       unit = 'GR';
       qtyAprox = Number(mGr[1]) || 1;
@@ -370,9 +397,18 @@
     } else if (mL) {
       unit = 'L';
       qtyAprox = parseFloat(String(mL[1]).replace(',', '.')) || 1;
+    } else if (low.includes('maple')) {
+      unit = 'MAPLE';
+      qtyAprox = 1;
+    } else if (low.includes('bolson') || low.includes('bolsón')) {
+      unit = 'BOLSON';
+      qtyAprox = 1;
     }
 
-    if (low.includes('cajon') || low.includes('cajón') || low.includes('bulto') || low.includes('bolsa x')) {
+    // SKU terminado en COB con cantidad 1 NUNCA es bulto aunque el título diga "CAJON 1 KG"
+    if (isUnitSku && qtyAprox <= 1) {
+      isBulk = false;
+    } else if ((isBulkSku || !isUnitSku) && (unit === 'KG' || unit === 'ATADO') && qtyAprox >= 2) {
       isBulk = true;
     }
 
@@ -448,7 +484,7 @@
     const today = todayArStr();
     const normalized = [];
     allItems.forEach(it => {
-      const rawName = String(it.productVariantName || it.productName || '').trim();
+      const rawName = cleanChasquiName(it.productName, it.productVariantName);
       if (!rawName) return;
       const pObj = it.priceWithTax || {};
       const rawCents = Number(pObj.value !== undefined ? pObj.value : (pObj.min || 0));
@@ -457,14 +493,16 @@
 
       const colNames = (it.collectionIds || []).map(cid => colMap.get(String(cid)) || '').filter(Boolean);
       const category = inferCategoryFromChasqui(colNames, rawName);
-      const meta = parseChasquiUnitAndProducer(rawName);
+      const meta = parseChasquiUnitAndProducer(rawName, it.sku);
       const isBulk = meta.isBulk;
-      const unitPrice = (isBulk && meta.qtyAprox > 1) ? Math.round(fullPrice / meta.qtyAprox) : fullPrice;
+      // Solo dividir precio de bulto por cantidad cuando la unidad es KG o ATADO (nunca por gramos ni ml)
+      const canDivideUnit = isBulk && (meta.unit === 'KG' || meta.unit === 'ATADO') && meta.qtyAprox >= 2 && meta.qtyAprox <= 40;
+      const unitPrice = canDivideUnit ? Math.round(fullPrice / meta.qtyAprox) : fullPrice;
       const cratePrice = isBulk ? fullPrice : 0;
 
       normalized.push({
         category,
-        note: isBulk ? `Por bulto · sku: ${it.sku || ''}` : 'Unidad',
+        note: isBulk ? `Por bulto · sku: ${it.sku || ''}` : (it.sku ? `Sku: ${it.sku}` : 'Unidad'),
         name: rawName,
         producer: meta.producer,
         unit: meta.unit,
@@ -475,7 +513,7 @@
         vigencia: `${today} · Tiendas Chasqui`,
         status: 'Activo',
         isBulk: isBulk ? 'Sí' : 'No',
-        sku: it.sku || '',
+        sku: String(it.sku || '').trim().toUpperCase(),
         img: (it.productAsset && it.productAsset.preview) || ''
       });
     });
@@ -963,6 +1001,18 @@ Reglas importantes:
   }
 
   function findBestExistingMatch(item, currentRows, usedIndices) {
+    // 0. Coincidencia exacta por SKU (máxima precisión para Tiendas Chasqui)
+    const itemSku = String(item.sku || '').trim().toUpperCase();
+    if (itemSku && itemSku.length >= 4) {
+      for (let i = 0; i < currentRows.length; i++) {
+        if (usedIndices.has(i)) continue;
+        if (currentRows[i].sku && currentRows[i].sku === itemSku) {
+          usedIndices.add(i);
+          return currentRows[i];
+        }
+      }
+    }
+
     const targetKey = normKey(item.name);
     if (!targetKey) return null;
     const targetBulk = isItemBulkRow(item);
@@ -1034,8 +1084,8 @@ Reglas importantes:
         const oldC = Number(existing.cratePrice || 0);
         const newC = Number(item.cratePrice || 0);
         const wasPaused = String(existing.status || '').toLowerCase().includes('paus');
-        const unitChanged = Math.abs(oldU - newU) >= 1;
-        const crateChanged = newC > 0 && Math.abs(oldC - newC) >= 1;
+        const unitChanged = Math.abs(oldU - newU) >= 2;
+        const crateChanged = newC > 0 && Math.abs(oldC - newC) >= 2;
         const changeType = (unitChanged || crateChanged || wasPaused) ? 'changed' : 'unchanged';
         const pctDelta = (oldU > 0 && newU > 0) ? Math.round(((newU - oldU) / oldU) * 100) : null;
 
@@ -1048,14 +1098,14 @@ Reglas importantes:
           oldUnitPrice: oldU,
           oldCratePrice: oldC,
           pctDelta,
-          category: item.category || existing.category,
-          note: item.note || existing.note || '',
+          category: existing.category || item.category, // Conservar categoría curada en el Sheet
+          note: existing.note || item.note || '',
           name: existing.name, // Mantener el nombre estable de la solapa para no romper referencias en ASIGNACION
           extractedName: item.name,
-          producer: item.producer || existing.producer || '',
+          producer: existing.producer || item.producer || '',
           unit: item.unit || existing.unit || 'KG',
           qtyAprox: item.qtyAprox !== '' && item.qtyAprox !== undefined ? item.qtyAprox : (existing.qtyAprox || ''),
-          certification: item.certification || existing.certification || 'AGRO',
+          certification: existing.certification || item.certification || 'AGRO',
           unitPrice: newU || oldU,
           cratePrice: newC || oldC,
           vigencia: item.vigencia || todayArStr(),
@@ -1688,6 +1738,11 @@ Reglas importantes:
           root._adminComparisonCache = null;
         }
         await loadCurrentSupplierPreview();
+
+        // Quitar de la vista los ítems ya aplicados con éxito
+        const appliedUids = new Set(state.diffRows.filter(r => r.selected).map(r => r.uid));
+        state.diffRows = state.diffRows.filter(r => !appliedUids.has(r.uid));
+        renderDiffSection();
 
         setStatus(`✅ ¡Listo! Confirmado en Google Sheets "${profile.sheetTab}" (${detailTxt}) y sincronizado en la web.`, 'success');
         if (typeof root.showElementalesToast === 'function') {
