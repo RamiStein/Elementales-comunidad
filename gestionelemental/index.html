@@ -3886,34 +3886,43 @@ function doPost(e) {
             </select>
           </div>
 
-          <!-- Acciones del Compilado: Imprimir, Excel y CSV -->
+          <!-- Acciones del Compilado: Copiar Texto, .TXT, Excel (.csv) e Imprimir -->
           <div class="flex flex-wrap items-center gap-1.5">
             <button 
               type="button" 
-              onclick="printCompiledProductsReport()" 
-              class="px-3 py-1.5 rounded-xl bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 font-bold text-xs shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer"
-              title="Imprimir planilla organizada para mesa de armado y compra"
+              onclick="copyCompiledProductsPlainText()" 
+              class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-bold text-xs shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer"
+              title="Copiar texto limpio listo para pegar en WhatsApp o Bloc de Notas"
             >
-              <span>🖨️</span>
-              <span>Imprimir</span>
+              <span>📋</span>
+              <span>Copiar Texto</span>
             </button>
             <button 
               type="button" 
-              onclick="exportCompiledProductsExcel()" 
-              class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer"
-              title="Descargar planilla Excel (.xls) organizada por proveedor y por vecin@"
+              onclick="exportCompiledProductsTXT()" 
+              class="px-3 py-1.5 rounded-xl bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 font-bold text-xs shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer"
+              title="Descargar archivo de texto (.txt) limpio para leer en Bloc de Notas"
             >
-              <span>📊</span>
-              <span>Exportar Excel</span>
+              <span>📄</span>
+              <span>Texto (.txt)</span>
             </button>
             <button 
               type="button" 
               onclick="exportCompiledProductsCSV()" 
-              class="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-900 text-white font-bold text-xs shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer"
-              title="Descargar archivo CSV compatible con Excel en español"
+              class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer"
+              title="Descargar planilla CSV para abrir en Excel o Google Sheets"
             >
-              <span>📥</span>
-              <span>CSV</span>
+              <span>📊</span>
+              <span>Excel (.csv)</span>
+            </button>
+            <button 
+              type="button" 
+              onclick="printCompiledProductsReport()" 
+              class="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-900 text-white font-bold text-xs shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer"
+              title="Imprimir o guardar en PDF planilla para mesa de armado"
+            >
+              <span>🖨️</span>
+              <span>Imprimir</span>
             </button>
           </div>
         </div>
@@ -8004,11 +8013,110 @@ function doPost(e) {
     // 3.B GESTIÓN DE CARPETAS DE PEDIDOS Y CICLOS LUNARES (ARCHIVADO)
     // =========================================================================
     let adminOrderFolders = ['Luna de Tauro'];
+    let adminOrderFolderMap = {}; // { orderId: "Nombre Carpeta" } persistido en localStorage + Firestore config/order_folders
     let currentOrderFolderFilter = 'active'; // 'active' (activos) | 'all' (todos) | nombre de carpeta
     let selectedOrderIds = new Set();
     let pendingArchiveOrderIds = [];
 
+    function loadLocalOrderFolderMap() {
+      try {
+        const raw = localStorage.getItem('elementales_order_folder_map_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            adminOrderFolderMap = parsed;
+          }
+        }
+      } catch (e) {}
+      return adminOrderFolderMap;
+    }
+
+    function saveLocalOrderFolderMap() {
+      try {
+        localStorage.setItem('elementales_order_folder_map_v1', JSON.stringify(adminOrderFolderMap || {}));
+      } catch (e) {}
+    }
+
+    function getNormalizedOrderFolderKey(o) {
+      if (!o) return '';
+      return String(o.id || o.number || '').trim();
+    }
+
+    function applyFolderMapToOrders(ordersList) {
+      if (!Array.isArray(ordersList)) return ordersList;
+      if (!adminOrderFolderMap || Object.keys(adminOrderFolderMap).length === 0) {
+        loadLocalOrderFolderMap();
+      }
+      ordersList.forEach(o => {
+        if (!o) return;
+        const k = getNormalizedOrderFolderKey(o);
+        const kAlt = k.replace(/^ORD-/, '');
+        const mapped = (k && Object.prototype.hasOwnProperty.call(adminOrderFolderMap, k))
+          ? adminOrderFolderMap[k]
+          : ((kAlt && Object.prototype.hasOwnProperty.call(adminOrderFolderMap, kAlt)) ? adminOrderFolderMap[kAlt] : undefined);
+        if (typeof mapped === 'string') {
+          if (mapped.trim()) o.folder = mapped.trim();
+          else delete o.folder;
+        }
+      });
+      return ordersList;
+    }
+
+    function persistOrderFolderStateToCloud() {
+      try {
+        if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.init && ElementalesFirebase.init() && ElementalesFirebase.db) {
+          ElementalesFirebase.db.collection('config').doc('order_folders').set({
+            folders: Array.isArray(adminOrderFolders) ? adminOrderFolders : [],
+            map: adminOrderFolderMap || {},
+            updatedAt: Date.now()
+          }, { merge: true }).catch(err => {
+            console.warn('[Carpetas] No se pudo guardar en Firestore config/order_folders:', err);
+          });
+        }
+      } catch (e) {}
+    }
+
+    async function loadOrderFolderStateFromCloud() {
+      try {
+        if (typeof ElementalesFirebase === 'undefined' || !ElementalesFirebase.init || !ElementalesFirebase.init() || !ElementalesFirebase.db) return;
+        const doc = await ElementalesFirebase.db.collection('config').doc('order_folders').get();
+        if (!doc.exists) return;
+        const data = doc.data() || {};
+        let changed = false;
+        if (Array.isArray(data.folders)) {
+          data.folders.forEach(f => {
+            const clean = String(f || '').trim();
+            if (clean && !adminOrderFolders.includes(clean)) {
+              adminOrderFolders.push(clean);
+              changed = true;
+            }
+          });
+        }
+        if (data.map && typeof data.map === 'object') {
+          Object.keys(data.map).forEach(k => {
+            const val = String(data.map[k] || '');
+            if (adminOrderFolderMap[k] !== val) {
+              adminOrderFolderMap[k] = val;
+              changed = true;
+            }
+          });
+        }
+        if (changed) {
+          saveLocalOrderFolderMap();
+          try { localStorage.setItem('elementales_order_folders_v1', JSON.stringify(adminOrderFolders)); } catch (e) {}
+          applyFolderMapToOrders(adminOrders);
+          updateFolderSelectOptions();
+          if (currentAdminTab === 'pedidos' && typeof renderAdminOrdersTable === 'function') {
+            renderAdminOrdersTable();
+          }
+        }
+      } catch (e) {
+        console.warn('[Carpetas] Error leyendo config/order_folders:', e);
+      }
+    }
+
     function initAdminOrderFolders() {
+      loadLocalOrderFolderMap();
       try {
         const rawFolders = localStorage.getItem('elementales_order_folders_v1');
         if (rawFolders) {
@@ -8021,8 +8129,13 @@ function doPost(e) {
         adminOrderFolders = ['Luna de Tauro'];
       }
 
-      // Descubrir cualquier carpeta ya presente en los pedidos cargados
+      // Descubrir cualquier carpeta presente en el mapa o en pedidos cargados
+      Object.values(adminOrderFolderMap || {}).forEach(f => {
+        const fName = String(f || '').trim();
+        if (fName && !adminOrderFolders.includes(fName)) adminOrderFolders.push(fName);
+      });
       if (Array.isArray(adminOrders)) {
+        applyFolderMapToOrders(adminOrders);
         adminOrders.forEach(o => {
           if (o.folder && typeof o.folder === 'string' && o.folder.trim()) {
             const fName = o.folder.trim();
@@ -8033,7 +8146,7 @@ function doPost(e) {
         });
       }
 
-      saveAdminOrderFolders();
+      try { localStorage.setItem('elementales_order_folders_v1', JSON.stringify(adminOrderFolders)); } catch (e) {}
       updateFolderSelectOptions();
     }
 
@@ -8041,6 +8154,8 @@ function doPost(e) {
       try {
         localStorage.setItem('elementales_order_folders_v1', JSON.stringify(adminOrderFolders));
       } catch (e) {}
+      saveLocalOrderFolderMap();
+      persistOrderFolderStateToCloud();
     }
 
     function updateFolderSelectOptions() {
@@ -8195,7 +8310,12 @@ function doPost(e) {
       adminOrders.forEach(o => {
         if (o.folder === name) {
           delete o.folder;
+          const k = getNormalizedOrderFolderKey(o);
+          if (k) adminOrderFolderMap[k] = '';
         }
+      });
+      Object.keys(adminOrderFolderMap || {}).forEach(k => {
+        if (adminOrderFolderMap[k] === name) adminOrderFolderMap[k] = '';
       });
       saveAdminOrders();
 
@@ -8229,9 +8349,15 @@ function doPost(e) {
       adminOrders.forEach(o => {
         if (o.folder === name) {
           delete o.folder;
+          const k = getNormalizedOrderFolderKey(o);
+          if (k) adminOrderFolderMap[k] = '';
         }
       });
+      Object.keys(adminOrderFolderMap || {}).forEach(k => {
+        if (adminOrderFolderMap[k] === name) adminOrderFolderMap[k] = '';
+      });
       saveAdminOrders();
+      saveAdminOrderFolders();
       renderOrderFoldersList();
       renderAdminOrdersTable();
     }
@@ -8363,10 +8489,16 @@ function doPost(e) {
         const orderIdStr = String(o.id || o.number);
         if (pendingArchiveOrderIds.includes(orderIdStr) || pendingArchiveOrderIds.includes(String(o.id)) || pendingArchiveOrderIds.includes(String(o.number))) {
           o.folder = targetFolder;
+          const k = getNormalizedOrderFolderKey(o);
+          if (k) adminOrderFolderMap[k] = targetFolder;
         }
+      });
+      pendingArchiveOrderIds.forEach(pid => {
+        if (pid) adminOrderFolderMap[String(pid).trim()] = targetFolder;
       });
 
       saveAdminOrders();
+      saveAdminOrderFolders();
       closeArchiveOrdersModal();
       clearSelectedOrders();
       renderAdminOrdersTable();
@@ -8387,10 +8519,16 @@ function doPost(e) {
         const orderIdStr = String(o.id || o.number);
         if (selectedOrderIds.has(orderIdStr) || selectedOrderIds.has(String(o.id)) || selectedOrderIds.has(String(o.number))) {
           delete o.folder;
+          const k = getNormalizedOrderFolderKey(o);
+          if (k) adminOrderFolderMap[k] = '';
         }
+      });
+      selectedOrderIds.forEach(pid => {
+        if (pid) adminOrderFolderMap[String(pid).trim()] = '';
       });
 
       saveAdminOrders();
+      saveAdminOrderFolders();
       clearSelectedOrders();
       renderAdminOrdersTable();
     }
@@ -10461,8 +10599,8 @@ function doPost(e) {
       const sel = document.getElementById('compiled-folder-select');
       if (!sel) return;
       const folderSet = new Set();
-      if (typeof savedOrderFolders !== 'undefined' && Array.isArray(savedOrderFolders)) {
-        savedOrderFolders.forEach(f => { if (f) folderSet.add(String(f)); });
+      if (typeof adminOrderFolders !== 'undefined' && Array.isArray(adminOrderFolders)) {
+        adminOrderFolders.forEach(f => { if (f) folderSet.add(String(f)); });
       }
       (adminOrders || []).forEach(o => { if (o && o.folder) folderSet.add(String(o.folder)); });
 
@@ -11089,6 +11227,87 @@ function doPost(e) {
       setTimeout(() => {
         try { printWindow.print(); } catch (err) {}
       }, 350);
+    }
+
+    function buildCompiledPlainTextReport(data) {
+      const todayStr = new Date().toLocaleDateString('es-AR');
+      const lines = [];
+      lines.push(`ELEMENTALES COMUNIDAD — COMPILADO POR PRODUCTO (${data.scopeLabel})`);
+      lines.push(`Fecha: ${todayStr} | Pedidos incluidos: ${data.orders.length}`);
+      lines.push(`Vecin@s: ${data.orders.map(o => `${o.clientName || 'Cliente'} (#${getOrderUniqueKey(o)})`).join(', ')}`);
+      lines.push('================================================================');
+      lines.push('');
+
+      data.groupsByProvider.forEach(g => {
+        lines.push(`📦 PROVEEDOR: ${g.provider.toUpperCase()} (${g.items.length} productos · ${formatQtyClean(g.totalUnits)} u. · $${Math.round(g.totalAmount).toLocaleString('es-AR')})`);
+        lines.push('----------------------------------------------------------------');
+        g.items.forEach(p => {
+          const buyers = p.ordersList.map(o => `${formatQtyClean(o.qty)}x ${o.clientName.split(' ')[0]}`).join(', ');
+          lines.push(`- ${formatQtyClean(p.totalQty)}x ${p.name}  [$${Math.round(p.totalAmount).toLocaleString('es-AR')}]  (${buyers})`);
+        });
+        lines.push('');
+      });
+
+      lines.push('================================================================');
+      lines.push(`TOTAL GENERAL: ${data.foodsCount} alimentos distintos | ${formatQtyClean(data.totalUnits)} unidades | Subtotal productos: $${Math.round(data.totalMoney).toLocaleString('es-AR')}`);
+      lines.push('================================================================');
+      lines.push('');
+      lines.push('ARMADO DE BOLSAS POR VECIN@:');
+      lines.push('');
+      data.orders.forEach(o => {
+        const itemsArr = Array.isArray(o.items) ? o.items : [];
+        lines.push(`• ${o.clientName || 'Cliente'} (#${getOrderUniqueKey(o)} · ${o.dateStr || ''} · ${o.nodoNombre || ''}) — Total pedido: $${Math.round(Number(o.total || 0)).toLocaleString('es-AR')}`);
+        itemsArr.forEach(it => {
+          const n = typeof it === 'string' ? it : (it.name || it.nombre || '');
+          const q = typeof it === 'string' ? 1 : (Number(it.qty || it.cantidad || 1) || 1);
+          lines.push(`    - ${formatQtyClean(q)}x ${n}`);
+        });
+        lines.push('');
+      });
+
+      return lines.join('\r\n');
+    }
+
+    function copyCompiledProductsPlainText() {
+      const data = buildCompiledProductsData();
+      if (data.items.length === 0) {
+        if (typeof showElementalesToast === 'function') showElementalesToast('No hay alimentos seleccionados para copiar.', 'warning');
+        else alert('No hay alimentos seleccionados para copiar.');
+        return;
+      }
+      const txt = buildCompiledPlainTextReport(data);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          if (typeof showElementalesToast === 'function') {
+            showElementalesToast(`✓ Compilado copiado (${data.foodsCount} alimentos de ${data.orders.length} pedidos). Pegalo en WhatsApp o Bloc de Notas.`, 'success');
+          }
+        }).catch(() => {
+          exportCompiledProductsTXT();
+        });
+      } else {
+        exportCompiledProductsTXT();
+      }
+    }
+
+    function exportCompiledProductsTXT() {
+      const data = buildCompiledProductsData();
+      if (data.items.length === 0) {
+        if (typeof showElementalesToast === 'function') showElementalesToast('No hay alimentos seleccionados para exportar.', 'warning');
+        else alert('No hay alimentos seleccionados para exportar.');
+        return;
+      }
+      const txt = buildCompiledPlainTextReport(data);
+      const blob = new Blob(['\uFEFF' + txt], { type: 'text/plain;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.setAttribute('href', url);
+      link.setAttribute('download', `compilado_${compiledProductsFilter}_${data.orders.length}pedidos_${new Date().toISOString().slice(0, 10)}.txt`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      if (typeof showElementalesToast === 'function') {
+        showElementalesToast(`✓ Archivo de texto (.txt) descargado (${data.foodsCount} alimentos de ${data.orders.length} pedidos).`, 'success');
+      }
     }
 
     function exportCompiledProductsExcel() {
@@ -16178,6 +16397,9 @@ Más info en https://elementales.store/talleres`);
           ? ElementalesFirebase.mergeOrdersWithSheetOrders(window._lastCloudOrders, window._lastSheetOrders, deletedSet)
           : [...window._lastCloudOrders];
 
+        if (typeof applyFolderMapToOrders === 'function') {
+          applyFolderMapToOrders(merged);
+        }
         adminOrders = merged;
 
         // Persistir en local de forma diferida para no bloquear interacciones
@@ -16213,6 +16435,11 @@ Más info en https://elementales.store/talleres`);
           ? `Firebase + Sheets (${adminOrders.length})`
           : `Google Sheets En Vivo (${adminOrders.length})`);
         updateFirebaseStatusBadge(badgeText, true);
+      }
+
+      // 0. Cargar carpetas de pedidos guardadas en Firestore (para que pedidos archivados nunca vuelvan a Activos)
+      if (typeof loadOrderFolderStateFromCloud === 'function') {
+        loadOrderFolderStateFromCloud().catch(() => {});
       }
 
       // 1. Leer pedidos en vivo desde Google Sheets (solapa PEDIDOS) en paralelo (0 cuota Firebase)
@@ -16327,6 +16554,9 @@ Más info en https://elementales.store/talleres`);
         : window._lastCloudOrders;
 
       if (merged && merged.length > 0) {
+        if (typeof applyFolderMapToOrders === 'function') {
+          applyFolderMapToOrders(merged);
+        }
         adminOrders = merged;
         saveAdminOrders();
         updateAdminKPIs();
