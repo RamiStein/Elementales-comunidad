@@ -4893,11 +4893,16 @@ function doPost(e) {
               #ORD-000
             </span>
           </div>
-          <h3 class="font-black text-xl text-stone-900 font-heading">
-            Editar Pedido y Productos
-          </h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="font-black text-xl text-stone-900 font-heading">
+              Editar y Pesar Pedido
+            </h3>
+            <span id="edit-order-queue-badge" class="hidden text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200">
+              Pedido 1 de 1
+            </span>
+          </div>
           <p class="text-xs text-stone-500 mt-0.5">
-            Sumá o restá cantidades, agregá alimentos nuevos, modificá el Ser Elemental o la donación voluntaria.
+            Acepta decimales (<strong>0,65</strong>), gramos (<strong>650g</strong>), porcentajes (<strong>70%</strong>) o <strong>0</strong> si faltó stock. Recalcula gestión, tarjeta y nafta al instante.
           </p>
         </div>
         <button type="button" onclick="closeEditOrderModal()" class="text-stone-400 hover:text-stone-700 font-bold text-lg p-1.5 cursor-pointer">✕</button>
@@ -4943,8 +4948,10 @@ function doPost(e) {
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block font-bold text-stone-700 mb-1">Método de Pago</label>
-            <select id="edit-order-payment" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-stone-900 font-bold outline-none text-xs">
-              <option value="Efectivo">💵 Efectivo al retirar</option>
+            <select id="edit-order-payment" onchange="updateEditOrderCalculations()" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-stone-900 font-bold outline-none text-xs">
+              <option value="Transferencia digital con alias">📲 Transferencia digital con alias</option>
+              <option value="Efectivo">💵 Efectivo</option>
+              <option value="Tarjeta de débito o crédito">💳 Tarjeta de débito o crédito (+8%)</option>
               <option value="Transferencia">📱 Transferencia MP / Alias</option>
               <option value="Mercado Pago">💳 Mercado Pago</option>
             </select>
@@ -4957,22 +4964,26 @@ function doPost(e) {
               <option value="Pagado">💳 Pagado</option>
               <option value="Listo para Retirar">🟢 Listo para Retirar</option>
               <option value="Entregado">✓ Entregado</option>
+              <option value="Cobrado">✓ Cobrado</option>
             </select>
           </div>
 
           <div>
-            <label class="block font-bold text-stone-700 mb-1">📁 Carpeta / Ciclo Lunar</label>
-            <input type="text" id="edit-order-folder" placeholder="Ej: Luna de Tauro" class="w-full bg-[#fcfaf8] border border-stone-300 rounded-xl px-3 py-2 text-stone-900 outline-none text-xs" />
+            <label class="block font-bold text-stone-700 mb-1">📁 Carpeta / Ciclo</label>
+            <input type="text" id="edit-order-folder" placeholder="Ej: Semana 15/12 o Luna de Tauro" class="w-full bg-[#fcfaf8] border border-stone-300 rounded-xl px-3 py-2 text-stone-900 outline-none text-xs" />
           </div>
         </div>
 
-        <!-- LISTA INTERACTIVA DE PRODUCTOS (SUMAR / RESTAR / AGREGAR) -->
+        <!-- LISTA INTERACTIVA DE PRODUCTOS (PESAJE CON DECIMALES / GRAMOS / % / FALTANTES) -->
         <div class="border border-stone-200 rounded-2xl p-4 bg-stone-50/70 space-y-3">
-          <div class="flex items-center justify-between">
-            <h4 class="font-heading font-black text-stone-900 text-xs uppercase tracking-wider flex items-center gap-1.5">
-              <span>🛒</span>
-              <span>Productos y Alimentos en el Pedido</span>
-            </h4>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-heading font-black text-stone-900 text-xs uppercase tracking-wider flex items-center gap-1.5">
+                <span>⚖️</span>
+                <span>Productos y Pesaje Real del Pedido</span>
+              </h4>
+              <p class="text-[10px] text-stone-500 mt-0.5">Escribí ej. <span class="font-mono font-bold text-stone-700">0,65</span>, <span class="font-mono font-bold text-stone-700">650g</span>, <span class="font-mono font-bold text-stone-700">70%</span> o tocá <span class="font-mono font-bold text-rose-600">0</span> si no llegó.</p>
+            </div>
             <button 
               type="button" 
               onclick="addEditNewItem()" 
@@ -4988,10 +4999,11 @@ function doPost(e) {
               <thead>
                 <tr class="text-stone-400 font-mono text-[10px] uppercase border-b border-stone-200 text-left">
                   <th class="pb-1.5">Producto</th>
-                  <th class="pb-1.5 w-32 text-center">Cantidad</th>
+                  <th class="pb-1.5 w-16 text-center">Pedido</th>
+                  <th class="pb-1.5 w-40 text-center">Real (kg/g/%)</th>
                   <th class="pb-1.5 w-24 text-right">Precio Unit ($)</th>
                   <th class="pb-1.5 w-24 text-right">Subtotal ($)</th>
-                  <th class="pb-1.5 w-8"></th>
+                  <th class="pb-1.5 w-14 text-center">Acción</th>
                 </tr>
               </thead>
               <tbody id="edit-order-items-tbody" class="divide-y divide-stone-200/60">
@@ -5001,57 +5013,126 @@ function doPost(e) {
           </div>
         </div>
 
-        <!-- ESPACIO DE APORTE A LA ORGANIZACIÓN / DONACIÓN -->
-        <div class="p-3.5 bg-gradient-to-br from-emerald-50 via-white to-amber-50/50 border border-emerald-300 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
-          <div>
-            <span class="font-bold text-emerald-950 text-xs flex items-center gap-1">
-              <span>🌱</span> Aporte a la Organización Comunitaria (Donación):
-            </span>
-            <p class="text-[11px] text-stone-500 mt-0.5">Monto aportado voluntariamente para logística y cuidado de la red.</p>
+        <!-- GESTIÓN / DONACIÓN + CUOTA DE NAFTA COMPARTIDA -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 bg-gradient-to-br from-emerald-50 via-white to-amber-50/40 border border-emerald-300 rounded-2xl space-y-2 shadow-2xs">
+            <div class="flex items-center justify-between gap-2">
+              <span id="edit-order-donation-label" class="font-bold text-emerald-950 text-xs flex items-center gap-1">
+                <span>🌱</span> Gestión / Aporte ($):
+              </span>
+              <label id="edit-order-auto-mgmt-wrap" class="hidden inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded-full cursor-pointer">
+                <input type="checkbox" id="edit-order-auto-mgmt" checked onchange="updateEditOrderCalculations()" class="accent-emerald-700 cursor-pointer" />
+                <span id="edit-order-auto-mgmt-label">Auto 21%</span>
+              </label>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-stone-500">$</span>
+              <input 
+                type="number" 
+                id="edit-order-donation" 
+                min="0" 
+                step="any" 
+                oninput="onManualDonationInput()"
+                class="w-full bg-white border border-stone-300 rounded-xl px-3 py-1.5 font-mono font-black text-xs text-stone-900 outline-none text-right shadow-2xs" 
+              />
+            </div>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-bold text-stone-500">$</span>
-            <input 
-              type="number" 
-              id="edit-order-donation" 
-              min="0" 
-              step="50" 
-              oninput="updateEditOrderCalculations()"
-              class="w-28 bg-white border border-stone-300 rounded-xl px-3 py-1.5 font-mono font-black text-xs text-stone-900 outline-none text-right shadow-2xs" 
-            />
+
+          <div id="edit-order-fuel-box" class="p-3.5 bg-gradient-to-br from-amber-50/80 via-white to-stone-50 border border-amber-300 rounded-2xl space-y-2 shadow-2xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-amber-950 text-xs flex items-center gap-1">
+                <span>⛽</span> Cuota Nafta ($):
+              </span>
+              <button
+                type="button"
+                onclick="applyAutoFuelShare()"
+                id="btn-auto-fuel-share"
+                class="text-[10px] font-black text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 px-2 py-0.5 rounded-full cursor-pointer transition-all"
+                title="Dividir $70.000 entre los pedidos semanales activos"
+              >$70.000 ÷ N</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-stone-500">$</span>
+              <input 
+                type="number" 
+                id="edit-order-fuel-share" 
+                min="0" 
+                step="any" 
+                placeholder="0"
+                oninput="updateEditOrderCalculations()"
+                class="w-full bg-white border border-stone-300 rounded-xl px-3 py-1.5 font-mono font-black text-xs text-stone-900 outline-none text-right shadow-2xs" 
+              />
+            </div>
           </div>
         </div>
 
-        <!-- RESUMEN FINANCIERO TOTAL RECALCULADO -->
-        <div class="p-4 bg-stone-100 rounded-2xl flex items-center justify-between text-xs font-mono">
-          <div>
-            <span class="text-stone-500 block text-[10px] uppercase">Subtotal Alimentos:</span>
-            <strong id="edit-order-subtotal-display" class="text-stone-800 text-sm">$0</strong>
+        <!-- RESUMEN FINANCIERO TOTAL RECALCULADO + DIFERENCIA VS ORIGINAL -->
+        <div class="p-4 bg-stone-100 rounded-2xl space-y-2.5 text-xs font-mono">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-stone-500 block text-[10px] uppercase">Subtotal Alimentos</span>
+              <strong id="edit-order-subtotal-display" class="text-stone-800 text-sm">$0</strong>
+            </div>
+            <div>
+              <span id="edit-order-fee-summary-label" class="text-emerald-700 block text-[10px] uppercase">🌿 Gestión / Aporte</span>
+              <strong id="edit-order-donation-display" class="text-emerald-800 text-sm">+$0</strong>
+            </div>
+            <div id="edit-order-card-summary-wrap" class="hidden">
+              <span class="text-amber-700 block text-[10px] uppercase">💳 Tarjeta (+8%)</span>
+              <strong id="edit-order-card-display" class="text-amber-800 text-sm">+$0</strong>
+            </div>
+            <div id="edit-order-fuel-summary-wrap" class="hidden">
+              <span class="text-amber-800 block text-[10px] uppercase">⛽ Nafta</span>
+              <strong id="edit-order-fuel-display" class="text-amber-900 text-sm">+$0</strong>
+            </div>
+            <div class="text-right ml-auto">
+              <span class="text-stone-500 block text-[10px] uppercase font-bold">TOTAL FINAL</span>
+              <strong id="edit-order-total-display" class="text-emerald-950 text-lg font-black font-heading">$0</strong>
+            </div>
           </div>
-          <div>
-            <span class="text-emerald-700 block text-[10px] uppercase">🌱 Donación:</span>
-            <strong id="edit-order-donation-display" class="text-emerald-800 text-sm">+$0</strong>
-          </div>
-          <div class="text-right">
-            <span class="text-stone-500 block text-[10px] uppercase font-bold">TOTAL FINAL:</span>
-            <strong id="edit-order-total-display" class="text-emerald-950 text-lg font-black font-heading">$0</strong>
+
+          <div id="edit-order-diff-banner" class="hidden pt-2 border-t border-stone-200/90 flex flex-wrap items-center justify-between gap-2 text-[11px] font-sans">
+            <span id="edit-order-diff-text" class="font-semibold text-stone-700"></span>
+            <span id="edit-order-diff-badge" class="px-2 py-0.5 rounded-full font-mono font-black text-[11px]"></span>
           </div>
         </div>
 
         <div>
           <label class="block font-bold text-stone-700 mb-1">Notas / Observaciones del Cliente</label>
-          <textarea id="edit-order-notes" rows="2" placeholder="Notas sobre la entrega, corte, círculo..." class="w-full bg-[#fcfaf8] border border-stone-300 rounded-xl px-3 py-2 text-stone-900 outline-none text-xs"></textarea>
+          <textarea id="edit-order-notes" rows="2" placeholder="Notas sobre la entrega, pesaje, faltantes..." class="w-full bg-[#fcfaf8] border border-stone-300 rounded-xl px-3 py-2 text-stone-900 outline-none text-xs"></textarea>
         </div>
 
-        <!-- Botones de Acción -->
-        <div class="pt-3 border-t border-stone-200 flex items-center justify-end gap-2.5">
-          <button type="button" onclick="closeEditOrderModal()" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold cursor-pointer transition-colors">
-            Cancelar
+        <!-- Botones de Acción (incluye WhatsApp ajustado + Guardar y siguiente) -->
+        <div class="pt-3 border-t border-stone-200 flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            onclick="openAdjustedOrderWhatsApp()"
+            class="px-3.5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebd5a] text-white font-black text-xs cursor-pointer shadow-xs transition-all flex items-center gap-1.5"
+            title="Enviar detalle pesado y total definitivo por WhatsApp al cliente"
+          >
+            <span>💬</span>
+            <span>Avisar total por WhatsApp</span>
           </button>
-          <button type="submit" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-98 text-white font-black cursor-pointer shadow-md transition-all flex items-center gap-2 font-heading">
-            <span>💾</span>
-            <span>Guardar Cambios</span>
-          </button>
+
+          <div class="flex flex-wrap items-center gap-2 ml-auto">
+            <button type="button" onclick="closeEditOrderModal()" class="px-3.5 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold cursor-pointer transition-colors">
+              Cancelar
+            </button>
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-98 text-white font-black cursor-pointer shadow-sm transition-all flex items-center gap-1.5 font-heading">
+              <span>💾</span>
+              <span>Guardar</span>
+            </button>
+            <button
+              type="button"
+              id="btn-save-and-next-order"
+              onclick="saveAndEditNextOrder()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white font-black cursor-pointer shadow-md transition-all flex items-center gap-1.5 font-heading"
+              title="Guardar este pedido y abrir el siguiente para seguir pesando de corrido"
+            >
+              <span>⚖️</span>
+              <span>Guardar y siguiente →</span>
+            </button>
+          </div>
         </div>
 
       </form>
@@ -8627,26 +8708,39 @@ function doPost(e) {
       if (Array.isArray(o.items) && o.items.length > 0) {
         return o.items.map(it => {
           if (typeof it === 'string') {
-            const m = it.match(/^(\d+)\s*x\s*(.*)$/);
+            const m = it.match(/^(\d+(?:[.,]\d+)?)\s*x\s*(.*)$/i);
+            const parsedQ = m ? parseFloat(m[1].replace(',', '.')) : 1;
             return {
               name: m ? m[2].trim() : it,
-              qty: m ? parseInt(m[1], 10) : 1,
+              qty: isFinite(parsedQ) ? parsedQ : 1,
+              originalQty: isFinite(parsedQ) ? parsedQ : 1,
               price: 0
             };
           }
+          const rawQty = (it.qty !== undefined && it.qty !== null && it.qty !== '')
+            ? Number(it.qty)
+            : ((it.cantidad !== undefined && it.cantidad !== null && it.cantidad !== '') ? Number(it.cantidad) : 1);
+          const safeQty = isFinite(rawQty) && rawQty >= 0 ? Math.round(rawQty * 1000) / 1000 : 1;
+          const rawOrig = (it.originalQty !== undefined && it.originalQty !== null && it.originalQty !== '')
+            ? Number(it.originalQty)
+            : safeQty;
           return {
+            ...it,
             name: it.name || it.nombre || 'Alimento',
-            qty: Number(it.qty || it.cantidad || 1),
+            qty: safeQty,
+            originalQty: isFinite(rawOrig) && rawOrig >= 0 ? Math.round(rawOrig * 1000) / 1000 : safeQty,
             price: Number(it.price || it.precio || 0)
           };
         });
       }
       if (typeof o.items === 'string' && o.items.trim()) {
         return o.items.split(/[,|]/).map(part => {
-          const m = part.trim().match(/^(\d+)\s*x\s*(.*)$/);
+          const m = part.trim().match(/^(\d+(?:[.,]\d+)?)\s*x\s*(.*)$/i);
+          const parsedQ = m ? parseFloat(m[1].replace(',', '.')) : 1;
           return {
             name: m ? m[2].trim() : part.trim(),
-            qty: m ? parseInt(m[1], 10) : 1,
+            qty: isFinite(parsedQ) ? parsedQ : 1,
+            originalQty: isFinite(parsedQ) ? parsedQ : 1,
             price: 0
           };
         });
@@ -9195,6 +9289,62 @@ function doPost(e) {
     // =========================================================================
     let currentEditingOrder = null;
 
+    function formatEditQty(q) {
+      const n = Math.round(Number(q || 0) * 1000) / 1000;
+      if (n <= 0) return '0';
+      if (Number.isInteger(n)) return String(n);
+      return n.toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 3 });
+    }
+
+    function parseFlexibleWeighingInput(raw, originalQty) {
+      const s = String(raw ?? '').trim().toLowerCase().replace(/\s+/g, '');
+      if (s === '') return null;
+      if (s === '0' || s === '0,0' || s === '0.0' || s === '0g' || s === '0%') return 0;
+      // Porcentaje: ej. "70%" o "120%" sobre la cantidad pedida originalmente
+      const pctMatch = s.match(/^(\d+(?:[.,]\d+)?)%$/);
+      if (pctMatch) {
+        const pct = parseFloat(pctMatch[1].replace(',', '.'));
+        if (!isFinite(pct) || pct < 0) return null;
+        const base = Number(originalQty) > 0 ? Number(originalQty) : 1;
+        return Math.round((base * pct / 100) * 1000) / 1000;
+      }
+      // Gramos: ej. "650g", "700gr", "350grs" -> kilos
+      const gMatch = s.match(/^(\d+(?:[.,]\d+)?)(?:g|gr|grs)$/);
+      if (gMatch) {
+        const grams = parseFloat(gMatch[1].replace(',', '.'));
+        if (!isFinite(grams) || grams < 0) return null;
+        return Math.round((grams / 1000) * 1000) / 1000;
+      }
+      // Kilos explícitos o número decimal con coma o punto: ej. "0,65", "0.7", "1,25kg"
+      const numStr = s.replace(/(?:kg|k)$/, '').replace(',', '.');
+      if (!/^\d*(?:\.\d*)?$/.test(numStr) || numStr === '.' || numStr === '') return null;
+      const val = parseFloat(numStr);
+      if (!isFinite(val) || val < 0) return null;
+      return Math.round(val * 1000) / 1000;
+    }
+
+    function isEditOrderWeekly(o) {
+      if (!o) return false;
+      const idStr = String(o.id || o.number || '').toUpperCase();
+      const ch = String(o.storeType || o.type || o.channel || '').toLowerCase();
+      return idStr.startsWith('SEM-') || ch === 'semanal' || ch === 'comprasemanal' || (Number(o.managementFeePct) > 0);
+    }
+
+    function getWeighingQueueForOrder(order) {
+      const targetStore = getOrderStore(order);
+      return adminOrders.filter(o => {
+        if (!o) return false;
+        const st = String(o.status || '').toLowerCase();
+        if (st.includes('cancel') || st.includes('elimin')) return false;
+        if (getOrderStore(o) !== targetStore) return false;
+        if (adminSelectedNode && adminSelectedNode !== 'todos') {
+          const nid = String(o.nodoId || '').toLowerCase();
+          if (nid && nid !== adminSelectedNode && !(adminSelectedNode === 'nodo-lucila' && nid === 'nodo-lalucila')) return false;
+        }
+        return true;
+      });
+    }
+
     function openEditOrderModal(orderId) {
       const orderIdStr = String(orderId);
       const o = adminOrders.find(item => String(item.id) === orderIdStr || String(item.number) === orderIdStr);
@@ -9204,19 +9354,111 @@ function doPost(e) {
       }
 
       currentEditingOrder = JSON.parse(JSON.stringify(o));
-      currentEditingOrder.items = getCleanOrderItems(o);
+      currentEditingOrder.items = getCleanOrderItems(o).map(it => ({
+        ...it,
+        originalQty: (it.originalQty !== undefined && it.originalQty !== null) ? Number(it.originalQty) : Number(it.qty)
+      }));
+      if (currentEditingOrder.originalTotal === undefined || currentEditingOrder.originalTotal === null) {
+        currentEditingOrder.originalTotal = Math.round(Number(o.total || 0));
+      }
+
+      const isWeekly = isEditOrderWeekly(currentEditingOrder);
+      const mgmtPct = Number(currentEditingOrder.managementFeePct || (isWeekly ? 21 : 0));
+      currentEditingOrder._isWeekly = isWeekly;
+      currentEditingOrder._mgmtPct = mgmtPct;
+      currentEditingOrder._cardPct = Number(currentEditingOrder.cardTaxPct || 8);
 
       document.getElementById('edit-order-id-badge').textContent = `#${orderIdStr}`;
       document.getElementById('edit-order-client-name').value = o.clientName || '';
       document.getElementById('edit-order-client-phone').value = o.clientPhone || '';
       document.getElementById('edit-order-client-email').value = o.clientEmail || o.email || '';
-      document.getElementById('edit-order-node').value = o.nodoId || 'nodo-lomaverde';
+
+      const nodeSel = document.getElementById('edit-order-node');
+      if (nodeSel) {
+        const nid = o.nodoId === 'nodo-lalucila' ? 'nodo-lucila' : (o.nodoId || 'nodo-lomaverde');
+        nodeSel.value = Array.from(nodeSel.options).some(opt => opt.value === nid) ? nid : 'nodo-lomaverde';
+      }
+
       document.getElementById('edit-order-ser-elemental').value = getOrderSerElemental(o);
-      document.getElementById('edit-order-payment').value = o.paymentMethod || 'Efectivo';
-      document.getElementById('edit-order-status').value = o.status || 'Pendiente';
+
+      const paySel = document.getElementById('edit-order-payment');
+      if (paySel) {
+        const payVal = o.paymentMethod || 'Efectivo';
+        if (!Array.from(paySel.options).some(opt => opt.value === payVal)) {
+          const opt = document.createElement('option');
+          opt.value = payVal;
+          opt.textContent = payVal;
+          paySel.appendChild(opt);
+        }
+        paySel.value = payVal;
+      }
+
+      const stSel = document.getElementById('edit-order-status');
+      if (stSel) {
+        const stVal = o.status || 'Pendiente';
+        if (!Array.from(stSel.options).some(opt => opt.value === stVal)) {
+          const opt = document.createElement('option');
+          opt.value = stVal;
+          opt.textContent = stVal;
+          stSel.appendChild(opt);
+        }
+        stSel.value = stVal;
+      }
+
       document.getElementById('edit-order-folder').value = o.folder || '';
       document.getElementById('edit-order-notes').value = o.notes || o.notas || '';
-      document.getElementById('edit-order-donation').value = getOrderDonation(o);
+
+      // Gestión 21% automática en Compra Semanal vs Donación libre en Lunar
+      const autoWrap = document.getElementById('edit-order-auto-mgmt-wrap');
+      const autoCheck = document.getElementById('edit-order-auto-mgmt');
+      const autoLabel = document.getElementById('edit-order-auto-mgmt-label');
+      const donLabel = document.getElementById('edit-order-donation-label');
+      const fuelBox = document.getElementById('edit-order-fuel-box');
+      if (isWeekly) {
+        autoWrap?.classList.remove('hidden');
+        if (autoCheck) autoCheck.checked = true;
+        if (autoLabel) autoLabel.textContent = `Auto ${mgmtPct}%`;
+        if (donLabel) donLabel.innerHTML = `<span>🌿</span> Gestión compra conjunta (${mgmtPct}%):`;
+        fuelBox?.classList.remove('hidden');
+      } else {
+        autoWrap?.classList.add('hidden');
+        if (autoCheck) autoCheck.checked = false;
+        if (donLabel) donLabel.innerHTML = `<span>🌱</span> Aporte / Donación ($):`;
+        fuelBox?.classList.add('hidden');
+      }
+
+      document.getElementById('edit-order-donation').value = Math.round(Number(o.managementFee ?? getOrderDonation(o) ?? 0));
+
+      // Cuota de nafta (si ya tiene guardada en el pedido, usarla; si no, sugerir 0 o botón rápido)
+      const fuelInput = document.getElementById('edit-order-fuel-share');
+      if (fuelInput) {
+        fuelInput.value = (o.fuelShare !== undefined && o.fuelShare !== null) ? Math.round(Number(o.fuelShare)) : '';
+      }
+
+      // Indicador de cola de pesaje ("Pedido X de Y") y botón "Guardar y siguiente"
+      const queue = getWeighingQueueForOrder(o);
+      const qIdx = queue.findIndex(item => String(item.id) === orderIdStr || String(item.number) === orderIdStr);
+      const qBadge = document.getElementById('edit-order-queue-badge');
+      const nextBtn = document.getElementById('btn-save-and-next-order');
+      if (qBadge) {
+        if (queue.length > 1 && qIdx !== -1) {
+          qBadge.textContent = `Pedido ${qIdx + 1} de ${queue.length}`;
+          qBadge.classList.remove('hidden');
+        } else {
+          qBadge.classList.add('hidden');
+        }
+      }
+      if (nextBtn) {
+        const hasNext = queue.length > 1 && qIdx !== -1 && qIdx < queue.length - 1;
+        nextBtn.classList.toggle('hidden', !hasNext);
+      }
+
+      const btnAutoFuel = document.getElementById('btn-auto-fuel-share');
+      if (btnAutoFuel && isWeekly) {
+        const nActive = Math.max(1, queue.length);
+        const pool = Number(o.fuelTotalPool || 70000);
+        btnAutoFuel.textContent = `$${pool.toLocaleString('es-AR')} ÷ ${nActive}`;
+      }
 
       renderEditOrderItems();
       document.getElementById('modal-edit-order')?.classList.remove('hidden');
@@ -9231,34 +9473,52 @@ function doPost(e) {
       const tbody = document.getElementById('edit-order-items-tbody');
       if (!tbody || !currentEditingOrder) return;
 
-      tbody.innerHTML = currentEditingOrder.items.map((it, idx) => `
-        <tr class="hover:bg-white/80 transition-colors">
+      tbody.innerHTML = currentEditingOrder.items.map((it, idx) => {
+        const qty = Number(it.qty ?? 0);
+        const origQty = Number(it.originalQty ?? qty);
+        const price = Number(it.price || 0);
+        const lineSub = Math.round(qty * price);
+        const isZero = qty <= 0;
+        const isChanged = Math.abs(qty - origQty) > 0.0005;
+
+        return `
+        <tr class="${isZero ? 'bg-rose-50/60 opacity-75' : (isChanged ? 'bg-amber-50/50' : 'hover:bg-white/80')} transition-colors">
           <td class="py-2 pr-2">
             <input 
               type="text" 
-              value="${it.name.replace(/"/g, '&quot;')}" 
+              value="${String(it.name || '').replace(/"/g, '&quot;')}" 
               oninput="updateEditItemName(${idx}, this.value)"
-              class="w-full bg-white border border-stone-200 rounded-lg px-2.5 py-1 text-xs font-semibold text-stone-800 outline-none"
+              class="w-full bg-white border border-stone-200 rounded-lg px-2.5 py-1 text-xs font-semibold ${isZero ? 'line-through text-stone-400' : 'text-stone-800'} outline-none"
             />
+            ${isZero ? `<span class="text-[10px] font-bold text-rose-600 block mt-0.5">Sin stock / no entregado ($0)</span>` : ''}
+          </td>
+          <td class="py-2 px-1 text-center font-mono text-[11px] text-stone-400 font-bold">
+            ${formatEditQty(origQty)}
           </td>
           <td class="py-2 px-2 text-center">
-            <div class="inline-flex items-center border border-stone-300 rounded-lg bg-white overflow-hidden shadow-2xs">
+            <div class="inline-flex items-center border ${isZero ? 'border-rose-300' : (isChanged ? 'border-amber-400' : 'border-stone-300')} rounded-lg bg-white overflow-hidden shadow-2xs">
               <button 
                 type="button" 
-                onclick="changeEditItemQty(${idx}, -1)" 
-                class="w-6 h-6 flex items-center justify-center font-black text-stone-600 hover:bg-stone-100 cursor-pointer text-xs"
+                onclick="changeEditItemQty(${idx}, -0.1)" 
+                class="w-6 h-7 flex items-center justify-center font-black text-stone-600 hover:bg-stone-100 cursor-pointer text-xs"
+                title="Restar 0,1"
               >−</button>
               <input 
-                type="number" 
-                min="1" 
-                value="${it.qty}" 
+                type="text" 
+                inputmode="decimal"
+                id="edit-item-qty-${idx}"
+                value="${formatEditQty(qty)}" 
                 oninput="setEditItemQty(${idx}, this.value)"
-                class="w-10 text-center font-mono font-black text-xs text-stone-900 border-x border-stone-200 outline-none py-0.5"
+                onblur="commitEditItemQtyDisplay(${idx})"
+                placeholder="0,65 / 650g / 70%"
+                class="w-16 text-center font-mono font-black text-xs ${isZero ? 'text-rose-600' : 'text-stone-900'} border-x border-stone-200 outline-none py-1"
+                title="Acepta decimales (0,65), gramos (650g), porcentaje (70%) o 0"
               />
               <button 
                 type="button" 
-                onclick="changeEditItemQty(${idx}, 1)" 
-                class="w-6 h-6 flex items-center justify-center font-black text-stone-600 hover:bg-stone-100 cursor-pointer text-xs"
+                onclick="changeEditItemQty(${idx}, 0.1)" 
+                class="w-6 h-7 flex items-center justify-center font-black text-stone-600 hover:bg-stone-100 cursor-pointer text-xs"
+                title="Sumar 0,1"
               >+</button>
             </div>
           </td>
@@ -9266,43 +9526,79 @@ function doPost(e) {
             <input 
               type="number" 
               min="0" 
-              step="100" 
-              value="${it.price}" 
+              step="any" 
+              value="${price}" 
               oninput="setEditItemPrice(${idx}, this.value)"
               class="w-20 bg-white border border-stone-200 rounded-lg px-2 py-1 text-xs font-mono font-bold text-stone-900 text-right outline-none"
             />
           </td>
-          <td class="py-2 px-2 text-right font-mono font-bold text-emerald-800">
-            $${((Number(it.qty) || 1) * (Number(it.price) || 0)).toLocaleString('es-AR')}
+          <td class="py-2 px-2 text-right font-mono font-bold ${isZero ? 'text-rose-500' : 'text-emerald-800'}" id="edit-item-sub-${idx}">
+            $${lineSub.toLocaleString('es-AR')}
           </td>
-          <td class="py-2 pl-2 text-center">
+          <td class="py-2 pl-1 text-center whitespace-nowrap">
+            <button 
+              type="button" 
+              onclick="toggleEditItemZero(${idx})" 
+              class="px-1.5 py-0.5 rounded-md ${isZero ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 hover:bg-amber-200 text-amber-900'} cursor-pointer font-mono font-black text-[10px] mr-0.5"
+              title="${isZero ? 'Restaurar cantidad original pedida' : 'Marcar como 0 (sin stock / no entregado)'}"
+            >${isZero ? '↺' : '0'}</button>
             <button 
               type="button" 
               onclick="removeEditItem(${idx})" 
               class="w-6 h-6 rounded-lg text-rose-500 hover:bg-rose-50 hover:text-rose-700 cursor-pointer font-bold text-xs"
-              title="Quitar este alimento del pedido"
+              title="Eliminar línea"
             >✕</button>
           </td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
 
       updateEditOrderCalculations();
     }
 
     function changeEditItemQty(idx, delta) {
       if (!currentEditingOrder || !currentEditingOrder.items[idx]) return;
-      let newQty = (Number(currentEditingOrder.items[idx].qty) || 1) + delta;
-      if (newQty < 1) newQty = 1;
+      let newQty = Math.round(((Number(currentEditingOrder.items[idx].qty) || 0) + delta) * 1000) / 1000;
+      if (newQty < 0) newQty = 0;
       currentEditingOrder.items[idx].qty = newQty;
       renderEditOrderItems();
     }
 
     function setEditItemQty(idx, val) {
       if (!currentEditingOrder || !currentEditingOrder.items[idx]) return;
-      let qty = parseInt(val, 10);
-      if (isNaN(qty) || qty < 1) qty = 1;
-      currentEditingOrder.items[idx].qty = qty;
+      const item = currentEditingOrder.items[idx];
+      const parsed = parseFlexibleWeighingInput(val, item.originalQty);
+      if (parsed === null) return;
+      item.qty = parsed;
+      const subEl = document.getElementById(`edit-item-sub-${idx}`);
+      if (subEl) {
+        const lineSub = Math.round(parsed * (Number(item.price) || 0));
+        subEl.textContent = `$${lineSub.toLocaleString('es-AR')}`;
+      }
       updateEditOrderCalculations();
+    }
+
+    function commitEditItemQtyDisplay(idx) {
+      if (!currentEditingOrder || !currentEditingOrder.items[idx]) return;
+      const inp = document.getElementById(`edit-item-qty-${idx}`);
+      if (inp) {
+        const parsed = parseFlexibleWeighingInput(inp.value, currentEditingOrder.items[idx].originalQty);
+        if (parsed !== null) {
+          currentEditingOrder.items[idx].qty = parsed;
+        }
+      }
+      renderEditOrderItems();
+    }
+
+    function toggleEditItemZero(idx) {
+      if (!currentEditingOrder || !currentEditingOrder.items[idx]) return;
+      const it = currentEditingOrder.items[idx];
+      if (Number(it.qty) <= 0) {
+        it.qty = Number(it.originalQty) > 0 ? Number(it.originalQty) : 1;
+      } else {
+        it.qty = 0;
+      }
+      renderEditOrderItems();
     }
 
     function setEditItemPrice(idx, val) {
@@ -9310,6 +9606,11 @@ function doPost(e) {
       let price = parseFloat(val);
       if (isNaN(price) || price < 0) price = 0;
       currentEditingOrder.items[idx].price = price;
+      const subEl = document.getElementById(`edit-item-sub-${idx}`);
+      if (subEl) {
+        const lineSub = Math.round((Number(currentEditingOrder.items[idx].qty) || 0) * price);
+        subEl.textContent = `$${lineSub.toLocaleString('es-AR')}`;
+      }
       updateEditOrderCalculations();
     }
 
@@ -9322,7 +9623,7 @@ function doPost(e) {
       if (!currentEditingOrder || !currentEditingOrder.items[idx]) return;
       currentEditingOrder.items.splice(idx, 1);
       if (currentEditingOrder.items.length === 0) {
-        currentEditingOrder.items.push({ name: 'Alimento General', qty: 1, price: 0 });
+        currentEditingOrder.items.push({ name: 'Alimento General', qty: 1, originalQty: 1, price: 0 });
       }
       renderEditOrderItems();
     }
@@ -9332,73 +9633,216 @@ function doPost(e) {
       currentEditingOrder.items.push({
         name: 'Alimento o Cosecha',
         qty: 1,
-        price: 5000
+        originalQty: 1,
+        price: 0
       });
       renderEditOrderItems();
     }
 
-    function updateEditOrderCalculations() {
-      if (!currentEditingOrder) return;
-      const subtotal = currentEditingOrder.items.reduce((sum, it) => sum + ((Number(it.qty) || 1) * (Number(it.price) || 0)), 0);
-      const donation = Number(document.getElementById('edit-order-donation')?.value || 0);
-      const total = subtotal + donation;
-
-      document.getElementById('edit-order-subtotal-display').textContent = `$${subtotal.toLocaleString('es-AR')}`;
-      document.getElementById('edit-order-donation-display').textContent = `+$${donation.toLocaleString('es-AR')}`;
-      document.getElementById('edit-order-total-display').textContent = `$${total.toLocaleString('es-AR')}`;
+    function onManualDonationInput() {
+      const autoCheck = document.getElementById('edit-order-auto-mgmt');
+      if (autoCheck && autoCheck.checked) autoCheck.checked = false;
+      updateEditOrderCalculations();
     }
 
-    function saveEditedOrder(e) {
-      if (e) e.preventDefault();
+    function applyAutoFuelShare() {
       if (!currentEditingOrder) return;
+      const queue = getWeighingQueueForOrder(currentEditingOrder);
+      const nActive = Math.max(1, queue.length);
+      const pool = Number(currentEditingOrder.fuelTotalPool || 70000);
+      const share = Math.round(pool / nActive);
+      const fuelInput = document.getElementById('edit-order-fuel-share');
+      if (fuelInput) fuelInput.value = share;
+      updateEditOrderCalculations();
+    }
+
+    function computeEditOrderFinancials() {
+      if (!currentEditingOrder) return null;
+      const subtotal = Math.round(
+        currentEditingOrder.items.reduce((sum, it) => sum + ((Number(it.qty) || 0) * (Number(it.price) || 0)), 0)
+      );
+      const isWeekly = !!currentEditingOrder._isWeekly;
+      const autoMgmt = document.getElementById('edit-order-auto-mgmt')?.checked;
+      const mgmtPct = Number(currentEditingOrder._mgmtPct || 21);
+      let fee = 0;
+      if (isWeekly && autoMgmt) {
+        fee = Math.round((subtotal * mgmtPct) / 100);
+        const donInp = document.getElementById('edit-order-donation');
+        if (donInp && document.activeElement !== donInp) donInp.value = fee;
+      } else {
+        fee = Math.max(0, Math.round(Number(document.getElementById('edit-order-donation')?.value || 0)));
+      }
+
+      const paymentMethod = document.getElementById('edit-order-payment')?.value || 'Efectivo';
+      const isCard = paymentMethod.toLowerCase().includes('tarjeta');
+      const cardPct = Number(currentEditingOrder._cardPct || 8);
+      const cardFee = isCard ? Math.round(((subtotal + fee) * cardPct) / 100) : 0;
+
+      const fuelShare = isWeekly ? Math.max(0, Math.round(Number(document.getElementById('edit-order-fuel-share')?.value || 0))) : 0;
+      const total = subtotal + fee + cardFee + fuelShare;
+      const origTotal = Math.round(Number(currentEditingOrder.originalTotal || 0));
+      const diff = origTotal > 0 ? (total - origTotal) : 0;
+
+      return { subtotal, fee, isWeekly, mgmtPct, isCard, cardPct, cardFee, fuelShare, total, origTotal, diff, paymentMethod };
+    }
+
+    function updateEditOrderCalculations() {
+      const f = computeEditOrderFinancials();
+      if (!f) return;
+
+      document.getElementById('edit-order-subtotal-display').textContent = `$${f.subtotal.toLocaleString('es-AR')}`;
+      document.getElementById('edit-order-donation-display').textContent = `+$${f.fee.toLocaleString('es-AR')}`;
+      document.getElementById('edit-order-total-display').textContent = `$${f.total.toLocaleString('es-AR')}`;
+
+      const cardWrap = document.getElementById('edit-order-card-summary-wrap');
+      if (cardWrap) {
+        cardWrap.classList.toggle('hidden', !f.isCard);
+        document.getElementById('edit-order-card-display').textContent = `+$${f.cardFee.toLocaleString('es-AR')}`;
+      }
+      const fuelWrap = document.getElementById('edit-order-fuel-summary-wrap');
+      if (fuelWrap) {
+        fuelWrap.classList.toggle('hidden', f.fuelShare <= 0);
+        document.getElementById('edit-order-fuel-display').textContent = `+$${f.fuelShare.toLocaleString('es-AR')}`;
+      }
+
+      const diffBanner = document.getElementById('edit-order-diff-banner');
+      if (diffBanner) {
+        if (f.origTotal > 0 && f.diff !== 0) {
+          diffBanner.classList.remove('hidden');
+          document.getElementById('edit-order-diff-text').textContent =
+            `Estimado inicial: $${f.origTotal.toLocaleString('es-AR')} → Final balanza: $${f.total.toLocaleString('es-AR')}`;
+          const badge = document.getElementById('edit-order-diff-badge');
+          if (f.diff < 0) {
+            badge.textContent = `A favor: -$${Math.abs(f.diff).toLocaleString('es-AR')}`;
+            badge.className = 'px-2.5 py-0.5 rounded-full font-mono font-black text-[11px] bg-emerald-100 text-emerald-800 border border-emerald-200';
+          } else {
+            badge.textContent = `Diferencia: +$${f.diff.toLocaleString('es-AR')}`;
+            badge.className = 'px-2.5 py-0.5 rounded-full font-mono font-black text-[11px] bg-amber-100 text-amber-900 border border-amber-300';
+          }
+        } else {
+          diffBanner.classList.add('hidden');
+        }
+      }
+    }
+
+    function openAdjustedOrderWhatsApp() {
+      if (!currentEditingOrder) return;
+      const f = computeEditOrderFinancials();
+      if (!f) return;
+
+      const orderIdStr = String(currentEditingOrder.id || currentEditingOrder.number || '');
+      const clientName = (document.getElementById('edit-order-client-name')?.value || 'Vecinx').trim();
+      const rawPhone = (document.getElementById('edit-order-client-phone')?.value || '').replace(/\D+/g, '');
+
+      const lines = currentEditingOrder.items.map(it => {
+        const q = Number(it.qty || 0);
+        const oq = Number(it.originalQty ?? q);
+        const sub = Math.round(q * (Number(it.price) || 0));
+        if (q <= 0) {
+          return `• ${it.name}: ❌ Sin stock ($0)`;
+        }
+        if (Math.abs(q - oq) > 0.0005) {
+          return `• ${it.name}: pedido ${formatEditQty(oq)} → real *${formatEditQty(q)}* ($${sub.toLocaleString('es-AR')})`;
+        }
+        return `• ${formatEditQty(q)}x ${it.name} ($${sub.toLocaleString('es-AR')})`;
+      });
+
+      const msgParts = [
+        `🌿 *ELEMENTALES COMUNIDAD · DETALLE FINAL DE PESAJE*`,
+        `Hola ${clientName}! Ya pesamos tu pedido *#${orderIdStr}*:`,
+        `────────────────────`,
+        ...lines,
+        `────────────────────`,
+        `Subtotal alimentos: $${f.subtotal.toLocaleString('es-AR')}`,
+        f.fee > 0 ? `${f.isWeekly ? `🌿 Gestión compra conjunta (${f.mgmtPct}%)` : '🌱 Aporte comunitario'}: +$${f.fee.toLocaleString('es-AR')}` : '',
+        f.cardFee > 0 ? `💳 Recargo tarjeta (${f.cardPct}%): +$${f.cardFee.toLocaleString('es-AR')}` : '',
+        f.fuelShare > 0 ? `⛽ Nafta compartida: +$${f.fuelShare.toLocaleString('es-AR')}` : '',
+        `*TOTAL FINAL DEFINITIVO: $${f.total.toLocaleString('es-AR')}*`,
+        (f.origTotal > 0 && f.diff !== 0)
+          ? `(Estimado inicial $${f.origTotal.toLocaleString('es-AR')} · Diferencia: ${f.diff > 0 ? '+' : '-'}$${Math.abs(f.diff).toLocaleString('es-AR')})`
+          : '',
+        `Forma de pago: ${f.paymentMethod}`
+      ].filter(Boolean).join('\n');
+
+      const waPhone = rawPhone.length >= 8 ? (rawPhone.startsWith('54') ? rawPhone : '549' + rawPhone) : '';
+      const url = waPhone
+        ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msgParts)}`
+        : `https://wa.me/?text=${encodeURIComponent(msgParts)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function persistCurrentEditedOrder() {
+      if (!currentEditingOrder) return null;
 
       const orderIdStr = String(currentEditingOrder.id || currentEditingOrder.number);
       const idx = adminOrders.findIndex(item => String(item.id) === orderIdStr || String(item.number) === orderIdStr);
       if (idx === -1) {
         alert('No se pudo encontrar el pedido original en la lista.');
-        return;
+        return null;
       }
+
+      const f = computeEditOrderFinancials();
+      if (!f) return null;
 
       const clientName = document.getElementById('edit-order-client-name')?.value.trim() || 'Cliente';
       const clientPhone = document.getElementById('edit-order-client-phone')?.value.trim() || '';
       const clientEmail = document.getElementById('edit-order-client-email')?.value.trim() || '';
       const nodeVal = document.getElementById('edit-order-node')?.value || 'nodo-lomaverde';
       const serElemental = document.getElementById('edit-order-ser-elemental')?.value.trim() || 'Ser Elemental Gestor';
-      const paymentMethod = document.getElementById('edit-order-payment')?.value || 'Efectivo';
       const status = document.getElementById('edit-order-status')?.value || 'Pendiente';
       const folder = document.getElementById('edit-order-folder')?.value.trim();
       const notes = document.getElementById('edit-order-notes')?.value.trim();
-      const donation = Number(document.getElementById('edit-order-donation')?.value || 0);
 
-      const subtotal = currentEditingOrder.items.reduce((sum, it) => sum + ((Number(it.qty) || 1) * (Number(it.price) || 0)), 0);
-      const total = subtotal + donation;
+      const nodeLabelMap = {
+        'nodo-lomaverde': 'Nodo Loma Verde (Escobar)',
+        'nodo-lucila': 'Nodo La Lucila (Vicente López)',
+        'nodo-lalucila': 'Nodo La Lucila (Vicente López)',
+        'nodo-zarate': 'Nodo Semillero Galáctico Zárate'
+      };
 
-      // Actualizar objeto en adminOrders
       const target = adminOrders[idx];
+      if (target.originalTotal === undefined || target.originalTotal === null) {
+        target.originalTotal = f.origTotal;
+      }
       target.clientName = clientName;
       target.clientPhone = clientPhone;
       if (clientEmail) target.clientEmail = clientEmail;
       target.nodoId = nodeVal;
-      target.nodoNombre = nodeVal === 'nodo-lomaverde' ? 'Nodo Loma Verde' : 'Nodo La Lucila';
+      target.nodoNombre = nodeLabelMap[nodeVal] || 'Nodo Loma Verde (Escobar)';
       target.serElemental = serElemental;
-      target.paymentMethod = paymentMethod;
+      target.paymentMethod = f.paymentMethod;
       target.status = status;
       if (folder) target.folder = folder; else delete target.folder;
       if (notes) target.notes = notes; else delete target.notes;
 
-      target.items = currentEditingOrder.items.map(it => ({
-        name: it.name,
-        qty: Number(it.qty) || 1,
-        price: Number(it.price) || 0,
-        total: (Number(it.qty) || 1) * (Number(it.price) || 0)
-      }));
+      target.items = currentEditingOrder.items.map(it => {
+        const q = Math.round((Number(it.qty) || 0) * 1000) / 1000;
+        const oq = Math.round((Number(it.originalQty ?? q) || 0) * 1000) / 1000;
+        const pr = Number(it.price) || 0;
+        return {
+          ...it,
+          name: it.name,
+          qty: q,
+          originalQty: oq,
+          price: pr,
+          total: Math.round(q * pr)
+        };
+      });
 
-      target.communityContribution = donation;
-      target.total = total;
+      target.subtotal = f.subtotal;
+      target.communityContribution = f.fee;
+      if (f.isWeekly) {
+        target.managementFee = f.fee;
+        target.managementFeePct = f.mgmtPct;
+        target.fuelShare = f.fuelShare;
+      }
+      target.cardTaxPct = f.isCard ? f.cardPct : 0;
+      target.cardTaxFee = f.cardFee;
+      target.total = f.total;
+      target.weighedAt = Date.now();
 
       saveAdminOrders();
 
-      // Guardar también en DB unificada y Firebase
       if (typeof ElementalesDB !== 'undefined' && ElementalesDB.saveOrder) {
         ElementalesDB.saveOrder(target);
       }
@@ -9414,8 +9858,33 @@ function doPost(e) {
       if (currentAdminTab === 'oliva') renderAdminOliva();
       if (currentAdminTab === 'frutillas') renderAdminFrutillas();
 
+      return { orderIdStr, target };
+    }
+
+    function saveEditedOrder(e) {
+      if (e) e.preventDefault();
+      const res = persistCurrentEditedOrder();
+      if (!res) return;
       closeEditOrderModal();
-      alert(`✓ Pedido #${orderIdStr} actualizado exitosamente.`);
+      alert(`✓ Pedido #${res.orderIdStr} actualizado ($${Number(res.target.total || 0).toLocaleString('es-AR')}).`);
+    }
+
+    function saveAndEditNextOrder() {
+      if (!currentEditingOrder) return;
+      const curId = String(currentEditingOrder.id || currentEditingOrder.number);
+      const queue = getWeighingQueueForOrder(currentEditingOrder);
+      const qIdx = queue.findIndex(item => String(item.id) === curId || String(item.number) === curId);
+      const nextOrder = (qIdx !== -1 && qIdx + 1 < queue.length) ? queue[qIdx + 1] : null;
+
+      const res = persistCurrentEditedOrder();
+      if (!res) return;
+
+      if (nextOrder) {
+        openEditOrderModal(nextOrder.id || nextOrder.number);
+      } else {
+        closeEditOrderModal();
+        alert(`✓ Pedido #${res.orderIdStr} guardado. ¡Terminaste todos los pedidos de esta lista!`);
+      }
     }
 
     // =========================================================================
