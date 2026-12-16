@@ -5120,6 +5120,7 @@ function doPost(e) {
                 class="w-full bg-white border border-stone-300 rounded-xl px-3 py-1.5 font-mono font-black text-xs text-stone-900 outline-none text-right shadow-2xs" 
               />
             </div>
+            <p id="edit-order-mgmt-breakdown" class="hidden text-[10px] font-semibold text-emerald-900/90 bg-white/80 border border-emerald-200 rounded-lg px-2 py-1 leading-snug"></p>
           </div>
 
           <div id="edit-order-fuel-box" class="p-3.5 bg-gradient-to-br from-amber-50/80 via-white to-stone-50 border border-amber-300 rounded-2xl space-y-2 shadow-2xs">
@@ -9660,11 +9661,30 @@ function doPost(e) {
         return;
       }
 
+      const inferItemSkipMgmt = (it) => {
+        if (typeof it.skipManagementFee === 'boolean') return it.skipManagementFee;
+        if (it.fromStore) return true;
+        const idStr = String(it.id || it.baseProductId || '').toLowerCase();
+        const provStr = String(it.provider || it.proveedor || '').toLowerCase();
+        if (idStr.startsWith('stock-local-') || idStr.startsWith('libre-') || idStr.startsWith('custom-')) return true;
+        if (provStr.includes('stock local') || provStr.includes('producto libre') || provStr.includes('tienda')) return true;
+        if (Array.isArray(adminProducts) && idStr) {
+          const prodMatch = adminProducts.find(p => String(p.id || '').toLowerCase() === idStr);
+          if (prodMatch && String(prodMatch.sheetTab || '').toUpperCase() === 'STOCK LOCAL') return true;
+        }
+        return false;
+      };
+
       currentEditingOrder = JSON.parse(JSON.stringify(o));
-      currentEditingOrder.items = getCleanOrderItems(o).map(it => ({
-        ...it,
-        originalQty: (it.originalQty !== undefined && it.originalQty !== null) ? Number(it.originalQty) : Number(it.qty)
-      }));
+      currentEditingOrder.items = getCleanOrderItems(o).map(it => {
+        const skipMgmt = inferItemSkipMgmt(it);
+        return {
+          ...it,
+          fromStore: Boolean(it.fromStore || skipMgmt),
+          skipManagementFee: skipMgmt,
+          originalQty: (it.originalQty !== undefined && it.originalQty !== null) ? Number(it.originalQty) : Number(it.qty)
+        };
+      });
       if (currentEditingOrder.originalTotal === undefined || currentEditingOrder.originalTotal === null) {
         currentEditingOrder.originalTotal = Math.round(Number(o.total || 0));
       }
@@ -9973,7 +9993,7 @@ function doPost(e) {
             <div class="flex flex-wrap items-center gap-1.5 mt-1 sm:mt-0.5">
               <span class="sm:hidden text-[10px] font-mono font-bold text-stone-500 bg-stone-100 px-1.5 py-0.5 rounded-md">Pedido: ${formatEditQty(origQty)}</span>
               ${isZero ? `<span class="text-[10px] font-bold text-rose-600">Sin stock / no entregado ($0)</span>` : ''}
-              ${it.fromStore ? `<button type="button" onclick="toggleEditItemSkipMgmt(${idx})" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[9px] font-black cursor-pointer border ${it.skipManagementFee ? 'bg-amber-50 text-amber-900 border-amber-300' : 'bg-emerald-50 text-emerald-800 border-emerald-200'}" title="Clic para incluir o excluir este ítem de Tienda del 21% de gestión">${it.skipManagementFee ? '🏪 Tienda · sin +21%' : '🏪 Tienda · con +21%'}</button>` : ''}
+              ${currentEditingOrder._isWeekly ? `<button type="button" onclick="toggleEditItemSkipMgmt(${idx})" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[9px] font-black cursor-pointer border ${it.skipManagementFee ? 'bg-amber-50 text-amber-900 border-amber-300' : 'bg-emerald-50 text-emerald-800 border-emerald-200'}" title="Clic para incluir o excluir este producto del 21% de gestión">${it.skipManagementFee ? '🏪 Local / Libre · sin +21%' : '🌿 Semanal · +21%'}</button>` : ''}
             </div>
           </div>
 
@@ -10136,10 +10156,13 @@ function doPost(e) {
     function addEditNewItem() {
       if (!currentEditingOrder) return;
       currentEditingOrder.items.push({
-        name: 'Alimento o Cosecha',
+        id: 'libre-' + Date.now().toString(36),
+        name: 'Producto libre',
         qty: 1,
         originalQty: 1,
-        price: 0
+        price: 0,
+        fromStore: true,
+        skipManagementFee: true
       });
       renderEditOrderItems();
     }
@@ -10169,6 +10192,7 @@ function doPost(e) {
       const mgmtEligibleSubtotal = Math.round(
         currentEditingOrder.items.reduce((sum, it) => sum + (it.skipManagementFee ? 0 : ((Number(it.qty) || 0) * (Number(it.price) || 0))), 0)
       );
+      const mgmtExemptSubtotal = Math.max(0, subtotal - mgmtEligibleSubtotal);
       const isWeekly = !!currentEditingOrder._isWeekly;
       const autoMgmt = document.getElementById('edit-order-auto-mgmt')?.checked;
       const mgmtPct = Number(currentEditingOrder._mgmtPct || 21);
@@ -10191,7 +10215,7 @@ function doPost(e) {
       const origTotal = Math.round(Number(currentEditingOrder.originalTotal || 0));
       const diff = origTotal > 0 ? (total - origTotal) : 0;
 
-      return { subtotal, fee, isWeekly, mgmtPct, isCard, cardPct, cardFee, fuelShare, total, origTotal, diff, paymentMethod };
+      return { subtotal, mgmtEligibleSubtotal, mgmtExemptSubtotal, fee, isWeekly, mgmtPct, isCard, cardPct, cardFee, fuelShare, total, origTotal, diff, paymentMethod };
     }
 
     function updateEditOrderCalculations() {
@@ -10201,6 +10225,17 @@ function doPost(e) {
       document.getElementById('edit-order-subtotal-display').textContent = `$${f.subtotal.toLocaleString('es-AR')}`;
       document.getElementById('edit-order-donation-display').textContent = `+$${f.fee.toLocaleString('es-AR')}`;
       document.getElementById('edit-order-total-display').textContent = `$${f.total.toLocaleString('es-AR')}`;
+
+      const mgmtBreak = document.getElementById('edit-order-mgmt-breakdown');
+      if (mgmtBreak) {
+        if (f.isWeekly && f.mgmtExemptSubtotal > 0) {
+          mgmtBreak.innerHTML = `<strong>${f.mgmtPct}%</strong> solo sobre semanal (<strong>$${f.mgmtEligibleSubtotal.toLocaleString('es-AR')}</strong>) · Local/Libres (<strong>$${f.mgmtExemptSubtotal.toLocaleString('es-AR')}</strong>) sin +${f.mgmtPct}%`;
+          mgmtBreak.classList.remove('hidden');
+        } else {
+          mgmtBreak.classList.add('hidden');
+          mgmtBreak.textContent = '';
+        }
+      }
 
       const cardWrap = document.getElementById('edit-order-card-summary-wrap');
       if (cardWrap) {
