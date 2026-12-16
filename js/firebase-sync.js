@@ -1894,19 +1894,22 @@
           const nodoLow = nodoNombre.toLowerCase();
           let nodoId = 'nodo-lomaverde';
           if (nodoLow.includes('lucila')) nodoId = 'nodo-lucila';
+          else if (nodoLow.includes('zarate') || nodoLow.includes('zárate') || nodoLow.includes('semillero')) nodoId = 'nodo-zarate';
 
-          // Parsear items desde "1x Boniato | 2x Bolsón..."
+          // Parsear items desde "1x Boniato | 0,65x Tomate | 2x Bolsón..."
           const items = [];
           let countedQty = 0;
           if (rawItemsStr) {
             rawItemsStr.split('|').map(s => s.trim()).filter(Boolean).forEach(seg => {
-              const m = seg.match(/^(\d+)\s*x\s*(.+)$/i);
-              const qty = m ? (Number(m[1]) || 1) : 1;
+              const m = seg.match(/^(\d+(?:[.,]\d+)?)\s*x\s*(.+)$/i);
+              const parsedQty = m ? parseFloat(m[1].replace(',', '.')) : 1;
+              const qty = (isFinite(parsedQty) && parsedQty >= 0) ? (Math.round(parsedQty * 1000) / 1000) : 1;
               const name = m ? m[2].trim() : seg;
               countedQty += qty;
               items.push({
                 name,
                 qty,
+                originalQty: qty,
                 price: 0,
                 total: 0,
                 unit: 'Unidad',

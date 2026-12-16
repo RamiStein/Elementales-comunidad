@@ -5035,23 +5035,22 @@ function doPost(e) {
             <div id="edit-store-picker-results" class="max-h-48 overflow-y-auto divide-y divide-stone-100 text-xs"></div>
           </div>
 
-          <!-- Tabla de Ítems en el Pedido -->
-          <div class="overflow-x-auto">
-            <table class="w-full text-xs">
-              <thead>
-                <tr class="text-stone-400 font-mono text-[10px] uppercase border-b border-stone-200 text-left">
-                  <th class="pb-1.5">Producto</th>
-                  <th class="pb-1.5 w-16 text-center">Pedido</th>
-                  <th class="pb-1.5 w-40 text-center">Real (kg/g/%)</th>
-                  <th class="pb-1.5 w-24 text-right">Precio Unit ($)</th>
-                  <th class="pb-1.5 w-24 text-right">Subtotal ($)</th>
-                  <th class="pb-1.5 w-14 text-center">Acción</th>
-                </tr>
-              </thead>
-              <tbody id="edit-order-items-tbody" class="divide-y divide-stone-200/60">
-                <!-- Inyectado dinámicamente -->
-              </tbody>
-            </table>
+          <!-- Aviso de recuperación automática de precios unitarios (pedidos leídos desde Sheets) -->
+          <div id="edit-order-price-sync-note" class="hidden rounded-xl px-3 py-2 text-[11px] font-semibold flex items-center gap-2 border"></div>
+
+          <!-- Lista Responsive de Ítems en el Pedido (Tarjetas en móvil · Columnas en escritorio) -->
+          <div>
+            <div class="hidden sm:grid sm:grid-cols-[minmax(0,1fr)_52px_132px_92px_86px_58px] gap-2 items-center text-stone-400 font-mono text-[10px] uppercase border-b border-stone-200 pb-1.5 px-1">
+              <div>Producto</div>
+              <div class="text-center">Pedido</div>
+              <div class="text-center">Real (kg/g/%)</div>
+              <div class="text-right">Unit ($)</div>
+              <div class="text-right">Subtotal</div>
+              <div class="text-center">Acción</div>
+            </div>
+            <div id="edit-order-items-tbody" class="space-y-2 sm:space-y-0 sm:divide-y sm:divide-stone-200/60 mt-1 sm:mt-0">
+              <!-- Inyectado dinámicamente -->
+            </div>
           </div>
         </div>
 
@@ -9372,6 +9371,228 @@ function doPost(e) {
       return idStr.startsWith('SEM-') || ch === 'semanal' || ch === 'comprasemanal' || (Number(o.managementFeePct) > 0);
     }
 
+    // Caché en memoria de COMPRA SEMANAL en vivo para completar precios unitarios en pedidos leídos desde Google Sheets
+    window._liveWeeklyProductsCache = window._liveWeeklyProductsCache || [];
+    window._liveWeeklyProductsLoaded = window._liveWeeklyProductsLoaded || false;
+    window._liveWeeklyConfigCache = window._liveWeeklyConfigCache || { surchargeHalf: 0.10, surchargeThird: 0.15, surchargeQuarter: 0.20 };
+    window._liveWeeklyFetchPromise = null;
+
+    function ensureLiveWeeklyCatalogForAdmin() {
+      if (window._liveWeeklyProductsLoaded && window._liveWeeklyProductsCache.length > 0) {
+        return Promise.resolve(window._liveWeeklyProductsCache);
+      }
+      if (window._liveWeeklyFetchPromise) return window._liveWeeklyFetchPromise;
+      if (typeof ElementalesFirebase === 'undefined' || typeof ElementalesFirebase.fetchLiveWeeklyFromGoogleSheet !== 'function') {
+        return Promise.resolve([]);
+      }
+      window._liveWeeklyFetchPromise = Promise.all([
+        ElementalesFirebase.fetchLiveWeeklyFromGoogleSheet().catch(() => []),
+        typeof ElementalesFirebase.fetchWeeklyConfigFromGoogleSheet === 'function'
+          ? ElementalesFirebase.fetchWeeklyConfigFromGoogleSheet().catch(() => null)
+          : Promise.resolve(null)
+      ]).then(([prods, cfg]) => {
+        if (Array.isArray(prods) && prods.length > 0) {
+          window._liveWeeklyProductsCache = prods;
+          window._liveWeeklyProductsLoaded = true;
+        }
+        if (cfg && typeof cfg === 'object') {
+          window._liveWeeklyConfigCache = {
+            surchargeHalf: (typeof cfg.surchargeHalf === 'number' && isFinite(cfg.surchargeHalf)) ? cfg.surchargeHalf : 0.10,
+            surchargeThird: (typeof cfg.surchargeThird === 'number' && isFinite(cfg.surchargeThird)) ? cfg.surchargeThird : 0.15,
+            surchargeQuarter: (typeof cfg.surchargeQuarter === 'number' && isFinite(cfg.surchargeQuarter)) ? cfg.surchargeQuarter : 0.20
+          };
+        }
+        window._liveWeeklyFetchPromise = null;
+        return window._liveWeeklyProductsCache;
+      }).catch(() => {
+        window._liveWeeklyFetchPromise = null;
+        return [];
+      });
+      return window._liveWeeklyFetchPromise;
+    }
+
+    function resolveCatalogPriceForOrderItem(rawItemName, isWeeklyOrder) {
+      const original = String(rawItemName || '').trim();
+      if (!original) return 0;
+
+      // 1. Detectar sufijo de fracción o cajón (ej. "Mango (1/2 kg)", "Gírgolas (1/3 kg)", "Banana (Cajón 12 kg)")
+      let fracKey = '';
+      let isCrate = false;
+      let cleanName = original;
+
+      if (/\(\s*1\s*\/\s*2\s*(?:kg|k)?\s*\)/i.test(cleanName)) {
+        fracKey = '1/2';
+        cleanName = cleanName.replace(/\(\s*1\s*\/\s*2\s*(?:kg|k)?\s*\)/ig, '').trim();
+      } else if (/\(\s*1\s*\/\s*3\s*(?:kg|k)?\s*\)/i.test(cleanName)) {
+        fracKey = '1/3';
+        cleanName = cleanName.replace(/\(\s*1\s*\/\s*3\s*(?:kg|k)?\s*\)/ig, '').trim();
+      } else if (/\(\s*1\s*\/\s*4\s*(?:kg|k)?\s*\)/i.test(cleanName)) {
+        fracKey = '1/4';
+        cleanName = cleanName.replace(/\(\s*1\s*\/\s*4\s*(?:kg|k)?\s*\)/ig, '').trim();
+      } else if (/\(\s*caj[oó]n[^)]*\)/i.test(cleanName) || /\bcaj[oó]n\b/i.test(cleanName)) {
+        isCrate = true;
+        cleanName = cleanName.replace(/\(\s*caj[oó]n[^)]*\)/ig, '').trim();
+      }
+      cleanName = cleanName.replace(/\(\s*1\s*(?:kg|k)\s*\)/ig, '').replace(/\s+/g, ' ').trim();
+
+      const norm = (s) => String(s || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const stripParens = (s) => norm(String(s || '').replace(/\([^)]*\)/g, ' '));
+
+      const targetNorm = norm(cleanName);
+      const targetNoParens = stripParens(cleanName);
+      if (!targetNorm) return 0;
+
+      const getProdBasePrice = (p, preferWeekly) => {
+        if (!p) return 0;
+        if (preferWeekly) {
+          return Math.round(Number(p.precioSemanal || p.price || p.priceRetail || (p.prices && p.prices.minorista) || 0));
+        }
+        return Math.round(Number((p.prices && p.prices.minorista) || p.precioLocal || p.priceRetail || p.price || p.precioSemanal || 0));
+      };
+
+      // Armar pools en orden de prioridad según el tipo de pedido
+      const liveWeekly = Array.isArray(window._liveWeeklyProductsCache) ? window._liveWeeklyProductsCache : [];
+      const adminPool = Array.isArray(adminProducts) ? adminProducts : [];
+      const adminWeekly = adminPool.filter(p => p && (String(p.sheetTab || '').toUpperCase().includes('SEMANAL') || p.inSemanal || (Array.isArray(p.stores) && p.stores.includes('semanal'))));
+      const localPool = (typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS)) ? STOCK_LOCAL_PRODUCTS : [];
+
+      const searchPools = isWeeklyOrder
+        ? [
+            { list: liveWeekly, preferWeekly: true },
+            { list: adminWeekly, preferWeekly: true },
+            { list: adminPool, preferWeekly: false },
+            { list: localPool, preferWeekly: false }
+          ]
+        : [
+            { list: adminPool, preferWeekly: false },
+            { list: localPool, preferWeekly: false },
+            { list: liveWeekly, preferWeekly: true }
+          ];
+
+      let matchedProd = null;
+      let matchedPreferWeekly = !!isWeeklyOrder;
+
+      for (const poolObj of searchPools) {
+        const list = poolObj.list;
+        if (!list || list.length === 0) continue;
+
+        const candidates = [];
+        for (const p of list) {
+          if (!p) continue;
+          const baseP = getProdBasePrice(p, poolObj.preferWeekly);
+          if (baseP <= 0) continue;
+          const pName = String(p.name || p.cleanName || '').trim();
+          const pNorm = norm(pName);
+          const pNoParens = stripParens(pName);
+          if (!pNorm) continue;
+
+          let rank = 99;
+          if (pNorm === targetNorm) {
+            rank = 1;
+          } else if (targetNoParens && pNoParens === targetNoParens) {
+            rank = 2;
+          } else if (pNorm.startsWith(targetNorm + ' ') || (targetNoParens && pNoParens.startsWith(targetNoParens + ' '))) {
+            rank = 3;
+          } else {
+            const tokens = (targetNoParens || targetNorm).split(' ').filter(t => t.length >= 3);
+            if (tokens.length > 0 && tokens.every(t => pNorm.includes(t))) {
+              rank = 4;
+            }
+          }
+          if (rank < 99) {
+            candidates.push({ prod: p, rank, baseP, nameLen: pNorm.length });
+          }
+        }
+
+        if (candidates.length > 0) {
+          candidates.sort((a, b) => (a.rank - b.rank) || (a.nameLen - b.nameLen) || (a.baseP - b.baseP));
+          matchedProd = candidates[0].prod;
+          matchedPreferWeekly = poolObj.preferWeekly;
+          break;
+        }
+      }
+
+      if (!matchedProd) return 0;
+
+      const basePrice = getProdBasePrice(matchedProd, matchedPreferWeekly);
+      if (basePrice <= 0) return 0;
+
+      if (isCrate) {
+        const cratePrice = Math.round(Number(matchedProd.precioCajon || (matchedProd.prices && matchedProd.prices.mayorista) || 0));
+        return cratePrice > 0 ? cratePrice : basePrice;
+      }
+
+      if (fracKey) {
+        // Verificar precio explícito en columna Fracciones (ej. Gírgolas "1/3=8000, 1/2=11000")
+        const fracSpec = String(matchedProd.fracciones || '').trim();
+        if (fracSpec) {
+          const customRe = new RegExp(fracKey.replace('/', '\\s*\\/\\s*') + '\\s*=\\s*(\\d+(?:[.,]\\d+)?)', 'i');
+          const cm = fracSpec.match(customRe);
+          if (cm) {
+            const customVal = Math.round(parseFloat(cm[1].replace(',', '.')));
+            if (isFinite(customVal) && customVal > 0) return customVal;
+          }
+        }
+        const cfg = window._liveWeeklyConfigCache || {};
+        if (fracKey === '1/2') {
+          const sur = typeof cfg.surchargeHalf === 'number' ? cfg.surchargeHalf : 0.10;
+          return Math.round((basePrice / 2) * (1 + sur));
+        }
+        if (fracKey === '1/3') {
+          const sur = typeof cfg.surchargeThird === 'number' ? cfg.surchargeThird : 0.15;
+          return Math.round((basePrice / 3) * (1 + sur));
+        }
+        if (fracKey === '1/4') {
+          const sur = typeof cfg.surchargeQuarter === 'number' ? cfg.surchargeQuarter : 0.20;
+          return Math.round((basePrice / 4) * (1 + sur));
+        }
+      }
+
+      return basePrice;
+    }
+
+    function hydrateMissingOrderItemPrices(order) {
+      if (!order || !Array.isArray(order.items)) return { hydrated: 0, remainingZero: 0 };
+      const isWeekly = isEditOrderWeekly(order);
+      let hydrated = 0;
+      let remainingZero = 0;
+
+      order.items.forEach(it => {
+        const curPrice = Number(it.price || 0);
+        if (curPrice > 0) return;
+
+        // 1. Si el ítem ya traía total y qty válidos, derivar precio unitario exacto
+        const qty = Number(it.qty || it.originalQty || 0);
+        const lineTot = Number(it.total || 0);
+        if (lineTot > 0 && qty > 0) {
+          it.price = Math.round(lineTot / qty);
+          it._priceAutoHydrated = true;
+          hydrated++;
+          return;
+        }
+
+        // 2. Buscar en catálogo en vivo (COMPRA SEMANAL / adminProducts / STOCK LOCAL)
+        const resolved = resolveCatalogPriceForOrderItem(it.name, isWeekly);
+        if (resolved > 0) {
+          it.price = resolved;
+          it._priceAutoHydrated = true;
+          hydrated++;
+        } else {
+          remainingZero++;
+        }
+      });
+
+      order._autoHydratedPricesCount = (order._autoHydratedPricesCount || 0) + hydrated;
+      order._remainingZeroPricesCount = remainingZero;
+      return { hydrated, remainingZero };
+    }
+
     function getWeighingQueueForOrder(order) {
       const targetStore = getOrderStore(order);
       return adminOrders.filter(o => {
@@ -9409,6 +9630,19 @@ function doPost(e) {
       currentEditingOrder._isWeekly = isWeekly;
       currentEditingOrder._mgmtPct = mgmtPct;
       currentEditingOrder._cardPct = Number(currentEditingOrder.cardTaxPct || 8);
+
+      // Completar automáticamente precios unitarios faltantes (ej. pedidos leídos desde Google Sheets PEDIDOS)
+      const hydResult = hydrateMissingOrderItemPrices(currentEditingOrder);
+      if (hydResult.remainingZero > 0 && !window._liveWeeklyProductsLoaded) {
+        const openedId = orderIdStr;
+        ensureLiveWeeklyCatalogForAdmin().then(() => {
+          if (!currentEditingOrder || String(currentEditingOrder.id || currentEditingOrder.number) !== openedId) return;
+          const retry = hydrateMissingOrderItemPrices(currentEditingOrder);
+          if (retry.hydrated > 0) {
+            renderEditOrderItems();
+          }
+        });
+      }
 
       document.getElementById('edit-order-id-badge').textContent = `#${orderIdStr}`;
       document.getElementById('edit-order-client-name').value = o.clientName || '';
@@ -9635,6 +9869,22 @@ function doPost(e) {
       const tbody = document.getElementById('edit-order-items-tbody');
       if (!tbody || !currentEditingOrder) return;
 
+      const zeroPriceCount = currentEditingOrder.items.filter(it => Number(it.qty ?? 0) > 0 && Number(it.price || 0) <= 0).length;
+      const hydratedCount = Number(currentEditingOrder._autoHydratedPricesCount || 0);
+      const syncNote = document.getElementById('edit-order-price-sync-note');
+      if (syncNote) {
+        if (zeroPriceCount > 0) {
+          syncNote.className = 'rounded-xl px-3 py-2 text-[11px] font-semibold flex items-center gap-2 border bg-amber-50 border-amber-300 text-amber-950';
+          syncNote.innerHTML = `<span>⚠️</span><span>Hay <strong>${zeroPriceCount}</strong> ${zeroPriceCount === 1 ? 'producto' : 'productos'} con precio unitario en <strong>$0</strong> (sin coincidencia automática en catálogo). Completalo a mano para que sume en el total.</span>`;
+        } else if (hydratedCount > 0) {
+          syncNote.className = 'rounded-xl px-3 py-2 text-[11px] font-semibold flex items-center gap-2 border bg-emerald-50 border-emerald-200 text-emerald-900';
+          syncNote.innerHTML = `<span>✓</span><span>Precios unitarios cargados automáticamente desde el catálogo actual (${hydratedCount} ${hydratedCount === 1 ? 'producto' : 'productos'}). Podés editar cualquiera si cambió.</span>`;
+        } else {
+          syncNote.className = 'hidden rounded-xl px-3 py-2 text-[11px] font-semibold flex items-center gap-2 border';
+          syncNote.innerHTML = '';
+        }
+      }
+
       tbody.innerHTML = currentEditingOrder.items.map((it, idx) => {
         const qty = Number(it.qty ?? 0);
         const origQty = Number(it.originalQty ?? qty);
@@ -9642,67 +9892,115 @@ function doPost(e) {
         const lineSub = Math.round(qty * price);
         const isZero = qty <= 0;
         const isChanged = Math.abs(qty - origQty) > 0.0005;
+        const isPriceMissing = !isZero && price <= 0;
+
+        const rowBg = isZero
+          ? 'bg-rose-50/70 border-rose-200 sm:border-transparent opacity-80'
+          : (isChanged
+            ? 'bg-amber-50/60 border-amber-300 sm:border-transparent'
+            : 'bg-white sm:bg-transparent border-stone-200 sm:border-transparent hover:bg-white/90');
 
         return `
-        <tr class="${isZero ? 'bg-rose-50/60 opacity-75' : (isChanged ? 'bg-amber-50/50' : 'hover:bg-white/80')} transition-colors">
-          <td class="py-2 pr-2">
-            <input 
-              type="text" 
-              value="${String(it.name || '').replace(/"/g, '&quot;')}" 
-              oninput="updateEditItemName(${idx}, this.value)"
-              class="w-full bg-white border border-stone-200 rounded-lg px-2.5 py-1 text-xs font-semibold ${isZero ? 'line-through text-stone-400' : 'text-stone-800'} outline-none"
-            />
-            ${isZero ? `<span class="text-[10px] font-bold text-rose-600 block mt-0.5">Sin stock / no entregado ($0)</span>` : ''}
-            ${it.fromStore ? `<button type="button" onclick="toggleEditItemSkipMgmt(${idx})" class="mt-0.5 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[9px] font-black cursor-pointer border ${it.skipManagementFee ? 'bg-amber-50 text-amber-900 border-amber-300' : 'bg-emerald-50 text-emerald-800 border-emerald-200'}" title="Clic para incluir o excluir este ítem de Tienda del 21% de gestión">${it.skipManagementFee ? '🏪 Tienda · precio final (sin +21%)' : '🏪 Tienda · con +21%'}</button>` : ''}
-          </td>
-          <td class="py-2 px-1 text-center font-mono text-[11px] text-stone-400 font-bold">
-            ${formatEditQty(origQty)}
-          </td>
-          <td class="py-2 px-2 text-center">
-            <div class="inline-flex items-center border ${isZero ? 'border-rose-300' : (isChanged ? 'border-amber-400' : 'border-stone-300')} rounded-lg bg-white overflow-hidden shadow-2xs">
-              <button 
-                type="button" 
-                onclick="changeEditItemQty(${idx}, -0.1)" 
-                class="w-6 h-7 flex items-center justify-center font-black text-stone-600 hover:bg-stone-100 cursor-pointer text-xs"
-                title="Restar 0,1"
-              >−</button>
+        <div class="${rowBg} rounded-xl sm:rounded-none border sm:border-0 p-2.5 sm:py-2 sm:px-1 flex flex-col gap-2 sm:grid sm:grid-cols-[minmax(0,1fr)_52px_132px_92px_86px_58px] sm:gap-2 sm:items-center transition-colors">
+          <!-- Fila 1 móvil / Col 1 escritorio: Nombre del producto (+ acciones rápidas en móvil) -->
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
               <input 
                 type="text" 
-                inputmode="decimal"
-                id="edit-item-qty-${idx}"
-                value="${formatEditQty(qty)}" 
-                oninput="setEditItemQty(${idx}, this.value)"
-                onblur="commitEditItemQtyDisplay(${idx})"
-                placeholder="0,65 / 650g / 70%"
-                class="w-16 text-center font-mono font-black text-xs ${isZero ? 'text-rose-600' : 'text-stone-900'} border-x border-stone-200 outline-none py-1"
-                title="Acepta decimales (0,65), gramos (650g), porcentaje (70%) o 0"
+                value="${String(it.name || '').replace(/"/g, '&quot;')}" 
+                oninput="updateEditItemName(${idx}, this.value)"
+                class="w-full min-w-0 bg-white border border-stone-200 focus:border-emerald-500 rounded-lg px-2.5 py-1.5 sm:py-1 text-xs font-bold ${isZero ? 'line-through text-stone-400' : 'text-stone-900'} outline-none"
               />
-              <button 
-                type="button" 
-                onclick="changeEditItemQty(${idx}, 0.1)" 
-                class="w-6 h-7 flex items-center justify-center font-black text-stone-600 hover:bg-stone-100 cursor-pointer text-xs"
-                title="Sumar 0,1"
-              >+</button>
+              <div class="flex sm:hidden items-center gap-1 shrink-0">
+                <button 
+                  type="button" 
+                  onclick="toggleEditItemZero(${idx})" 
+                  class="px-2 py-1 rounded-lg ${isZero ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 hover:bg-amber-200 text-amber-900'} cursor-pointer font-mono font-black text-[11px]"
+                  title="${isZero ? 'Restaurar cantidad original pedida' : 'Marcar como 0 (sin stock / no entregado)'}"
+                >${isZero ? '↺' : '0'}</button>
+                <button 
+                  type="button" 
+                  onclick="removeEditItem(${idx})" 
+                  class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 cursor-pointer font-bold text-xs flex items-center justify-center"
+                  title="Eliminar línea"
+                >✕</button>
+              </div>
             </div>
-          </td>
-          <td class="py-2 px-2 text-right">
-            <input 
-              type="number" 
-              min="0" 
-              step="any" 
-              value="${price}" 
-              oninput="setEditItemPrice(${idx}, this.value)"
-              class="w-20 bg-white border border-stone-200 rounded-lg px-2 py-1 text-xs font-mono font-bold text-stone-900 text-right outline-none"
-            />
-          </td>
-          <td class="py-2 px-2 text-right font-mono font-bold ${isZero ? 'text-rose-500' : 'text-emerald-800'}" id="edit-item-sub-${idx}">
-            $${lineSub.toLocaleString('es-AR')}
-          </td>
-          <td class="py-2 pl-1 text-center whitespace-nowrap">
+            <div class="flex flex-wrap items-center gap-1.5 mt-1 sm:mt-0.5">
+              <span class="sm:hidden text-[10px] font-mono font-bold text-stone-500 bg-stone-100 px-1.5 py-0.5 rounded-md">Pedido: ${formatEditQty(origQty)}</span>
+              ${isZero ? `<span class="text-[10px] font-bold text-rose-600">Sin stock / no entregado ($0)</span>` : ''}
+              ${it.fromStore ? `<button type="button" onclick="toggleEditItemSkipMgmt(${idx})" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[9px] font-black cursor-pointer border ${it.skipManagementFee ? 'bg-amber-50 text-amber-900 border-amber-300' : 'bg-emerald-50 text-emerald-800 border-emerald-200'}" title="Clic para incluir o excluir este ítem de Tienda del 21% de gestión">${it.skipManagementFee ? '🏪 Tienda · sin +21%' : '🏪 Tienda · con +21%'}</button>` : ''}
+            </div>
+          </div>
+
+          <!-- Col 2 escritorio: Pedido original -->
+          <div class="hidden sm:block text-center font-mono text-[11px] text-stone-400 font-bold">
+            ${formatEditQty(origQty)}
+          </div>
+
+          <!-- Fila 2 móvil (3 bloques: Real, Unit, Subtotal) / Cols 3-5 escritorio -->
+          <div class="grid grid-cols-[auto_1fr_auto] items-end gap-2 sm:contents">
+            <!-- Real (kg/g/%) -->
+            <div class="sm:flex sm:justify-center">
+              <span class="block sm:hidden text-[9px] font-mono uppercase text-stone-400 font-bold mb-0.5">Real (kg/g/%)</span>
+              <div class="inline-flex items-center border ${isZero ? 'border-rose-300' : (isChanged ? 'border-amber-400' : 'border-stone-300')} rounded-lg bg-white overflow-hidden shadow-2xs">
+                <button 
+                  type="button" 
+                  onclick="changeEditItemQty(${idx}, -0.1)" 
+                  class="w-7 sm:w-6 h-8 sm:h-7 flex items-center justify-center font-black text-stone-600 hover:bg-stone-100 cursor-pointer text-xs"
+                  title="Restar 0,1"
+                >−</button>
+                <input 
+                  type="text" 
+                  inputmode="decimal"
+                  id="edit-item-qty-${idx}"
+                  value="${formatEditQty(qty)}" 
+                  oninput="setEditItemQty(${idx}, this.value)"
+                  onblur="commitEditItemQtyDisplay(${idx})"
+                  placeholder="0,65"
+                  class="w-14 sm:w-16 text-center font-mono font-black text-xs ${isZero ? 'text-rose-600' : 'text-stone-900'} border-x border-stone-200 outline-none py-1.5 sm:py-1"
+                  title="Acepta decimales (0,65), gramos (650g), porcentaje (70%) o 0"
+                />
+                <button 
+                  type="button" 
+                  onclick="changeEditItemQty(${idx}, 0.1)" 
+                  class="w-7 sm:w-6 h-8 sm:h-7 flex items-center justify-center font-black text-stone-600 hover:bg-stone-100 cursor-pointer text-xs"
+                  title="Sumar 0,1"
+                >+</button>
+              </div>
+            </div>
+
+            <!-- Precio Unit ($) -->
+            <div class="min-w-0 sm:text-right">
+              <span class="block sm:hidden text-[9px] font-mono uppercase text-stone-400 font-bold mb-0.5">Precio Unit ($)</span>
+              <div class="relative flex items-center">
+                <span class="absolute left-2 text-[11px] font-mono font-bold text-stone-400 pointer-events-none">$</span>
+                <input 
+                  type="number" 
+                  min="0" 
+                  step="any" 
+                  value="${price}" 
+                  oninput="setEditItemPrice(${idx}, this.value)"
+                  class="w-full sm:w-[88px] bg-white border ${isPriceMissing ? 'border-amber-400 bg-amber-50/50' : 'border-stone-200'} focus:border-emerald-500 rounded-lg pl-5 pr-2 py-1.5 sm:py-1 text-xs font-mono font-bold text-stone-900 text-right outline-none"
+                />
+              </div>
+            </div>
+
+            <!-- Subtotal ($) -->
+            <div class="text-right min-w-[70px]">
+              <span class="block sm:hidden text-[9px] font-mono uppercase text-stone-400 font-bold mb-0.5">Subtotal</span>
+              <div class="font-mono font-black text-xs py-1.5 sm:py-0 ${isZero ? 'text-rose-500' : 'text-emerald-800'}" id="edit-item-sub-${idx}">
+                $${lineSub.toLocaleString('es-AR')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Col 6 escritorio: Acción -->
+          <div class="hidden sm:flex items-center justify-center gap-0.5 whitespace-nowrap">
             <button 
               type="button" 
               onclick="toggleEditItemZero(${idx})" 
-              class="px-1.5 py-0.5 rounded-md ${isZero ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 hover:bg-amber-200 text-amber-900'} cursor-pointer font-mono font-black text-[10px] mr-0.5"
+              class="px-1.5 py-0.5 rounded-md ${isZero ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 hover:bg-amber-200 text-amber-900'} cursor-pointer font-mono font-black text-[10px]"
               title="${isZero ? 'Restaurar cantidad original pedida' : 'Marcar como 0 (sin stock / no entregado)'}"
             >${isZero ? '↺' : '0'}</button>
             <button 
@@ -9711,8 +10009,8 @@ function doPost(e) {
               class="w-6 h-6 rounded-lg text-rose-500 hover:bg-rose-50 hover:text-rose-700 cursor-pointer font-bold text-xs"
               title="Eliminar línea"
             >✕</button>
-          </td>
-        </tr>
+          </div>
+        </div>
       `;
       }).join('');
 
@@ -17565,6 +17863,10 @@ Más info en https://elementales.store/talleres`);
       // 0. Cargar carpetas de pedidos guardadas en Firestore (para que pedidos archivados nunca vuelvan a Activos)
       if (typeof loadOrderFolderStateFromCloud === 'function') {
         loadOrderFolderStateFromCloud().catch(() => {});
+      }
+      // 0b. Precargar catálogo COMPRA SEMANAL en segundo plano para tener precios unitarios listos al pesar pedidos de Sheets
+      if (typeof ensureLiveWeeklyCatalogForAdmin === 'function') {
+        ensureLiveWeeklyCatalogForAdmin().catch(() => {});
       }
 
       // 1. Leer pedidos en vivo desde Google Sheets (solapa PEDIDOS) en paralelo (0 cuota Firebase)
