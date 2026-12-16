@@ -8,7 +8,47 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'elementales_pwa_state_v1';
+  var pathnameLower = (window.location && window.location.pathname || '').toLowerCase();
+  var APP_PROFILE = pathnameLower.indexOf('gestionelemental') !== -1
+    ? {
+        id: 'gestion',
+        storageKey: 'elementales_pwa_state_gestion_v1',
+        name: 'Gestión Elemental',
+        title: 'Instalá la App de Gestión Elemental',
+        sub: 'Recibí alertas de nuevos pedidos y gestioná todo desde tu celular.',
+        iosTitle: 'Instalar Gestión Elemental en iPhone',
+        iosSub: 'Queda como una app independiente con ícono propio y alertas',
+        icon: '/public/assets/icons/icon-gestion-192.png',
+        accent: '#1c3124',
+        accentHover: '#14261c'
+      }
+    : (pathnameLower.indexOf('comprasemanal') !== -1
+        ? {
+            id: 'semanal',
+            storageKey: 'elementales_pwa_state_semanal_v1',
+            name: 'Pedidos Elementales',
+            title: 'Instalá la App de Compra Semanal',
+            sub: 'Pedí más rápido y recibí avisos de apertura, nafta y retiro.',
+            iosTitle: 'Agregar Compra Semanal a tu iPhone',
+            iosSub: 'En 2 pasos queda como app en tu inicio con avisos',
+            icon: '/public/assets/icons/icon-192.png',
+            accent: '#586b35',
+            accentHover: '#47572a'
+          }
+        : {
+            id: 'main',
+            storageKey: 'elementales_pwa_state_v1',
+            name: 'Elementales Comunidad',
+            title: 'Llevá Elementales en tu celular',
+            sub: 'Acceso directo desde tu pantalla de inicio, sin ocupar espacio.',
+            iosTitle: 'Agregar Elementales a tu iPhone',
+            iosSub: 'En 2 pasos queda con nuestro logo en tu inicio',
+            icon: '/public/assets/icons/emblem_clean_transparent.png',
+            accent: '#a6634f',
+            accentHover: '#8f503d'
+          });
+
+  var STORAGE_KEY = APP_PROFILE.storageKey;
   var MAX_AUTO_PROMPTS = 3;
   // Espera tras cada cierre: 1er cierre = 3 días, 2do cierre = 7 días
   var COOLDOWN_DAYS = [0, 3, 7];
@@ -130,8 +170,8 @@
       '.el-pwa-close { background: transparent; border: none; color: #8c7e74; font-size: 16px; line-height: 1; padding: 4px 6px; cursor: pointer; align-self: flex-start; border-radius: 8px; }',
       '.el-pwa-close:hover { background: rgba(166, 99, 79, 0.1); color: #3d312b; }',
       '.el-pwa-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(184, 115, 92, 0.16); }',
-      '.el-pwa-btn-primary { background: #a6634f; color: #ffffff; border: none; border-radius: 999px; padding: 9px 18px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: background 0.18s ease, transform 0.12s ease; }',
-      '.el-pwa-btn-primary:hover { background: #8f503d; }',
+      '.el-pwa-btn-primary { background: ' + APP_PROFILE.accent + '; color: #ffffff; border: none; border-radius: 999px; padding: 9px 18px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: background 0.18s ease, transform 0.12s ease; }',
+      '.el-pwa-btn-primary:hover { background: ' + APP_PROFILE.accentHover + '; }',
       '.el-pwa-btn-primary:active { transform: scale(0.97); }',
       '.el-pwa-secondary-group { display: flex; align-items: center; gap: 12px; }',
       '.el-pwa-btn-ghost { background: transparent; border: none; color: #6e6158; font-size: 12.5px; font-weight: 500; cursor: pointer; padding: 6px 4px; font-family: inherit; }',
@@ -178,28 +218,34 @@
     }
   }
 
-  function openIOSModal() {
+  function openIOSModal(forceGenericGuide) {
     closeIOSModal();
     injectStyles();
     hideBanner();
 
+    var isIOS = isIOSDevice();
+    var stepsHtml = isIOS
+      ? '<li><span class="el-pwa-ios-num">1</span><span>Tocá el botón <strong>Compartir</strong> (el cuadradito con la flecha hacia arriba <strong>⬆</strong>) en la barra inferior de Safari.</span></li>' +
+        '<li><span class="el-pwa-ios-num">2</span><span>Deslizá hacia abajo y elegí <strong>«Agregar a inicio»</strong>, luego tocá <strong>Agregar</strong>.</span></li>' +
+        '<li><span class="el-pwa-ios-num">3</span><span>Abrí <strong>' + APP_PROFILE.name + '</strong> desde tu pantalla de inicio y tocá la campanita 🔔 para activar las notificaciones.</span></li>'
+      : '<li><span class="el-pwa-ios-num">1</span><span>Abrí el menú del navegador (los <strong>3 puntitos ⋮</strong> arriba a la derecha en Chrome/Edge).</span></li>' +
+        '<li><span class="el-pwa-ios-num">2</span><span>Elegí <strong>«Instalar aplicación»</strong> o <strong>«Agregar a la pantalla principal»</strong> y confirmá.</span></li>' +
+        '<li><span class="el-pwa-ios-num">3</span><span>Abrí <strong>' + APP_PROFILE.name + '</strong> desde el ícono instalado y activá las notificaciones en la campanita 🔔.</span></li>';
+
     var backdrop = document.createElement('div');
     backdrop.id = 'el-pwa-ios-backdrop';
     backdrop.innerHTML =
-      '<div class="el-pwa-ios-card" role="dialog" aria-modal="true" aria-label="Agregar Elementales al inicio">' +
+      '<div class="el-pwa-ios-card" role="dialog" aria-modal="true" aria-label="Instalar ' + APP_PROFILE.name + '">' +
         '<div class="el-pwa-ios-head">' +
-          '<div class="el-pwa-icon"><img src="/public/assets/icons/emblem_clean_transparent.png" alt="Elementales" /></div>' +
+          '<div class="el-pwa-icon" style="padding:3px;overflow:hidden;"><img src="' + APP_PROFILE.icon + '" alt="' + APP_PROFILE.name + '" style="border-radius:10px;" /></div>' +
           '<div>' +
-            '<h3 class="el-pwa-title" style="font-size:16px;">Agregar Elementales a tu iPhone</h3>' +
-            '<p class="el-pwa-sub">En 2 pasos queda con nuestro logo en tu inicio</p>' +
+            '<h3 class="el-pwa-title" style="font-size:16px;">' + (isIOS ? APP_PROFILE.iosTitle : ('Instalar ' + APP_PROFILE.name)) + '</h3>' +
+            '<p class="el-pwa-sub">' + APP_PROFILE.iosSub + '</p>' +
           '</div>' +
         '</div>' +
-        '<ol class="el-pwa-ios-steps">' +
-          '<li><span class="el-pwa-ios-num">1</span><span>Tocá el botón <strong>Compartir</strong> (el cuadradito con la flecha hacia arriba <strong>⬆</strong>) en la barra inferior de Safari.</span></li>' +
-          '<li><span class="el-pwa-ios-num">2</span><span>Deslizá hacia abajo y elegí <strong>«Agregar a inicio»</strong>, luego tocá <strong>Agregar</strong>.</span></li>' +
-        '</ol>' +
+        '<ol class="el-pwa-ios-steps">' + stepsHtml + '</ol>' +
         '<div class="el-pwa-ios-foot">' +
-          '<button type="button" class="el-pwa-btn-ghost" id="el-pwa-ios-done">Ya la agregué</button>' +
+          '<button type="button" class="el-pwa-btn-ghost" id="el-pwa-ios-done">Ya la instalé</button>' +
           '<button type="button" class="el-pwa-btn-primary" id="el-pwa-ios-ok">Entendido</button>' +
         '</div>' +
       '</div>';
@@ -234,7 +280,10 @@
       openIOSModal();
       return;
     }
-    if (!deferredPrompt) return;
+    if (!deferredPrompt) {
+      openIOSModal(true);
+      return;
+    }
 
     var promptEvent = deferredPrompt;
     deferredPrompt = null;
@@ -267,10 +316,10 @@
     div.setAttribute('aria-label', 'Instalar Elementales Comunidad');
     div.innerHTML =
       '<div class="el-pwa-row">' +
-        '<div class="el-pwa-icon"><img src="/public/assets/icons/emblem_clean_transparent.png" alt="Elementales Comunidad" /></div>' +
+        '<div class="el-pwa-icon" style="padding:3px;overflow:hidden;"><img src="' + APP_PROFILE.icon + '" alt="' + APP_PROFILE.name + '" style="border-radius:10px;" /></div>' +
         '<div class="el-pwa-copy">' +
-          '<p class="el-pwa-title">Llevá Elementales en tu celular</p>' +
-          '<p class="el-pwa-sub">Acceso directo desde tu pantalla de inicio, sin ocupar espacio.</p>' +
+          '<p class="el-pwa-title">' + APP_PROFILE.title + '</p>' +
+          '<p class="el-pwa-sub">' + APP_PROFILE.sub + '</p>' +
         '</div>' +
         '<button type="button" class="el-pwa-close" aria-label="Cerrar" title="Cerrar">✕</button>' +
       '</div>' +
@@ -326,7 +375,8 @@
   function updateManualTriggers() {
     var triggers = document.querySelectorAll('[data-pwa-install-trigger]');
     var installed = isAlreadyInstalled();
-    var canManual = !installed && (!!deferredPrompt || isIOSDevice());
+    // Mostrar siempre el botón manual mientras la app no esté instalada (abre diálogo nativo o guía paso a paso)
+    var canManual = !installed;
 
     for (var i = 0; i < triggers.length; i++) {
       var el = triggers[i];

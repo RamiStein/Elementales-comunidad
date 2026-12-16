@@ -9,9 +9,11 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#a6634f" />
-  <meta name="apple-mobile-web-app-title" content="Elementales" />
+  <link rel="manifest" href="/comprasemanal.webmanifest" />
+  <meta name="theme-color" content="#586b35" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Pedidos Elementales" />
   <meta property="og:site_name" content="Elementales Comunidad" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://elementales.store/comprasemanal" />
@@ -160,17 +162,47 @@
         >✕</button>
       </div>
 
-      <!-- Botón Carrito -->
-      <button 
-        type="button" 
-        onclick="openCartDrawer()" 
-        class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-tierra-600 hover:bg-tierra-700 text-white font-black text-xs sm:text-sm shadow-md cursor-pointer transition-all active:scale-98 shrink-0"
-      >
-        <span class="text-base">🛒</span>
-        <span class="hidden sm:inline">Mi Pedido</span>
-        <span id="header-cart-count" class="bg-white text-tierra-800 px-2 py-0.5 rounded-full text-[11px] font-mono font-black">0</span>
-        <span id="header-cart-total" class="hidden sm:inline font-mono text-xs bg-black/15 px-2 py-0.5 rounded-lg">$0</span>
-      </button>
+      <!-- Acciones Derecha: Instalar App + Campanita Avisos con Contador + Carrito -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Botón Instalar App de Pedidos -->
+        <button
+          type="button"
+          data-pwa-install-trigger
+          class="inline-flex items-center gap-1 px-2.5 py-2 rounded-2xl bg-[#fcfaf8] hover:bg-tierra-50 border border-stone-200 hover:border-tierra-300 text-stone-700 hover:text-tierra-900 font-black text-[11px] shadow-2xs cursor-pointer transition-all active:scale-95 shrink-0"
+          title="Instalar App de Compra Semanal en tu celular"
+        >
+          <span>📲</span>
+          <span class="hidden sm:inline">App</span>
+        </button>
+
+        <!-- Campanita de Avisos Comunitarios y Estado de Pedido con Contador -->
+        <button
+          type="button"
+          id="el-notif-bell-btn"
+          onclick="if(window.ElementalesNotifications) ElementalesNotifications.toggle()"
+          class="relative w-10 h-10 rounded-2xl bg-[#fcfaf8] hover:bg-tierra-50 border border-stone-200 hover:border-tierra-300 text-stone-700 hover:text-tierra-900 flex items-center justify-center shadow-2xs cursor-pointer transition-all active:scale-95 shrink-0"
+          title="Avisos de apertura, cierre, nafta y estado de tu pedido"
+          aria-label="Avisos y notificaciones"
+        >
+          <span class="text-base leading-none">🔔</span>
+          <span
+            id="el-notif-badge"
+            class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-mono font-black flex items-center justify-center shadow-sm ring-2 ring-white"
+          >0</span>
+        </button>
+
+        <!-- Botón Carrito -->
+        <button 
+          type="button" 
+          onclick="openCartDrawer()" 
+          class="inline-flex items-center gap-2 sm:gap-2.5 px-3.5 sm:px-4 py-2.5 rounded-2xl bg-tierra-600 hover:bg-tierra-700 text-white font-black text-xs sm:text-sm shadow-md cursor-pointer transition-all active:scale-98 shrink-0"
+        >
+          <span class="text-base">🛒</span>
+          <span class="hidden sm:inline">Mi Pedido</span>
+          <span id="header-cart-count" class="bg-white text-tierra-800 px-2 py-0.5 rounded-full text-[11px] font-mono font-black">0</span>
+          <span id="header-cart-total" class="hidden sm:inline font-mono text-xs bg-black/15 px-2 py-0.5 rounded-lg">$0</span>
+        </button>
+      </div>
 
     </div>
   </header>
@@ -2163,6 +2195,10 @@
         btn.innerHTML = '<span>✓</span><span>Finalizar Pedido</span>';
       }
 
+      if (window.ElementalesNotifications && typeof ElementalesNotifications.registerMyOrder === 'function') {
+        ElementalesNotifications.registerMyOrder(newOrder);
+      }
+
       openConfirmedModal(newOrder, waUrl);
     }
 
@@ -2272,6 +2308,12 @@
       });
     });
   </script>
-  <script src="/js/pwa-install.js" defer></script>
+  <script src="/js/notifications-center.js?v=20261216a"></script>
+  <script>
+    if (window.ElementalesNotifications) {
+      ElementalesNotifications.init({ mode: 'pedidos' });
+    }
+  </script>
+  <script src="/js/pwa-install.js?v=20261216a" defer></script>
 </body>
 </html>

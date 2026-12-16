@@ -8,10 +8,12 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#a6634f" />
-  <meta name="apple-mobile-web-app-title" content="Elementales" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/public/assets/icons/apple-touch-icon-gestion.png" />
+  <link rel="manifest" href="/gestionelemental.webmanifest" />
+  <meta name="theme-color" content="#1c3124" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gestión Elemental" />
   <meta property="og:site_name" content="Elementales Comunidad" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://elementales.store/gestionelemental" />
@@ -153,8 +155,36 @@
         </div>
       </div>
 
-      <!-- LADO DERECHO: Nombre del Usuario Registrado con Menú Desplegable -->
-      <div class="relative" id="header-user-menu-container">
+      <!-- LADO DERECHO: Instalar App Gestión + Campanita Notificaciones con Contador + Usuario -->
+      <div class="flex items-center gap-2">
+        <!-- Botón Instalar App de Gestión (se oculta automáticamente si ya está instalada) -->
+        <button
+          type="button"
+          data-pwa-install-trigger
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-2xl bg-[#1c3124] hover:bg-[#14261c] text-white text-[11px] font-black shadow-2xs cursor-pointer transition-all active:scale-95 shrink-0"
+          title="Instalar App de Gestión Elemental en tu teléfono o computadora"
+        >
+          <span>📲</span>
+          <span class="hidden sm:inline">App Gestión</span>
+        </button>
+
+        <!-- Campanita de Notificaciones con Contador Rojo -->
+        <button
+          type="button"
+          id="el-notif-bell-btn"
+          onclick="if(window.ElementalesNotifications) ElementalesNotifications.toggle()"
+          class="relative w-9 h-9 rounded-2xl bg-stone-50 hover:bg-emerald-50 border border-stone-200/90 hover:border-emerald-300 text-stone-700 hover:text-emerald-900 flex items-center justify-center transition-all cursor-pointer shadow-2xs shrink-0"
+          title="Notificaciones de pedidos nuevos y alertas push"
+          aria-label="Notificaciones"
+        >
+          <span class="text-base leading-none">🔔</span>
+          <span
+            id="el-notif-badge"
+            class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-mono font-black flex items-center justify-center shadow-sm ring-2 ring-white"
+          >0</span>
+        </button>
+
+        <div class="relative" id="header-user-menu-container">
         
         <!-- Botón del Usuario Registrado -->
         <button 
@@ -312,6 +342,7 @@
 
         </div>
 
+      </div>
       </div>
 
     </div>
@@ -17896,6 +17927,10 @@ Más info en https://elementales.store/talleres`);
           ? `Firebase + Sheets (${adminOrders.length})`
           : `Google Sheets En Vivo (${adminOrders.length})`);
         updateFirebaseStatusBadge(badgeText, true);
+
+        if (window.ElementalesNotifications && typeof ElementalesNotifications.onOrdersUpdated === 'function') {
+          ElementalesNotifications.onOrdersUpdated(adminOrders);
+        }
       }
 
       // 0. Cargar carpetas de pedidos guardadas en Firestore (para que pedidos archivados nunca vuelvan a Activos)
@@ -18038,6 +18073,12 @@ Más info en https://elementales.store/talleres`);
     }
 
   </script>
-  <script src="/js/pwa-install.js" defer></script>
+  <script src="/js/notifications-center.js?v=20261216a"></script>
+  <script>
+    if (window.ElementalesNotifications) {
+      ElementalesNotifications.init({ mode: 'gestion' });
+    }
+  </script>
+  <script src="/js/pwa-install.js?v=20261216a" defer></script>
 </body>
 </html>

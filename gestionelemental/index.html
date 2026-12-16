@@ -8,10 +8,12 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#a6634f" />
-  <meta name="apple-mobile-web-app-title" content="Elementales" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/public/assets/icons/apple-touch-icon-gestion.png" />
+  <link rel="manifest" href="/gestionelemental.webmanifest" />
+  <meta name="theme-color" content="#1c3124" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gestión Elemental" />
   <meta property="og:site_name" content="Elementales Comunidad" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://elementales.store/gestionelemental" />
@@ -70,9 +72,10 @@
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f5f0ec; }
     ::-webkit-scrollbar-thumb { background: #d99a86; border-radius: 999px; }
-    .table-scroll-sync::-webkit-scrollbar { height: 10px; width: 8px; }
+    .table-scroll-sync { scrollbar-width: auto; scrollbar-color: #c0826d #f3ede8; }
+    .table-scroll-sync::-webkit-scrollbar { height: 12px; width: 10px; }
     .table-scroll-sync::-webkit-scrollbar-track { background: #f3ede8; border-radius: 999px; }
-    .table-scroll-sync::-webkit-scrollbar-thumb { background: #c0826d; border-radius: 999px; border: 2px solid #f3ede8; }
+    .table-scroll-sync::-webkit-scrollbar-thumb { background: #c0826d; border-radius: 999px; border: 2px solid #f3ede8; min-width: 40px; }
     .table-scroll-sync::-webkit-scrollbar-thumb:hover { background: #a6634f; }
   
     /* Animaciones suaves para avisos y diálogos Elementales */
@@ -152,8 +155,36 @@
         </div>
       </div>
 
-      <!-- LADO DERECHO: Nombre del Usuario Registrado con Menú Desplegable -->
-      <div class="relative" id="header-user-menu-container">
+      <!-- LADO DERECHO: Instalar App Gestión + Campanita Notificaciones con Contador + Usuario -->
+      <div class="flex items-center gap-2">
+        <!-- Botón Instalar App de Gestión (se oculta automáticamente si ya está instalada) -->
+        <button
+          type="button"
+          data-pwa-install-trigger
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-2xl bg-[#1c3124] hover:bg-[#14261c] text-white text-[11px] font-black shadow-2xs cursor-pointer transition-all active:scale-95 shrink-0"
+          title="Instalar App de Gestión Elemental en tu teléfono o computadora"
+        >
+          <span>📲</span>
+          <span class="hidden sm:inline">App Gestión</span>
+        </button>
+
+        <!-- Campanita de Notificaciones con Contador Rojo -->
+        <button
+          type="button"
+          id="el-notif-bell-btn"
+          onclick="if(window.ElementalesNotifications) ElementalesNotifications.toggle()"
+          class="relative w-9 h-9 rounded-2xl bg-stone-50 hover:bg-emerald-50 border border-stone-200/90 hover:border-emerald-300 text-stone-700 hover:text-emerald-900 flex items-center justify-center transition-all cursor-pointer shadow-2xs shrink-0"
+          title="Notificaciones de pedidos nuevos y alertas push"
+          aria-label="Notificaciones"
+        >
+          <span class="text-base leading-none">🔔</span>
+          <span
+            id="el-notif-badge"
+            class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-mono font-black flex items-center justify-center shadow-sm ring-2 ring-white"
+          >0</span>
+        </button>
+
+        <div class="relative" id="header-user-menu-container">
         
         <!-- Botón del Usuario Registrado -->
         <button 
@@ -311,6 +342,7 @@
 
         </div>
 
+      </div>
       </div>
 
     </div>
@@ -1237,9 +1269,18 @@
 
       <!-- Tabla de Pedidos -->
       <div class="bg-white border border-stone-200 rounded-3xl overflow-hidden shadow-xs">
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse min-w-[760px]">
-            <thead>
+        <!-- Barra de desplazamiento horizontal superior sincronizada (siempre accesible arriba) -->
+        <div id="orders-top-scroll-wrap" class="bg-stone-50/95 border-b border-stone-200 px-3 py-1.5 flex items-center gap-2">
+          <button type="button" onclick="nudgeTableScroll('orders-main-scroll', -320)" class="px-2.5 py-0.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-[11px] font-black text-stone-700 cursor-pointer shrink-0 shadow-2xs" title="Desplazar tabla a la izquierda">◀</button>
+          <span class="hidden sm:inline text-[10px] font-bold text-stone-400 shrink-0 select-none">↔ Deslizar:</span>
+          <div id="orders-top-scroll" class="table-scroll-sync flex-1 overflow-x-auto overflow-y-hidden h-5 flex items-center">
+            <div id="orders-top-scroll-inner" class="h-1 shrink-0"></div>
+          </div>
+          <button type="button" onclick="nudgeTableScroll('orders-main-scroll', 320)" class="px-2.5 py-0.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-[11px] font-black text-stone-700 cursor-pointer shrink-0 shadow-2xs" title="Desplazar tabla a la derecha">▶</button>
+        </div>
+        <div id="orders-main-scroll" class="table-scroll-sync overflow-auto max-h-[70vh]">
+          <table id="admin-orders-table" class="w-full text-xs text-left border-collapse min-w-[1060px]">
+            <thead class="sticky top-0 z-10 bg-stone-50 shadow-2xs">
               <tr class="bg-stone-50 border-b border-stone-200 text-[10px] font-black uppercase tracking-wider text-stone-500">
                 <th class="py-3.5 px-3 w-8 text-center">
                   <input type="checkbox" id="select-all-orders-chk" onchange="toggleSelectAllOrders(this.checked)" class="rounded border-stone-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer w-4 h-4" title="Seleccionar todos" />
@@ -1252,7 +1293,7 @@
                 <th class="py-3.5 px-3">Total</th>
                 <th class="py-3.5 px-3">Pago</th>
                 <th class="py-3.5 px-4">Estado</th>
-                <th class="py-3.5 px-4 text-right">Acciones & Contacto</th>
+                <th class="py-3.5 px-4 text-right sticky right-0 z-20 bg-stone-50 border-l border-stone-200/80 shadow-[-6px_0_12px_-6px_rgba(0,0,0,0.08)]">Acciones & Contacto</th>
               </tr>
             </thead>
             <tbody id="admin-orders-tbody" class="divide-y divide-stone-100">
@@ -1394,11 +1435,13 @@
       <!-- Tabla Completa de la Base de Datos con Todos los Campos -->
       <div class="bg-white border border-stone-200 rounded-3xl overflow-hidden shadow-xs">
         <!-- Barra de desplazamiento horizontal superior sincronizada -->
-        <div id="db-top-scroll-wrap" class="bg-stone-50/90 border-b border-stone-200 px-3 py-1.5 flex items-center gap-2">
-          <span class="text-[10px] font-bold text-stone-400 shrink-0 select-none">↔ Deslizar:</span>
-          <div id="db-top-scroll" class="table-scroll-sync flex-1 overflow-x-auto overflow-y-hidden h-3.5">
-            <div id="db-top-scroll-inner" class="h-px"></div>
+        <div id="db-top-scroll-wrap" class="bg-stone-50/95 border-b border-stone-200 px-3 py-1.5 flex items-center gap-2">
+          <button type="button" onclick="nudgeTableScroll('db-main-scroll', -320)" class="px-2.5 py-0.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-[11px] font-black text-stone-700 cursor-pointer shrink-0 shadow-2xs" title="Desplazar tabla a la izquierda">◀</button>
+          <span class="hidden sm:inline text-[10px] font-bold text-stone-400 shrink-0 select-none">↔ Deslizar:</span>
+          <div id="db-top-scroll" class="table-scroll-sync flex-1 overflow-x-auto overflow-y-hidden h-5 flex items-center">
+            <div id="db-top-scroll-inner" class="h-1 shrink-0"></div>
           </div>
+          <button type="button" onclick="nudgeTableScroll('db-main-scroll', 320)" class="px-2.5 py-0.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-[11px] font-black text-stone-700 cursor-pointer shrink-0 shadow-2xs" title="Desplazar tabla a la derecha">▶</button>
         </div>
         <div id="db-main-scroll" class="table-scroll-sync overflow-auto max-h-[68vh]">
           <table id="admin-db-table" class="w-full text-xs text-left border-collapse min-w-[1280px]">
@@ -1416,7 +1459,7 @@
                 <th class="py-3 px-3 text-right">Total Final</th>
                 <th class="py-3 px-3">Pago</th>
                 <th class="py-3 px-3">Estado</th>
-                <th class="py-3 px-4 text-center">Acciones</th>
+                <th class="py-3 px-4 text-center sticky right-0 z-20 bg-stone-100 border-l border-stone-200/80 shadow-[-6px_0_12px_-6px_rgba(0,0,0,0.08)]">Acciones</th>
               </tr>
             </thead>
             <tbody id="admin-db-tbody" class="divide-y divide-stone-100">
@@ -2062,8 +2105,8 @@
         <!-- Barra de desplazamiento horizontal superior sincronizada + flechas rápidas -->
         <div id="catalog-top-scroll-wrap" class="bg-stone-50/95 border-b border-stone-200 px-3 py-1.5 flex items-center gap-2">
           <button type="button" onclick="nudgeTableScroll('catalog-main-scroll', -280)" class="px-2 py-0.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-[11px] font-black text-stone-600 cursor-pointer shrink-0" title="Desplazar tabla a la izquierda">◀</button>
-          <div id="catalog-top-scroll" class="table-scroll-sync flex-1 overflow-x-auto overflow-y-hidden h-3.5">
-            <div id="catalog-top-scroll-inner" class="h-px"></div>
+          <div id="catalog-top-scroll" class="table-scroll-sync flex-1 overflow-x-auto overflow-y-hidden h-5 flex items-center">
+            <div id="catalog-top-scroll-inner" class="h-1 shrink-0"></div>
           </div>
           <button type="button" onclick="nudgeTableScroll('catalog-main-scroll', 280)" class="px-2 py-0.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-[11px] font-black text-stone-600 cursor-pointer shrink-0" title="Desplazar tabla a la derecha">▶</button>
         </div>
@@ -4880,7 +4923,7 @@ function doPost(e) {
   <!-- MODAL: EDITAR PEDIDO (SUMAR/RESTAR PRODUCTOS, SER ELEMENTAL, DONACIÓN)    -->
   <!-- ========================================================================= -->
   <div id="modal-edit-order" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-white border border-stone-200 rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col text-stone-900 shadow-2xl overflow-hidden animate-fade-in">
+    <div class="bg-white border border-stone-200 rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col text-stone-900 shadow-2xl overflow-hidden animate-fade-in">
       
       <!-- Encabezado Modal -->
       <div class="p-5 border-b border-stone-200 bg-stone-50/70 flex items-start justify-between gap-4">
@@ -4893,11 +4936,16 @@ function doPost(e) {
               #ORD-000
             </span>
           </div>
-          <h3 class="font-black text-xl text-stone-900 font-heading">
-            Editar Pedido y Productos
-          </h3>
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="font-black text-xl text-stone-900 font-heading">
+              Editar y Pesar Pedido
+            </h3>
+            <span id="edit-order-queue-badge" class="hidden text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200">
+              Pedido 1 de 1
+            </span>
+          </div>
           <p class="text-xs text-stone-500 mt-0.5">
-            Sumá o restá cantidades, agregá alimentos nuevos, modificá el Ser Elemental o la donación voluntaria.
+            Acepta decimales (<strong>0,65</strong>), gramos (<strong>650g</strong>), porcentajes (<strong>70%</strong>) o <strong>0</strong> si faltó stock. Recalcula gestión, tarjeta y nafta al instante.
           </p>
         </div>
         <button type="button" onclick="closeEditOrderModal()" class="text-stone-400 hover:text-stone-700 font-bold text-lg p-1.5 cursor-pointer">✕</button>
@@ -4943,8 +4991,10 @@ function doPost(e) {
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block font-bold text-stone-700 mb-1">Método de Pago</label>
-            <select id="edit-order-payment" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-stone-900 font-bold outline-none text-xs">
-              <option value="Efectivo">💵 Efectivo al retirar</option>
+            <select id="edit-order-payment" onchange="updateEditOrderCalculations()" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-stone-900 font-bold outline-none text-xs">
+              <option value="Transferencia digital con alias">📲 Transferencia digital con alias</option>
+              <option value="Efectivo">💵 Efectivo</option>
+              <option value="Tarjeta de débito o crédito">💳 Tarjeta de débito o crédito (+8%)</option>
               <option value="Transferencia">📱 Transferencia MP / Alias</option>
               <option value="Mercado Pago">💳 Mercado Pago</option>
             </select>
@@ -4957,101 +5007,216 @@ function doPost(e) {
               <option value="Pagado">💳 Pagado</option>
               <option value="Listo para Retirar">🟢 Listo para Retirar</option>
               <option value="Entregado">✓ Entregado</option>
+              <option value="Cobrado">✓ Cobrado</option>
             </select>
           </div>
 
           <div>
-            <label class="block font-bold text-stone-700 mb-1">📁 Carpeta / Ciclo Lunar</label>
-            <input type="text" id="edit-order-folder" placeholder="Ej: Luna de Tauro" class="w-full bg-[#fcfaf8] border border-stone-300 rounded-xl px-3 py-2 text-stone-900 outline-none text-xs" />
+            <label class="block font-bold text-stone-700 mb-1">📁 Carpeta / Ciclo</label>
+            <input type="text" id="edit-order-folder" placeholder="Ej: Semana 15/12 o Luna de Tauro" class="w-full bg-[#fcfaf8] border border-stone-300 rounded-xl px-3 py-2 text-stone-900 outline-none text-xs" />
           </div>
         </div>
 
-        <!-- LISTA INTERACTIVA DE PRODUCTOS (SUMAR / RESTAR / AGREGAR) -->
+        <!-- LISTA INTERACTIVA DE PRODUCTOS (PESAJE CON DECIMALES / GRAMOS / % / FALTANTES) -->
         <div class="border border-stone-200 rounded-2xl p-4 bg-stone-50/70 space-y-3">
-          <div class="flex items-center justify-between">
-            <h4 class="font-heading font-black text-stone-900 text-xs uppercase tracking-wider flex items-center gap-1.5">
-              <span>🛒</span>
-              <span>Productos y Alimentos en el Pedido</span>
-            </h4>
-            <button 
-              type="button" 
-              onclick="addEditNewItem()" 
-              class="px-2.5 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] cursor-pointer flex items-center gap-1 shadow-2xs"
-            >
-              <span>+ Agregar Producto</span>
-            </button>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-heading font-black text-stone-900 text-xs uppercase tracking-wider flex items-center gap-1.5">
+                <span>⚖️</span>
+                <span>Productos y Pesaje Real del Pedido</span>
+              </h4>
+              <p class="text-[10px] text-stone-500 mt-0.5">Escribí ej. <span class="font-mono font-bold text-stone-700">0,65</span>, <span class="font-mono font-bold text-stone-700">650g</span>, <span class="font-mono font-bold text-stone-700">70%</span> o tocá <span class="font-mono font-bold text-rose-600">0</span> si no llegó.</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button 
+                type="button" 
+                onclick="toggleEditStorePicker()" 
+                class="px-2.5 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 font-black text-[11px] cursor-pointer flex items-center gap-1 shadow-2xs transition-all"
+                title="Buscar y agregar productos de la Tienda Local (Stock Local) al pedido"
+              >
+                <span>🏪</span>
+                <span>+ Sumar de Tienda</span>
+              </button>
+              <button 
+                type="button" 
+                onclick="addEditNewItem()" 
+                class="px-2.5 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] cursor-pointer flex items-center gap-1 shadow-2xs"
+                title="Agregar una fila manual libre"
+              >
+                <span>+ Libre</span>
+              </button>
+            </div>
           </div>
 
-          <!-- Tabla de Ítems en el Pedido -->
-          <div class="overflow-x-auto">
-            <table class="w-full text-xs">
-              <thead>
-                <tr class="text-stone-400 font-mono text-[10px] uppercase border-b border-stone-200 text-left">
-                  <th class="pb-1.5">Producto</th>
-                  <th class="pb-1.5 w-32 text-center">Cantidad</th>
-                  <th class="pb-1.5 w-24 text-right">Precio Unit ($)</th>
-                  <th class="pb-1.5 w-24 text-right">Subtotal ($)</th>
-                  <th class="pb-1.5 w-8"></th>
-                </tr>
-              </thead>
-              <tbody id="edit-order-items-tbody" class="divide-y divide-stone-200/60">
-                <!-- Inyectado dinámicamente -->
-              </tbody>
-            </table>
+          <!-- Buscador rápido de productos de la Tienda (Stock Local) -->
+          <div id="edit-order-store-picker" class="hidden rounded-2xl bg-white border-2 border-amber-300 p-3 space-y-2.5 shadow-sm">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="relative flex-1 min-w-[180px]">
+                <input
+                  type="text"
+                  id="edit-store-search-input"
+                  oninput="renderEditStorePickerResults()"
+                  placeholder="Buscar en Tienda (ej. aceite, miel, yerba, pan, queso)..."
+                  class="w-full bg-[#fcfaf8] border border-stone-300 focus:border-amber-500 focus:bg-white rounded-xl pl-8 pr-3 py-1.5 text-xs font-semibold text-stone-900 outline-none"
+                />
+                <span class="absolute left-2.5 top-1.5 text-stone-400">🔍</span>
+              </div>
+              <select
+                id="edit-store-scope-select"
+                onchange="renderEditStorePickerResults()"
+                class="bg-[#fcfaf8] border border-stone-300 rounded-xl px-2.5 py-1.5 text-[11px] font-bold text-stone-800 outline-none cursor-pointer"
+              >
+                <option value="tienda">🏪 Solo Tienda Local</option>
+                <option value="todos">🌐 Todo el catálogo</option>
+              </select>
+              <button
+                type="button"
+                onclick="toggleEditStorePicker(false)"
+                class="px-2 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold text-[11px] cursor-pointer"
+              >Cerrar</button>
+            </div>
+            <div id="edit-store-picker-results" class="max-h-48 overflow-y-auto divide-y divide-stone-100 text-xs"></div>
+          </div>
+
+          <!-- Aviso de recuperación automática de precios unitarios (pedidos leídos desde Sheets) -->
+          <div id="edit-order-price-sync-note" class="hidden rounded-xl px-3 py-2 text-[11px] font-semibold flex items-center gap-2 border"></div>
+
+          <!-- Lista Responsive de Ítems en el Pedido (Tarjetas en móvil · Columnas en escritorio) -->
+          <div>
+            <div class="hidden sm:grid sm:grid-cols-[minmax(0,1fr)_52px_132px_92px_86px_58px] gap-2 items-center text-stone-400 font-mono text-[10px] uppercase border-b border-stone-200 pb-1.5 px-1">
+              <div>Producto</div>
+              <div class="text-center">Pedido</div>
+              <div class="text-center">Real (kg/g/%)</div>
+              <div class="text-right">Unit ($)</div>
+              <div class="text-right">Subtotal</div>
+              <div class="text-center">Acción</div>
+            </div>
+            <div id="edit-order-items-tbody" class="space-y-2 sm:space-y-0 sm:divide-y sm:divide-stone-200/60 mt-1 sm:mt-0">
+              <!-- Inyectado dinámicamente -->
+            </div>
           </div>
         </div>
 
-        <!-- ESPACIO DE APORTE A LA ORGANIZACIÓN / DONACIÓN -->
-        <div class="p-3.5 bg-gradient-to-br from-emerald-50 via-white to-amber-50/50 border border-emerald-300 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
-          <div>
-            <span class="font-bold text-emerald-950 text-xs flex items-center gap-1">
-              <span>🌱</span> Aporte a la Organización Comunitaria (Donación):
-            </span>
-            <p class="text-[11px] text-stone-500 mt-0.5">Monto aportado voluntariamente para logística y cuidado de la red.</p>
+        <!-- GESTIÓN / DONACIÓN + CUOTA DE NAFTA COMPARTIDA -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 bg-gradient-to-br from-emerald-50 via-white to-amber-50/40 border border-emerald-300 rounded-2xl space-y-2 shadow-2xs">
+            <div class="flex items-center justify-between gap-2">
+              <span id="edit-order-donation-label" class="font-bold text-emerald-950 text-xs flex items-center gap-1">
+                <span>🌱</span> Gestión / Aporte ($):
+              </span>
+              <label id="edit-order-auto-mgmt-wrap" class="hidden inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 bg-emerald-100/80 px-2 py-0.5 rounded-full cursor-pointer">
+                <input type="checkbox" id="edit-order-auto-mgmt" checked onchange="updateEditOrderCalculations()" class="accent-emerald-700 cursor-pointer" />
+                <span id="edit-order-auto-mgmt-label">Auto 21%</span>
+              </label>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-stone-500">$</span>
+              <input 
+                type="number" 
+                id="edit-order-donation" 
+                min="0" 
+                step="any" 
+                oninput="onManualDonationInput()"
+                class="w-full bg-white border border-stone-300 rounded-xl px-3 py-1.5 font-mono font-black text-xs text-stone-900 outline-none text-right shadow-2xs" 
+              />
+            </div>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-bold text-stone-500">$</span>
-            <input 
-              type="number" 
-              id="edit-order-donation" 
-              min="0" 
-              step="50" 
-              oninput="updateEditOrderCalculations()"
-              class="w-28 bg-white border border-stone-300 rounded-xl px-3 py-1.5 font-mono font-black text-xs text-stone-900 outline-none text-right shadow-2xs" 
-            />
+
+          <div id="edit-order-fuel-box" class="p-3.5 bg-gradient-to-br from-amber-50/80 via-white to-stone-50 border border-amber-300 rounded-2xl space-y-2 shadow-2xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-amber-950 text-xs flex items-center gap-1">
+                <span>⛽</span> Cuota Nafta ($):
+              </span>
+              <button
+                type="button"
+                onclick="applyAutoFuelShare()"
+                id="btn-auto-fuel-share"
+                class="text-[10px] font-black text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 px-2 py-0.5 rounded-full cursor-pointer transition-all"
+                title="Dividir $70.000 entre los pedidos semanales activos"
+              >$70.000 ÷ N</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-stone-500">$</span>
+              <input 
+                type="number" 
+                id="edit-order-fuel-share" 
+                min="0" 
+                step="any" 
+                placeholder="0"
+                oninput="updateEditOrderCalculations()"
+                class="w-full bg-white border border-stone-300 rounded-xl px-3 py-1.5 font-mono font-black text-xs text-stone-900 outline-none text-right shadow-2xs" 
+              />
+            </div>
           </div>
         </div>
 
-        <!-- RESUMEN FINANCIERO TOTAL RECALCULADO -->
-        <div class="p-4 bg-stone-100 rounded-2xl flex items-center justify-between text-xs font-mono">
-          <div>
-            <span class="text-stone-500 block text-[10px] uppercase">Subtotal Alimentos:</span>
-            <strong id="edit-order-subtotal-display" class="text-stone-800 text-sm">$0</strong>
+        <!-- RESUMEN FINANCIERO TOTAL RECALCULADO + DIFERENCIA VS ORIGINAL -->
+        <div class="p-4 bg-stone-100 rounded-2xl space-y-2.5 text-xs font-mono">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-stone-500 block text-[10px] uppercase">Subtotal Alimentos</span>
+              <strong id="edit-order-subtotal-display" class="text-stone-800 text-sm">$0</strong>
+            </div>
+            <div>
+              <span id="edit-order-fee-summary-label" class="text-emerald-700 block text-[10px] uppercase">🌿 Gestión / Aporte</span>
+              <strong id="edit-order-donation-display" class="text-emerald-800 text-sm">+$0</strong>
+            </div>
+            <div id="edit-order-card-summary-wrap" class="hidden">
+              <span class="text-amber-700 block text-[10px] uppercase">💳 Tarjeta (+8%)</span>
+              <strong id="edit-order-card-display" class="text-amber-800 text-sm">+$0</strong>
+            </div>
+            <div id="edit-order-fuel-summary-wrap" class="hidden">
+              <span class="text-amber-800 block text-[10px] uppercase">⛽ Nafta</span>
+              <strong id="edit-order-fuel-display" class="text-amber-900 text-sm">+$0</strong>
+            </div>
+            <div class="text-right ml-auto">
+              <span class="text-stone-500 block text-[10px] uppercase font-bold">TOTAL FINAL</span>
+              <strong id="edit-order-total-display" class="text-emerald-950 text-lg font-black font-heading">$0</strong>
+            </div>
           </div>
-          <div>
-            <span class="text-emerald-700 block text-[10px] uppercase">🌱 Donación:</span>
-            <strong id="edit-order-donation-display" class="text-emerald-800 text-sm">+$0</strong>
-          </div>
-          <div class="text-right">
-            <span class="text-stone-500 block text-[10px] uppercase font-bold">TOTAL FINAL:</span>
-            <strong id="edit-order-total-display" class="text-emerald-950 text-lg font-black font-heading">$0</strong>
+
+          <div id="edit-order-diff-banner" class="hidden pt-2 border-t border-stone-200/90 flex flex-wrap items-center justify-between gap-2 text-[11px] font-sans">
+            <span id="edit-order-diff-text" class="font-semibold text-stone-700"></span>
+            <span id="edit-order-diff-badge" class="px-2 py-0.5 rounded-full font-mono font-black text-[11px]"></span>
           </div>
         </div>
 
         <div>
           <label class="block font-bold text-stone-700 mb-1">Notas / Observaciones del Cliente</label>
-          <textarea id="edit-order-notes" rows="2" placeholder="Notas sobre la entrega, corte, círculo..." class="w-full bg-[#fcfaf8] border border-stone-300 rounded-xl px-3 py-2 text-stone-900 outline-none text-xs"></textarea>
+          <textarea id="edit-order-notes" rows="2" placeholder="Notas sobre la entrega, pesaje, faltantes..." class="w-full bg-[#fcfaf8] border border-stone-300 rounded-xl px-3 py-2 text-stone-900 outline-none text-xs"></textarea>
         </div>
 
-        <!-- Botones de Acción -->
-        <div class="pt-3 border-t border-stone-200 flex items-center justify-end gap-2.5">
-          <button type="button" onclick="closeEditOrderModal()" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold cursor-pointer transition-colors">
-            Cancelar
+        <!-- Botones de Acción (incluye WhatsApp ajustado + Guardar y siguiente) -->
+        <div class="pt-3 border-t border-stone-200 flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            onclick="openAdjustedOrderWhatsApp()"
+            class="px-3.5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebd5a] text-white font-black text-xs cursor-pointer shadow-xs transition-all flex items-center gap-1.5"
+            title="Enviar detalle pesado y total definitivo por WhatsApp al cliente"
+          >
+            <span>💬</span>
+            <span>Avisar total por WhatsApp</span>
           </button>
-          <button type="submit" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-98 text-white font-black cursor-pointer shadow-md transition-all flex items-center gap-2 font-heading">
-            <span>💾</span>
-            <span>Guardar Cambios</span>
-          </button>
+
+          <div class="flex flex-wrap items-center gap-2 ml-auto">
+            <button type="button" onclick="closeEditOrderModal()" class="px-3.5 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold cursor-pointer transition-colors">
+              Cancelar
+            </button>
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-98 text-white font-black cursor-pointer shadow-sm transition-all flex items-center gap-1.5 font-heading">
+              <span>💾</span>
+              <span>Guardar</span>
+            </button>
+            <button
+              type="button"
+              id="btn-save-and-next-order"
+              onclick="saveAndEditNextOrder()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white font-black cursor-pointer shadow-md transition-all flex items-center gap-1.5 font-heading"
+              title="Guardar este pedido y abrir el siguiente para seguir pesando de corrido"
+            >
+              <span>⚖️</span>
+              <span>Guardar y siguiente →</span>
+            </button>
+          </div>
         </div>
 
       </form>
@@ -7512,7 +7677,7 @@ function doPost(e) {
         activePanel.classList.remove('hidden');
       }
 
-      if (tabName === 'pedidos') renderAdminOrdersTable();
+      if (tabName === 'pedidos') { renderAdminOrdersTable(); setTimeout(syncAllDualTableScrollbars, 40); }
       if (tabName === 'basedatos') { renderAdminDatabaseTable(); setTimeout(syncAllDualTableScrollbars, 40); }
       if (tabName === 'frutillas') renderAdminFrutillas();
       if (tabName === 'oliva') renderAdminOliva();
@@ -8627,26 +8792,39 @@ function doPost(e) {
       if (Array.isArray(o.items) && o.items.length > 0) {
         return o.items.map(it => {
           if (typeof it === 'string') {
-            const m = it.match(/^(\d+)\s*x\s*(.*)$/);
+            const m = it.match(/^(\d+(?:[.,]\d+)?)\s*x\s*(.*)$/i);
+            const parsedQ = m ? parseFloat(m[1].replace(',', '.')) : 1;
             return {
               name: m ? m[2].trim() : it,
-              qty: m ? parseInt(m[1], 10) : 1,
+              qty: isFinite(parsedQ) ? parsedQ : 1,
+              originalQty: isFinite(parsedQ) ? parsedQ : 1,
               price: 0
             };
           }
+          const rawQty = (it.qty !== undefined && it.qty !== null && it.qty !== '')
+            ? Number(it.qty)
+            : ((it.cantidad !== undefined && it.cantidad !== null && it.cantidad !== '') ? Number(it.cantidad) : 1);
+          const safeQty = isFinite(rawQty) && rawQty >= 0 ? Math.round(rawQty * 1000) / 1000 : 1;
+          const rawOrig = (it.originalQty !== undefined && it.originalQty !== null && it.originalQty !== '')
+            ? Number(it.originalQty)
+            : safeQty;
           return {
+            ...it,
             name: it.name || it.nombre || 'Alimento',
-            qty: Number(it.qty || it.cantidad || 1),
+            qty: safeQty,
+            originalQty: isFinite(rawOrig) && rawOrig >= 0 ? Math.round(rawOrig * 1000) / 1000 : safeQty,
             price: Number(it.price || it.precio || 0)
           };
         });
       }
       if (typeof o.items === 'string' && o.items.trim()) {
         return o.items.split(/[,|]/).map(part => {
-          const m = part.trim().match(/^(\d+)\s*x\s*(.*)$/);
+          const m = part.trim().match(/^(\d+(?:[.,]\d+)?)\s*x\s*(.*)$/i);
+          const parsedQ = m ? parseFloat(m[1].replace(',', '.')) : 1;
           return {
             name: m ? m[2].trim() : part.trim(),
-            qty: m ? parseInt(m[1], 10) : 1,
+            qty: isFinite(parsedQ) ? parsedQ : 1,
+            originalQty: isFinite(parsedQ) ? parsedQ : 1,
             price: 0
           };
         });
@@ -8943,14 +9121,14 @@ function doPost(e) {
                 <span>📍</span> ${o.nodoNombre || 'Loma Verde'}
               </span>
             </td>
-            <td class="py-3 px-4 text-stone-700 max-w-xs truncate" title="${itemsStr.replace(/"/g, '&quot;')}">
+            <td class="py-3 px-4 text-stone-700 max-w-[220px] truncate" title="${itemsStr.replace(/"/g, '&quot;')}">
               ${itemsStr}
             </td>
             <td class="py-3 px-3 font-bold text-emerald-700 whitespace-nowrap">
               $${(o.total || 0).toLocaleString('es-AR')}
               ${(getOrderDonation(o) > 0) ? `<span class="block text-[10px] text-emerald-800 font-semibold font-mono" title="Aporte voluntario a la organización: $${getOrderDonation(o).toLocaleString('es-AR')}">🌱 +$${getOrderDonation(o).toLocaleString('es-AR')} org</span>` : '<span class="block text-[9px] text-stone-400 font-mono">Sin donación</span>'}
             </td>
-            <td class="py-3 px-3 text-stone-700 whitespace-nowrap font-medium">
+            <td class="py-3 px-3 text-stone-700 max-w-[150px] truncate font-medium" title="${String(o.paymentMethod || 'Efectivo').replace(/"/g, '&quot;')}">
               ${o.paymentMethod || 'Efectivo'}
             </td>
             <td class="py-3 px-4">
@@ -8964,7 +9142,7 @@ function doPost(e) {
                 <option value="Entregado" ${o.status === 'Entregado' ? 'selected' : ''}>✓ Entregado</option>
               </select>
             </td>
-            <td class="py-3 px-4 text-right">
+            <td class="py-3 px-4 text-right sticky right-0 z-10 ${isSelected ? 'bg-amber-50' : 'bg-white'} border-l border-stone-200/70 shadow-[-6px_0_12px_-6px_rgba(0,0,0,0.07)]">
               <div class="inline-flex items-center gap-1.5 justify-end flex-wrap">
                 <!-- Botón Editar Pedido -->
                 <button 
@@ -9023,6 +9201,7 @@ function doPost(e) {
       }).join('');
 
       updateBulkBarUI();
+      if (typeof syncAllDualTableScrollbars === 'function') syncAllDualTableScrollbars();
     }
 
     function updateOrderStatus(orderId, newStatus) {
@@ -9195,6 +9374,284 @@ function doPost(e) {
     // =========================================================================
     let currentEditingOrder = null;
 
+    function formatEditQty(q) {
+      const n = Math.round(Number(q || 0) * 1000) / 1000;
+      if (n <= 0) return '0';
+      if (Number.isInteger(n)) return String(n);
+      return n.toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 3 });
+    }
+
+    function parseFlexibleWeighingInput(raw, originalQty) {
+      const s = String(raw ?? '').trim().toLowerCase().replace(/\s+/g, '');
+      if (s === '') return null;
+      if (s === '0' || s === '0,0' || s === '0.0' || s === '0g' || s === '0%') return 0;
+      // Porcentaje: ej. "70%" o "120%" sobre la cantidad pedida originalmente
+      const pctMatch = s.match(/^(\d+(?:[.,]\d+)?)%$/);
+      if (pctMatch) {
+        const pct = parseFloat(pctMatch[1].replace(',', '.'));
+        if (!isFinite(pct) || pct < 0) return null;
+        const base = Number(originalQty) > 0 ? Number(originalQty) : 1;
+        return Math.round((base * pct / 100) * 1000) / 1000;
+      }
+      // Gramos: ej. "650g", "700gr", "350grs" -> kilos
+      const gMatch = s.match(/^(\d+(?:[.,]\d+)?)(?:g|gr|grs)$/);
+      if (gMatch) {
+        const grams = parseFloat(gMatch[1].replace(',', '.'));
+        if (!isFinite(grams) || grams < 0) return null;
+        return Math.round((grams / 1000) * 1000) / 1000;
+      }
+      // Kilos explícitos o número decimal con coma o punto: ej. "0,65", "0.7", "1,25kg"
+      const numStr = s.replace(/(?:kg|k)$/, '').replace(',', '.');
+      if (!/^\d*(?:\.\d*)?$/.test(numStr) || numStr === '.' || numStr === '') return null;
+      const val = parseFloat(numStr);
+      if (!isFinite(val) || val < 0) return null;
+      return Math.round(val * 1000) / 1000;
+    }
+
+    function isEditOrderWeekly(o) {
+      if (!o) return false;
+      const idStr = String(o.id || o.number || '').toUpperCase();
+      const ch = String(o.storeType || o.type || o.channel || '').toLowerCase();
+      return idStr.startsWith('SEM-') || ch === 'semanal' || ch === 'comprasemanal' || (Number(o.managementFeePct) > 0);
+    }
+
+    // Caché en memoria de COMPRA SEMANAL en vivo para completar precios unitarios en pedidos leídos desde Google Sheets
+    window._liveWeeklyProductsCache = window._liveWeeklyProductsCache || [];
+    window._liveWeeklyProductsLoaded = window._liveWeeklyProductsLoaded || false;
+    window._liveWeeklyConfigCache = window._liveWeeklyConfigCache || { surchargeHalf: 0.10, surchargeThird: 0.15, surchargeQuarter: 0.20 };
+    window._liveWeeklyFetchPromise = null;
+
+    function ensureLiveWeeklyCatalogForAdmin() {
+      if (window._liveWeeklyProductsLoaded && window._liveWeeklyProductsCache.length > 0) {
+        return Promise.resolve(window._liveWeeklyProductsCache);
+      }
+      if (window._liveWeeklyFetchPromise) return window._liveWeeklyFetchPromise;
+      if (typeof ElementalesFirebase === 'undefined' || typeof ElementalesFirebase.fetchLiveWeeklyFromGoogleSheet !== 'function') {
+        return Promise.resolve([]);
+      }
+      window._liveWeeklyFetchPromise = Promise.all([
+        ElementalesFirebase.fetchLiveWeeklyFromGoogleSheet().catch(() => []),
+        typeof ElementalesFirebase.fetchWeeklyConfigFromGoogleSheet === 'function'
+          ? ElementalesFirebase.fetchWeeklyConfigFromGoogleSheet().catch(() => null)
+          : Promise.resolve(null)
+      ]).then(([prods, cfg]) => {
+        if (Array.isArray(prods) && prods.length > 0) {
+          window._liveWeeklyProductsCache = prods;
+          window._liveWeeklyProductsLoaded = true;
+        }
+        if (cfg && typeof cfg === 'object') {
+          window._liveWeeklyConfigCache = {
+            surchargeHalf: (typeof cfg.surchargeHalf === 'number' && isFinite(cfg.surchargeHalf)) ? cfg.surchargeHalf : 0.10,
+            surchargeThird: (typeof cfg.surchargeThird === 'number' && isFinite(cfg.surchargeThird)) ? cfg.surchargeThird : 0.15,
+            surchargeQuarter: (typeof cfg.surchargeQuarter === 'number' && isFinite(cfg.surchargeQuarter)) ? cfg.surchargeQuarter : 0.20
+          };
+        }
+        window._liveWeeklyFetchPromise = null;
+        return window._liveWeeklyProductsCache;
+      }).catch(() => {
+        window._liveWeeklyFetchPromise = null;
+        return [];
+      });
+      return window._liveWeeklyFetchPromise;
+    }
+
+    function resolveCatalogPriceForOrderItem(rawItemName, isWeeklyOrder) {
+      const original = String(rawItemName || '').trim();
+      if (!original) return 0;
+
+      // 1. Detectar sufijo de fracción o cajón (ej. "Mango (1/2 kg)", "Gírgolas (1/3 kg)", "Banana (Cajón 12 kg)")
+      let fracKey = '';
+      let isCrate = false;
+      let cleanName = original;
+
+      if (/\(\s*1\s*\/\s*2\s*(?:kg|k)?\s*\)/i.test(cleanName)) {
+        fracKey = '1/2';
+        cleanName = cleanName.replace(/\(\s*1\s*\/\s*2\s*(?:kg|k)?\s*\)/ig, '').trim();
+      } else if (/\(\s*1\s*\/\s*3\s*(?:kg|k)?\s*\)/i.test(cleanName)) {
+        fracKey = '1/3';
+        cleanName = cleanName.replace(/\(\s*1\s*\/\s*3\s*(?:kg|k)?\s*\)/ig, '').trim();
+      } else if (/\(\s*1\s*\/\s*4\s*(?:kg|k)?\s*\)/i.test(cleanName)) {
+        fracKey = '1/4';
+        cleanName = cleanName.replace(/\(\s*1\s*\/\s*4\s*(?:kg|k)?\s*\)/ig, '').trim();
+      } else if (/\(\s*caj[oó]n[^)]*\)/i.test(cleanName) || /\bcaj[oó]n\b/i.test(cleanName)) {
+        isCrate = true;
+        cleanName = cleanName.replace(/\(\s*caj[oó]n[^)]*\)/ig, '').trim();
+      }
+      cleanName = cleanName.replace(/\(\s*1\s*(?:kg|k)\s*\)/ig, '').replace(/\s+/g, ' ').trim();
+
+      const norm = (s) => String(s || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const stripParens = (s) => norm(String(s || '').replace(/\([^)]*\)/g, ' '));
+
+      const targetNorm = norm(cleanName);
+      const targetNoParens = stripParens(cleanName);
+      if (!targetNorm) return 0;
+
+      const getProdBasePrice = (p, preferWeekly) => {
+        if (!p) return 0;
+        if (preferWeekly) {
+          return Math.round(Number(p.precioSemanal || p.price || p.priceRetail || (p.prices && p.prices.minorista) || 0));
+        }
+        return Math.round(Number((p.prices && p.prices.minorista) || p.precioLocal || p.priceRetail || p.price || p.precioSemanal || 0));
+      };
+
+      // Armar pools en orden de prioridad según el tipo de pedido
+      const liveWeekly = Array.isArray(window._liveWeeklyProductsCache) ? window._liveWeeklyProductsCache : [];
+      const adminPool = Array.isArray(adminProducts) ? adminProducts : [];
+      const adminWeekly = adminPool.filter(p => p && (String(p.sheetTab || '').toUpperCase().includes('SEMANAL') || p.inSemanal || (Array.isArray(p.stores) && p.stores.includes('semanal'))));
+      const localPool = (typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS)) ? STOCK_LOCAL_PRODUCTS : [];
+
+      const searchPools = isWeeklyOrder
+        ? [
+            { list: liveWeekly, preferWeekly: true },
+            { list: adminWeekly, preferWeekly: true },
+            { list: adminPool, preferWeekly: false },
+            { list: localPool, preferWeekly: false }
+          ]
+        : [
+            { list: adminPool, preferWeekly: false },
+            { list: localPool, preferWeekly: false },
+            { list: liveWeekly, preferWeekly: true }
+          ];
+
+      let matchedProd = null;
+      let matchedPreferWeekly = !!isWeeklyOrder;
+
+      for (const poolObj of searchPools) {
+        const list = poolObj.list;
+        if (!list || list.length === 0) continue;
+
+        const candidates = [];
+        for (const p of list) {
+          if (!p) continue;
+          const baseP = getProdBasePrice(p, poolObj.preferWeekly);
+          if (baseP <= 0) continue;
+          const pName = String(p.name || p.cleanName || '').trim();
+          const pNorm = norm(pName);
+          const pNoParens = stripParens(pName);
+          if (!pNorm) continue;
+
+          let rank = 99;
+          if (pNorm === targetNorm) {
+            rank = 1;
+          } else if (targetNoParens && pNoParens === targetNoParens) {
+            rank = 2;
+          } else if (pNorm.startsWith(targetNorm + ' ') || (targetNoParens && pNoParens.startsWith(targetNoParens + ' '))) {
+            rank = 3;
+          } else {
+            const tokens = (targetNoParens || targetNorm).split(' ').filter(t => t.length >= 3);
+            if (tokens.length > 0 && tokens.every(t => pNorm.includes(t))) {
+              rank = 4;
+            }
+          }
+          if (rank < 99) {
+            candidates.push({ prod: p, rank, baseP, nameLen: pNorm.length });
+          }
+        }
+
+        if (candidates.length > 0) {
+          candidates.sort((a, b) => (a.rank - b.rank) || (a.nameLen - b.nameLen) || (a.baseP - b.baseP));
+          matchedProd = candidates[0].prod;
+          matchedPreferWeekly = poolObj.preferWeekly;
+          break;
+        }
+      }
+
+      if (!matchedProd) return 0;
+
+      const basePrice = getProdBasePrice(matchedProd, matchedPreferWeekly);
+      if (basePrice <= 0) return 0;
+
+      if (isCrate) {
+        const cratePrice = Math.round(Number(matchedProd.precioCajon || (matchedProd.prices && matchedProd.prices.mayorista) || 0));
+        return cratePrice > 0 ? cratePrice : basePrice;
+      }
+
+      if (fracKey) {
+        // Verificar precio explícito en columna Fracciones (ej. Gírgolas "1/3=8000, 1/2=11000")
+        const fracSpec = String(matchedProd.fracciones || '').trim();
+        if (fracSpec) {
+          const customRe = new RegExp(fracKey.replace('/', '\\s*\\/\\s*') + '\\s*=\\s*(\\d+(?:[.,]\\d+)?)', 'i');
+          const cm = fracSpec.match(customRe);
+          if (cm) {
+            const customVal = Math.round(parseFloat(cm[1].replace(',', '.')));
+            if (isFinite(customVal) && customVal > 0) return customVal;
+          }
+        }
+        const cfg = window._liveWeeklyConfigCache || {};
+        if (fracKey === '1/2') {
+          const sur = typeof cfg.surchargeHalf === 'number' ? cfg.surchargeHalf : 0.10;
+          return Math.round((basePrice / 2) * (1 + sur));
+        }
+        if (fracKey === '1/3') {
+          const sur = typeof cfg.surchargeThird === 'number' ? cfg.surchargeThird : 0.15;
+          return Math.round((basePrice / 3) * (1 + sur));
+        }
+        if (fracKey === '1/4') {
+          const sur = typeof cfg.surchargeQuarter === 'number' ? cfg.surchargeQuarter : 0.20;
+          return Math.round((basePrice / 4) * (1 + sur));
+        }
+      }
+
+      return basePrice;
+    }
+
+    function hydrateMissingOrderItemPrices(order) {
+      if (!order || !Array.isArray(order.items)) return { hydrated: 0, remainingZero: 0 };
+      const isWeekly = isEditOrderWeekly(order);
+      let hydrated = 0;
+      let remainingZero = 0;
+
+      order.items.forEach(it => {
+        const curPrice = Number(it.price || 0);
+        if (curPrice > 0) return;
+
+        // 1. Si el ítem ya traía total y qty válidos, derivar precio unitario exacto
+        const qty = Number(it.qty || it.originalQty || 0);
+        const lineTot = Number(it.total || 0);
+        if (lineTot > 0 && qty > 0) {
+          it.price = Math.round(lineTot / qty);
+          it._priceAutoHydrated = true;
+          hydrated++;
+          return;
+        }
+
+        // 2. Buscar en catálogo en vivo (COMPRA SEMANAL / adminProducts / STOCK LOCAL)
+        const resolved = resolveCatalogPriceForOrderItem(it.name, isWeekly);
+        if (resolved > 0) {
+          it.price = resolved;
+          it._priceAutoHydrated = true;
+          hydrated++;
+        } else {
+          remainingZero++;
+        }
+      });
+
+      order._autoHydratedPricesCount = (order._autoHydratedPricesCount || 0) + hydrated;
+      order._remainingZeroPricesCount = remainingZero;
+      return { hydrated, remainingZero };
+    }
+
+    function getWeighingQueueForOrder(order) {
+      const targetStore = getOrderStore(order);
+      return adminOrders.filter(o => {
+        if (!o) return false;
+        const st = String(o.status || '').toLowerCase();
+        if (st.includes('cancel') || st.includes('elimin')) return false;
+        if (getOrderStore(o) !== targetStore) return false;
+        if (adminSelectedNode && adminSelectedNode !== 'todos') {
+          const nid = String(o.nodoId || '').toLowerCase();
+          if (nid && nid !== adminSelectedNode && !(adminSelectedNode === 'nodo-lucila' && nid === 'nodo-lalucila')) return false;
+        }
+        return true;
+      });
+    }
+
     function openEditOrderModal(orderId) {
       const orderIdStr = String(orderId);
       const o = adminOrders.find(item => String(item.id) === orderIdStr || String(item.number) === orderIdStr);
@@ -9204,22 +9661,247 @@ function doPost(e) {
       }
 
       currentEditingOrder = JSON.parse(JSON.stringify(o));
-      currentEditingOrder.items = getCleanOrderItems(o);
+      currentEditingOrder.items = getCleanOrderItems(o).map(it => ({
+        ...it,
+        originalQty: (it.originalQty !== undefined && it.originalQty !== null) ? Number(it.originalQty) : Number(it.qty)
+      }));
+      if (currentEditingOrder.originalTotal === undefined || currentEditingOrder.originalTotal === null) {
+        currentEditingOrder.originalTotal = Math.round(Number(o.total || 0));
+      }
+
+      const isWeekly = isEditOrderWeekly(currentEditingOrder);
+      const mgmtPct = Number(currentEditingOrder.managementFeePct || (isWeekly ? 21 : 0));
+      currentEditingOrder._isWeekly = isWeekly;
+      currentEditingOrder._mgmtPct = mgmtPct;
+      currentEditingOrder._cardPct = Number(currentEditingOrder.cardTaxPct || 8);
+
+      // Completar automáticamente precios unitarios faltantes (ej. pedidos leídos desde Google Sheets PEDIDOS)
+      const hydResult = hydrateMissingOrderItemPrices(currentEditingOrder);
+      if (hydResult.remainingZero > 0 && !window._liveWeeklyProductsLoaded) {
+        const openedId = orderIdStr;
+        ensureLiveWeeklyCatalogForAdmin().then(() => {
+          if (!currentEditingOrder || String(currentEditingOrder.id || currentEditingOrder.number) !== openedId) return;
+          const retry = hydrateMissingOrderItemPrices(currentEditingOrder);
+          if (retry.hydrated > 0) {
+            renderEditOrderItems();
+          }
+        });
+      }
 
       document.getElementById('edit-order-id-badge').textContent = `#${orderIdStr}`;
       document.getElementById('edit-order-client-name').value = o.clientName || '';
       document.getElementById('edit-order-client-phone').value = o.clientPhone || '';
       document.getElementById('edit-order-client-email').value = o.clientEmail || o.email || '';
-      document.getElementById('edit-order-node').value = o.nodoId || 'nodo-lomaverde';
+
+      const nodeSel = document.getElementById('edit-order-node');
+      if (nodeSel) {
+        const nid = o.nodoId === 'nodo-lalucila' ? 'nodo-lucila' : (o.nodoId || 'nodo-lomaverde');
+        nodeSel.value = Array.from(nodeSel.options).some(opt => opt.value === nid) ? nid : 'nodo-lomaverde';
+      }
+
       document.getElementById('edit-order-ser-elemental').value = getOrderSerElemental(o);
-      document.getElementById('edit-order-payment').value = o.paymentMethod || 'Efectivo';
-      document.getElementById('edit-order-status').value = o.status || 'Pendiente';
+
+      const paySel = document.getElementById('edit-order-payment');
+      if (paySel) {
+        const payVal = o.paymentMethod || 'Efectivo';
+        if (!Array.from(paySel.options).some(opt => opt.value === payVal)) {
+          const opt = document.createElement('option');
+          opt.value = payVal;
+          opt.textContent = payVal;
+          paySel.appendChild(opt);
+        }
+        paySel.value = payVal;
+      }
+
+      const stSel = document.getElementById('edit-order-status');
+      if (stSel) {
+        const stVal = o.status || 'Pendiente';
+        if (!Array.from(stSel.options).some(opt => opt.value === stVal)) {
+          const opt = document.createElement('option');
+          opt.value = stVal;
+          opt.textContent = stVal;
+          stSel.appendChild(opt);
+        }
+        stSel.value = stVal;
+      }
+
       document.getElementById('edit-order-folder').value = o.folder || '';
       document.getElementById('edit-order-notes').value = o.notes || o.notas || '';
-      document.getElementById('edit-order-donation').value = getOrderDonation(o);
+
+      // Gestión 21% automática en Compra Semanal vs Donación libre en Lunar
+      const autoWrap = document.getElementById('edit-order-auto-mgmt-wrap');
+      const autoCheck = document.getElementById('edit-order-auto-mgmt');
+      const autoLabel = document.getElementById('edit-order-auto-mgmt-label');
+      const donLabel = document.getElementById('edit-order-donation-label');
+      const fuelBox = document.getElementById('edit-order-fuel-box');
+      if (isWeekly) {
+        autoWrap?.classList.remove('hidden');
+        if (autoCheck) autoCheck.checked = true;
+        if (autoLabel) autoLabel.textContent = `Auto ${mgmtPct}%`;
+        if (donLabel) donLabel.innerHTML = `<span>🌿</span> Gestión compra conjunta (${mgmtPct}%):`;
+        fuelBox?.classList.remove('hidden');
+      } else {
+        autoWrap?.classList.add('hidden');
+        if (autoCheck) autoCheck.checked = false;
+        if (donLabel) donLabel.innerHTML = `<span>🌱</span> Aporte / Donación ($):`;
+        fuelBox?.classList.add('hidden');
+      }
+
+      document.getElementById('edit-order-donation').value = Math.round(Number(o.managementFee ?? getOrderDonation(o) ?? 0));
+
+      // Cuota de nafta (si ya tiene guardada en el pedido, usarla; si no, sugerir 0 o botón rápido)
+      const fuelInput = document.getElementById('edit-order-fuel-share');
+      if (fuelInput) {
+        fuelInput.value = (o.fuelShare !== undefined && o.fuelShare !== null) ? Math.round(Number(o.fuelShare)) : '';
+      }
+
+      // Indicador de cola de pesaje ("Pedido X de Y") y botón "Guardar y siguiente"
+      const queue = getWeighingQueueForOrder(o);
+      const qIdx = queue.findIndex(item => String(item.id) === orderIdStr || String(item.number) === orderIdStr);
+      const qBadge = document.getElementById('edit-order-queue-badge');
+      const nextBtn = document.getElementById('btn-save-and-next-order');
+      if (qBadge) {
+        if (queue.length > 1 && qIdx !== -1) {
+          qBadge.textContent = `Pedido ${qIdx + 1} de ${queue.length}`;
+          qBadge.classList.remove('hidden');
+        } else {
+          qBadge.classList.add('hidden');
+        }
+      }
+      if (nextBtn) {
+        const hasNext = queue.length > 1 && qIdx !== -1 && qIdx < queue.length - 1;
+        nextBtn.classList.toggle('hidden', !hasNext);
+      }
+
+      const btnAutoFuel = document.getElementById('btn-auto-fuel-share');
+      if (btnAutoFuel && isWeekly) {
+        const nActive = Math.max(1, queue.length);
+        const pool = Number(o.fuelTotalPool || 70000);
+        btnAutoFuel.textContent = `$${pool.toLocaleString('es-AR')} ÷ ${nActive}`;
+      }
 
       renderEditOrderItems();
+      toggleEditStorePicker(false);
       document.getElementById('modal-edit-order')?.classList.remove('hidden');
+    }
+
+    function getEditStoreCatalogPool() {
+      const source = (Array.isArray(adminProducts) && adminProducts.length > 0)
+        ? adminProducts
+        : ((typeof STOCK_LOCAL_PRODUCTS !== 'undefined' && Array.isArray(STOCK_LOCAL_PRODUCTS)) ? STOCK_LOCAL_PRODUCTS : []);
+      const seen = new Set();
+      const list = [];
+      source.forEach(p => {
+        if (!p || p.enabled === false) return;
+        const pid = String(p.id || p.name || '').trim();
+        if (!pid || seen.has(pid)) return;
+        const price = Math.round(Number((p.prices && p.prices.minorista) || p.precioLocal || p.priceRetail || p.price || 0));
+        if (price <= 0) return;
+        const isLocal = String(p.sheetTab || '').toUpperCase().includes('STOCK LOCAL')
+          || (Array.isArray(p.stores) && p.stores.includes('nodo'))
+          || p.inNodo === true;
+        seen.add(pid);
+        list.push({
+          id: pid,
+          name: String(p.name || p.cleanName || 'Producto').trim(),
+          producer: String(p.producer || p.provider || '').trim(),
+          category: String(p.categoryName || p.category || 'Almacén').trim(),
+          subcat: String(p.subcat || '').trim(),
+          unit: String(p.unitLabel || p.unit || 'Unidad').trim(),
+          price,
+          stock: Number(p.stockNodo !== undefined ? p.stockNodo : (p.stock || 0)),
+          isLocal
+        });
+      });
+      return list;
+    }
+
+    function toggleEditStorePicker(forceState) {
+      const box = document.getElementById('edit-order-store-picker');
+      if (!box) return;
+      const shouldOpen = (typeof forceState === 'boolean') ? forceState : box.classList.contains('hidden');
+      box.classList.toggle('hidden', !shouldOpen);
+      if (shouldOpen) {
+        const inp = document.getElementById('edit-store-search-input');
+        if (inp) {
+          inp.value = '';
+          setTimeout(() => inp.focus(), 30);
+        }
+        renderEditStorePickerResults();
+      }
+    }
+
+    function renderEditStorePickerResults() {
+      const listEl = document.getElementById('edit-store-picker-results');
+      if (!listEl) return;
+      const qRaw = (document.getElementById('edit-store-search-input')?.value || '').trim();
+      const scope = document.getElementById('edit-store-scope-select')?.value || 'tienda';
+      const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const q = norm(qRaw);
+
+      let pool = getEditStoreCatalogPool();
+      if (scope === 'tienda') {
+        pool = pool.filter(p => p.isLocal);
+      }
+      if (q) {
+        pool = pool.filter(p => norm(`${p.name} ${p.producer} ${p.category} ${p.subcat}`).includes(q));
+      } else {
+        // Sin búsqueda: mostrar primero productos destacados / de mayor valor de Tienda
+        pool = pool.slice().sort((a, b) => b.price - a.price);
+      }
+
+      const top = pool.slice(0, 15);
+      if (top.length === 0) {
+        listEl.innerHTML = `<p class="text-center text-stone-400 py-4 text-[11px]">No encontramos productos con esa búsqueda. Probá con "Todo el catálogo" o usá <strong>+ Libre</strong>.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = top.map(p => `
+        <div class="py-1.5 px-1 flex items-center justify-between gap-2 hover:bg-amber-50/60 rounded-lg transition-colors">
+          <div class="min-w-0 flex-1">
+            <p class="font-bold text-stone-900 text-xs truncate">${p.name.replace(/</g, '&lt;')}</p>
+            <p class="text-[10px] text-stone-500 truncate">${(p.category || '').replace(/</g, '&lt;')}${p.producer ? ' · ' + p.producer.replace(/</g, '&lt;') : ''} · ${p.unit.replace(/</g, '&lt;')}${p.stock > 0 ? ' · stk ' + p.stock : ''}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="font-mono font-black text-xs text-stone-900">$${p.price.toLocaleString('es-AR')}</span>
+            <button
+              type="button"
+              onclick="addStoreProductToEditOrder('${p.id.replace(/'/g, "\\'")}')"
+              class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black text-[11px] cursor-pointer active:scale-95"
+            >+ Sumar</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addStoreProductToEditOrder(productId) {
+      if (!currentEditingOrder) return;
+      const p = getEditStoreCatalogPool().find(x => x.id === productId);
+      if (!p) return;
+
+      const existing = currentEditingOrder.items.find(it => it.id === p.id && it.fromStore === p.isLocal);
+      if (existing) {
+        existing.qty = Math.round(((Number(existing.qty) || 0) + 1) * 1000) / 1000;
+      } else {
+        currentEditingOrder.items.push({
+          id: p.id,
+          name: p.name,
+          unit: p.unit,
+          qty: 1,
+          originalQty: 1,
+          price: p.price,
+          fromStore: p.isLocal,
+          // Los productos de Tienda Local ya tienen precio minorista final (no llevan +21% de gestión semanal)
+          skipManagementFee: !!p.isLocal
+        });
+      }
+      renderEditOrderItems();
+    }
+
+    function toggleEditItemSkipMgmt(idx) {
+      if (!currentEditingOrder || !currentEditingOrder.items[idx]) return;
+      currentEditingOrder.items[idx].skipManagementFee = !currentEditingOrder.items[idx].skipManagementFee;
+      renderEditOrderItems();
     }
 
     function closeEditOrderModal() {
@@ -9231,78 +9913,197 @@ function doPost(e) {
       const tbody = document.getElementById('edit-order-items-tbody');
       if (!tbody || !currentEditingOrder) return;
 
-      tbody.innerHTML = currentEditingOrder.items.map((it, idx) => `
-        <tr class="hover:bg-white/80 transition-colors">
-          <td class="py-2 pr-2">
-            <input 
-              type="text" 
-              value="${it.name.replace(/"/g, '&quot;')}" 
-              oninput="updateEditItemName(${idx}, this.value)"
-              class="w-full bg-white border border-stone-200 rounded-lg px-2.5 py-1 text-xs font-semibold text-stone-800 outline-none"
-            />
-          </td>
-          <td class="py-2 px-2 text-center">
-            <div class="inline-flex items-center border border-stone-300 rounded-lg bg-white overflow-hidden shadow-2xs">
-              <button 
-                type="button" 
-                onclick="changeEditItemQty(${idx}, -1)" 
-                class="w-6 h-6 flex items-center justify-center font-black text-stone-600 hover:bg-stone-100 cursor-pointer text-xs"
-              >−</button>
+      const zeroPriceCount = currentEditingOrder.items.filter(it => Number(it.qty ?? 0) > 0 && Number(it.price || 0) <= 0).length;
+      const hydratedCount = Number(currentEditingOrder._autoHydratedPricesCount || 0);
+      const syncNote = document.getElementById('edit-order-price-sync-note');
+      if (syncNote) {
+        if (zeroPriceCount > 0) {
+          syncNote.className = 'rounded-xl px-3 py-2 text-[11px] font-semibold flex items-center gap-2 border bg-amber-50 border-amber-300 text-amber-950';
+          syncNote.innerHTML = `<span>⚠️</span><span>Hay <strong>${zeroPriceCount}</strong> ${zeroPriceCount === 1 ? 'producto' : 'productos'} con precio unitario en <strong>$0</strong> (sin coincidencia automática en catálogo). Completalo a mano para que sume en el total.</span>`;
+        } else if (hydratedCount > 0) {
+          syncNote.className = 'rounded-xl px-3 py-2 text-[11px] font-semibold flex items-center gap-2 border bg-emerald-50 border-emerald-200 text-emerald-900';
+          syncNote.innerHTML = `<span>✓</span><span>Precios unitarios cargados automáticamente desde el catálogo actual (${hydratedCount} ${hydratedCount === 1 ? 'producto' : 'productos'}). Podés editar cualquiera si cambió.</span>`;
+        } else {
+          syncNote.className = 'hidden rounded-xl px-3 py-2 text-[11px] font-semibold flex items-center gap-2 border';
+          syncNote.innerHTML = '';
+        }
+      }
+
+      tbody.innerHTML = currentEditingOrder.items.map((it, idx) => {
+        const qty = Number(it.qty ?? 0);
+        const origQty = Number(it.originalQty ?? qty);
+        const price = Number(it.price || 0);
+        const lineSub = Math.round(qty * price);
+        const isZero = qty <= 0;
+        const isChanged = Math.abs(qty - origQty) > 0.0005;
+        const isPriceMissing = !isZero && price <= 0;
+
+        const rowBg = isZero
+          ? 'bg-rose-50/70 border-rose-200 sm:border-transparent opacity-80'
+          : (isChanged
+            ? 'bg-amber-50/60 border-amber-300 sm:border-transparent'
+            : 'bg-white sm:bg-transparent border-stone-200 sm:border-transparent hover:bg-white/90');
+
+        return `
+        <div class="${rowBg} rounded-xl sm:rounded-none border sm:border-0 p-2.5 sm:py-2 sm:px-1 flex flex-col gap-2 sm:grid sm:grid-cols-[minmax(0,1fr)_52px_132px_92px_86px_58px] sm:gap-2 sm:items-center transition-colors">
+          <!-- Fila 1 móvil / Col 1 escritorio: Nombre del producto (+ acciones rápidas en móvil) -->
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
               <input 
-                type="number" 
-                min="1" 
-                value="${it.qty}" 
-                oninput="setEditItemQty(${idx}, this.value)"
-                class="w-10 text-center font-mono font-black text-xs text-stone-900 border-x border-stone-200 outline-none py-0.5"
+                type="text" 
+                value="${String(it.name || '').replace(/"/g, '&quot;')}" 
+                oninput="updateEditItemName(${idx}, this.value)"
+                class="w-full min-w-0 bg-white border border-stone-200 focus:border-emerald-500 rounded-lg px-2.5 py-1.5 sm:py-1 text-xs font-bold ${isZero ? 'line-through text-stone-400' : 'text-stone-900'} outline-none"
               />
-              <button 
-                type="button" 
-                onclick="changeEditItemQty(${idx}, 1)" 
-                class="w-6 h-6 flex items-center justify-center font-black text-stone-600 hover:bg-stone-100 cursor-pointer text-xs"
-              >+</button>
+              <div class="flex sm:hidden items-center gap-1 shrink-0">
+                <button 
+                  type="button" 
+                  onclick="toggleEditItemZero(${idx})" 
+                  class="px-2 py-1 rounded-lg ${isZero ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 hover:bg-amber-200 text-amber-900'} cursor-pointer font-mono font-black text-[11px]"
+                  title="${isZero ? 'Restaurar cantidad original pedida' : 'Marcar como 0 (sin stock / no entregado)'}"
+                >${isZero ? '↺' : '0'}</button>
+                <button 
+                  type="button" 
+                  onclick="removeEditItem(${idx})" 
+                  class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 cursor-pointer font-bold text-xs flex items-center justify-center"
+                  title="Eliminar línea"
+                >✕</button>
+              </div>
             </div>
-          </td>
-          <td class="py-2 px-2 text-right">
-            <input 
-              type="number" 
-              min="0" 
-              step="100" 
-              value="${it.price}" 
-              oninput="setEditItemPrice(${idx}, this.value)"
-              class="w-20 bg-white border border-stone-200 rounded-lg px-2 py-1 text-xs font-mono font-bold text-stone-900 text-right outline-none"
-            />
-          </td>
-          <td class="py-2 px-2 text-right font-mono font-bold text-emerald-800">
-            $${((Number(it.qty) || 1) * (Number(it.price) || 0)).toLocaleString('es-AR')}
-          </td>
-          <td class="py-2 pl-2 text-center">
+            <div class="flex flex-wrap items-center gap-1.5 mt-1 sm:mt-0.5">
+              <span class="sm:hidden text-[10px] font-mono font-bold text-stone-500 bg-stone-100 px-1.5 py-0.5 rounded-md">Pedido: ${formatEditQty(origQty)}</span>
+              ${isZero ? `<span class="text-[10px] font-bold text-rose-600">Sin stock / no entregado ($0)</span>` : ''}
+              ${it.fromStore ? `<button type="button" onclick="toggleEditItemSkipMgmt(${idx})" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[9px] font-black cursor-pointer border ${it.skipManagementFee ? 'bg-amber-50 text-amber-900 border-amber-300' : 'bg-emerald-50 text-emerald-800 border-emerald-200'}" title="Clic para incluir o excluir este ítem de Tienda del 21% de gestión">${it.skipManagementFee ? '🏪 Tienda · sin +21%' : '🏪 Tienda · con +21%'}</button>` : ''}
+            </div>
+          </div>
+
+          <!-- Col 2 escritorio: Pedido original -->
+          <div class="hidden sm:block text-center font-mono text-[11px] text-stone-400 font-bold">
+            ${formatEditQty(origQty)}
+          </div>
+
+          <!-- Fila 2 móvil (3 bloques: Real, Unit, Subtotal) / Cols 3-5 escritorio -->
+          <div class="grid grid-cols-[auto_1fr_auto] items-end gap-2 sm:contents">
+            <!-- Real (kg/g/%) -->
+            <div class="sm:flex sm:justify-center">
+              <span class="block sm:hidden text-[9px] font-mono uppercase text-stone-400 font-bold mb-0.5">Real (kg/g/%)</span>
+              <div class="inline-flex items-center border ${isZero ? 'border-rose-300' : (isChanged ? 'border-amber-400' : 'border-stone-300')} rounded-lg bg-white overflow-hidden shadow-2xs">
+                <button 
+                  type="button" 
+                  onclick="changeEditItemQty(${idx}, -0.1)" 
+                  class="w-7 sm:w-6 h-8 sm:h-7 flex items-center justify-center font-black text-stone-600 hover:bg-stone-100 cursor-pointer text-xs"
+                  title="Restar 0,1"
+                >−</button>
+                <input 
+                  type="text" 
+                  inputmode="decimal"
+                  id="edit-item-qty-${idx}"
+                  value="${formatEditQty(qty)}" 
+                  oninput="setEditItemQty(${idx}, this.value)"
+                  onblur="commitEditItemQtyDisplay(${idx})"
+                  placeholder="0,65"
+                  class="w-14 sm:w-16 text-center font-mono font-black text-xs ${isZero ? 'text-rose-600' : 'text-stone-900'} border-x border-stone-200 outline-none py-1.5 sm:py-1"
+                  title="Acepta decimales (0,65), gramos (650g), porcentaje (70%) o 0"
+                />
+                <button 
+                  type="button" 
+                  onclick="changeEditItemQty(${idx}, 0.1)" 
+                  class="w-7 sm:w-6 h-8 sm:h-7 flex items-center justify-center font-black text-stone-600 hover:bg-stone-100 cursor-pointer text-xs"
+                  title="Sumar 0,1"
+                >+</button>
+              </div>
+            </div>
+
+            <!-- Precio Unit ($) -->
+            <div class="min-w-0 sm:text-right">
+              <span class="block sm:hidden text-[9px] font-mono uppercase text-stone-400 font-bold mb-0.5">Precio Unit ($)</span>
+              <div class="relative flex items-center">
+                <span class="absolute left-2 text-[11px] font-mono font-bold text-stone-400 pointer-events-none">$</span>
+                <input 
+                  type="number" 
+                  min="0" 
+                  step="any" 
+                  value="${price}" 
+                  oninput="setEditItemPrice(${idx}, this.value)"
+                  class="w-full sm:w-[88px] bg-white border ${isPriceMissing ? 'border-amber-400 bg-amber-50/50' : 'border-stone-200'} focus:border-emerald-500 rounded-lg pl-5 pr-2 py-1.5 sm:py-1 text-xs font-mono font-bold text-stone-900 text-right outline-none"
+                />
+              </div>
+            </div>
+
+            <!-- Subtotal ($) -->
+            <div class="text-right min-w-[70px]">
+              <span class="block sm:hidden text-[9px] font-mono uppercase text-stone-400 font-bold mb-0.5">Subtotal</span>
+              <div class="font-mono font-black text-xs py-1.5 sm:py-0 ${isZero ? 'text-rose-500' : 'text-emerald-800'}" id="edit-item-sub-${idx}">
+                $${lineSub.toLocaleString('es-AR')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Col 6 escritorio: Acción -->
+          <div class="hidden sm:flex items-center justify-center gap-0.5 whitespace-nowrap">
+            <button 
+              type="button" 
+              onclick="toggleEditItemZero(${idx})" 
+              class="px-1.5 py-0.5 rounded-md ${isZero ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 hover:bg-amber-200 text-amber-900'} cursor-pointer font-mono font-black text-[10px]"
+              title="${isZero ? 'Restaurar cantidad original pedida' : 'Marcar como 0 (sin stock / no entregado)'}"
+            >${isZero ? '↺' : '0'}</button>
             <button 
               type="button" 
               onclick="removeEditItem(${idx})" 
               class="w-6 h-6 rounded-lg text-rose-500 hover:bg-rose-50 hover:text-rose-700 cursor-pointer font-bold text-xs"
-              title="Quitar este alimento del pedido"
+              title="Eliminar línea"
             >✕</button>
-          </td>
-        </tr>
-      `).join('');
+          </div>
+        </div>
+      `;
+      }).join('');
 
       updateEditOrderCalculations();
     }
 
     function changeEditItemQty(idx, delta) {
       if (!currentEditingOrder || !currentEditingOrder.items[idx]) return;
-      let newQty = (Number(currentEditingOrder.items[idx].qty) || 1) + delta;
-      if (newQty < 1) newQty = 1;
+      let newQty = Math.round(((Number(currentEditingOrder.items[idx].qty) || 0) + delta) * 1000) / 1000;
+      if (newQty < 0) newQty = 0;
       currentEditingOrder.items[idx].qty = newQty;
       renderEditOrderItems();
     }
 
     function setEditItemQty(idx, val) {
       if (!currentEditingOrder || !currentEditingOrder.items[idx]) return;
-      let qty = parseInt(val, 10);
-      if (isNaN(qty) || qty < 1) qty = 1;
-      currentEditingOrder.items[idx].qty = qty;
+      const item = currentEditingOrder.items[idx];
+      const parsed = parseFlexibleWeighingInput(val, item.originalQty);
+      if (parsed === null) return;
+      item.qty = parsed;
+      const subEl = document.getElementById(`edit-item-sub-${idx}`);
+      if (subEl) {
+        const lineSub = Math.round(parsed * (Number(item.price) || 0));
+        subEl.textContent = `$${lineSub.toLocaleString('es-AR')}`;
+      }
       updateEditOrderCalculations();
+    }
+
+    function commitEditItemQtyDisplay(idx) {
+      if (!currentEditingOrder || !currentEditingOrder.items[idx]) return;
+      const inp = document.getElementById(`edit-item-qty-${idx}`);
+      if (inp) {
+        const parsed = parseFlexibleWeighingInput(inp.value, currentEditingOrder.items[idx].originalQty);
+        if (parsed !== null) {
+          currentEditingOrder.items[idx].qty = parsed;
+        }
+      }
+      renderEditOrderItems();
+    }
+
+    function toggleEditItemZero(idx) {
+      if (!currentEditingOrder || !currentEditingOrder.items[idx]) return;
+      const it = currentEditingOrder.items[idx];
+      if (Number(it.qty) <= 0) {
+        it.qty = Number(it.originalQty) > 0 ? Number(it.originalQty) : 1;
+      } else {
+        it.qty = 0;
+      }
+      renderEditOrderItems();
     }
 
     function setEditItemPrice(idx, val) {
@@ -9310,6 +10111,11 @@ function doPost(e) {
       let price = parseFloat(val);
       if (isNaN(price) || price < 0) price = 0;
       currentEditingOrder.items[idx].price = price;
+      const subEl = document.getElementById(`edit-item-sub-${idx}`);
+      if (subEl) {
+        const lineSub = Math.round((Number(currentEditingOrder.items[idx].qty) || 0) * price);
+        subEl.textContent = `$${lineSub.toLocaleString('es-AR')}`;
+      }
       updateEditOrderCalculations();
     }
 
@@ -9322,7 +10128,7 @@ function doPost(e) {
       if (!currentEditingOrder || !currentEditingOrder.items[idx]) return;
       currentEditingOrder.items.splice(idx, 1);
       if (currentEditingOrder.items.length === 0) {
-        currentEditingOrder.items.push({ name: 'Alimento General', qty: 1, price: 0 });
+        currentEditingOrder.items.push({ name: 'Alimento General', qty: 1, originalQty: 1, price: 0 });
       }
       renderEditOrderItems();
     }
@@ -9332,73 +10138,219 @@ function doPost(e) {
       currentEditingOrder.items.push({
         name: 'Alimento o Cosecha',
         qty: 1,
-        price: 5000
+        originalQty: 1,
+        price: 0
       });
       renderEditOrderItems();
     }
 
-    function updateEditOrderCalculations() {
-      if (!currentEditingOrder) return;
-      const subtotal = currentEditingOrder.items.reduce((sum, it) => sum + ((Number(it.qty) || 1) * (Number(it.price) || 0)), 0);
-      const donation = Number(document.getElementById('edit-order-donation')?.value || 0);
-      const total = subtotal + donation;
-
-      document.getElementById('edit-order-subtotal-display').textContent = `$${subtotal.toLocaleString('es-AR')}`;
-      document.getElementById('edit-order-donation-display').textContent = `+$${donation.toLocaleString('es-AR')}`;
-      document.getElementById('edit-order-total-display').textContent = `$${total.toLocaleString('es-AR')}`;
+    function onManualDonationInput() {
+      const autoCheck = document.getElementById('edit-order-auto-mgmt');
+      if (autoCheck && autoCheck.checked) autoCheck.checked = false;
+      updateEditOrderCalculations();
     }
 
-    function saveEditedOrder(e) {
-      if (e) e.preventDefault();
+    function applyAutoFuelShare() {
       if (!currentEditingOrder) return;
+      const queue = getWeighingQueueForOrder(currentEditingOrder);
+      const nActive = Math.max(1, queue.length);
+      const pool = Number(currentEditingOrder.fuelTotalPool || 70000);
+      const share = Math.round(pool / nActive);
+      const fuelInput = document.getElementById('edit-order-fuel-share');
+      if (fuelInput) fuelInput.value = share;
+      updateEditOrderCalculations();
+    }
+
+    function computeEditOrderFinancials() {
+      if (!currentEditingOrder) return null;
+      const subtotal = Math.round(
+        currentEditingOrder.items.reduce((sum, it) => sum + ((Number(it.qty) || 0) * (Number(it.price) || 0)), 0)
+      );
+      const mgmtEligibleSubtotal = Math.round(
+        currentEditingOrder.items.reduce((sum, it) => sum + (it.skipManagementFee ? 0 : ((Number(it.qty) || 0) * (Number(it.price) || 0))), 0)
+      );
+      const isWeekly = !!currentEditingOrder._isWeekly;
+      const autoMgmt = document.getElementById('edit-order-auto-mgmt')?.checked;
+      const mgmtPct = Number(currentEditingOrder._mgmtPct || 21);
+      let fee = 0;
+      if (isWeekly && autoMgmt) {
+        fee = Math.round((mgmtEligibleSubtotal * mgmtPct) / 100);
+        const donInp = document.getElementById('edit-order-donation');
+        if (donInp && document.activeElement !== donInp) donInp.value = fee;
+      } else {
+        fee = Math.max(0, Math.round(Number(document.getElementById('edit-order-donation')?.value || 0)));
+      }
+
+      const paymentMethod = document.getElementById('edit-order-payment')?.value || 'Efectivo';
+      const isCard = paymentMethod.toLowerCase().includes('tarjeta');
+      const cardPct = Number(currentEditingOrder._cardPct || 8);
+      const cardFee = isCard ? Math.round(((subtotal + fee) * cardPct) / 100) : 0;
+
+      const fuelShare = isWeekly ? Math.max(0, Math.round(Number(document.getElementById('edit-order-fuel-share')?.value || 0))) : 0;
+      const total = subtotal + fee + cardFee + fuelShare;
+      const origTotal = Math.round(Number(currentEditingOrder.originalTotal || 0));
+      const diff = origTotal > 0 ? (total - origTotal) : 0;
+
+      return { subtotal, fee, isWeekly, mgmtPct, isCard, cardPct, cardFee, fuelShare, total, origTotal, diff, paymentMethod };
+    }
+
+    function updateEditOrderCalculations() {
+      const f = computeEditOrderFinancials();
+      if (!f) return;
+
+      document.getElementById('edit-order-subtotal-display').textContent = `$${f.subtotal.toLocaleString('es-AR')}`;
+      document.getElementById('edit-order-donation-display').textContent = `+$${f.fee.toLocaleString('es-AR')}`;
+      document.getElementById('edit-order-total-display').textContent = `$${f.total.toLocaleString('es-AR')}`;
+
+      const cardWrap = document.getElementById('edit-order-card-summary-wrap');
+      if (cardWrap) {
+        cardWrap.classList.toggle('hidden', !f.isCard);
+        document.getElementById('edit-order-card-display').textContent = `+$${f.cardFee.toLocaleString('es-AR')}`;
+      }
+      const fuelWrap = document.getElementById('edit-order-fuel-summary-wrap');
+      if (fuelWrap) {
+        fuelWrap.classList.toggle('hidden', f.fuelShare <= 0);
+        document.getElementById('edit-order-fuel-display').textContent = `+$${f.fuelShare.toLocaleString('es-AR')}`;
+      }
+
+      const diffBanner = document.getElementById('edit-order-diff-banner');
+      if (diffBanner) {
+        if (f.origTotal > 0 && f.diff !== 0) {
+          diffBanner.classList.remove('hidden');
+          document.getElementById('edit-order-diff-text').textContent =
+            `Estimado inicial: $${f.origTotal.toLocaleString('es-AR')} → Final balanza: $${f.total.toLocaleString('es-AR')}`;
+          const badge = document.getElementById('edit-order-diff-badge');
+          if (f.diff < 0) {
+            badge.textContent = `A favor: -$${Math.abs(f.diff).toLocaleString('es-AR')}`;
+            badge.className = 'px-2.5 py-0.5 rounded-full font-mono font-black text-[11px] bg-emerald-100 text-emerald-800 border border-emerald-200';
+          } else {
+            badge.textContent = `Diferencia: +$${f.diff.toLocaleString('es-AR')}`;
+            badge.className = 'px-2.5 py-0.5 rounded-full font-mono font-black text-[11px] bg-amber-100 text-amber-900 border border-amber-300';
+          }
+        } else {
+          diffBanner.classList.add('hidden');
+        }
+      }
+    }
+
+    function openAdjustedOrderWhatsApp() {
+      if (!currentEditingOrder) return;
+      const f = computeEditOrderFinancials();
+      if (!f) return;
+
+      const orderIdStr = String(currentEditingOrder.id || currentEditingOrder.number || '');
+      const clientName = (document.getElementById('edit-order-client-name')?.value || 'Vecinx').trim();
+      const rawPhone = (document.getElementById('edit-order-client-phone')?.value || '').replace(/\D+/g, '');
+
+      const lines = currentEditingOrder.items.map(it => {
+        const q = Number(it.qty || 0);
+        const oq = Number(it.originalQty ?? q);
+        const sub = Math.round(q * (Number(it.price) || 0));
+        if (q <= 0) {
+          return `• ${it.name}: ❌ Sin stock ($0)`;
+        }
+        if (Math.abs(q - oq) > 0.0005) {
+          return `• ${it.name}: pedido ${formatEditQty(oq)} → real *${formatEditQty(q)}* ($${sub.toLocaleString('es-AR')})`;
+        }
+        return `• ${formatEditQty(q)}x ${it.name} ($${sub.toLocaleString('es-AR')})`;
+      });
+
+      const msgParts = [
+        `🌿 *ELEMENTALES COMUNIDAD · DETALLE FINAL DE PESAJE*`,
+        `Hola ${clientName}! Ya pesamos tu pedido *#${orderIdStr}*:`,
+        `────────────────────`,
+        ...lines,
+        `────────────────────`,
+        `Subtotal alimentos: $${f.subtotal.toLocaleString('es-AR')}`,
+        f.fee > 0 ? `${f.isWeekly ? `🌿 Gestión compra conjunta (${f.mgmtPct}%)` : '🌱 Aporte comunitario'}: +$${f.fee.toLocaleString('es-AR')}` : '',
+        f.cardFee > 0 ? `💳 Recargo tarjeta (${f.cardPct}%): +$${f.cardFee.toLocaleString('es-AR')}` : '',
+        f.fuelShare > 0 ? `⛽ Nafta compartida: +$${f.fuelShare.toLocaleString('es-AR')}` : '',
+        `*TOTAL FINAL DEFINITIVO: $${f.total.toLocaleString('es-AR')}*`,
+        (f.origTotal > 0 && f.diff !== 0)
+          ? `(Estimado inicial $${f.origTotal.toLocaleString('es-AR')} · Diferencia: ${f.diff > 0 ? '+' : '-'}$${Math.abs(f.diff).toLocaleString('es-AR')})`
+          : '',
+        `Forma de pago: ${f.paymentMethod}`
+      ].filter(Boolean).join('\n');
+
+      const waPhone = rawPhone.length >= 8 ? (rawPhone.startsWith('54') ? rawPhone : '549' + rawPhone) : '';
+      const url = waPhone
+        ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msgParts)}`
+        : `https://wa.me/?text=${encodeURIComponent(msgParts)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function persistCurrentEditedOrder() {
+      if (!currentEditingOrder) return null;
 
       const orderIdStr = String(currentEditingOrder.id || currentEditingOrder.number);
       const idx = adminOrders.findIndex(item => String(item.id) === orderIdStr || String(item.number) === orderIdStr);
       if (idx === -1) {
         alert('No se pudo encontrar el pedido original en la lista.');
-        return;
+        return null;
       }
+
+      const f = computeEditOrderFinancials();
+      if (!f) return null;
 
       const clientName = document.getElementById('edit-order-client-name')?.value.trim() || 'Cliente';
       const clientPhone = document.getElementById('edit-order-client-phone')?.value.trim() || '';
       const clientEmail = document.getElementById('edit-order-client-email')?.value.trim() || '';
       const nodeVal = document.getElementById('edit-order-node')?.value || 'nodo-lomaverde';
       const serElemental = document.getElementById('edit-order-ser-elemental')?.value.trim() || 'Ser Elemental Gestor';
-      const paymentMethod = document.getElementById('edit-order-payment')?.value || 'Efectivo';
       const status = document.getElementById('edit-order-status')?.value || 'Pendiente';
       const folder = document.getElementById('edit-order-folder')?.value.trim();
       const notes = document.getElementById('edit-order-notes')?.value.trim();
-      const donation = Number(document.getElementById('edit-order-donation')?.value || 0);
 
-      const subtotal = currentEditingOrder.items.reduce((sum, it) => sum + ((Number(it.qty) || 1) * (Number(it.price) || 0)), 0);
-      const total = subtotal + donation;
+      const nodeLabelMap = {
+        'nodo-lomaverde': 'Nodo Loma Verde (Escobar)',
+        'nodo-lucila': 'Nodo La Lucila (Vicente López)',
+        'nodo-lalucila': 'Nodo La Lucila (Vicente López)',
+        'nodo-zarate': 'Nodo Semillero Galáctico Zárate'
+      };
 
-      // Actualizar objeto en adminOrders
       const target = adminOrders[idx];
+      if (target.originalTotal === undefined || target.originalTotal === null) {
+        target.originalTotal = f.origTotal;
+      }
       target.clientName = clientName;
       target.clientPhone = clientPhone;
       if (clientEmail) target.clientEmail = clientEmail;
       target.nodoId = nodeVal;
-      target.nodoNombre = nodeVal === 'nodo-lomaverde' ? 'Nodo Loma Verde' : 'Nodo La Lucila';
+      target.nodoNombre = nodeLabelMap[nodeVal] || 'Nodo Loma Verde (Escobar)';
       target.serElemental = serElemental;
-      target.paymentMethod = paymentMethod;
+      target.paymentMethod = f.paymentMethod;
       target.status = status;
       if (folder) target.folder = folder; else delete target.folder;
       if (notes) target.notes = notes; else delete target.notes;
 
-      target.items = currentEditingOrder.items.map(it => ({
-        name: it.name,
-        qty: Number(it.qty) || 1,
-        price: Number(it.price) || 0,
-        total: (Number(it.qty) || 1) * (Number(it.price) || 0)
-      }));
+      target.items = currentEditingOrder.items.map(it => {
+        const q = Math.round((Number(it.qty) || 0) * 1000) / 1000;
+        const oq = Math.round((Number(it.originalQty ?? q) || 0) * 1000) / 1000;
+        const pr = Number(it.price) || 0;
+        return {
+          ...it,
+          name: it.name,
+          qty: q,
+          originalQty: oq,
+          price: pr,
+          total: Math.round(q * pr)
+        };
+      });
 
-      target.communityContribution = donation;
-      target.total = total;
+      target.subtotal = f.subtotal;
+      target.communityContribution = f.fee;
+      if (f.isWeekly) {
+        target.managementFee = f.fee;
+        target.managementFeePct = f.mgmtPct;
+        target.fuelShare = f.fuelShare;
+      }
+      target.cardTaxPct = f.isCard ? f.cardPct : 0;
+      target.cardTaxFee = f.cardFee;
+      target.total = f.total;
+      target.weighedAt = Date.now();
 
       saveAdminOrders();
 
-      // Guardar también en DB unificada y Firebase
       if (typeof ElementalesDB !== 'undefined' && ElementalesDB.saveOrder) {
         ElementalesDB.saveOrder(target);
       }
@@ -9414,8 +10366,33 @@ function doPost(e) {
       if (currentAdminTab === 'oliva') renderAdminOliva();
       if (currentAdminTab === 'frutillas') renderAdminFrutillas();
 
+      return { orderIdStr, target };
+    }
+
+    function saveEditedOrder(e) {
+      if (e) e.preventDefault();
+      const res = persistCurrentEditedOrder();
+      if (!res) return;
       closeEditOrderModal();
-      alert(`✓ Pedido #${orderIdStr} actualizado exitosamente.`);
+      alert(`✓ Pedido #${res.orderIdStr} actualizado ($${Number(res.target.total || 0).toLocaleString('es-AR')}).`);
+    }
+
+    function saveAndEditNextOrder() {
+      if (!currentEditingOrder) return;
+      const curId = String(currentEditingOrder.id || currentEditingOrder.number);
+      const queue = getWeighingQueueForOrder(currentEditingOrder);
+      const qIdx = queue.findIndex(item => String(item.id) === curId || String(item.number) === curId);
+      const nextOrder = (qIdx !== -1 && qIdx + 1 < queue.length) ? queue[qIdx + 1] : null;
+
+      const res = persistCurrentEditedOrder();
+      if (!res) return;
+
+      if (nextOrder) {
+        openEditOrderModal(nextOrder.id || nextOrder.number);
+      } else {
+        closeEditOrderModal();
+        alert(`✓ Pedido #${res.orderIdStr} guardado. ¡Terminaste todos los pedidos de esta lista!`);
+      }
     }
 
     // =========================================================================
@@ -9710,7 +10687,7 @@ function doPost(e) {
               </select>
             </td>
 
-            <td class="py-3 px-4 text-center whitespace-nowrap">
+            <td class="py-3 px-4 text-center whitespace-nowrap sticky right-0 z-10 bg-white border-l border-stone-200/70 shadow-[-6px_0_12px_-6px_rgba(0,0,0,0.07)]">
               <div class="inline-flex items-center gap-1.5 justify-center">
                 <button 
                   type="button" 
@@ -9746,6 +10723,7 @@ function doPost(e) {
           </tr>
         `;
       }).join('');
+      if (typeof syncAllDualTableScrollbars === 'function') syncAllDualTableScrollbars();
     }
 
     // Exportar Base de Datos Completa con Todos los Campos
@@ -12918,18 +13896,24 @@ function doPost(e) {
       if (!topEl || !innerEl || !mainEl || !tableEl) return;
 
       const syncWidth = () => {
+        if (!mainEl.clientWidth) return;
         const sw = Math.max(tableEl.scrollWidth, mainEl.scrollWidth);
         innerEl.style.width = sw + 'px';
         const wrap = document.getElementById(topId + '-wrap');
         if (wrap) {
-          // Ocultar la barra superior solo si toda la tabla entra sin desbordar horizontalmente
-          if (sw <= mainEl.clientWidth + 4 && mainEl.clientWidth > 0) {
+          if (sw <= mainEl.clientWidth + 4) {
             wrap.classList.add('hidden');
           } else {
             wrap.classList.remove('hidden');
           }
         }
+        // Mantener sincronizada la posición actual
+        if (Math.abs(topEl.scrollLeft - mainEl.scrollLeft) > 2) {
+          topEl.scrollLeft = mainEl.scrollLeft;
+        }
       };
+
+      topEl._syncWidthFn = syncWidth;
 
       if (!topEl.dataset.syncBound) {
         topEl.dataset.syncBound = '1';
@@ -12939,18 +13923,36 @@ function doPost(e) {
           if (lockMain) { lockMain = false; return; }
           lockTop = true;
           mainEl.scrollLeft = topEl.scrollLeft;
-        });
+        }, { passive: true });
         mainEl.addEventListener('scroll', () => {
           if (lockTop) { lockTop = false; return; }
           lockMain = true;
           topEl.scrollLeft = mainEl.scrollLeft;
+        }, { passive: true });
+        // Permitir Shift + rueda del mouse para desplazar horizontalmente en PC
+        mainEl.addEventListener('wheel', (ev) => {
+          if (ev.shiftKey && Math.abs(ev.deltaY) > 0 && mainEl.scrollWidth > mainEl.clientWidth) {
+            ev.preventDefault();
+            mainEl.scrollLeft += ev.deltaY;
+          }
+        }, { passive: false });
+        window.addEventListener('resize', () => {
+          if (typeof topEl._syncWidthFn === 'function') topEl._syncWidthFn();
         });
-        window.addEventListener('resize', syncWidth);
+        if (typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver(() => {
+            if (typeof topEl._syncWidthFn === 'function') topEl._syncWidthFn();
+          });
+          ro.observe(tableEl);
+          ro.observe(mainEl);
+        }
       }
       requestAnimationFrame(syncWidth);
+      setTimeout(syncWidth, 120);
     }
 
     function syncAllDualTableScrollbars() {
+      bindDualHorizontalScroll('orders-top-scroll', 'orders-top-scroll-inner', 'orders-main-scroll', 'admin-orders-table');
       bindDualHorizontalScroll('catalog-top-scroll', 'catalog-top-scroll-inner', 'catalog-main-scroll', 'admin-products-table');
       bindDualHorizontalScroll('db-top-scroll', 'db-top-scroll-inner', 'db-main-scroll', 'admin-db-table');
     }
@@ -16925,11 +17927,19 @@ Más info en https://elementales.store/talleres`);
           ? `Firebase + Sheets (${adminOrders.length})`
           : `Google Sheets En Vivo (${adminOrders.length})`);
         updateFirebaseStatusBadge(badgeText, true);
+
+        if (window.ElementalesNotifications && typeof ElementalesNotifications.onOrdersUpdated === 'function') {
+          ElementalesNotifications.onOrdersUpdated(adminOrders);
+        }
       }
 
       // 0. Cargar carpetas de pedidos guardadas en Firestore (para que pedidos archivados nunca vuelvan a Activos)
       if (typeof loadOrderFolderStateFromCloud === 'function') {
         loadOrderFolderStateFromCloud().catch(() => {});
+      }
+      // 0b. Precargar catálogo COMPRA SEMANAL en segundo plano para tener precios unitarios listos al pesar pedidos de Sheets
+      if (typeof ensureLiveWeeklyCatalogForAdmin === 'function') {
+        ensureLiveWeeklyCatalogForAdmin().catch(() => {});
       }
 
       // 1. Leer pedidos en vivo desde Google Sheets (solapa PEDIDOS) en paralelo (0 cuota Firebase)
@@ -17063,6 +18073,12 @@ Más info en https://elementales.store/talleres`);
     }
 
   </script>
-  <script src="/js/pwa-install.js" defer></script>
+  <script src="/js/notifications-center.js?v=20261216a"></script>
+  <script>
+    if (window.ElementalesNotifications) {
+      ElementalesNotifications.init({ mode: 'gestion' });
+    }
+  </script>
+  <script src="/js/pwa-install.js?v=20261216a" defer></script>
 </body>
 </html>
