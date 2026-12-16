@@ -70,9 +70,10 @@
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f5f0ec; }
     ::-webkit-scrollbar-thumb { background: #d99a86; border-radius: 999px; }
-    .table-scroll-sync::-webkit-scrollbar { height: 10px; width: 8px; }
+    .table-scroll-sync { scrollbar-width: auto; scrollbar-color: #c0826d #f3ede8; }
+    .table-scroll-sync::-webkit-scrollbar { height: 12px; width: 10px; }
     .table-scroll-sync::-webkit-scrollbar-track { background: #f3ede8; border-radius: 999px; }
-    .table-scroll-sync::-webkit-scrollbar-thumb { background: #c0826d; border-radius: 999px; border: 2px solid #f3ede8; }
+    .table-scroll-sync::-webkit-scrollbar-thumb { background: #c0826d; border-radius: 999px; border: 2px solid #f3ede8; min-width: 40px; }
     .table-scroll-sync::-webkit-scrollbar-thumb:hover { background: #a6634f; }
   
     /* Animaciones suaves para avisos y diálogos Elementales */
@@ -1237,9 +1238,18 @@
 
       <!-- Tabla de Pedidos -->
       <div class="bg-white border border-stone-200 rounded-3xl overflow-hidden shadow-xs">
-        <div class="overflow-x-auto">
-          <table class="w-full text-xs text-left border-collapse min-w-[760px]">
-            <thead>
+        <!-- Barra de desplazamiento horizontal superior sincronizada (siempre accesible arriba) -->
+        <div id="orders-top-scroll-wrap" class="bg-stone-50/95 border-b border-stone-200 px-3 py-1.5 flex items-center gap-2">
+          <button type="button" onclick="nudgeTableScroll('orders-main-scroll', -320)" class="px-2.5 py-0.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-[11px] font-black text-stone-700 cursor-pointer shrink-0 shadow-2xs" title="Desplazar tabla a la izquierda">◀</button>
+          <span class="hidden sm:inline text-[10px] font-bold text-stone-400 shrink-0 select-none">↔ Deslizar:</span>
+          <div id="orders-top-scroll" class="table-scroll-sync flex-1 overflow-x-auto overflow-y-hidden h-5 flex items-center">
+            <div id="orders-top-scroll-inner" class="h-1 shrink-0"></div>
+          </div>
+          <button type="button" onclick="nudgeTableScroll('orders-main-scroll', 320)" class="px-2.5 py-0.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-[11px] font-black text-stone-700 cursor-pointer shrink-0 shadow-2xs" title="Desplazar tabla a la derecha">▶</button>
+        </div>
+        <div id="orders-main-scroll" class="table-scroll-sync overflow-auto max-h-[70vh]">
+          <table id="admin-orders-table" class="w-full text-xs text-left border-collapse min-w-[1060px]">
+            <thead class="sticky top-0 z-10 bg-stone-50 shadow-2xs">
               <tr class="bg-stone-50 border-b border-stone-200 text-[10px] font-black uppercase tracking-wider text-stone-500">
                 <th class="py-3.5 px-3 w-8 text-center">
                   <input type="checkbox" id="select-all-orders-chk" onchange="toggleSelectAllOrders(this.checked)" class="rounded border-stone-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer w-4 h-4" title="Seleccionar todos" />
@@ -1252,7 +1262,7 @@
                 <th class="py-3.5 px-3">Total</th>
                 <th class="py-3.5 px-3">Pago</th>
                 <th class="py-3.5 px-4">Estado</th>
-                <th class="py-3.5 px-4 text-right">Acciones & Contacto</th>
+                <th class="py-3.5 px-4 text-right sticky right-0 z-20 bg-stone-50 border-l border-stone-200/80 shadow-[-6px_0_12px_-6px_rgba(0,0,0,0.08)]">Acciones & Contacto</th>
               </tr>
             </thead>
             <tbody id="admin-orders-tbody" class="divide-y divide-stone-100">
@@ -1394,11 +1404,13 @@
       <!-- Tabla Completa de la Base de Datos con Todos los Campos -->
       <div class="bg-white border border-stone-200 rounded-3xl overflow-hidden shadow-xs">
         <!-- Barra de desplazamiento horizontal superior sincronizada -->
-        <div id="db-top-scroll-wrap" class="bg-stone-50/90 border-b border-stone-200 px-3 py-1.5 flex items-center gap-2">
-          <span class="text-[10px] font-bold text-stone-400 shrink-0 select-none">↔ Deslizar:</span>
-          <div id="db-top-scroll" class="table-scroll-sync flex-1 overflow-x-auto overflow-y-hidden h-3.5">
-            <div id="db-top-scroll-inner" class="h-px"></div>
+        <div id="db-top-scroll-wrap" class="bg-stone-50/95 border-b border-stone-200 px-3 py-1.5 flex items-center gap-2">
+          <button type="button" onclick="nudgeTableScroll('db-main-scroll', -320)" class="px-2.5 py-0.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-[11px] font-black text-stone-700 cursor-pointer shrink-0 shadow-2xs" title="Desplazar tabla a la izquierda">◀</button>
+          <span class="hidden sm:inline text-[10px] font-bold text-stone-400 shrink-0 select-none">↔ Deslizar:</span>
+          <div id="db-top-scroll" class="table-scroll-sync flex-1 overflow-x-auto overflow-y-hidden h-5 flex items-center">
+            <div id="db-top-scroll-inner" class="h-1 shrink-0"></div>
           </div>
+          <button type="button" onclick="nudgeTableScroll('db-main-scroll', 320)" class="px-2.5 py-0.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-[11px] font-black text-stone-700 cursor-pointer shrink-0 shadow-2xs" title="Desplazar tabla a la derecha">▶</button>
         </div>
         <div id="db-main-scroll" class="table-scroll-sync overflow-auto max-h-[68vh]">
           <table id="admin-db-table" class="w-full text-xs text-left border-collapse min-w-[1280px]">
@@ -1416,7 +1428,7 @@
                 <th class="py-3 px-3 text-right">Total Final</th>
                 <th class="py-3 px-3">Pago</th>
                 <th class="py-3 px-3">Estado</th>
-                <th class="py-3 px-4 text-center">Acciones</th>
+                <th class="py-3 px-4 text-center sticky right-0 z-20 bg-stone-100 border-l border-stone-200/80 shadow-[-6px_0_12px_-6px_rgba(0,0,0,0.08)]">Acciones</th>
               </tr>
             </thead>
             <tbody id="admin-db-tbody" class="divide-y divide-stone-100">
@@ -2062,8 +2074,8 @@
         <!-- Barra de desplazamiento horizontal superior sincronizada + flechas rápidas -->
         <div id="catalog-top-scroll-wrap" class="bg-stone-50/95 border-b border-stone-200 px-3 py-1.5 flex items-center gap-2">
           <button type="button" onclick="nudgeTableScroll('catalog-main-scroll', -280)" class="px-2 py-0.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-[11px] font-black text-stone-600 cursor-pointer shrink-0" title="Desplazar tabla a la izquierda">◀</button>
-          <div id="catalog-top-scroll" class="table-scroll-sync flex-1 overflow-x-auto overflow-y-hidden h-3.5">
-            <div id="catalog-top-scroll-inner" class="h-px"></div>
+          <div id="catalog-top-scroll" class="table-scroll-sync flex-1 overflow-x-auto overflow-y-hidden h-5 flex items-center">
+            <div id="catalog-top-scroll-inner" class="h-1 shrink-0"></div>
           </div>
           <button type="button" onclick="nudgeTableScroll('catalog-main-scroll', 280)" class="px-2 py-0.5 rounded-lg bg-white hover:bg-stone-100 border border-stone-200 text-[11px] font-black text-stone-600 cursor-pointer shrink-0" title="Desplazar tabla a la derecha">▶</button>
         </div>
@@ -4880,7 +4892,7 @@ function doPost(e) {
   <!-- MODAL: EDITAR PEDIDO (SUMAR/RESTAR PRODUCTOS, SER ELEMENTAL, DONACIÓN)    -->
   <!-- ========================================================================= -->
   <div id="modal-edit-order" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-    <div class="bg-white border border-stone-200 rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col text-stone-900 shadow-2xl overflow-hidden animate-fade-in">
+    <div class="bg-white border border-stone-200 rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col text-stone-900 shadow-2xl overflow-hidden animate-fade-in">
       
       <!-- Encabezado Modal -->
       <div class="p-5 border-b border-stone-200 bg-stone-50/70 flex items-start justify-between gap-4">
@@ -7634,7 +7646,7 @@ function doPost(e) {
         activePanel.classList.remove('hidden');
       }
 
-      if (tabName === 'pedidos') renderAdminOrdersTable();
+      if (tabName === 'pedidos') { renderAdminOrdersTable(); setTimeout(syncAllDualTableScrollbars, 40); }
       if (tabName === 'basedatos') { renderAdminDatabaseTable(); setTimeout(syncAllDualTableScrollbars, 40); }
       if (tabName === 'frutillas') renderAdminFrutillas();
       if (tabName === 'oliva') renderAdminOliva();
@@ -9078,14 +9090,14 @@ function doPost(e) {
                 <span>📍</span> ${o.nodoNombre || 'Loma Verde'}
               </span>
             </td>
-            <td class="py-3 px-4 text-stone-700 max-w-xs truncate" title="${itemsStr.replace(/"/g, '&quot;')}">
+            <td class="py-3 px-4 text-stone-700 max-w-[220px] truncate" title="${itemsStr.replace(/"/g, '&quot;')}">
               ${itemsStr}
             </td>
             <td class="py-3 px-3 font-bold text-emerald-700 whitespace-nowrap">
               $${(o.total || 0).toLocaleString('es-AR')}
               ${(getOrderDonation(o) > 0) ? `<span class="block text-[10px] text-emerald-800 font-semibold font-mono" title="Aporte voluntario a la organización: $${getOrderDonation(o).toLocaleString('es-AR')}">🌱 +$${getOrderDonation(o).toLocaleString('es-AR')} org</span>` : '<span class="block text-[9px] text-stone-400 font-mono">Sin donación</span>'}
             </td>
-            <td class="py-3 px-3 text-stone-700 whitespace-nowrap font-medium">
+            <td class="py-3 px-3 text-stone-700 max-w-[150px] truncate font-medium" title="${String(o.paymentMethod || 'Efectivo').replace(/"/g, '&quot;')}">
               ${o.paymentMethod || 'Efectivo'}
             </td>
             <td class="py-3 px-4">
@@ -9099,7 +9111,7 @@ function doPost(e) {
                 <option value="Entregado" ${o.status === 'Entregado' ? 'selected' : ''}>✓ Entregado</option>
               </select>
             </td>
-            <td class="py-3 px-4 text-right">
+            <td class="py-3 px-4 text-right sticky right-0 z-10 ${isSelected ? 'bg-amber-50' : 'bg-white'} border-l border-stone-200/70 shadow-[-6px_0_12px_-6px_rgba(0,0,0,0.07)]">
               <div class="inline-flex items-center gap-1.5 justify-end flex-wrap">
                 <!-- Botón Editar Pedido -->
                 <button 
@@ -9158,6 +9170,7 @@ function doPost(e) {
       }).join('');
 
       updateBulkBarUI();
+      if (typeof syncAllDualTableScrollbars === 'function') syncAllDualTableScrollbars();
     }
 
     function updateOrderStatus(orderId, newStatus) {
@@ -10643,7 +10656,7 @@ function doPost(e) {
               </select>
             </td>
 
-            <td class="py-3 px-4 text-center whitespace-nowrap">
+            <td class="py-3 px-4 text-center whitespace-nowrap sticky right-0 z-10 bg-white border-l border-stone-200/70 shadow-[-6px_0_12px_-6px_rgba(0,0,0,0.07)]">
               <div class="inline-flex items-center gap-1.5 justify-center">
                 <button 
                   type="button" 
@@ -10679,6 +10692,7 @@ function doPost(e) {
           </tr>
         `;
       }).join('');
+      if (typeof syncAllDualTableScrollbars === 'function') syncAllDualTableScrollbars();
     }
 
     // Exportar Base de Datos Completa con Todos los Campos
@@ -13851,18 +13865,24 @@ function doPost(e) {
       if (!topEl || !innerEl || !mainEl || !tableEl) return;
 
       const syncWidth = () => {
+        if (!mainEl.clientWidth) return;
         const sw = Math.max(tableEl.scrollWidth, mainEl.scrollWidth);
         innerEl.style.width = sw + 'px';
         const wrap = document.getElementById(topId + '-wrap');
         if (wrap) {
-          // Ocultar la barra superior solo si toda la tabla entra sin desbordar horizontalmente
-          if (sw <= mainEl.clientWidth + 4 && mainEl.clientWidth > 0) {
+          if (sw <= mainEl.clientWidth + 4) {
             wrap.classList.add('hidden');
           } else {
             wrap.classList.remove('hidden');
           }
         }
+        // Mantener sincronizada la posición actual
+        if (Math.abs(topEl.scrollLeft - mainEl.scrollLeft) > 2) {
+          topEl.scrollLeft = mainEl.scrollLeft;
+        }
       };
+
+      topEl._syncWidthFn = syncWidth;
 
       if (!topEl.dataset.syncBound) {
         topEl.dataset.syncBound = '1';
@@ -13872,18 +13892,36 @@ function doPost(e) {
           if (lockMain) { lockMain = false; return; }
           lockTop = true;
           mainEl.scrollLeft = topEl.scrollLeft;
-        });
+        }, { passive: true });
         mainEl.addEventListener('scroll', () => {
           if (lockTop) { lockTop = false; return; }
           lockMain = true;
           topEl.scrollLeft = mainEl.scrollLeft;
+        }, { passive: true });
+        // Permitir Shift + rueda del mouse para desplazar horizontalmente en PC
+        mainEl.addEventListener('wheel', (ev) => {
+          if (ev.shiftKey && Math.abs(ev.deltaY) > 0 && mainEl.scrollWidth > mainEl.clientWidth) {
+            ev.preventDefault();
+            mainEl.scrollLeft += ev.deltaY;
+          }
+        }, { passive: false });
+        window.addEventListener('resize', () => {
+          if (typeof topEl._syncWidthFn === 'function') topEl._syncWidthFn();
         });
-        window.addEventListener('resize', syncWidth);
+        if (typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver(() => {
+            if (typeof topEl._syncWidthFn === 'function') topEl._syncWidthFn();
+          });
+          ro.observe(tableEl);
+          ro.observe(mainEl);
+        }
       }
       requestAnimationFrame(syncWidth);
+      setTimeout(syncWidth, 120);
     }
 
     function syncAllDualTableScrollbars() {
+      bindDualHorizontalScroll('orders-top-scroll', 'orders-top-scroll-inner', 'orders-main-scroll', 'admin-orders-table');
       bindDualHorizontalScroll('catalog-top-scroll', 'catalog-top-scroll-inner', 'catalog-main-scroll', 'admin-products-table');
       bindDualHorizontalScroll('db-top-scroll', 'db-top-scroll-inner', 'db-main-scroll', 'admin-db-table');
     }
