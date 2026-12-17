@@ -55,9 +55,9 @@
       theme: {
         extend: {
           fontFamily: {
-            heading: ['Outfit', 'sans-serif'],
-            body: ['Outfit', 'sans-serif'],
-            'mono-code': ['ui-monospace', 'monospace']
+            heading: ['Outfit', 'Inter', 'sans-serif'],
+            body: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            'mono-code': ['ui-monospace', 'Consolas', 'monospace']
           },
           colors: {
             brand: {
@@ -85,10 +85,10 @@
     };
   </script>
 
-  <!-- Google Fonts: Outfit -->
+  <!-- Google Fonts: Inter (texto UI nítido en Windows/Mac) + Outfit (títulos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -105,6 +105,14 @@
     }
     .animate-fade-up { animation: fadeUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     .animate-toast { animation: toastSlideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Nitidez tipográfica en pantallas Windows ClearType / LCD estándar */
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      text-rendering: optimizeLegibility;
+    }
+    .font-black { font-weight: 700 !important; }
+    h1.font-black, h2.font-black, h3.font-black, .font-heading.font-black { font-weight: 800 !important; }
   </style>
 </head>
 <body class="bg-[#fcfaf8] text-stone-800 min-h-screen font-body flex flex-col justify-between selection:bg-[#c0826d] selection:text-white relative overflow-x-hidden">
@@ -116,7 +124,7 @@
   <!-- ========================================================================= -->
   <!-- CABECERA FIJA DE CIRCUITO CERRADO (SIN SALIDAS AL RESTO DEL SITIO)        -->
   <!-- ========================================================================= -->
-  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-stone-200/90 shadow-2xs">
+  <header class="sticky top-0 z-40 w-full bg-white border-b border-stone-200 shadow-2xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
       
       <!-- Logo & Identidad (solo hace scroll arriba, no sale de /comprasemanal) -->
@@ -125,9 +133,9 @@
         onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
         class="flex items-center gap-2.5 text-left group cursor-pointer shrink-0"
       >
-        <div class="w-10 h-10 rounded-2xl bg-[#fcf4f0] border border-[#eddcd5] p-1.5 flex items-center justify-center group-hover:scale-105 transition-transform shadow-xs">
+        <div class="w-10 h-10 rounded-2xl bg-[#fcf4f0] border border-[#eddcd5] p-1 flex items-center justify-center group-hover:scale-105 transition-transform shadow-xs">
           <img 
-            src="/public/assets/brand/comunidad_emblem_clean.png" 
+            src="/public/assets/brand/comunidad_emblem_icon.png" 
             onerror="this.onerror=null;this.src='/public/assets/logo_icon.png'" 
             class="w-full h-full object-contain" 
             alt="Elementales Comunidad" 
