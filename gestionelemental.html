@@ -3859,247 +3859,249 @@ function doPost(e) {
   <div id="modal-compiled-products" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
     <div class="bg-white border border-stone-200 rounded-3xl max-w-5xl w-full max-h-[94vh] flex flex-col text-stone-900 shadow-2xl overflow-hidden animate-fade-in">
       
-      <!-- Encabezado del Modal -->
-      <div class="p-4 sm:p-5 border-b border-stone-200 bg-amber-50/40 flex items-start justify-between gap-4 shrink-0">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-800 border border-amber-300 flex items-center justify-center text-2xl font-bold shrink-0 shadow-2xs">
+      <!-- Encabezado Compacto Fijo del Modal -->
+      <div class="px-4 py-3 sm:px-5 sm:py-3.5 border-b border-stone-200 bg-amber-50/40 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-800 border border-amber-300 flex items-center justify-center text-xl font-bold shrink-0 shadow-2xs">
             📋
           </div>
-          <div>
-            <div class="flex flex-wrap items-center gap-2 mb-0.5">
-              <span class="text-[10px] font-black uppercase tracking-wider text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-300 font-mono">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+              <span class="text-[10px] font-black uppercase tracking-wider text-amber-900 bg-amber-100 px-2 py-0.5 rounded-full border border-amber-300 font-mono">
                 Logística & Productores
               </span>
-              <span id="compiled-scope-badge" class="font-mono text-[11px] font-bold text-stone-600 bg-white px-2 py-0.5 rounded-md border border-stone-200">
+              <span id="compiled-scope-badge" class="font-mono text-[10px] font-bold text-stone-600 bg-white px-2 py-0.5 rounded-md border border-stone-200 truncate">
                 Todos los pedidos
               </span>
             </div>
-            <h3 class="font-black text-lg sm:text-xl text-stone-900 font-heading">
+            <h3 class="font-black text-base sm:text-lg text-stone-900 font-heading leading-tight">
               Compilado Consolidado por Producto
             </h3>
-            <p class="text-xs text-stone-500 mt-0.5">
-              Elegí los pedidos o fechas a compilar. Lo que ves acá es exactamente lo que se exporta a Excel, CSV o Impresión.
-            </p>
           </div>
         </div>
-        <button type="button" onclick="closeCompiledProductsModal()" class="text-stone-400 hover:text-stone-700 font-bold text-lg p-1.5 cursor-pointer">✕</button>
+        <button type="button" onclick="closeCompiledProductsModal()" class="text-stone-400 hover:text-stone-700 font-bold text-lg p-1.5 cursor-pointer shrink-0">✕</button>
       </div>
 
-      <!-- Barra de Filtros, Selección de Pedidos y Acciones -->
-      <div class="p-3.5 sm:p-4 border-b border-stone-200 bg-stone-50/70 space-y-3 shrink-0">
-        
-        <!-- Fila 1: Filtros de Carpeta, Fechas, Orden y Botones de Exportación -->
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <!-- Filtro rápido de tienda (oculto cuando se gestiona una única tienda) -->
-            <div id="compiled-filter-container" class="hidden items-center gap-1.5">
-              <div class="inline-flex rounded-xl bg-white border border-stone-300 p-0.5 shadow-2xs" id="compiled-filter-pills">
-                <button type="button" onclick="setCompiledProductsFilter('todos')" id="compiled-pill-todos" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-900 text-white cursor-pointer transition-all">Todos</button>
-                <button type="button" onclick="setCompiledProductsFilter('lunar')" id="compiled-pill-lunar" class="px-2.5 py-1 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900 cursor-pointer transition-all">🌕 Lunar</button>
-                <button type="button" onclick="setCompiledProductsFilter('semanal')" id="compiled-pill-semanal" class="px-2.5 py-1 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900 cursor-pointer transition-all">🌱 Semanal</button>
+      <!-- CUERPO UNIFICADO SCROLLABLE (suben filtros, pedidos, métricas y lista completa sin quedar apretado) -->
+      <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+
+        <!-- Barra de Filtros, Selección de Pedidos y Acciones -->
+        <div class="p-3.5 sm:p-4 border-b border-stone-200 bg-stone-50/70 space-y-2.5">
+          
+          <!-- Fila 1: Filtros de Carpeta, Fechas, Orden y Botones de Exportación -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- Filtro rápido de tienda (oculto cuando se gestiona una única tienda) -->
+              <div id="compiled-filter-container" class="hidden items-center gap-1.5">
+                <div class="inline-flex rounded-xl bg-white border border-stone-300 p-0.5 shadow-2xs" id="compiled-filter-pills">
+                  <button type="button" onclick="setCompiledProductsFilter('todos')" id="compiled-pill-todos" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-900 text-white cursor-pointer transition-all">Todos</button>
+                  <button type="button" onclick="setCompiledProductsFilter('lunar')" id="compiled-pill-lunar" class="px-2.5 py-1 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900 cursor-pointer transition-all">🌕 Lunar</button>
+                  <button type="button" onclick="setCompiledProductsFilter('semanal')" id="compiled-pill-semanal" class="px-2.5 py-1 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900 cursor-pointer transition-all">🌱 Semanal</button>
+                </div>
+              </div>
+
+              <!-- Carpeta / Alcance -->
+              <select id="compiled-folder-select" onchange="onCompiledFolderFilterChange(this.value)" class="px-2.5 py-1.5 rounded-xl bg-white border border-stone-300 text-xs font-bold text-stone-700 outline-none focus:border-emerald-500 cursor-pointer" title="Elegir carpeta o pedidos activos">
+                <option value="active">📥 Solo activos (sin archivar)</option>
+                <option value="all">🗂️ Todos (incl. archivados)</option>
+              </select>
+
+              <!-- Rango de fechas -->
+              <div class="inline-flex items-center gap-1 bg-white border border-stone-300 rounded-xl px-2 py-1 text-xs">
+                <span class="text-stone-400 font-bold text-[10px]">Desde</span>
+                <input type="date" id="compiled-date-from" onchange="onCompiledDateFilterChange()" class="text-xs font-mono text-stone-700 outline-none bg-transparent" />
+                <span class="text-stone-300">→</span>
+                <input type="date" id="compiled-date-to" onchange="onCompiledDateFilterChange()" class="text-xs font-mono text-stone-700 outline-none bg-transparent" />
+              </div>
+
+              <button type="button" onclick="setCompiledThisWeekFilter()" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-bold cursor-pointer transition-all" title="Filtrar solo pedidos desde la apertura de esta semana (sábado)">
+                📅 Esta semana
+              </button>
+              <button type="button" onclick="clearCompiledDateFilter()" id="compiled-clear-dates-btn" class="hidden px-2 py-1.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-700 text-xs font-bold cursor-pointer transition-all" title="Quitar filtro de fechas">
+                ✕ Fechas
+              </button>
+
+              <!-- Orden / Agrupación -->
+              <select id="compiled-sort-select" onchange="onCompiledSortChange(this.value)" class="px-2.5 py-1.5 rounded-xl bg-white border border-stone-300 text-xs font-bold text-stone-700 outline-none focus:border-emerald-500 cursor-pointer" title="Cómo ordenar y agrupar el compilado">
+                <option value="provider">📦 Agrupar por Proveedor</option>
+                <option value="qty">🔢 Mayor Cantidad</option>
+                <option value="alpha">🔤 Alfabético (A-Z)</option>
+              </select>
+            </div>
+
+            <!-- Acciones del Compilado: Copiar Texto, .TXT, Excel (.csv) e Imprimir -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button 
+                type="button" 
+                onclick="copyCompiledProductsPlainText()" 
+                class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-bold text-xs shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer"
+                title="Copiar texto limpio listo para pegar en WhatsApp o Bloc de Notas"
+              >
+                <span>📋</span>
+                <span>Copiar Texto</span>
+              </button>
+              <button 
+                type="button" 
+                onclick="exportCompiledProductsTXT()" 
+                class="px-3 py-1.5 rounded-xl bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 font-bold text-xs shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer"
+                title="Descargar archivo de texto (.txt) limpio para leer en Bloc de Notas"
+              >
+                <span>📄</span>
+                <span>Texto (.txt)</span>
+              </button>
+              <button 
+                type="button" 
+                onclick="exportCompiledProductsCSV()" 
+                class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer"
+                title="Descargar planilla CSV para abrir en Excel o Google Sheets"
+              >
+                <span>📊</span>
+                <span>Excel (.csv)</span>
+              </button>
+              <button 
+                type="button" 
+                onclick="printCompiledProductsReport()" 
+                class="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-900 text-white font-bold text-xs shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer"
+                title="Imprimir o guardar en PDF planilla para mesa de armado"
+              >
+                <span>🖨️</span>
+                <span>Imprimir</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Fila 2: Selector Directo de Pedidos Incluidos (Checkboxes por pedido) -->
+          <div class="bg-white border border-stone-200 rounded-2xl p-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span id="compiled-orders-selector-label" class="text-[11px] font-black text-stone-700 uppercase tracking-wide flex items-center gap-1.5">
+                <span>🧾 Pedidos incluidos en el compilado:</span>
+                <span id="compiled-selected-orders-count" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[10px]">0 / 0</span>
+              </span>
+              <div class="flex items-center gap-1.5 text-[11px]">
+                <button type="button" onclick="selectAllCompiledOrders(true)" class="px-2 py-0.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold cursor-pointer">✓ Marcar todos</button>
+                <button type="button" onclick="selectAllCompiledOrders(false)" class="px-2 py-0.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold cursor-pointer">✕ Ninguno</button>
               </div>
             </div>
-
-            <!-- Carpeta / Alcance -->
-            <select id="compiled-folder-select" onchange="onCompiledFolderFilterChange(this.value)" class="px-2.5 py-1.5 rounded-xl bg-white border border-stone-300 text-xs font-bold text-stone-700 outline-none focus:border-emerald-500 cursor-pointer" title="Elegir carpeta o pedidos activos">
-              <option value="active">📥 Solo activos (sin archivar)</option>
-              <option value="all">🗂️ Todos (incl. archivados)</option>
-            </select>
-
-            <!-- Rango de fechas -->
-            <div class="inline-flex items-center gap-1 bg-white border border-stone-300 rounded-xl px-2 py-1 text-xs">
-              <span class="text-stone-400 font-bold text-[10px]">Desde</span>
-              <input type="date" id="compiled-date-from" onchange="onCompiledDateFilterChange()" class="text-xs font-mono text-stone-700 outline-none bg-transparent" />
-              <span class="text-stone-300">→</span>
-              <input type="date" id="compiled-date-to" onchange="onCompiledDateFilterChange()" class="text-xs font-mono text-stone-700 outline-none bg-transparent" />
+            <div id="compiled-orders-chips" class="flex flex-wrap gap-1.5">
+              <!-- Chips de pedidos renderizados dinámicamente -->
             </div>
-
-            <button type="button" onclick="setCompiledThisWeekFilter()" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-bold cursor-pointer transition-all" title="Filtrar solo pedidos desde la apertura de esta semana (sábado)">
-              📅 Esta semana
-            </button>
-            <button type="button" onclick="clearCompiledDateFilter()" id="compiled-clear-dates-btn" class="hidden px-2 py-1.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-700 text-xs font-bold cursor-pointer transition-all" title="Quitar filtro de fechas">
-              ✕ Fechas
-            </button>
-
-            <!-- Orden / Agrupación -->
-            <select id="compiled-sort-select" onchange="onCompiledSortChange(this.value)" class="px-2.5 py-1.5 rounded-xl bg-white border border-stone-300 text-xs font-bold text-stone-700 outline-none focus:border-emerald-500 cursor-pointer" title="Cómo ordenar y agrupar el compilado">
-              <option value="provider">📦 Agrupar por Proveedor</option>
-              <option value="qty">🔢 Mayor Cantidad</option>
-              <option value="alpha">🔤 Alfabético (A-Z)</option>
-            </select>
           </div>
 
-          <!-- Acciones del Compilado: Copiar Texto, .TXT, Excel (.csv) e Imprimir -->
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button 
-              type="button" 
-              onclick="copyCompiledProductsPlainText()" 
-              class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-bold text-xs shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer"
-              title="Copiar texto limpio listo para pegar en WhatsApp o Bloc de Notas"
+        </div>
+
+        <!-- Resumen Numérico Superior -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 px-4 sm:px-5 py-2.5 bg-stone-100/60 border-b border-stone-200 text-center text-xs">
+          <div>
+            <span class="text-[10px] text-stone-400 font-bold uppercase tracking-wider block font-mono">Pedidos Elegidos</span>
+            <span id="compiled-metric-orders-count" class="font-black text-stone-900 text-base font-heading">0</span>
+          </div>
+          <div>
+            <span class="text-[10px] text-stone-400 font-bold uppercase tracking-wider block font-mono">Alimentos Diferentes</span>
+            <span id="compiled-metric-foods-count" class="font-black text-stone-900 text-base font-heading">0</span>
+          </div>
+          <div>
+            <span class="text-[10px] text-stone-400 font-bold uppercase tracking-wider block font-mono">Unidades / Kilos</span>
+            <span id="compiled-metric-total-units" class="font-black text-amber-800 text-base font-heading">0</span>
+          </div>
+          <div>
+            <span class="text-[10px] text-stone-400 font-bold uppercase tracking-wider block font-mono">Subtotal Productos</span>
+            <span id="compiled-metric-total-money" class="font-black text-emerald-800 text-base font-heading">$0</span>
+          </div>
+        </div>
+
+        <!-- Pestañas de Vista (Sticky arriba al scrollear para cambiar de vista en cualquier momento) -->
+        <div class="sticky top-0 z-10 px-4 sm:px-5 pt-2.5 pb-0 bg-white/95 backdrop-blur-sm border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
+          <div class="flex items-center gap-1.5 overflow-x-auto">
+            <button
+              type="button"
+              id="compiled-tab-btn-suppliers"
+              onclick="setCompiledViewTab('suppliers')"
+              class="px-3.5 py-2 rounded-t-xl text-xs font-black border-b-2 border-emerald-600 text-emerald-900 bg-emerald-50/70 cursor-pointer transition-all whitespace-nowrap flex items-center gap-1.5"
+            >
+              <span>🛒</span>
+              <span>Qué pedir a cada proveedor</span>
+              <span id="compiled-tab-suppliers-badge" class="px-1.5 py-0.5 rounded-full bg-emerald-600 text-white font-mono text-[10px]">0</span>
+            </button>
+            <button
+              type="button"
+              id="compiled-tab-btn-table"
+              onclick="setCompiledViewTab('table')"
+              class="px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-stone-900 hover:bg-stone-50 cursor-pointer transition-all whitespace-nowrap flex items-center gap-1.5"
             >
               <span>📋</span>
-              <span>Copiar Texto</span>
+              <span>Tabla Completa por Producto</span>
             </button>
-            <button 
-              type="button" 
-              onclick="exportCompiledProductsTXT()" 
-              class="px-3 py-1.5 rounded-xl bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 font-bold text-xs shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer"
-              title="Descargar archivo de texto (.txt) limpio para leer en Bloc de Notas"
+            <button
+              type="button"
+              id="compiled-tab-btn-bags"
+              onclick="setCompiledViewTab('bags')"
+              class="px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-stone-900 hover:bg-stone-50 cursor-pointer transition-all whitespace-nowrap flex items-center gap-1.5"
             >
-              <span>📄</span>
-              <span>Texto (.txt)</span>
+              <span>🧺</span>
+              <span>Armado por Vecin@</span>
             </button>
-            <button 
-              type="button" 
-              onclick="exportCompiledProductsCSV()" 
-              class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer"
-              title="Descargar planilla CSV para abrir en Excel o Google Sheets"
+          </div>
+          <div id="compiled-supplier-override-reset-wrap" class="hidden pb-1.5">
+            <button
+              type="button"
+              onclick="resetCompiledProviderOverrides()"
+              class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-600 text-[11px] font-bold cursor-pointer"
+              title="Volver todos los productos a su proveedor original"
             >
-              <span>📊</span>
-              <span>Excel (.csv)</span>
-            </button>
-            <button 
-              type="button" 
-              onclick="printCompiledProductsReport()" 
-              class="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-900 text-white font-bold text-xs shadow-2xs transition-all flex items-center gap-1.5 cursor-pointer"
-              title="Imprimir o guardar en PDF planilla para mesa de armado"
-            >
-              <span>🖨️</span>
-              <span>Imprimir</span>
+              ↺ Restablecer proveedores
             </button>
           </div>
         </div>
 
-        <!-- Fila 2: Selector Directo de Pedidos Incluidos (Checkboxes por pedido) -->
-        <div class="bg-white border border-stone-200 rounded-2xl p-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <span id="compiled-orders-selector-label" class="text-[11px] font-black text-stone-700 uppercase tracking-wide flex items-center gap-1.5">
-              <span>🧾 Pedidos incluidos en el compilado:</span>
-              <span id="compiled-selected-orders-count" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[10px]">0 / 0</span>
-            </span>
-            <div class="flex items-center gap-1.5 text-[11px]">
-              <button type="button" onclick="selectAllCompiledOrders(true)" class="px-2 py-0.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold cursor-pointer">✓ Marcar todos</button>
-              <button type="button" onclick="selectAllCompiledOrders(false)" class="px-2 py-0.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold cursor-pointer">✕ Ninguno</button>
+        <!-- Contenido de la Vista Activa -->
+        <div class="p-4 sm:p-5 space-y-4">
+
+          <!-- VISTA 1: QUÉ PEDIR A CADA PROVEEDOR (Tarjetas directas con kilos/unidades consolidadas + WhatsApp) -->
+          <div id="compiled-view-suppliers" class="space-y-4">
+            <div id="compiled-suppliers-cards-container" class="space-y-4">
+              <!-- Renderizado dinámico por proveedor -->
             </div>
           </div>
-          <div id="compiled-orders-chips" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto pr-1">
-            <!-- Chips de pedidos renderizados dinámicamente -->
+
+          <!-- VISTA 2: TABLA COMPLETA POR PRODUCTO -->
+          <div id="compiled-view-table" class="hidden">
+            <div class="border border-stone-200 rounded-2xl overflow-x-auto shadow-xs bg-white">
+              <table class="w-full text-xs text-left border-collapse min-w-[680px]">
+                <thead>
+                  <tr class="bg-stone-50 border-b border-stone-200 text-[10px] font-black uppercase tracking-wider text-stone-500">
+                    <th class="py-3 px-3 w-10 text-center">#</th>
+                    <th class="py-3 px-3">Alimento / Producto Solicitado</th>
+                    <th class="py-3 px-3">Proveedor / Cat.</th>
+                    <th class="py-3 px-3 text-center font-bold">Cantidad Total</th>
+                    <th class="py-3 px-3 text-right">Monto Acumulado</th>
+                    <th class="py-3 px-4">Pedidos & Vecin@s</th>
+                  </tr>
+                </thead>
+                <tbody id="compiled-products-tbody" class="divide-y divide-stone-100">
+                  <!-- Renderizado dinámico -->
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
 
-      </div>
-
-      <!-- Resumen Numérico Superior -->
-      <div class="grid grid-cols-4 gap-2 px-5 py-2.5 bg-stone-100/50 border-b border-stone-200 text-center text-xs shrink-0">
-        <div>
-          <span class="text-[10px] text-stone-400 font-bold uppercase tracking-wider block font-mono">Pedidos Elegidos</span>
-          <span id="compiled-metric-orders-count" class="font-black text-stone-900 text-base font-heading">0</span>
-        </div>
-        <div>
-          <span class="text-[10px] text-stone-400 font-bold uppercase tracking-wider block font-mono">Alimentos Diferentes</span>
-          <span id="compiled-metric-foods-count" class="font-black text-stone-900 text-base font-heading">0</span>
-        </div>
-        <div>
-          <span class="text-[10px] text-stone-400 font-bold uppercase tracking-wider block font-mono">Unidades / Kilos</span>
-          <span id="compiled-metric-total-units" class="font-black text-amber-800 text-base font-heading">0</span>
-        </div>
-        <div>
-          <span class="text-[10px] text-stone-400 font-bold uppercase tracking-wider block font-mono">Subtotal Productos</span>
-          <span id="compiled-metric-total-money" class="font-black text-emerald-800 text-base font-heading">$0</span>
-        </div>
-      </div>
-
-      <!-- Pestañas de Vista del Compilado (Qué pedir por proveedor / Tabla completa / Bolsas por vecin@) -->
-      <div class="px-4 sm:px-5 pt-2.5 pb-0 bg-white border-b border-stone-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <div class="flex items-center gap-1.5 overflow-x-auto">
-          <button
-            type="button"
-            id="compiled-tab-btn-suppliers"
-            onclick="setCompiledViewTab('suppliers')"
-            class="px-3.5 py-2 rounded-t-xl text-xs font-black border-b-2 border-emerald-600 text-emerald-900 bg-emerald-50/70 cursor-pointer transition-all whitespace-nowrap flex items-center gap-1.5"
-          >
-            <span>🛒</span>
-            <span>Qué pedir a cada proveedor</span>
-            <span id="compiled-tab-suppliers-badge" class="px-1.5 py-0.5 rounded-full bg-emerald-600 text-white font-mono text-[10px]">0</span>
-          </button>
-          <button
-            type="button"
-            id="compiled-tab-btn-table"
-            onclick="setCompiledViewTab('table')"
-            class="px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-stone-900 hover:bg-stone-50 cursor-pointer transition-all whitespace-nowrap flex items-center gap-1.5"
-          >
-            <span>📋</span>
-            <span>Tabla Completa por Producto</span>
-          </button>
-          <button
-            type="button"
-            id="compiled-tab-btn-bags"
-            onclick="setCompiledViewTab('bags')"
-            class="px-3.5 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-stone-900 hover:bg-stone-50 cursor-pointer transition-all whitespace-nowrap flex items-center gap-1.5"
-          >
-            <span>🧺</span>
-            <span>Armado por Vecin@</span>
-          </button>
-        </div>
-        <div id="compiled-supplier-override-reset-wrap" class="hidden pb-1.5">
-          <button
-            type="button"
-            onclick="resetCompiledProviderOverrides()"
-            class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-600 text-[11px] font-bold cursor-pointer"
-            title="Volver todos los productos a su proveedor original"
-          >
-            ↺ Restablecer proveedores
-          </button>
-        </div>
-      </div>
-
-      <!-- Contenido Scrollable del Compilado -->
-      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
-
-        <!-- VISTA 1: QUÉ PEDIR A CADA PROVEEDOR (Tarjetas directas con kilos/unidades consolidadas + WhatsApp) -->
-        <div id="compiled-view-suppliers" class="space-y-4">
-          <div id="compiled-suppliers-cards-container" class="space-y-4">
-            <!-- Renderizado dinámico por proveedor -->
+          <!-- VISTA 3: ARMADO DE BOLSAS POR VECIN@ -->
+          <div id="compiled-view-bags" class="hidden space-y-3">
+            <div id="compiled-bags-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <!-- Renderizado dinámico por vecin@ -->
+            </div>
           </div>
-        </div>
 
-        <!-- VISTA 2: TABLA COMPLETA POR PRODUCTO -->
-        <div id="compiled-view-table" class="hidden">
-          <div class="border border-stone-200 rounded-2xl overflow-hidden shadow-xs bg-white">
-            <table class="w-full text-xs text-left border-collapse min-w-[680px]">
-              <thead>
-                <tr class="bg-stone-50 border-b border-stone-200 text-[10px] font-black uppercase tracking-wider text-stone-500">
-                  <th class="py-3 px-3 w-10 text-center">#</th>
-                  <th class="py-3 px-3">Alimento / Producto Solicitado</th>
-                  <th class="py-3 px-3">Proveedor / Cat.</th>
-                  <th class="py-3 px-3 text-center font-bold">Cantidad Total</th>
-                  <th class="py-3 px-3 text-right">Monto Acumulado</th>
-                  <th class="py-3 px-4">Pedidos & Vecin@s</th>
-                </tr>
-              </thead>
-              <tbody id="compiled-products-tbody" class="divide-y divide-stone-100">
-                <!-- Renderizado dinámico -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- VISTA 3: ARMADO DE BOLSAS POR VECIN@ -->
-        <div id="compiled-view-bags" class="hidden space-y-3">
-          <div id="compiled-bags-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <!-- Renderizado dinámico por vecin@ -->
-          </div>
         </div>
 
       </div>
 
       <!-- Pie del Modal -->
-      <div class="p-3.5 sm:p-4 border-t border-stone-200 bg-stone-50 flex items-center justify-between text-xs text-stone-500 shrink-0">
-        <span id="compiled-footer-summary">Calculado en base a los pedidos seleccionados</span>
+      <div class="px-4 py-2.5 sm:px-5 sm:py-3 border-t border-stone-200 bg-stone-50 flex items-center justify-between gap-2 text-xs text-stone-500 shrink-0">
+        <span id="compiled-footer-summary" class="truncate">Calculado en base a los pedidos seleccionados</span>
         <button 
           type="button" 
           onclick="closeCompiledProductsModal()" 
-          class="px-4 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold cursor-pointer transition-all"
+          class="px-4 py-1.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold cursor-pointer transition-all shrink-0"
         >
           Cerrar
         </button>
