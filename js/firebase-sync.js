@@ -2780,6 +2780,159 @@
       }
     },
 
+    // -----------------------------------------------------------------------
+    // 8.D CONTABILIDAD Y GESTIÓN ECONÓMICA (FIRESTORE + GOOGLE SHEETS CONTABILIDAD)
+    // -----------------------------------------------------------------------
+    async saveAccountingMovement(movement) {
+      if (!movement) return { success: false, error: 'Movimiento vacío' };
+      const movId = String(movement.id || ('MOV-' + Date.now().toString(36).toUpperCase())).trim();
+      const payload = this.cleanData({
+        ...movement,
+        id: movId,
+        updatedAt: Date.now(),
+        createdAt: Number(movement.createdAt || Date.now())
+      });
+
+      // 1. Enviar al Webhook de Google Sheets (CONTABILIDAD) en paralelo
+      const webhookUrl = this.sheetsWebhookUrl || DEFAULT_SHEETS_WEBHOOK_URL;
+      const sheetPromise = (webhookUrl && webhookUrl.startsWith('http'))
+        ? fetch(webhookUrl, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'upsert_accounting_movement', movement: payload })
+          }).then(async r => {
+            try { return JSON.parse(await r.text()); } catch (e) { return null; }
+          }).catch(() => null)
+        : Promise.resolve(null);
+
+      // 2. Guardar en Firestore colección 'contabilidad'
+      let cloudSaved = false;
+      if (this.init() && this.db) {
+        try {
+          await this.db.collection('contabilidad').doc(movId).set(payload, { merge: true });
+          cloudSaved = true;
+        } catch (err) {
+          console.warn('[Contabilidad] Error guardando movimiento en Firestore:', err);
+        }
+      }
+      const sheetRes = await Promise.race([sheetPromise, new Promise(r => setTimeout(() => r(null), 3500))]);
+      return {
+        success: cloudSaved || Boolean(sheetRes && sheetRes.result === 'success'),
+        id: movId,
+        cloudSaved,
+        sheetSynced: Boolean(sheetRes && sheetRes.result === 'success'),
+        movement: payload
+      };
+    },
+
+    async deleteAccountingMovement(movementId, existingMovement) {
+      const movId = String(movementId || '').trim();
+      if (!movId) return { success: false };
+      if (this.init() && this.db) {
+        try {
+          await this.db.collection('contabilidad').doc(movId).delete();
+        } catch (err) {
+          console.warn('[Contabilidad] Error eliminando en Firestore:', err);
+        }
+      }
+      if (existingMovement) {
+        const webhookUrl = this.sheetsWebhookUrl || DEFAULT_SHEETS_WEBHOOK_URL;
+        if (webhookUrl && webhookUrl.startsWith('http')) {
+          fetch(webhookUrl, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'upsert_accounting_movement',
+              movement: { ...existingMovement, id: movId, estado: 'Anulado' }
+            })
+          }).catch(() => {});
+        }
+      }
+      return { success: true };
+    },
+
+    listenToAccountingMovements(onUpdateCallback, onErrorCallback) {
+      if (!this.init() || !this.db) return null;
+      try {
+        return this.db.collection('contabilidad').onSnapshot(snap => {
+          const list = [];
+          snap.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
+          list.sort((a, b) => String(b.isoDate || '').localeCompare(String(a.isoDate || '')) || (Number(b.createdAt || 0) - Number(a.createdAt || 0)));
+          if (typeof onUpdateCallback === 'function') onUpdateCallback(list);
+        }, err => {
+          console.warn('[Contabilidad] Error escuchando movimientos:', err);
+          if (typeof onErrorCallback === 'function') onErrorCallback(err);
+        });
+      } catch (err) {
+        console.warn('[Contabilidad] Excepción suscribiendo movimientos:', err);
+        return null;
+      }
+    },
+
+    async syncAllAccountingToSheetsWebhook(movements) {
+      if (!Array.isArray(movements) || movements.length === 0) {
+        return { success: false, error: 'No hay movimientos contables para sincronizar.' };
+      }
+      const webhookUrl = this.sheetsWebhookUrl || DEFAULT_SHEETS_WEBHOOK_URL;
+      if (!webhookUrl || !webhookUrl.startsWith('http')) {
+        return { success: false, error: 'No hay URL de Webhook configurada.' };
+      }
+      try {
+        const resp = await fetch(webhookUrl, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'sync_all_accounting', movements: movements.map(m => this.cleanData(m)) })
+        });
+        const raw = await resp.text();
+        let parsed = null;
+        try { parsed = JSON.parse(raw); } catch (e) { parsed = null; }
+        if (!resp.ok || !parsed || parsed.result !== 'success' || !parsed.data || parsed.data.sheet !== 'CONTABILIDAD') {
+          return {
+            success: false,
+            error: 'Actualizá el Código Apps Script (Extensiones → Apps Script → pegar código nuevo → Implementar → Nueva versión) para habilitar la escritura automática en CONTABILIDAD.'
+          };
+        }
+        return { success: true, data: parsed.data };
+      } catch (err) {
+        return { success: false, error: err.message || String(err) };
+      }
+    },
+
+    async fetchAccountingFromGoogleSheet(spreadsheetId) {
+      const rows = await this.fetchGvizTable(spreadsheetId, 'CONTABILIDAD', 'select A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P');
+      const list = [];
+      rows.forEach((row) => {
+        const cells = (row && Array.isArray(row.c)) ? row.c : [];
+        const val = (i) => (cells[i] && cells[i].v !== undefined && cells[i].v !== null) ? cells[i].v : '';
+        const id = String(val(0) || '').trim();
+        const isoDate = String(val(1) || '').trim();
+        if (!id || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return;
+        list.push({
+          id,
+          isoDate,
+          dateAr: String(val(2) || '').trim(),
+          timeStr: String(val(3) || '').trim(),
+          tipo: String(val(4) || 'Ingreso').trim(),
+          canal: String(val(5) || '').trim(),
+          categoria: String(val(6) || '').trim(),
+          contraparte: String(val(7) || '').trim(),
+          concepto: String(val(8) || '').trim(),
+          medioPago: String(val(9) || '').trim(),
+          ingreso: this.parseSheetNumber(val(10)),
+          egreso: this.parseSheetNumber(val(11)),
+          gestion: this.parseSheetNumber(val(12)),
+          nodo: String(val(13) || '').trim(),
+          estado: String(val(14) || '').trim(),
+          notas: String(val(15) || '').trim(),
+          _fromSheet: true
+        });
+      });
+      return list;
+    },
+
         // -----------------------------------------------------------------------
     // 9. EVENTOS INTERNOS DEL NAVEGADOR
     // -----------------------------------------------------------------------

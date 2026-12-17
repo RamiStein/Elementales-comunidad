@@ -895,7 +895,7 @@
           class="p-4 rounded-2xl bg-[#fcfaf8] hover:bg-[#fcf4f0] border border-stone-200/90 hover:border-[#eddcd5] text-left transition-all group cursor-pointer"
         >
           <span class="text-2xl block mb-1">💰</span>
-          <span class="text-xs font-black text-stone-900 group-hover:text-[#a6634f] block">Caja Chica & Finanzas</span>
+          <span class="text-xs font-black text-stone-900 group-hover:text-[#a6634f] block">Contabilidad & Finanzas</span>
           <span class="text-[11px] text-stone-500 block mt-0.5">Aportes y balances</span>
         </button>
 
@@ -2148,47 +2148,326 @@
     </div>
 
     <!-- ======================================================================= -->
-    <!-- TAB 6: CAJA CHICA & FINANZAS                                            -->
+    <!-- TAB 6: CONTABILIDAD & GESTIÓN ECONÓMICA (LIBRO DIARIO EN VIVO)         -->
     <!-- ======================================================================= -->
-    <div id="admin-panel-finanzas" class="admin-panel-content hidden space-y-6">
-      
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        
-        <div class="bg-gradient-to-br from-emerald-50 to-white border border-emerald-200 rounded-3xl p-6 shadow-xs">
-          <span class="text-xs font-bold text-emerald-800 block mb-1">Ingresos Totales (Ciclo Actual)</span>
-          <span id="fin-total-inflow" class="text-3xl font-black text-emerald-900 font-heading">$0</span>
-          <p class="text-[11px] text-stone-500 mt-2">Monto recaudado de todos los pedidos confirmados</p>
-        </div>
+    <div id="admin-panel-finanzas" class="admin-panel-content hidden space-y-5">
 
-        <div class="bg-gradient-to-br from-amber-50 to-white border border-amber-200 rounded-3xl p-6 shadow-xs">
-          <span class="text-xs font-bold text-amber-800 block mb-1">Liquidación Productores (75%)</span>
-          <span id="fin-producer-payout" class="text-3xl font-black text-amber-900 font-heading">$0</span>
-          <p class="text-[11px] text-stone-500 mt-2">Pago directo para quintas campesinas y cooperativas</p>
+      <!-- Encabezado Económico + Acciones -->
+      <div class="bg-gradient-to-br from-[#1c3124] via-emerald-950 to-stone-900 text-white rounded-3xl p-5 sm:p-6 shadow-md">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-400/40 text-emerald-200 font-mono text-[10px] font-black uppercase tracking-wider">
+                ● Libro Diario Automático
+              </span>
+              <span class="text-[11px] text-emerald-200/80 font-mono">Todos los canales · Sincronizado con Excel CONTABILIDAD</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black font-heading tracking-tight">
+              📊 Contabilidad & Gestión Económica
+            </h3>
+            <p class="text-xs sm:text-sm text-emerald-100/80 mt-1 max-w-2xl">
+              Consolida automáticamente Compra Semanal, Mostrador, Tienda del Nodo, Compra Lunar y tus pagos a proveedores o gastos diarios, ordenado día por día.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onclick="openNewAccountingMovementModal()"
+              class="px-4 py-2.5 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-black text-xs shadow-sm cursor-pointer transition-all active:scale-95 flex items-center gap-1.5"
+            >
+              <span>➕</span>
+              <span>Registrar Movimiento</span>
+            </button>
+            <button
+              type="button"
+              id="btn-sync-accounting-sheet"
+              onclick="syncAllAccountingToExcelUI()"
+              class="px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs cursor-pointer transition-all flex items-center gap-1.5"
+              title="Enviar todos los movimientos visibles a la solapa CONTABILIDAD del Excel"
+            >
+              <span>🔄</span>
+              <span>Sincronizar Excel</span>
+            </button>
+            <button
+              type="button"
+              onclick="exportAccountingCSV()"
+              class="px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs cursor-pointer transition-all flex items-center gap-1.5"
+              title="Descargar libro diario filtrado en CSV para Excel"
+            >
+              <span>📥</span>
+              <span>CSV</span>
+            </button>
+            <a
+              href="https://docs.google.com/spreadsheets/d/1DgNJUNT3HiWlExjDQiVtIMVhQgp4GdWIvFi3qZrTFi8/edit?gid=1483758499#gid=1483758499"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-2.5 rounded-2xl bg-amber-300/20 hover:bg-amber-300/30 border border-amber-300/40 text-amber-100 font-bold text-xs text-decoration-none transition-all flex items-center gap-1.5"
+            >
+              <span>📑</span>
+              <span>Abrir CONTABILIDAD ↗</span>
+            </a>
+          </div>
         </div>
-
-        <div class="bg-gradient-to-br from-blue-50 to-white border border-blue-200 rounded-3xl p-6 shadow-xs">
-          <span class="text-xs font-bold text-blue-800 block mb-1">Fondo Barrial del Nodo (25%)</span>
-          <span id="fin-node-fund" class="text-3xl font-black text-blue-900 font-heading">$0</span>
-          <p class="text-[11px] text-stone-500 mt-2">Destinado a logística, herramientas y proyectos elegidos por voto</p>
-        </div>
-
       </div>
 
-      <!-- Métodos de Cobro y Datos Bancarios -->
-      <div class="bg-white border border-stone-200 rounded-3xl p-6 shadow-xs">
-        <h4 class="text-base font-black text-stone-900 mb-3 font-heading">Datos de Cobranza del Nodo</h4>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-          <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200">
-            <span class="text-stone-500 block font-bold mb-1">Alias Mercado Pago / CVU:</span>
+      <!-- KPIs Económicos en Vivo (4 tarjetas) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="bg-gradient-to-br from-emerald-50 to-white border border-emerald-200 rounded-3xl p-5 shadow-xs">
+          <span class="text-[11px] font-black uppercase tracking-wider text-emerald-800 block mb-1">💚 Ingresos Totales</span>
+          <span id="fin-total-inflow" class="text-2xl sm:text-3xl font-black text-emerald-950 font-heading">$0</span>
+          <p id="fin-inflow-sub" class="text-[11px] text-stone-500 mt-1.5 font-mono">0 movimientos · Pendiente: $0</p>
+        </div>
+
+        <div class="bg-gradient-to-br from-rose-50 to-white border border-rose-200 rounded-3xl p-5 shadow-xs">
+          <span class="text-[11px] font-black uppercase tracking-wider text-rose-800 block mb-1">🔴 Egresos / Pagos</span>
+          <span id="fin-producer-payout" class="text-2xl sm:text-3xl font-black text-rose-900 font-heading">$0</span>
+          <p id="fin-outflow-sub" class="text-[11px] text-stone-500 mt-1.5 font-mono">Proveedores, nafta y gastos</p>
+        </div>
+
+        <div class="bg-gradient-to-br from-blue-50 to-white border border-blue-200 rounded-3xl p-5 shadow-xs">
+          <span class="text-[11px] font-black uppercase tracking-wider text-blue-800 block mb-1">🏦 Saldo Neto en Caja</span>
+          <span id="fin-net-balance" class="text-2xl sm:text-3xl font-black text-blue-950 font-heading">$0</span>
+          <p id="fin-cash-split-sub" class="text-[11px] text-stone-500 mt-1.5 font-mono">💵 Ef.: $0 · 💳 Dig.: $0</p>
+        </div>
+
+        <div class="bg-gradient-to-br from-amber-50 to-white border border-amber-200 rounded-3xl p-5 shadow-xs">
+          <span class="text-[11px] font-black uppercase tracking-wider text-amber-800 block mb-1">🌿 Gestión / Aportes</span>
+          <span id="fin-node-fund" class="text-2xl sm:text-3xl font-black text-amber-950 font-heading">$0</span>
+          <p id="fin-mgmt-sub" class="text-[11px] text-stone-500 mt-1.5 font-mono">21% compra conjunta y aportes</p>
+        </div>
+      </div>
+
+      <!-- Barra de Filtros Contables -->
+      <div class="bg-white border border-stone-200 rounded-3xl p-4 shadow-xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <!-- Periodo rápido -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="setAccountingPeriod('today')" id="acc-period-today" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer transition-all">Hoy</button>
+            <button type="button" onclick="setAccountingPeriod('week')" id="acc-period-week" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer transition-all">Últimos 7 días</button>
+            <button type="button" onclick="setAccountingPeriod('month')" id="acc-period-month" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer transition-all">Este mes</button>
+            <button type="button" onclick="setAccountingPeriod('all')" id="acc-period-all" class="px-3 py-1.5 rounded-xl text-xs font-black bg-stone-900 text-white cursor-pointer transition-all">Todo</button>
+
+            <div class="inline-flex items-center gap-1 bg-stone-50 border border-stone-200 rounded-xl px-2 py-1 text-xs">
+              <input type="date" id="acc-date-from" onchange="onAccountingCustomDateChange()" class="text-xs font-mono text-stone-700 bg-transparent outline-none" />
+              <span class="text-stone-400">→</span>
+              <input type="date" id="acc-date-to" onchange="onAccountingCustomDateChange()" class="text-xs font-mono text-stone-700 bg-transparent outline-none" />
+            </div>
+          </div>
+
+          <label class="inline-flex items-center gap-1.5 text-xs font-bold text-stone-600 cursor-pointer select-none">
+            <input type="checkbox" id="acc-hide-tests" checked onchange="renderAdminFinances()" class="w-4 h-4 rounded border-stone-300 accent-emerald-700 cursor-pointer" />
+            <span>Ocultar pedidos de prueba</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+          <input
+            type="text"
+            id="acc-search-input"
+            oninput="renderAdminFinances()"
+            placeholder="🔍 Buscar cliente, proveedor, concepto o ID..."
+            class="px-3 py-2 rounded-xl bg-stone-50 border border-stone-200 focus:border-emerald-500 focus:bg-white text-xs font-medium outline-none"
+          />
+          <select id="acc-filter-channel" onchange="renderAdminFinances()" class="px-3 py-2 rounded-xl bg-stone-50 border border-stone-200 text-xs font-bold text-stone-700 outline-none cursor-pointer">
+            <option value="all">🌐 Todos los canales</option>
+            <option value="Compra Semanal">🥦 Compra Semanal</option>
+            <option value="Mostrador">🏪 Mostrador</option>
+            <option value="Tienda Nodo">🛍️ Tienda Nodo</option>
+            <option value="Compra Lunar">🌕 Compra Lunar / Oliva / Frut.</option>
+            <option value="Pago Proveedor">📦 Pagos a Proveedores</option>
+            <option value="Gasto">⛽ Gastos / Nafta / Operativos</option>
+          </select>
+          <select id="acc-filter-type" onchange="renderAdminFinances()" class="px-3 py-2 rounded-xl bg-stone-50 border border-stone-200 text-xs font-bold text-stone-700 outline-none cursor-pointer">
+            <option value="all">↕️ Ingresos y Egresos</option>
+            <option value="Ingreso">💚 Solo Ingresos</option>
+            <option value="Egreso">🔴 Solo Egresos</option>
+          </select>
+          <select id="acc-filter-payment" onchange="renderAdminFinances()" class="px-3 py-2 rounded-xl bg-stone-50 border border-stone-200 text-xs font-bold text-stone-700 outline-none cursor-pointer">
+            <option value="all">💳 Todos los medios de pago</option>
+            <option value="efectivo">💵 Efectivo</option>
+            <option value="transferencia">📲 Transferencia / Alias / MP</option>
+            <option value="tarjeta">💳 Tarjeta</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Pestañas de Vista Contable -->
+      <div class="bg-white border border-stone-200 rounded-3xl shadow-xs overflow-hidden">
+        <div class="px-4 pt-3 bg-stone-50 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 overflow-x-auto">
+            <button type="button" id="acc-tab-btn-daily" onclick="setAccountingViewTab('daily')" class="px-4 py-2 rounded-t-xl text-xs font-black border-b-2 border-emerald-600 text-emerald-950 bg-white cursor-pointer whitespace-nowrap">📅 Resumen por Día</button>
+            <button type="button" id="acc-tab-btn-ledger" onclick="setAccountingViewTab('ledger')" class="px-4 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-stone-900 cursor-pointer whitespace-nowrap">📒 Todos los Movimientos</button>
+            <button type="button" id="acc-tab-btn-channels" onclick="setAccountingViewTab('channels')" class="px-4 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-stone-900 cursor-pointer whitespace-nowrap">📊 Por Canal y Medio de Pago</button>
+          </div>
+          <span id="acc-sync-status-label" class="text-[11px] font-mono text-stone-500 pb-2">Cargando libro diario...</span>
+        </div>
+
+        <!-- Vista 1: Resumen Diario (Agrupado por Día) -->
+        <div id="acc-view-daily" class="p-4 sm:p-5 space-y-3">
+          <div id="acc-daily-cards-container" class="space-y-3">
+            <!-- Renderizado dinámico por día -->
+          </div>
+        </div>
+
+        <!-- Vista 2: Tabla Completa de Movimientos -->
+        <div id="acc-view-ledger" class="hidden overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[820px]">
+            <thead>
+              <tr class="bg-stone-50 border-b border-stone-200 text-[10px] font-black uppercase tracking-wider text-stone-500">
+                <th class="py-3 px-3">Fecha / Hora</th>
+                <th class="py-3 px-3">Tipo</th>
+                <th class="py-3 px-3">Canal / Categoría</th>
+                <th class="py-3 px-3">Cliente / Contraparte</th>
+                <th class="py-3 px-3">Medio Pago</th>
+                <th class="py-3 px-3 text-right">Ingreso</th>
+                <th class="py-3 px-3 text-right">Egreso</th>
+                <th class="py-3 px-3 text-right">Gestión</th>
+                <th class="py-3 px-3 text-center">Estado / Acc.</th>
+              </tr>
+            </thead>
+            <tbody id="acc-ledger-tbody" class="divide-y divide-stone-100">
+              <!-- Renderizado dinámico -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Vista 3: Desglose por Canal y Medio de Pago -->
+        <div id="acc-view-channels" class="hidden p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 space-y-3">
+            <h4 class="font-black text-sm text-stone-900 font-heading">🏷️ Ingresos y Egresos por Canal</h4>
+            <div id="acc-breakdown-channels" class="space-y-2.5 text-xs"></div>
+          </div>
+          <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 space-y-3">
+            <h4 class="font-black text-sm text-stone-900 font-heading">💳 Saldo por Medio de Pago</h4>
+            <div id="acc-breakdown-payments" class="space-y-2.5 text-xs"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Datos de Cobranza del Nodo -->
+      <div class="bg-white border border-stone-200 rounded-3xl p-5 shadow-xs">
+        <h4 class="text-sm font-black text-stone-900 mb-3 font-heading">🏦 Datos de Cobranza del Nodo</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="bg-stone-50 p-3.5 rounded-2xl border border-stone-200">
+            <span class="text-stone-500 block font-bold mb-0.5">Alias Mercado Pago / CVU:</span>
             <span class="text-stone-900 font-mono font-bold text-sm select-all">elementales.lomaverde.mp</span>
           </div>
-          <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200">
-            <span class="text-stone-500 block font-bold mb-1">Titular de Cuenta:</span>
+          <div class="bg-stone-50 p-3.5 rounded-2xl border border-stone-200">
+            <span class="text-stone-500 block font-bold mb-0.5">Titular de Cuenta:</span>
             <span class="text-stone-900 font-bold text-sm">Cooperativa Agroecológica Loma Verde</span>
           </div>
         </div>
       </div>
 
+    </div>
+
+    <!-- MODAL: REGISTRAR MOVIMIENTO CONTABLE MANUAL (PAGOS PROVEEDORES, NAFTA, GASTOS, INGRESOS) -->
+    <div id="modal-accounting-movement" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+      <div class="bg-white border border-stone-200 rounded-3xl max-w-lg w-full max-h-[92vh] flex flex-col text-stone-900 shadow-2xl overflow-hidden animate-fade-in">
+        <div class="p-4 sm:p-5 border-b border-stone-200 bg-emerald-50/50 flex items-center justify-between gap-3 shrink-0">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-[#1c3124] text-white flex items-center justify-center text-lg shrink-0">📒</div>
+            <div>
+              <h3 class="font-black text-base sm:text-lg text-stone-900 font-heading">Registrar Movimiento Contable</h3>
+              <p class="text-[11px] text-stone-500">Se guarda en Gestión y en la solapa <strong>CONTABILIDAD</strong> del Excel.</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeNewAccountingMovementModal()" class="text-stone-400 hover:text-stone-700 font-bold text-lg p-1 cursor-pointer">✕</button>
+        </div>
+
+        <form id="form-accounting-movement" onsubmit="submitAccountingMovement(event)" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5 text-xs">
+          <!-- Accesos rápidos -->
+          <div>
+            <span class="block text-[10px] font-black uppercase tracking-wider text-stone-400 mb-1.5">Atajos rápidos</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="applyAccountingPreset('Egreso','Pago Proveedor','Pago a Proveedor','Rumbo Orgánico','Pago compra semanal Rumbo Orgánico')" class="px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-900 font-bold cursor-pointer">📦 Pago Rumbo</button>
+              <button type="button" onclick="applyAccountingPreset('Egreso','Pago Proveedor','Pago a Proveedor','Central Cooperativa','Pago compra semanal Central Cooperativa')" class="px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-900 font-bold cursor-pointer">🤝 Pago Central</button>
+              <button type="button" onclick="applyAccountingPreset('Egreso','Pago Proveedor','Pago a Proveedor','Celio','Pago gírgolas frescas Celio')" class="px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-900 font-bold cursor-pointer">🍄 Pago Celio</button>
+              <button type="button" onclick="applyAccountingPreset('Egreso','Gasto / Nafta','Nafta / Logística','Estación de Servicio','Nafta compra semanal compartida')" class="px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-bold cursor-pointer">⛽ Nafta</button>
+              <button type="button" onclick="applyAccountingPreset('Ingreso','Ingreso Extra','Aporte / Ajuste','Comunidad','Aporte o ingreso directo a caja')" class="px-2.5 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 font-bold cursor-pointer">💚 Ingreso extra</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-stone-700 mb-1">Tipo *</label>
+              <select id="acc-form-tipo" class="w-full px-3 py-2 rounded-xl bg-stone-50 border border-stone-300 font-bold text-stone-900 outline-none focus:border-emerald-500">
+                <option value="Egreso">🔴 Egreso (Pago / Gasto)</option>
+                <option value="Ingreso">💚 Ingreso (Cobro / Aporte)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-stone-700 mb-1">Fecha *</label>
+              <input type="date" id="acc-form-date" required class="w-full px-3 py-2 rounded-xl bg-stone-50 border border-stone-300 font-mono font-bold text-stone-900 outline-none focus:border-emerald-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-stone-700 mb-1">Canal / Origen *</label>
+              <select id="acc-form-canal" class="w-full px-3 py-2 rounded-xl bg-stone-50 border border-stone-300 font-bold text-stone-900 outline-none focus:border-emerald-500">
+                <option value="Pago Proveedor">📦 Pago Proveedor</option>
+                <option value="Gasto / Nafta">⛽ Gasto / Nafta</option>
+                <option value="Gasto Operativo">🏠 Gasto Operativo Nodo</option>
+                <option value="Compra Semanal">🥦 Compra Semanal</option>
+                <option value="Mostrador">🏪 Mostrador</option>
+                <option value="Tienda Nodo">🛍️ Tienda Nodo</option>
+                <option value="Ingreso Extra">💚 Ingreso Extra / Aporte</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-stone-700 mb-1">Monto ($) *</label>
+              <input type="number" id="acc-form-amount" min="1" step="any" required placeholder="Ej. 70000" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 font-mono font-black text-sm text-stone-900 outline-none focus:border-emerald-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-stone-700 mb-1">Contraparte (Proveedor / Persona) *</label>
+              <input type="text" id="acc-form-counterparty" required placeholder="Ej. Rumbo Orgánico" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 font-bold text-stone-900 outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+              <label class="block font-bold text-stone-700 mb-1">Categoría</label>
+              <input type="text" id="acc-form-category" placeholder="Ej. Pago a Proveedor" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-stone-900 outline-none focus:border-emerald-500" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-stone-700 mb-1">Detalle / Concepto *</label>
+            <input type="text" id="acc-form-concept" required placeholder="Ej. Pago semanal cajones de verduras y frutas" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-stone-900 outline-none focus:border-emerald-500" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold text-stone-700 mb-1">Medio de Pago</label>
+              <select id="acc-form-payment" class="w-full px-3 py-2 rounded-xl bg-stone-50 border border-stone-300 font-bold text-stone-900 outline-none">
+                <option value="Transferencia">📲 Transferencia / Alias</option>
+                <option value="Efectivo">💵 Efectivo</option>
+                <option value="Mercado Pago / QR">📱 Mercado Pago / QR</option>
+                <option value="Tarjeta">💳 Tarjeta</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-stone-700 mb-1">Nodo / Sede</label>
+              <select id="acc-form-node" class="w-full px-3 py-2 rounded-xl bg-stone-50 border border-stone-300 font-bold text-stone-900 outline-none">
+                <option value="Nodo Loma Verde (Escobar)">📍 Nodo Loma Verde</option>
+                <option value="Nodo La Lucila (Vicente López)">📍 Nodo La Lucila</option>
+                <option value="General / Todos los Nodos">🌐 General / Todos</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-stone-700 mb-1">Notas (opcional)</label>
+            <input type="text" id="acc-form-notes" placeholder="Comprobante, observaciones..." class="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-stone-900 outline-none focus:border-emerald-500" />
+          </div>
+
+          <div class="pt-2 flex items-center justify-end gap-2 border-t border-stone-200">
+            <button type="button" onclick="closeNewAccountingMovementModal()" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold cursor-pointer">Cancelar</button>
+            <button type="submit" id="acc-form-submit-btn" class="px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black cursor-pointer shadow-xs">💾 Guardar en Contabilidad</button>
+          </div>
+        </form>
+      </div>
     </div>
 
     <!-- ======================================================================= -->
@@ -3190,7 +3469,7 @@ var SENDER_DISPLAY_NAME = "Elementales Comunidad · Nodo La Lucila";
 
 function doGet() {
   return ContentService
-    .createTextOutput(JSON.stringify({ status: "ok", sheets: ["PEDIDOS", "USUARIOS GESTION", "PROVEEDORES (update_supplier_prices)"], emailEnabled: true }))
+    .createTextOutput(JSON.stringify({ status: "ok", sheets: ["PEDIDOS", "CONTABILIDAD", "USUARIOS GESTION", "PROVEEDORES (update_supplier_prices)"], emailEnabled: true }))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -3475,6 +3754,91 @@ function updateSupplierPricesInSheet(ss, payload) {
   return { sheet: tabName, updated: updated, added: added, paused: paused, deleted: deleted };
 }
 
+function parseArDateToIso_(dateStr) {
+  var s = String(dateStr || "").trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  var m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (m) {
+    var dd = ("0" + m[1]).slice(-2);
+    var mm = ("0" + m[2]).slice(-2);
+    return m[3] + "-" + mm + "-" + dd;
+  }
+  return Utilities.formatDate(new Date(), "America/Argentina/Buenos_Aires", "yyyy-MM-dd");
+}
+
+function mapAccountingChannel_(rawType, id) {
+  var t = String(rawType || "").toLowerCase();
+  var idU = String(id || "").toUpperCase();
+  if (t.indexOf("mostrador") !== -1 || t === "pos") return "Mostrador";
+  if (t.indexOf("nodo") !== -1 || idU.indexOf("LOC-") === 0) return "Tienda Nodo";
+  if (t.indexOf("oliva") !== -1 || idU.indexOf("OLIV-") === 0) return "Compra Lunar (Oliva)";
+  if (t.indexOf("frut") !== -1 || idU.indexOf("FRUT-") === 0) return "Compra Lunar (Frutillas)";
+  if (t.indexOf("lunar") !== -1 || t.indexOf("mensual") !== -1) return "Compra Lunar";
+  if (t.indexOf("semanal") !== -1 || idU.indexOf("SEM-") === 0) return "Compra Semanal";
+  return rawType || "Compra Semanal";
+}
+
+function upsertAccountingMovementsToSheet(ss, movementsList) {
+  if (!Array.isArray(movementsList) || movementsList.length === 0) return { updated: 0, added: 0 };
+  var sheet = ss.getSheetByName("CONTABILIDAD");
+  if (!sheet) {
+    sheet = ss.insertSheet("CONTABILIDAD");
+    sheet.getRange(7, 1, 1, 16).setValues([["ID Movimiento", "Fecha (Orden)", "Fecha", "Hora", "Tipo", "Canal / Origen", "Categoría", "Cliente / Contraparte", "Detalle / Concepto", "Medio de Pago", "Ingreso ($)", "Egreso ($)", "Gestión / Aporte ($)", "Nodo / Sede", "Estado", "Notas / Responsable"]]);
+  }
+  var startRow = 8;
+  var lastRow = Math.max(sheet.getLastRow(), 7);
+  var idMap = {};
+  if (lastRow &gt;= startRow) {
+    var existingIds = sheet.getRange(startRow, 1, lastRow - startRow + 1, 1).getValues();
+    for (var i = 0; i &lt; existingIds.length; i++) {
+      var k = String(existingIds[i][0] || "").trim();
+      if (k) idMap[k] = startRow + i;
+    }
+  }
+  var updated = 0, added = 0;
+  for (var j = 0; j &lt; movementsList.length; j++) {
+    var m = movementsList[j] || {};
+    var movId = String(m.id || ("MOV-" + new Date().getTime() + "-" + j)).trim();
+    var dateAr = String(m.dateAr || m.dateStr || Utilities.formatDate(new Date(), "America/Argentina/Buenos_Aires", "dd/MM/yyyy")).trim();
+    var isoDate = String(m.isoDate || parseArDateToIso_(dateAr)).trim();
+    var timeStr = String(m.timeStr || Utilities.formatDate(new Date(), "America/Argentina/Buenos_Aires", "HH:mm")).trim();
+    var tipo = String(m.tipo || (Number(m.egreso || 0) &gt; 0 ? "Egreso" : "Ingreso")).trim();
+    var row = [
+      movId,
+      isoDate,
+      dateAr,
+      timeStr,
+      tipo,
+      String(m.canal || "Compra Semanal"),
+      String(m.categoria || (tipo === "Egreso" ? "Gasto / Pago" : "Venta Alimentos")),
+      String(m.contraparte || m.clientName || "Cliente"),
+      String(m.concepto || ""),
+      String(m.medioPago || m.paymentMethod || "Efectivo"),
+      Number(m.ingreso || 0),
+      Number(m.egreso || 0),
+      Number(m.gestion || 0),
+      String(m.nodo || "Nodo Loma Verde (Escobar)"),
+      String(m.estado || "Pendiente"),
+      String(m.notas || "")
+    ];
+    if (idMap[movId]) {
+      sheet.getRange(idMap[movId], 1, 1, row.length).setValues([row]);
+      updated++;
+    } else {
+      var nextR = Math.max(sheet.getLastRow() + 1, startRow);
+      sheet.getRange(nextR, 1, 1, row.length).setValues([row]);
+      idMap[movId] = nextR;
+      added++;
+    }
+  }
+  // Ordenar movimientos cronológicamente por Fecha (Col B) y Hora (Col D) sin tocar el resumen superior ni Cols R:W
+  var finalLast = sheet.getLastRow();
+  if (finalLast &gt; startRow) {
+    sheet.getRange(startRow, 1, finalLast - startRow + 1, 16).sort([{ column: 2, ascending: true }, { column: 4, ascending: true }]);
+  }
+  return { sheet: "CONTABILIDAD", updated: updated, added: added };
+}
+
 function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -3486,6 +3850,19 @@ function doPost(e) {
       var supplierRes = updateSupplierPricesInSheet(ss, payload);
       return ContentService
         .createTextOutput(JSON.stringify({ result: "success", data: supplierRes }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (payload.action === "upsert_accounting_movement" &amp;&amp; payload.movement) {
+      var accRes1 = upsertAccountingMovementsToSheet(ss, [payload.movement]);
+      return ContentService
+        .createTextOutput(JSON.stringify({ result: "success", data: accRes1 }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    if (payload.action === "sync_all_accounting" &amp;&amp; Array.isArray(payload.movements)) {
+      var accResAll = upsertAccountingMovementsToSheet(ss, payload.movements);
+      return ContentService
+        .createTextOutput(JSON.stringify({ result: "success", data: accResAll }))
         .setMimeType(ContentService.MimeType.JSON);
     }
 
@@ -3518,6 +3895,7 @@ function doPost(e) {
         if (key) idMap[key] = i + 2;
       }
     }
+    var accountingBatch = [];
     for (var j = 0; j &lt; list.length; j++) {
       var data = list[j] || {};
       var orderId = String(data.id || ("ORD-" + (data.number || new Date().getTime()))).trim();
@@ -3525,19 +3903,28 @@ function doPost(e) {
       var items = Array.isArray(data.items)
         ? data.items.map(function(it){ return (it.qty || 1) + "x " + (it.name || it.nombre || ""); }).join(" | ")
         : String(data.items || "");
+      var dateStr = data.dateStr || Utilities.formatDate(new Date(), "America/Argentina/Buenos_Aires", "dd/MM/yyyy");
+      var timeStr = data.timeStr || Utilities.formatDate(new Date(), "America/Argentina/Buenos_Aires", "HH:mm");
+      var clientName = data.clientName || data.nombre || "Cliente";
+      var rawStore = data.storeType || data.tipoCompra || data.type || "Semanal";
+      var totalNum = Number(data.total || 0);
+      var payMethod = data.paymentMethod || "Transferencia";
+      var statusVal = data.status || "Pendiente";
+      var nodoVal = data.circuloNombre || data.nodoNombre || data.deliveryType || "Nodo Loma Verde";
+      var itemsCount = data.totalItems || (Array.isArray(data.items) ? data.items.length : 1);
       var row = [
         orderId,
-        data.dateStr || Utilities.formatDate(new Date(), "America/Argentina/Buenos_Aires", "dd/MM/yyyy"),
-        data.timeStr || Utilities.formatDate(new Date(), "America/Argentina/Buenos_Aires", "HH:mm"),
-        data.clientName || data.nombre || "Cliente",
+        dateStr,
+        timeStr,
+        clientName,
         data.clientPhone || data.telefono || "",
-        data.storeType || data.tipoCompra || data.type || "Semanal",
+        rawStore,
         items,
-        data.totalItems || (Array.isArray(data.items) ? data.items.length : 1),
-        Number(data.total || 0),
-        data.paymentMethod || "Transferencia",
-        data.status || "Pendiente",
-        data.circuloNombre || data.nodoNombre || data.deliveryType || "Nodo Loma Verde",
+        itemsCount,
+        totalNum,
+        payMethod,
+        statusVal,
+        nodoVal,
         data.notes || "",
         data.clientEmail || data.email || ""
       ];
@@ -3547,13 +3934,37 @@ function doPost(e) {
         sheet.appendRow(row);
         idMap[orderId] = sheet.getLastRow();
       }
+      // Impactar automáticamente en la solapa CONTABILIDAD (todo tipo de transacciones)
+      var canalLabel = mapAccountingChannel_(rawStore, orderId);
+      var mgmtFee = Number(data.managementFee || data.communityContribution || 0);
+      accountingBatch.push({
+        id: orderId,
+        isoDate: parseArDateToIso_(dateStr),
+        dateAr: dateStr,
+        timeStr: timeStr,
+        tipo: "Ingreso",
+        canal: canalLabel,
+        categoria: (canalLabel === "Mostrador" || canalLabel === "Tienda Nodo") ? "Venta Local" : "Venta Alimentos",
+        contraparte: clientName,
+        concepto: itemsCount + " ítems · " + String(items || "").slice(0, 90),
+        medioPago: payMethod,
+        ingreso: totalNum,
+        egreso: 0,
+        gestion: mgmtFee,
+        nodo: nodoVal,
+        estado: statusVal,
+        notas: data.notes || ""
+      });
       // Enviar comprobante por email automático solo cuando ingresa un pedido nuevo (no en volcados masivos)
       if (!isBulkSync &amp;&amp; isNewOrder) {
         sendOrderConfirmationEmail(data, orderId);
       }
     }
+    if (accountingBatch.length &gt; 0) {
+      try { upsertAccountingMovementsToSheet(ss, accountingBatch); } catch (accErr) {}
+    }
     return ContentService
-      .createTextOutput(JSON.stringify({ result: "success", sheet: "PEDIDOS", count: list.length }))
+      .createTextOutput(JSON.stringify({ result: "success", sheet: "PEDIDOS+CONTABILIDAD", count: list.length }))
       .setMimeType(ContentService.MimeType.JSON);
   } finally {
     lock.releaseLock();
@@ -5945,7 +6356,7 @@ function doPost(e) {
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
   <script src="/js/firebase-config.js?v=20261205c"></script>
-  <script src="/js/firebase-sync.js?v=20261214a"></script>
+  <script src="/js/firebase-sync.js?v=20261217a"></script>
   <script src="/js/stock-local-data.js?v=20261207a" charset="UTF-8"></script>
   <script src="/js/vrde-sync.js?v=20261207a"></script>
   <script src="/js/db.js?v=20261205d"></script>
@@ -8946,14 +9357,10 @@ function doPost(e) {
       if (elCash) elCash.textContent = `$${cashRev.toLocaleString('es-AR')}`;
       if (elDig) elDig.textContent = `$${digRev.toLocaleString('es-AR')}`;
 
-      // Tab Finanzas
-      const elFinIn = document.getElementById('fin-total-inflow');
-      const elFinPay = document.getElementById('fin-producer-payout');
-      const elFinFund = document.getElementById('fin-node-fund');
-
-      if (elFinIn) elFinIn.textContent = `$${totalRev.toLocaleString('es-AR')}`;
-      if (elFinPay) elFinPay.textContent = `$${Math.round(totalRev * 0.75).toLocaleString('es-AR')}`;
-      if (elFinFund) elFinFund.textContent = `$${Math.round(totalRev * 0.25).toLocaleString('es-AR')}`;
+      // Tab Finanzas (Contabilidad en vivo)
+      if (currentAdminTab === 'finanzas' && typeof renderAdminFinances === 'function') {
+        renderAdminFinances();
+      }
     }
 
     // =========================================================================
@@ -14953,10 +15360,613 @@ function doPost(e) {
     }
 
     // =========================================================================
-    // 10. FINANZAS (TAB 6)
+    // 10. CONTABILIDAD & GESTIÓN ECONÓMICA (TAB 6 — LIBRO DIARIO EN VIVO)
     // =========================================================================
+    let adminAccountingManualMovements = [];
+    let adminAccountingSheetMovements = [];
+    let accountingPeriodFilter = 'all'; // 'today' | 'week' | 'month' | 'all' | 'custom'
+    let accountingViewTab = 'daily';    // 'daily' | 'ledger' | 'channels'
+    let _accountingSyncInitialized = false;
+
+    try {
+      const rawAccLocal = localStorage.getItem('elementales_accounting_manual_v1');
+      if (rawAccLocal) {
+        const parsedAcc = JSON.parse(rawAccLocal);
+        if (Array.isArray(parsedAcc)) adminAccountingManualMovements = parsedAcc;
+      }
+    } catch (e) {}
+
+    function initAccountingRealtimeSync() {
+      if (_accountingSyncInitialized) return;
+      _accountingSyncInitialized = true;
+      if (typeof ElementalesFirebase === 'undefined') return;
+
+      if (typeof ElementalesFirebase.listenToAccountingMovements === 'function') {
+        ElementalesFirebase.listenToAccountingMovements((list) => {
+          adminAccountingManualMovements = Array.isArray(list) ? list : [];
+          try { localStorage.setItem('elementales_accounting_manual_v1', JSON.stringify(adminAccountingManualMovements)); } catch (e) {}
+          if (currentAdminTab === 'finanzas') renderAdminFinances();
+        });
+      }
+
+      if (typeof ElementalesFirebase.fetchAccountingFromGoogleSheet === 'function') {
+        ElementalesFirebase.fetchAccountingFromGoogleSheet().then((sheetList) => {
+          if (Array.isArray(sheetList)) {
+            adminAccountingSheetMovements = sheetList;
+            if (currentAdminTab === 'finanzas') renderAdminFinances();
+          }
+        }).catch(() => {});
+      }
+    }
+
+    function parseAccountingDateToIso(dateStr, ts) {
+      const s = String(dateStr || '').trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      const m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+      const dt = ts ? new Date(Number(ts)) : new Date();
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatIsoDateToAr(iso) {
+      const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return iso || '';
+      return `${m[3]}/${m[2]}/${m[1]}`;
+    }
+
+    function formatIsoDateDayLabel(iso) {
+      const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return iso || 'Sin fecha';
+      const dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0);
+      const days = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+      return `${days[dt.getDay()]} ${m[3]}/${m[2]}/${m[1]}`;
+    }
+
+    function mapOrderToAccountingChannel(o) {
+      const raw = String((o && (o.storeType || o.type || o.channel)) || '').toLowerCase();
+      const idU = String((o && (o.id || o.number)) || '').toUpperCase();
+      if (raw.includes('mostrador') || raw === 'pos' || idU.startsWith('LOC-6')) return 'Mostrador';
+      if (raw.includes('nodo') || idU.startsWith('LOC-')) return 'Tienda Nodo';
+      if (raw.includes('oliva') || idU.startsWith('OLIV-')) return 'Compra Lunar (Oliva)';
+      if (raw.includes('frut') || idU.startsWith('FRUT-')) return 'Compra Lunar (Frutillas)';
+      if (raw.includes('lunar') || raw.includes('mensual')) return 'Compra Lunar';
+      return 'Compra Semanal';
+    }
+
+    function buildUnifiedAccountingLedger() {
+      const hideTests = document.getElementById('acc-hide-tests')?.checked !== false;
+      const byId = new Map();
+
+      // 1. Base de respaldo desde Google Sheets CONTABILIDAD (solo si no existe en memoria viva)
+      (adminAccountingSheetMovements || []).forEach(sm => {
+        if (!sm || !sm.id) return;
+        if (hideTests && /prueba/i.test(String(sm.contraparte || ''))) return;
+        byId.set(String(sm.id), { ...sm });
+      });
+
+      // 2. Todas las transacciones en vivo de la plataforma (Semanal, Mostrador, Tienda Nodo, Lunar, Oliva, Frutillas)
+      (adminOrders || []).forEach(o => {
+        if (!o) return;
+        const id = String(o.id || o.number || '').trim();
+        if (!id) return;
+        const client = String(o.clientName || o.nombre || 'Cliente').trim();
+        if (hideTests && /prueba/i.test(client)) return;
+
+        const canal = mapOrderToAccountingChannel(o);
+        const isoDate = parseAccountingDateToIso(o.dateStr, o.timestamp);
+        const total = Math.round(Number(o.total || 0));
+        const mgmt = Math.round(Number(o.managementFee ?? o.communityContribution ?? (canal === 'Compra Semanal' ? Math.round(total - (total / 1.21)) : 0)));
+        const itemsArr = Array.isArray(o.items) ? o.items : [];
+        const itemsDesc = itemsArr.map(it => typeof it === 'string' ? it : `${it.qty || 1}x ${it.name || it.nombre || ''}`).join(' | ');
+        const itemsCount = itemsArr.length || Number(o.totalItems || 1);
+
+        byId.set(id, {
+          id,
+          isoDate,
+          dateAr: formatIsoDateToAr(isoDate),
+          timeStr: String(o.timeStr || '').trim(),
+          tipo: 'Ingreso',
+          canal,
+          categoria: (canal === 'Mostrador' || canal === 'Tienda Nodo') ? 'Venta Local' : 'Venta Alimentos',
+          contraparte: client,
+          concepto: `${itemsCount} ítems · ${itemsDesc.slice(0, 85)}${itemsDesc.length > 85 ? '...' : ''}`,
+          medioPago: String(o.paymentMethod || 'Efectivo').trim(),
+          ingreso: total,
+          egreso: 0,
+          gestion: mgmt,
+          nodo: String(o.nodoNombre || o.circuloNombre || 'Nodo Loma Verde (Escobar)').trim(),
+          estado: String(o.status || 'Pendiente').trim(),
+          notas: String(o.notes || '').trim(),
+          isManual: false
+        });
+      });
+
+      // 3. Movimientos manuales registrados en Firestore 'contabilidad' (Pagos proveedores, Nafta, Gastos, Ingresos extra)
+      (adminAccountingManualMovements || []).forEach(m => {
+        if (!m || !m.id) return;
+        const isoDate = parseAccountingDateToIso(m.isoDate || m.dateAr, m.createdAt);
+        byId.set(String(m.id), {
+          ...m,
+          id: String(m.id),
+          isoDate,
+          dateAr: formatIsoDateToAr(isoDate),
+          ingreso: Math.round(Number(m.ingreso || 0)),
+          egreso: Math.round(Number(m.egreso || 0)),
+          gestion: Math.round(Number(m.gestion || 0)),
+          isManual: true
+        });
+      });
+
+      // Ordenar más recientes primero en UI
+      return Array.from(byId.values())
+        .filter(m => String(m.estado || '').toLowerCase() !== 'anulado')
+        .sort((a, b) => String(b.isoDate || '').localeCompare(String(a.isoDate || '')) || String(b.timeStr || '').localeCompare(String(a.timeStr || '')) || String(b.id).localeCompare(String(a.id)));
+    }
+
+    function getFilteredAccountingMovements() {
+      let list = buildUnifiedAccountingLedger();
+
+      const fromInp = document.getElementById('acc-date-from')?.value || '';
+      const toInp = document.getElementById('acc-date-to')?.value || '';
+      if (fromInp) list = list.filter(m => m.isoDate >= fromInp);
+      if (toInp) list = list.filter(m => m.isoDate <= toInp);
+
+      const channelSel = document.getElementById('acc-filter-channel')?.value || 'all';
+      if (channelSel !== 'all') {
+        const chLow = channelSel.toLowerCase();
+        list = list.filter(m => String(m.canal || '').toLowerCase().includes(chLow));
+      }
+
+      const typeSel = document.getElementById('acc-filter-type')?.value || 'all';
+      if (typeSel !== 'all') {
+        list = list.filter(m => m.tipo === typeSel);
+      }
+
+      const paySel = document.getElementById('acc-filter-payment')?.value || 'all';
+      if (paySel !== 'all') {
+        list = list.filter(m => {
+          const p = String(m.medioPago || '').toLowerCase();
+          if (paySel === 'efectivo') return p.includes('efectivo');
+          if (paySel === 'tarjeta') return p.includes('tarjeta');
+          return p.includes('transfer') || p.includes('alias') || p.includes('mp') || p.includes('qr') || p.includes('mercado');
+        });
+      }
+
+      const q = String(document.getElementById('acc-search-input')?.value || '').trim().toLowerCase();
+      if (q) {
+        list = list.filter(m =>
+          String(m.id || '').toLowerCase().includes(q)
+          || String(m.contraparte || '').toLowerCase().includes(q)
+          || String(m.concepto || '').toLowerCase().includes(q)
+          || String(m.canal || '').toLowerCase().includes(q)
+          || String(m.categoria || '').toLowerCase().includes(q)
+        );
+      }
+
+      return list;
+    }
+
+    function setAccountingPeriod(period) {
+      accountingPeriodFilter = period || 'all';
+      const now = new Date();
+      const fmt = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const fromEl = document.getElementById('acc-date-from');
+      const toEl = document.getElementById('acc-date-to');
+
+      if (period === 'today') {
+        const t = fmt(now);
+        if (fromEl) fromEl.value = t;
+        if (toEl) toEl.value = t;
+      } else if (period === 'week') {
+        const d7 = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6);
+        if (fromEl) fromEl.value = fmt(d7);
+        if (toEl) toEl.value = fmt(now);
+      } else if (period === 'month') {
+        const d1 = new Date(now.getFullYear(), now.getMonth(), 1);
+        if (fromEl) fromEl.value = fmt(d1);
+        if (toEl) toEl.value = fmt(now);
+      } else {
+        if (fromEl) fromEl.value = '';
+        if (toEl) toEl.value = '';
+      }
+
+      ['today', 'week', 'month', 'all'].forEach(p => {
+        const btn = document.getElementById('acc-period-' + p);
+        if (!btn) return;
+        btn.className = p === accountingPeriodFilter
+          ? 'px-3 py-1.5 rounded-xl text-xs font-black bg-stone-900 text-white cursor-pointer transition-all'
+          : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer transition-all';
+      });
+      renderAdminFinances();
+    }
+
+    function onAccountingCustomDateChange() {
+      accountingPeriodFilter = 'custom';
+      ['today', 'week', 'month', 'all'].forEach(p => {
+        const btn = document.getElementById('acc-period-' + p);
+        if (btn) btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 cursor-pointer transition-all';
+      });
+      renderAdminFinances();
+    }
+
+    function setAccountingViewTab(tab) {
+      accountingViewTab = tab || 'daily';
+      ['daily', 'ledger', 'channels'].forEach(t => {
+        const btn = document.getElementById('acc-tab-btn-' + t);
+        const view = document.getElementById('acc-view-' + t);
+        if (view) view.classList.toggle('hidden', t !== accountingViewTab);
+        if (btn) {
+          btn.className = t === accountingViewTab
+            ? 'px-4 py-2 rounded-t-xl text-xs font-black border-b-2 border-emerald-600 text-emerald-950 bg-white cursor-pointer whitespace-nowrap'
+            : 'px-4 py-2 rounded-t-xl text-xs font-bold border-b-2 border-transparent text-stone-500 hover:text-stone-900 cursor-pointer whitespace-nowrap';
+        }
+      });
+    }
+
     function renderAdminFinances() {
-      updateAdminKPIs();
+      initAccountingRealtimeSync();
+      const list = getFilteredAccountingMovements();
+
+      let totalIn = 0, totalOut = 0, totalMgmt = 0, pendingIn = 0, cashNet = 0, digitalNet = 0;
+      list.forEach(m => {
+        const inc = Number(m.ingreso || 0);
+        const exp = Number(m.egreso || 0);
+        totalIn += inc;
+        totalOut += exp;
+        totalMgmt += Number(m.gestion || 0);
+        if (inc > 0 && String(m.estado || '').toLowerCase().includes('pend')) pendingIn += inc;
+        const isCash = String(m.medioPago || '').toLowerCase().includes('efectivo');
+        if (isCash) cashNet += (inc - exp);
+        else digitalNet += (inc - exp);
+      });
+      const net = totalIn - totalOut;
+
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setTxt('fin-total-inflow', `$${Math.round(totalIn).toLocaleString('es-AR')}`);
+      setTxt('fin-inflow-sub', `${list.filter(m => m.ingreso > 0).length} ingresos · Pendiente cobro: $${Math.round(pendingIn).toLocaleString('es-AR')}`);
+      setTxt('fin-producer-payout', `$${Math.round(totalOut).toLocaleString('es-AR')}`);
+      setTxt('fin-outflow-sub', `${list.filter(m => m.egreso > 0).length} pagos / gastos registrados`);
+      setTxt('fin-net-balance', `${net < 0 ? '-' : ''}$${Math.abs(Math.round(net)).toLocaleString('es-AR')}`);
+      setTxt('fin-cash-split-sub', `💵 Ef.: $${Math.round(cashNet).toLocaleString('es-AR')} · 💳 Dig.: $${Math.round(digitalNet).toLocaleString('es-AR')}`);
+      setTxt('fin-node-fund', `$${Math.round(totalMgmt).toLocaleString('es-AR')}`);
+      setTxt('acc-sync-status-label', `${list.length} movimiento(s) · Ordenados por día`);
+
+      // 1. Render Vista por Día (Libro Diario Agrupado)
+      const dailyWrap = document.getElementById('acc-daily-cards-container');
+      if (dailyWrap) {
+        if (list.length === 0) {
+          dailyWrap.innerHTML = `<div class="py-10 text-center text-stone-400 text-xs">No hay movimientos contables para los filtros seleccionados.</div>`;
+        } else {
+          const byDay = new Map();
+          list.forEach(m => {
+            if (!byDay.has(m.isoDate)) byDay.set(m.isoDate, { isoDate: m.isoDate, items: [], inc: 0, exp: 0, mgmt: 0, cash: 0, digital: 0 });
+            const g = byDay.get(m.isoDate);
+            g.items.push(m);
+            g.inc += Number(m.ingreso || 0);
+            g.exp += Number(m.egreso || 0);
+            g.mgmt += Number(m.gestion || 0);
+            if (String(m.medioPago || '').toLowerCase().includes('efectivo')) g.cash += (Number(m.ingreso || 0) - Number(m.egreso || 0));
+            else g.digital += (Number(m.ingreso || 0) - Number(m.egreso || 0));
+          });
+
+          dailyWrap.innerHTML = Array.from(byDay.values()).map((day, idx) => {
+            const dayNet = day.inc - day.exp;
+            const rowsHtml = day.items.map(m => {
+              const isOut = m.tipo === 'Egreso' || m.egreso > 0;
+              const amtStr = isOut
+                ? `<span class="text-rose-700 font-black">-$${Math.round(m.egreso).toLocaleString('es-AR')}</span>`
+                : `<span class="text-emerald-800 font-black">+$${Math.round(m.ingreso).toLocaleString('es-AR')}</span>`;
+              const delBtn = m.isManual
+                ? `<button type="button" onclick="deleteAccountingMovementUI('${escapeHtmlAttr(m.id)}')" class="ml-1.5 text-stone-400 hover:text-rose-600 font-bold cursor-pointer" title="Anular movimiento manual">🗑️</button>`
+                : '';
+              return `
+                <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 px-3.5 py-2.5 border-t border-stone-100 hover:bg-stone-50/80 text-xs">
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded-md font-bold text-[10px] ${isOut ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">${escapeHtmlAttr(m.canal)}</span>
+                      <strong class="text-stone-900">${escapeHtmlAttr(m.contraparte)}</strong>
+                      <span class="font-mono text-[10px] text-stone-400">#${escapeHtmlAttr(m.id)} ${m.timeStr ? '· ' + escapeHtmlAttr(m.timeStr) : ''}</span>
+                    </div>
+                    <p class="text-[11px] text-stone-500 truncate mt-0.5">${escapeHtmlAttr(m.concepto || m.categoria)}</p>
+                  </div>
+                  <div class="flex items-center gap-2.5 shrink-0 font-mono text-xs">
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 font-sans font-bold">${escapeHtmlAttr(m.medioPago)}</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full font-sans font-bold ${String(m.estado || '').toLowerCase().includes('pend') ? 'bg-amber-100 text-amber-900' : 'bg-emerald-50 text-emerald-800'}">${escapeHtmlAttr(m.estado)}</span>
+                    ${amtStr}
+                    ${delBtn}
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+            return `
+              <details class="bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-2xs" ${idx < 3 ? 'open' : ''}>
+                <summary class="px-4 py-3 bg-stone-50/90 hover:bg-stone-100/80 cursor-pointer flex flex-wrap items-center justify-between gap-2 select-none">
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm">📅</span>
+                    <strong class="text-sm font-black text-stone-900 font-heading">${escapeHtmlAttr(formatIsoDateDayLabel(day.isoDate))}</strong>
+                    <span class="px-2 py-0.5 rounded-full bg-stone-200/80 text-stone-700 font-mono text-[10px] font-bold">${day.items.length} mov.</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+                    <span class="text-emerald-700 font-bold">+Ing: $${Math.round(day.inc).toLocaleString('es-AR')}</span>
+                    ${day.exp > 0 ? `<span class="text-rose-700 font-bold">-Egr: $${Math.round(day.exp).toLocaleString('es-AR')}</span>` : ''}
+                    <span class="px-2.5 py-0.5 rounded-xl font-black ${dayNet >= 0 ? 'bg-emerald-100 text-emerald-950' : 'bg-rose-100 text-rose-950'}">Neto: ${dayNet >= 0 ? '+' : '-'}$${Math.abs(Math.round(dayNet)).toLocaleString('es-AR')}</span>
+                    ${day.mgmt > 0 ? `<span class="text-amber-800 text-[11px] font-bold">🌿 $${Math.round(day.mgmt).toLocaleString('es-AR')}</span>` : ''}
+                  </div>
+                </summary>
+                <div>${rowsHtml}</div>
+              </details>
+            `;
+          }).join('');
+        }
+      }
+
+      // 2. Render Tabla Completa de Movimientos
+      const tbody = document.getElementById('acc-ledger-tbody');
+      if (tbody) {
+        if (list.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="9" class="py-10 text-center text-stone-400">Sin movimientos para los filtros seleccionados.</td></tr>`;
+        } else {
+          tbody.innerHTML = list.map(m => {
+            const isOut = m.tipo === 'Egreso' || m.egreso > 0;
+            return `
+              <tr class="hover:bg-stone-50/80">
+                <td class="py-2.5 px-3 font-mono whitespace-nowrap">
+                  <strong class="text-stone-900 block">${escapeHtmlAttr(m.dateAr)}</strong>
+                  <span class="text-[10px] text-stone-400">${escapeHtmlAttr(m.timeStr || '')} · #${escapeHtmlAttr(m.id)}</span>
+                </td>
+                <td class="py-2.5 px-3 whitespace-nowrap">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${isOut ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">${escapeHtmlAttr(m.tipo)}</span>
+                </td>
+                <td class="py-2.5 px-3">
+                  <strong class="text-stone-800 block">${escapeHtmlAttr(m.canal)}</strong>
+                  <span class="text-[10px] text-stone-500">${escapeHtmlAttr(m.categoria)}</span>
+                </td>
+                <td class="py-2.5 px-3 max-w-[240px]">
+                  <strong class="text-stone-900 block truncate">${escapeHtmlAttr(m.contraparte)}</strong>
+                  <span class="text-[10px] text-stone-500 block truncate" title="${escapeHtmlAttr(m.concepto)}">${escapeHtmlAttr(m.concepto)}</span>
+                </td>
+                <td class="py-2.5 px-3 text-[11px] text-stone-700">${escapeHtmlAttr(m.medioPago)}</td>
+                <td class="py-2.5 px-3 text-right font-mono font-black text-emerald-800 whitespace-nowrap">${m.ingreso > 0 ? '$' + Math.round(m.ingreso).toLocaleString('es-AR') : '—'}</td>
+                <td class="py-2.5 px-3 text-right font-mono font-black text-rose-700 whitespace-nowrap">${m.egreso > 0 ? '$' + Math.round(m.egreso).toLocaleString('es-AR') : '—'}</td>
+                <td class="py-2.5 px-3 text-right font-mono text-amber-800 whitespace-nowrap">${m.gestion > 0 ? '$' + Math.round(m.gestion).toLocaleString('es-AR') : '—'}</td>
+                <td class="py-2.5 px-3 text-center whitespace-nowrap">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${String(m.estado || '').toLowerCase().includes('pend') ? 'bg-amber-100 text-amber-900' : 'bg-emerald-50 text-emerald-800'}">${escapeHtmlAttr(m.estado)}</span>
+                  ${m.isManual ? `<button type="button" onclick="deleteAccountingMovementUI('${escapeHtmlAttr(m.id)}')" class="ml-1 text-stone-400 hover:text-rose-600 cursor-pointer" title="Anular movimiento">🗑️</button>` : ''}
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+
+      // 3. Render Desglose por Canal y Medio de Pago
+      const chWrap = document.getElementById('acc-breakdown-channels');
+      const payWrap = document.getElementById('acc-breakdown-payments');
+      if (chWrap) {
+        const chMap = new Map();
+        list.forEach(m => {
+          const k = m.canal || 'Otros';
+          if (!chMap.has(k)) chMap.set(k, { label: k, inc: 0, exp: 0, count: 0 });
+          const g = chMap.get(k);
+          g.inc += Number(m.ingreso || 0);
+          g.exp += Number(m.egreso || 0);
+          g.count++;
+        });
+        const rows = Array.from(chMap.values()).sort((a, b) => Math.max(b.inc, b.exp) - Math.max(a.inc, a.exp));
+        const maxVal = Math.max(1, ...rows.map(r => Math.max(r.inc, r.exp)));
+        chWrap.innerHTML = rows.length === 0
+          ? '<p class="text-stone-400">Sin datos.</p>'
+          : rows.map(r => {
+              const isExp = r.exp > r.inc;
+              const val = isExp ? r.exp : r.inc;
+              const pct = Math.max(6, Math.round((val / maxVal) * 100));
+              return `
+                <div class="bg-white border border-stone-200 rounded-xl p-2.5">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-black text-stone-800">${escapeHtmlAttr(r.label)} <span class="font-mono font-normal text-stone-400">(${r.count})</span></span>
+                    <span class="font-mono font-black ${isExp ? 'text-rose-700' : 'text-emerald-800'}">${isExp ? '-' : '+'}$${Math.round(val).toLocaleString('es-AR')}</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-stone-100 overflow-hidden">
+                    <div class="h-full rounded-full ${isExp ? 'bg-rose-500' : 'bg-emerald-600'}" style="width:${pct}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+      }
+      if (payWrap) {
+        const pMap = new Map();
+        list.forEach(m => {
+          const raw = String(m.medioPago || 'Otro').trim();
+          const low = raw.toLowerCase();
+          const bucket = low.includes('efectivo') ? '💵 Efectivo' : (low.includes('tarjeta') ? '💳 Tarjeta' : '📲 Transferencia / Digital');
+          if (!pMap.has(bucket)) pMap.set(bucket, { label: bucket, inc: 0, exp: 0, count: 0 });
+          const g = pMap.get(bucket);
+          g.inc += Number(m.ingreso || 0);
+          g.exp += Number(m.egreso || 0);
+          g.count++;
+        });
+        const rows = Array.from(pMap.values()).sort((a, b) => (b.inc - b.exp) - (a.inc - a.exp));
+        const maxVal = Math.max(1, ...rows.map(r => Math.abs(r.inc - r.exp)));
+        payWrap.innerHTML = rows.length === 0
+          ? '<p class="text-stone-400">Sin datos.</p>'
+          : rows.map(r => {
+              const netP = r.inc - r.exp;
+              const pct = Math.max(6, Math.round((Math.abs(netP) / maxVal) * 100));
+              return `
+                <div class="bg-white border border-stone-200 rounded-xl p-2.5">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-black text-stone-800">${r.label} <span class="font-mono font-normal text-stone-400">(${r.count})</span></span>
+                    <span class="font-mono font-black ${netP >= 0 ? 'text-blue-900' : 'text-rose-700'}">${netP >= 0 ? '' : '-'}$${Math.abs(Math.round(netP)).toLocaleString('es-AR')}</span>
+                  </div>
+                  <div class="text-[10px] font-mono text-stone-500 mb-1">Ing: $${Math.round(r.inc).toLocaleString('es-AR')} · Egr: $${Math.round(r.exp).toLocaleString('es-AR')}</div>
+                  <div class="w-full h-2 rounded-full bg-stone-100 overflow-hidden">
+                    <div class="h-full rounded-full ${netP >= 0 ? 'bg-blue-600' : 'bg-rose-500'}" style="width:${pct}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+      }
+    }
+
+    function openNewAccountingMovementModal() {
+      const form = document.getElementById('form-accounting-movement');
+      if (form) form.reset();
+      const now = new Date();
+      const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const dateInp = document.getElementById('acc-form-date');
+      if (dateInp) dateInp.value = todayIso;
+      document.getElementById('modal-accounting-movement')?.classList.remove('hidden');
+    }
+
+    function closeNewAccountingMovementModal() {
+      document.getElementById('modal-accounting-movement')?.classList.add('hidden');
+    }
+
+    function applyAccountingPreset(tipo, canal, categoria, contraparte, concepto) {
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      setVal('acc-form-tipo', tipo);
+      setVal('acc-form-canal', canal);
+      setVal('acc-form-category', categoria);
+      setVal('acc-form-counterparty', contraparte);
+      setVal('acc-form-concept', concepto);
+      document.getElementById('acc-form-amount')?.focus();
+    }
+
+    async function submitAccountingMovement(e) {
+      if (e) e.preventDefault();
+      const btn = document.getElementById('acc-form-submit-btn');
+      const tipo = document.getElementById('acc-form-tipo')?.value || 'Egreso';
+      const isoDate = document.getElementById('acc-form-date')?.value || parseAccountingDateToIso('', Date.now());
+      const canal = document.getElementById('acc-form-canal')?.value || 'Pago Proveedor';
+      const amount = Math.round(Number(document.getElementById('acc-form-amount')?.value || 0));
+      const contraparte = (document.getElementById('acc-form-counterparty')?.value || '').trim();
+      const categoria = (document.getElementById('acc-form-category')?.value || '').trim() || canal;
+      const concepto = (document.getElementById('acc-form-concept')?.value || '').trim();
+      const medioPago = document.getElementById('acc-form-payment')?.value || 'Transferencia';
+      const nodo = document.getElementById('acc-form-node')?.value || 'Nodo Loma Verde (Escobar)';
+      const notas = (document.getElementById('acc-form-notes')?.value || '').trim();
+
+      if (amount <= 0 || !contraparte || !concepto) {
+        showElementalesToast('Completá monto, contraparte y detalle.', 'warning');
+        return;
+      }
+
+      if (btn) { btn.disabled = true; btn.textContent = 'Guardando...'; }
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+      const activeUser = (document.getElementById('admin-user-display-name')?.textContent || 'admin').trim();
+
+      const mov = {
+        id: 'MOV-' + Date.now().toString(36).toUpperCase(),
+        isoDate,
+        dateAr: formatIsoDateToAr(isoDate),
+        timeStr,
+        tipo,
+        canal,
+        categoria,
+        contraparte,
+        concepto,
+        medioPago,
+        ingreso: tipo === 'Ingreso' ? amount : 0,
+        egreso: tipo === 'Egreso' ? amount : 0,
+        gestion: 0,
+        nodo,
+        estado: tipo === 'Egreso' ? 'Pagado' : 'Cobrado',
+        notas: notas ? `${notas} (por ${activeUser})` : `Registrado por ${activeUser}`,
+        isManual: true,
+        createdAt: Date.now()
+      };
+
+      try {
+        let res = { success: false };
+        if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.saveAccountingMovement) {
+          res = await ElementalesFirebase.saveAccountingMovement(mov);
+        }
+        adminAccountingManualMovements.unshift(mov);
+        try { localStorage.setItem('elementales_accounting_manual_v1', JSON.stringify(adminAccountingManualMovements)); } catch (err) {}
+        closeNewAccountingMovementModal();
+        renderAdminFinances();
+        showElementalesToast(
+          res.sheetSynced
+            ? `✓ Movimiento guardado en Gestión y en Excel CONTABILIDAD ($${amount.toLocaleString('es-AR')}).`
+            : `✓ Movimiento guardado en Gestión ($${amount.toLocaleString('es-AR')}). Para que también escriba automático en CONTABILIDAD, actualizá el Apps Script.`,
+          'success'
+        );
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '💾 Guardar en Contabilidad'; }
+      }
+    }
+
+    async function deleteAccountingMovementUI(movId) {
+      const target = adminAccountingManualMovements.find(m => String(m.id) === String(movId));
+      if (!target) return;
+      const ok = await elementalesConfirm({
+        title: '¿Anular movimiento contable?',
+        message: `Se anulará "${target.contraparte} · ${target.concepto}" ($${Math.round(target.ingreso || target.egreso || 0).toLocaleString('es-AR')}).`,
+        confirmText: 'Sí, anular',
+        tone: 'danger',
+        icon: '🗑️'
+      });
+      if (!ok) return;
+      if (typeof ElementalesFirebase !== 'undefined' && ElementalesFirebase.deleteAccountingMovement) {
+        await ElementalesFirebase.deleteAccountingMovement(movId, target);
+      }
+      adminAccountingManualMovements = adminAccountingManualMovements.filter(m => String(m.id) !== String(movId));
+      try { localStorage.setItem('elementales_accounting_manual_v1', JSON.stringify(adminAccountingManualMovements)); } catch (e) {}
+      renderAdminFinances();
+      showElementalesToast('✓ Movimiento anulado.', 'info');
+    }
+
+    async function syncAllAccountingToExcelUI() {
+      const btn = document.getElementById('btn-sync-accounting-sheet');
+      const list = buildUnifiedAccountingLedger().slice().reverse(); // cronológico
+      if (list.length === 0) {
+        showElementalesToast('No hay movimientos para enviar a CONTABILIDAD.', 'warning');
+        return;
+      }
+      if (btn) { btn.disabled = true; btn.innerHTML = '<span>⏳</span><span>Sincronizando...</span>'; }
+      try {
+        const res = await ElementalesFirebase.syncAllAccountingToSheetsWebhook(list);
+        if (res && res.success) {
+          showElementalesToast(`✓ CONTABILIDAD actualizada en Excel (${res.data.added || 0} nuevos · ${res.data.updated || 0} actualizados).`, 'success');
+        } else {
+          showElementalesToast('⚠️ ' + ((res && res.error) || 'No se pudo sincronizar con CONTABILIDAD.'), 'warning');
+        }
+      } finally {
+        if (btn) { btn.disabled = false; btn.innerHTML = '<span>🔄</span><span>Sincronizar Excel</span>'; }
+      }
+    }
+
+    function exportAccountingCSV() {
+      const list = getFilteredAccountingMovements().slice().reverse();
+      if (list.length === 0) {
+        showElementalesToast('No hay movimientos para exportar.', 'warning');
+        return;
+      }
+      const esc = (v) => {
+        const s = String(v === undefined || v === null ? '' : v).replace(/"/g, '""');
+        return /[;"\n\r]/.test(s) ? `"${s}"` : s;
+      };
+      const lines = [
+        ['ID Movimiento', 'Fecha (Orden)', 'Fecha', 'Hora', 'Tipo', 'Canal', 'Categoría', 'Cliente / Contraparte', 'Detalle', 'Medio de Pago', 'Ingreso ($)', 'Egreso ($)', 'Gestión ($)', 'Nodo', 'Estado', 'Notas'].join(';')
+      ];
+      list.forEach(m => {
+        lines.push([
+          esc(m.id), esc(m.isoDate), esc(m.dateAr), esc(m.timeStr), esc(m.tipo), esc(m.canal), esc(m.categoria),
+          esc(m.contraparte), esc(m.concepto), esc(m.medioPago), Math.round(m.ingreso || 0), Math.round(m.egreso || 0),
+          Math.round(m.gestion || 0), esc(m.nodo), esc(m.estado), esc(m.notas)
+        ].join(';'));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `contabilidad_elementales_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showElementalesToast(`✓ Libro diario exportado (${list.length} movimientos).`, 'success');
     }
 
     // =========================================================================
