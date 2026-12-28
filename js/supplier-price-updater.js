@@ -281,19 +281,25 @@
         }
 
         // standard_12 y central_14 (RUMBO ORGANICO, CENTRAL COOPERATIVA, CELIO, etc.)
+        const catStr = String(val(0) || '').trim();
         const name = String(val(2) || '').trim();
         if (!name || name.toLowerCase() === 'producto') return;
+        // Ignorar filas informativas / pie de tabla (ej. CONDICIONES: PAGO, SEÑA CAJÓN)
+        if (/^(condiciones?|notas?|info|observaciones)$/i.test(catStr)) return;
+        const unitVal = parseArPrice(val(7));
+        const crateVal = parseArPrice(val(8));
+        if (unitVal === 0 && crateVal === 0) return;
+
         const noteStr = String(val(1) || '').trim();
         const mSku = noteStr.match(/sku:\s*([a-zA-Z0-9_-]+)/i);
         const qtyVal = val(5) !== '' ? val(5) : '';
-        const crateVal = parseArPrice(val(8));
         const rawBulkCol = schema === 'central_14' ? String(val(12) || '').trim() : '';
         const inferredBulk = rawBulkCol
           ? (/^s[ií]|true|1/i.test(rawBulkCol) ? 'Sí' : 'No')
-          : ((Number(qtyVal) > 1 || crateVal > 0 || /por\s+bulto|jaula/i.test(noteStr + ' ' + name)) ? 'Sí' : 'No');
+          : ((Number(qtyVal) > 1 || (crateVal > 0 && crateVal > unitVal) || /por\s+bulto|jaula/i.test(noteStr + ' ' + name)) ? 'Sí' : 'No');
         parsed.push({
           rowNumber: idx + 2,
-          category: String(val(0) || '').trim(),
+          category: catStr,
           note: noteStr,
           sku: mSku ? mSku[1].trim().toUpperCase() : '',
           name,
@@ -301,7 +307,7 @@
           unit: String(val(4) || 'KG').trim(),
           qtyAprox: qtyVal,
           certification: String(val(6) || 'AGRO').trim(),
-          unitPrice: parseArPrice(val(7)),
+          unitPrice: unitVal,
           cratePrice: crateVal,
           bulk6Price: parseArPrice(val(9)),
           vigencia: fmt(10).trim(),
@@ -595,19 +601,139 @@
     }).filter(Boolean);
   }
 
-  function detectCategoryHeader(line) {
-    const clean = String(line || '').trim().toUpperCase()
+  function stripAccentsUpper(str) {
+    return String(str || '').trim().toUpperCase()
       .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    if (clean.length > 35 || /\$\s*\d/.test(clean) || /\d{3,}/.test(clean)) return '';
+  }
+
+  function mapCategoryToken(tok) {
+    const clean = stripAccentsUpper(tok);
+    if (!clean) return '';
     if (/^(FRUTA|FRUTAS)$/.test(clean)) return 'FRUTA';
-    if (/^(VERDURA|VERDURAS|VERDULERIA|HUERTA|HORTALIZAS)$/.test(clean)) return 'VERDURA';
+    if (/^(PESADO|PESADOS)$/.test(clean)) return 'PESADOS';
+    if (/^(VERDURA|VERDURAS|VERDULERIA|HUERTA|HORTALIZAS)$/.test(clean)) return 'VERDURAS';
     if (/^(HONGO|HONGOS|GIRGOLAS)$/.test(clean)) return 'Hongos';
-    if (/^(ALMACEN|SECOS|GRANOS|HARINAS|DESPENSA)$/.test(clean)) return 'Almacén';
+    if (/^(ALMACEN|SECOS|GRANOS|HARINAS|DESPENSA|DULCES|YERBAS)$/.test(clean)) return 'Almacén';
     if (/^(LACTEO|LACTEOS|QUESOS|MANTECAS)$/.test(clean)) return 'Lácteos';
     if (/^(BEBIDAS|JUGOS|VINOS)$/.test(clean)) return 'Bebidas';
     if (/^(ACEITE|ACEITES)$/.test(clean)) return 'Aceite';
     if (/^(OTROS|HUEVOS|GRANJA|VARIOS)$/.test(clean)) return 'OTROS';
     return '';
+  }
+
+  function detectCategoryHeader(line) {
+    const raw = String(line || '').trim();
+    if (!raw || /\$\s*\d/.test(raw) || /\d{3,}/.test(raw)) return '';
+    const direct = mapCategoryToken(raw);
+    if (direct) return direct;
+    // Fila de encabezado de sección con títulos de columna en la misma línea
+    // Ej: "FRUTA\tKG (Aprox)\tVALOR kg\tVALOR CAJON" o "YERBAS\tPAX"
+    const cols = raw.split(/\t|;/).map(c => c.trim()).filter(Boolean);
+    if (cols.length >= 2) {
+      const firstCat = mapCategoryToken(cols[0]);
+      if (firstCat) {
+        const rest = stripAccentsUpper(cols.slice(1).join(' '));
+        if (/\b(KG|APROX|VALOR|CAJON|PRECIO|FORMATO|UNIDAD|ORIGEN|CERT|PEDIDO|TOTAL|PAX|BULTO)\b/.test(rest) || /^[\d.\s\-$]+$/.test(rest)) {
+          return firstCat;
+        }
+      }
+    }
+    return '';
+  }
+
+  function isIgnoredConditionLine(rawLine) {
+    const clean = stripAccentsUpper(rawLine);
+    if (!clean) return true;
+    if (/CONDICION\s+DE\s+PAGO|CONTADO\s+CONTRA\s+ENTREGA|PRECIOS?\s+SUJETOS?\s+A\s+VARIANTE|PEDIDO\s+MINIMO|CAJON\s+CON\s+SENA|CAJONES\s+CON\s+SENA|VALIDO\s+HASTA|DESCUENTO\s+A\s+PARTIR\s+DE?\s*\d|^\s*VALOR\s*\$/.test(clean)) {
+      return true;
+    }
+    if (/^(PRODUCTO|ARTICULO|CATEGORIA|LISTA DE PRECIOS|FECHA|VALOR UNITARIO|VALOR KG|FORMATO)\b/.test(clean) && !/\$\s*\d/.test(clean)) {
+      return true;
+    }
+    return false;
+  }
+
+  function isNoticeBadgeCell(cell) {
+    const clean = stripAccentsUpper(cell).replace(/\s+/g, ' ');
+    if (!clean) return false;
+    return /^(MUY\s+POC[OA]S?|POC[OA]S?|COSECHA\s+NUEVA|NUEVA\s+COSECHA|NUEV[OA]S?|NORTE|SUR|OFERTA|PROMO|PROMOCION|ULTIM[OA]S?|ESTACION|DE\s+ESTACION|RECOMENDAD[OA]|SIN\s+STOCK|FALTANTE|PAUSADO|ACTIVO|EN\s+TRANSITO|CONSULTAR|DESTACAD[OA]|ESPECIAL|INGRES[OA]|LLEGA\s+[A-Z]+|\d+\s*KG\s*APROX\.?|\d+\s*%\s*(?:OFF|DESC).*)$/.test(clean);
+  }
+
+  const KNOWN_ORIGINS_SET = new Set([
+    'ENTRE RIOS', 'MENDOZA', 'BRANDSEN', 'BUENOS AIRES', 'BS AS', 'MISIONES',
+    'SALTA', 'CORDOBA', 'SAN JUAN', 'SAN LUIS', 'JUJUY', 'TUCUMAN',
+    'RIO NEGRO', 'NEUQUEN', 'CORRIENTES', 'SANTA FE', 'LA RIOJA', 'CATAMARCA',
+    'CHACO', 'FORMOSA', 'CHUBUT', 'LA PAMPA', 'SANTIAGO DEL ESTERO',
+    'LA PLATA', 'ESCOBAR', 'PILAR', 'MAR DEL PLATA', 'IMPORTADO',
+    'ECUADOR', 'BRASIL', 'CHILE', 'PARAGUAY', 'BOLIVIA'
+  ]);
+
+  function isKnownOriginCell(cell) {
+    const clean = stripAccentsUpper(cell).replace(/\s+/g, ' ');
+    if (!clean) return false;
+    if (KNOWN_ORIGINS_SET.has(clean)) return true;
+    if (clean.includes('/')) {
+      const parts = clean.split('/').map(p => p.trim()).filter(Boolean);
+      if (parts.length >= 2 && parts.every(p => KNOWN_ORIGINS_SET.has(p))) return true;
+    }
+    return false;
+  }
+
+  function isUnitCell(cell) {
+    const clean = stripAccentsUpper(cell).replace(/\s+/g, ' ');
+    return /^(KG|KILO|KILOS|ATADO|ATADOS|UNI|UNID|UNIDAD|UNIDADES|BOLSA|BANDEJA|CAJON|L|LT|ML|GR|G|MAPLE|DOCENA|BOLSON|1\s*KG|1\/2\s*KG|1\/3\s*KG|1\/4\s*KG|500\s*GR|250\s*GR)$/.test(clean);
+  }
+
+  function isCertCell(cell) {
+    const clean = stripAccentsUpper(cell).replace(/\s+/g, ' ');
+    return /^(AGRO|ORG|CON|ORGANICO|ORGANICA|AGROECOLOGICO|AGROECOLOGICA|CONVENCIONAL|TRANSICION)$/.test(clean);
+  }
+
+  function normalizeCertCode(cell, fallback) {
+    const up = stripAccentsUpper(cell);
+    if (up.startsWith('ORG')) return 'ORG';
+    if (up.startsWith('CON')) return 'CON';
+    if (up.startsWith('AGRO')) return 'AGRO';
+    return fallback || 'AGRO';
+  }
+
+  function assignOrderedPrices(orderedPrices) {
+    const arr = (orderedPrices || []).filter(v => Number(v) > 0);
+    if (arr.length === 0) return { unitPrice: 0, cratePrice: 0, bulk6Price: 0 };
+    if (arr.length === 1) return { unitPrice: arr[0], cratePrice: 0, bulk6Price: 0 };
+    if (arr.length === 2) {
+      // En listas mayoristas el orden de columnas de izquierda a derecha es [Valor Unitario, Valor Cajón]
+      // Si el 2º precio es menor al 1º (ej. descuento por cantidad), conservar el 1º como unitario
+      if (arr[1] >= arr[0]) {
+        return { unitPrice: arr[0], cratePrice: arr[1], bulk6Price: 0 };
+      }
+      return { unitPrice: arr[0], cratePrice: 0, bulk6Price: arr[1] };
+    }
+    // 3+ columnas de precio (ej. Rumbo: VALOR kg | VALOR CAJON | 10% OFF 6+ UNID)
+    return { unitPrice: arr[0], cratePrice: arr[1], bulk6Price: arr[2] };
+  }
+
+  function mergeSplitCurrencyCells(rawCols) {
+    const merged = [];
+    for (let i = 0; i < rawCols.length; i++) {
+      const c = String(rawCols[i] || '').trim();
+      if (!c) continue;
+      if (c === '$' && i + 1 < rawCols.length) {
+        const next = String(rawCols[i + 1] || '').trim();
+        if (/^[\d.,]+$/.test(next)) {
+          merged.push('$ ' + next);
+          i++;
+          continue;
+        }
+        if (next === '-' || next === '—') {
+          i++;
+          continue;
+        }
+      }
+      if (/^\$\s*[-—]+$/.test(c)) continue;
+      merged.push(c);
+    }
+    return merged;
   }
 
   function parseStructuredTextPriceList(rawText, profile) {
@@ -627,63 +753,126 @@
     let currentCat = (profile && profile.defaultCategory) || 'Almacén';
     const today = todayArStr();
 
-    // Detectar vigencia si aparece en encabezado del PDF (ej. "HASTA EL 12/12/2026" o "Semana 11/12")
+    // Detectar vigencia en encabezado O pie de página del PDF (ej. "Valido hasta el 1/1/27")
     let detectedVigencia = today;
-    for (let i = 0; i < Math.min(lines.length, 15); i++) {
-      const mVig = lines[i].match(/(?:hasta|vigencia|valido|válido)[^0-9]*(\d{1,2}[\/\-]\d{1,2}(?:[\/\-]\d{2,4})?)/i);
-      if (mVig) { detectedVigencia = 'Hasta ' + mVig[1]; break; }
+    const vigCandidates = [
+      ...lines.slice(0, 15),
+      ...lines.slice(Math.max(15, lines.length - 12))
+    ];
+    for (let i = 0; i < vigCandidates.length; i++) {
+      const mVig = vigCandidates[i].match(/(?:hasta|vigencia|valido|válido)[^0-9]*(\d{1,2}[\/\-]\d{1,2}(?:[\/\-]\d{2,4})?)/i);
+      if (mVig) {
+        let vDate = mVig[1].replace(/(\d{1,2}[\/\-]\d{1,2}[\/\-])(\d{2})$/, '$120$2');
+        detectedVigencia = 'Hasta ' + vDate;
+        break;
+      }
     }
 
     lines.forEach((rawLine) => {
-      // 1. Verificar si es título de categoría
+      // 1. Verificar si es título de categoría (incluso combinado con encabezados de columna)
       const catHit = detectCategoryHeader(rawLine);
       if (catHit) {
         currentCat = catHit;
         return;
       }
 
-      // Ignorar encabezados de tabla
-      const lowLine = rawLine.toLowerCase();
-      if (/^(producto|articulo|artículo|categoria|categoría|lista de precios|fecha|valor unitario)\b/.test(lowLine) && !/\$\s*\d/.test(lowLine)) {
+      // Ignorar filas de condiciones, pie de página y encabezados de tabla
+      if (isIgnoredConditionLine(rawLine)) {
         return;
       }
 
       // 2. Caso TSV / CSV con columnas separadas por tabulador o ';'
       if (rawLine.includes('\t') || (rawLine.split(';').length >= 3)) {
-        const cols = rawLine.includes('\t') ? rawLine.split('\t').map(c => c.trim()) : rawLine.split(';').map(c => c.trim());
+        const rawCols = rawLine.includes('\t') ? rawLine.split('\t').map(c => c.trim()) : rawLine.split(';').map(c => c.trim());
+        const cols = mergeSplitCurrencyCells(rawCols);
         const priceCols = [];
         cols.forEach((c, idx) => {
           const p = parseArPrice(c);
-          if (p >= 100 && (c.includes('$') || /^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(c) || /^\d{3,7}$/.test(c))) {
+          const isExplicitMoney = c.includes('$') && p >= 50;
+          const isFormattedThousands = /^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(c) && p >= 100;
+          const isPlainPrice = /^\d{3,7}$/.test(c) && p >= 150 && !(p >= 2020 && p <= 2035);
+          if (isExplicitMoney || isFormattedThousands || isPlainPrice) {
             priceCols.push({ idx, val: p });
           }
         });
+
         if (priceCols.length > 0) {
-          // Buscar columna de nombre (primer texto largo no numérico)
-          const nameCol = cols.find(c => c.length >= 2 && !/^[\d$.,\s%]+$/.test(c) && !/^(FRUTA|VERDURA|AGRO|ORG|CON|KG|ATADO|UNI|ACTIVO|PAUSADO)$/i.test(c));
-          if (nameCol) {
-            const prices = priceCols.map(x => x.val).sort((a, b) => a - b);
-            const unitPrice = prices[0];
-            const cratePrice = prices.length > 1 ? prices[prices.length - 1] : 0;
-            const unitMatch = cols.find(c => /^(kg|atado|uni|unidad|bolsa|bandeja|cajon|cajón|l|lt|ml|gr|maple|docena|1\s*kg|1\/2\s*kg|1\/3\s*kg)$/i.test(c)) || 'KG';
-            const certMatch = cols.find(c => /^(agro|org|con|organico|orgánico|agroecologico|agroecológico)$/i.test(c)) || (profile.defaultCert || 'AGRO');
+          const firstPriceIdx = priceCols[0].idx;
+          const leftCols = cols.slice(0, firstPriceIdx);
+
+          const notes = [];
+          let nameCol = '';
+          let producer = '';
+          let unitMatch = '';
+          let certMatch = '';
+          let qtyAprox = '';
+
+          leftCols.forEach((c) => {
+            if (!c || c === '-' || c === '.' || c === '—') return;
+            if (isNoticeBadgeCell(c)) {
+              notes.push(c.toUpperCase());
+              return;
+            }
+            if (!certMatch && isCertCell(c)) {
+              certMatch = normalizeCertCode(c, profile && profile.defaultCert);
+              return;
+            }
+            if (!unitMatch && isUnitCell(c)) {
+              unitMatch = c.toUpperCase().replace(/\s+/g, ' ');
+              return;
+            }
+            if (!producer && isKnownOriginCell(c)) {
+              producer = c.toUpperCase();
+              return;
+            }
+            if (qtyAprox === '' && /^\d{1,3}([.,]\d{1,2})?$/.test(c)) {
+              const qNum = parseFloat(c.replace(',', '.'));
+              if (isFinite(qNum) && qNum > 0 && qNum <= 100) {
+                qtyAprox = qNum;
+                return;
+              }
+            }
+            if (mapCategoryToken(c) && !nameCol) {
+              // Evitar tomar el nombre de sección suelto si vino en la misma fila
+              return;
+            }
+            if (!nameCol && c.length >= 2 && !/^[\d$.,\s%\-]+$/.test(c)) {
+              nameCol = c.replace(/\s+/g, ' ').trim();
+            }
+          });
+
+          if (nameCol && !isIgnoredConditionLine(nameCol)) {
+            const { unitPrice, cratePrice, bulk6Price } = assignOrderedPrices(priceCols.map(x => x.val));
+            if (!unitMatch) {
+              if (/\bmaple\b/i.test(nameCol)) unitMatch = 'MAPLE';
+              else if (/\bbols[oó]n\b/i.test(nameCol)) unitMatch = 'KG';
+              else unitMatch = 'KG';
+            }
+            let itemCat = currentCat;
+            if (/\bmaple\b.*\bhuevos?\b|\bhuevos?\b.*\bmaple\b/i.test(nameCol) && itemCat === 'VERDURAS') {
+              itemCat = 'OTROS';
+            }
+            const noteJoined = notes.join(' · ') || (bulk6Price > 0 ? '10% OFF DESDE 6 UNID' : '');
             results.push({
-              category: currentCat,
-              note: '',
+              category: itemCat,
+              note: noteJoined,
               name: nameCol,
-              producer: profile.name || '',
-              unit: unitMatch.toUpperCase(),
-              qtyAprox: '',
-              certification: certMatch.toUpperCase(),
+              producer: producer || (profile && profile.name) || '',
+              unit: unitMatch,
+              qtyAprox,
+              certification: certMatch || (profile && profile.defaultCert) || 'AGRO',
               unitPrice,
               cratePrice,
+              bulk6Price,
               vigencia: detectedVigencia,
               status: 'Activo',
-              isBulk: cratePrice > unitPrice ? 'Sí' : 'No'
+              isBulk: (cratePrice > unitPrice || Number(qtyAprox) > 1) ? 'Sí' : 'No'
             });
             return;
           }
         }
+        // Si tenía tabs pero era una línea con precios que no produjo nombre válido, no caer al parser libre
+        if (priceCols.length > 0) return;
       }
 
       // 3. Caso texto libre / fila reconstruida de PDF / OCR / WhatsApp
@@ -720,7 +909,7 @@
       }
       if (!leftText || leftText.length < 2) return;
 
-      // Detectar unidad, certificación y cantidad aprox dentro de leftText
+      // Detectar unidad, certificación, aviso y cantidad aprox dentro de leftText
       let unit = 'KG';
       let cert = (profile && profile.defaultCert) || 'AGRO';
       let qtyAprox = '';
@@ -728,8 +917,7 @@
 
       const mCert = leftText.match(/\b(AGRO|ORG|CON|ORG[ÁA]NIC[OA]|AGROECOL[ÓO]GIC[OA])\b/i);
       if (mCert) {
-        const cUp = mCert[1].toUpperCase();
-        cert = cUp.startsWith('ORG') ? 'ORG' : (cUp.startsWith('CON') ? 'CON' : 'AGRO');
+        cert = normalizeCertCode(mCert[1], cert);
         leftText = leftText.replace(mCert[0], ' ').trim();
       }
 
@@ -743,25 +931,22 @@
       }
 
       const mQty = leftText.match(/\b(\d{1,2})\s*$/);
-      if (mQty && Number(mQty[1]) >= 2 && Number(mQty[1]) <= 30 && priceMatches.length >= 2) {
+      if (mQty && Number(mQty[1]) >= 2 && Number(mQty[1]) <= 45 && priceMatches.length >= 2) {
         qtyAprox = Number(mQty[1]);
         leftText = leftText.slice(0, mQty.index).trim();
       }
 
-      if (/muy poca|poca|cosecha nueva|ultimos|últimos|oferta|sin stock/i.test(leftText)) {
-        const mNote = leftText.match(/(muy poca|cosecha nueva|[úu]ltimos|oferta)/i);
-        if (mNote) {
-          note = mNote[1].toUpperCase();
-          leftText = leftText.replace(mNote[0], ' ').trim();
-        }
+      const mNote = leftText.match(/^(muy\s+poc[oa]s?|cosecha\s+nueva|nueva\s+cosecha|norte|sur|[úu]ltim[oa]s?|oferta|sin\s+stock)\b/i)
+        || leftText.match(/\b(muy\s+poc[oa]s?|cosecha\s+nueva|[úu]ltim[oa]s?|oferta)\b/i);
+      if (mNote) {
+        note = mNote[1].toUpperCase();
+        leftText = leftText.replace(mNote[0], ' ').trim();
       }
 
       const cleanName = leftText.replace(/\s+/g, ' ').replace(/^[\W_]+|[\W_]+$/g, '').trim();
-      if (!cleanName || cleanName.length < 2) return;
+      if (!cleanName || cleanName.length < 2 || isNoticeBadgeCell(cleanName) || isKnownOriginCell(cleanName) || isIgnoredConditionLine(cleanName)) return;
 
-      const sortedPrices = priceMatches.map(p => p.val).sort((a, b) => a - b);
-      const unitPrice = sortedPrices[0];
-      const cratePrice = sortedPrices.length > 1 ? sortedPrices[sortedPrices.length - 1] : 0;
+      const { unitPrice, cratePrice, bulk6Price } = assignOrderedPrices(priceMatches.map(p => p.val));
 
       results.push({
         category: currentCat,
@@ -773,9 +958,10 @@
         certification: cert,
         unitPrice,
         cratePrice,
+        bulk6Price,
         vigencia: detectedVigencia,
         status: 'Activo',
-        isBulk: cratePrice > unitPrice ? 'Sí' : 'No'
+        isBulk: (cratePrice > unitPrice || Number(qtyAprox) > 1) ? 'Sí' : 'No'
       });
     });
 
@@ -853,6 +1039,92 @@ Reglas importantes:
   // -------------------------------------------------------------------------
   // ENGINE 4: PDF.JS EN NAVEGADOR + FALLBACK CANVAS/OCR/GEMINI
   // -------------------------------------------------------------------------
+  function reconstructPdfPageLines(textItems) {
+    const rowBuckets = [];
+
+    (textItems || []).forEach(item => {
+      const str = String(item.str || '').trim();
+      if (!str) return;
+      const x = Number((item.transform && item.transform[4]) ?? item.x ?? 0);
+      const y = Number((item.transform && item.transform[5]) ?? item.y ?? 0);
+      const w = Number(item.width || 0);
+      let bucket = rowBuckets.find(b => Math.abs(b.y - y) < 4.5);
+      if (!bucket) {
+        bucket = { y, cells: [] };
+        rowBuckets.push(bucket);
+      }
+      bucket.cells.push({ x, w, str });
+    });
+
+    rowBuckets.sort((a, b) => b.y - a.y);
+
+    // Normalizar y unir fragmentos horizontales dentro de cada fila (ej. "$" + "8.450,00")
+    const structuredRows = rowBuckets.map(b => {
+      b.cells.sort((a, c) => a.x - c.x);
+      const mergedCells = [];
+      for (let i = 0; i < b.cells.length; i++) {
+        const cur = b.cells[i];
+        if (cur.str === '$' && i + 1 < b.cells.length) {
+          const nxt = b.cells[i + 1];
+          if (/^[\d.,]+$/.test(nxt.str) && (nxt.x - cur.x) < 60) {
+            mergedCells.push({ x: cur.x, w: (nxt.x + nxt.w) - cur.x, str: '$ ' + nxt.str });
+            i++;
+            continue;
+          }
+          if (nxt.str === '-' || nxt.str === '—') {
+            i++;
+            continue;
+          }
+        }
+        const prev = mergedCells[mergedCells.length - 1];
+        if (prev && prev.w > 0 && (cur.x - (prev.x + prev.w)) < 5 && !cur.str.startsWith('$') && !prev.str.startsWith('$')) {
+          prev.str = (prev.str + ' ' + cur.str).replace(/\s+/g, ' ').trim();
+          prev.w = Math.max(prev.w, (cur.x + cur.w) - prev.x);
+        } else {
+          mergedCells.push({ x: cur.x, w: cur.w, str: cur.str });
+        }
+      }
+      const lineStr = mergedCells.map(c => c.str).join('\t');
+      const hasPrice = mergedCells.some(c => /\$\s*\d/.test(c.str));
+      const nameCell = mergedCells.find(c => !isNoticeBadgeCell(c.str) && !isKnownOriginCell(c.str) && !isUnitCell(c.str) && !isCertCell(c.str) && !/^[\d$.,\s%\-]+$/.test(c.str));
+      return {
+        y: b.y,
+        cells: mergedCells,
+        hasPrice,
+        nameCell,
+        lineStr
+      };
+    }).filter(r => r.lineStr.trim());
+
+    // Unir líneas de continuación de nombre partidas en 2 renglones
+    // Ej: "BOLSON DE VERDURA ( 8 VARIEDADES) PESO" + "6/7 KG APROXIMADAMENTE"
+    const finalLines = [];
+    for (let i = 0; i < structuredRows.length; i++) {
+      const cur = structuredRows[i];
+      if (
+        !cur.hasPrice &&
+        cur.cells.length <= 2 &&
+        !detectCategoryHeader(cur.lineStr) &&
+        !isIgnoredConditionLine(cur.lineStr) &&
+        finalLines.length > 0
+      ) {
+        const prev = finalLines[finalLines.length - 1];
+        const dy = prev.y - cur.y;
+        const curText = cur.cells.map(c => c.str).join(' ').trim();
+        const curX = cur.cells[0] ? cur.cells[0].x : 0;
+        const prevNameX = prev.nameCell ? prev.nameCell.x : (prev.cells[0] ? prev.cells[0].x : 0);
+        if (prev.hasPrice && prev.nameCell && dy > 0 && dy <= 14 && Math.abs(curX - prevNameX) <= 35 && curText.length >= 3 && !isNoticeBadgeCell(curText)) {
+          prev.nameCell.str = (prev.nameCell.str + ' ' + curText).replace(/\s+/g, ' ').trim();
+          prev.lineStr = prev.cells.map(c => c.str).join('\t');
+          continue;
+        }
+      }
+      finalLines.push(cur);
+    }
+
+    return finalLines.map(r => r.lineStr);
+  }
+
   async function extractFromPDFFile(file, profile, onProgress) {
     if (onProgress) onProgress('Cargando lector de PDF...');
     await loadScriptOnce(
@@ -895,27 +1167,8 @@ Reglas importantes:
       if (onProgress) onProgress(`Leyendo texto del PDF (página ${pNum}/${totalPages})...`);
       const page = await pdf.getPage(pNum);
       const textContent = await page.getTextContent();
-      const rowBuckets = [];
-
-      textContent.items.forEach(item => {
-        const str = String(item.str || '').trim();
-        if (!str) return;
-        const x = item.transform[4];
-        const y = item.transform[5];
-        let bucket = rowBuckets.find(b => Math.abs(b.y - y) < 4.5);
-        if (!bucket) {
-          bucket = { y, cells: [] };
-          rowBuckets.push(bucket);
-        }
-        bucket.cells.push({ x, str });
-      });
-
-      rowBuckets.sort((a, b) => b.y - a.y);
-      rowBuckets.forEach(b => {
-        b.cells.sort((a, c) => a.x - c.x);
-        const lineStr = b.cells.map(c => c.str).join('\t');
-        if (lineStr.trim()) reconstructedLines.push(lineStr);
-      });
+      const pageLines = reconstructPdfPageLines(textContent.items);
+      pageLines.forEach(l => reconstructedLines.push(l));
     }
 
     const fullText = reconstructedLines.join('\n');
@@ -1000,7 +1253,16 @@ Reglas importantes:
     return false;
   }
 
-  function findBestExistingMatch(item, currentRows, usedIndices) {
+  function canonicalMatchKey(str) {
+    return normKey(str)
+      .replace(/\bpremolacha\b/g, 'remolacha')
+      .replace(/\bberejena\b/g, 'berenjena')
+      .replace(/\baproximadamente\b/g, 'aprox')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function findBestExistingMatch(item, currentRows, usedIndices, profile) {
     // 0. Coincidencia exacta por SKU (máxima precisión para Tiendas Chasqui)
     const itemSku = String(item.sku || '').trim().toUpperCase();
     if (itemSku && itemSku.length >= 4) {
@@ -1013,16 +1275,21 @@ Reglas importantes:
       }
     }
 
-    const targetKey = normKey(item.name);
+    const targetKey = canonicalMatchKey(item.name);
     if (!targetKey) return null;
+
+    // En esquemas con filas separadas de Unidad vs Bulto (Central Cooperativa / SKU Chasqui)
+    // nunca cruzar una fila unitaria con una de bulto. En listas de 1 fila por producto (Rumbo)
+    // no bloquear el match si cambia la cantidad del cajón o si unitPrice === cratePrice.
+    const enforceBulkSplit = Boolean((profile && profile.schema === 'central_14') || currentRows.some(r => Boolean(r.sku)));
     const targetBulk = isItemBulkRow(item);
     const targetQty = Number(String(item.qtyAprox || '').replace(',', '.')) || 0;
 
-    // 1. Coincidencia exacta normalizada (respetando bulto vs unidad)
+    // 1. Coincidencia exacta normalizada
     for (let i = 0; i < currentRows.length; i++) {
       if (usedIndices.has(i)) continue;
-      if (isItemBulkRow(currentRows[i]) !== targetBulk) continue;
-      if (normKey(currentRows[i].name) === targetKey) {
+      if (enforceBulkSplit && isItemBulkRow(currentRows[i]) !== targetBulk) continue;
+      if (canonicalMatchKey(currentRows[i].name) === targetKey) {
         usedIndices.add(i);
         return currentRows[i];
       }
@@ -1038,11 +1305,11 @@ Reglas importantes:
     for (let i = 0; i < currentRows.length; i++) {
       if (usedIndices.has(i)) continue;
       const cand = currentRows[i];
-      if (isItemBulkRow(cand) !== targetBulk) continue;
+      if (enforceBulkSplit && isItemBulkRow(cand) !== targetBulk) continue;
       const candQty = Number(String(cand.qtyAprox || '').replace(',', '.')) || 0;
-      if (targetQty > 0 && candQty > 0 && Math.abs(targetQty - candQty) > 2) continue;
+      if (enforceBulkSplit && targetQty > 0 && candQty > 0 && Math.abs(targetQty - candQty) > 2) continue;
 
-      const candKey = normKey(cand.name);
+      const candKey = canonicalMatchKey(cand.name);
       const candTokens = candKey.split(' ').filter(keepToken);
       if (candTokens.length === 0) continue;
       const overlap = targetTokens.filter(t => candTokens.includes(t)).length;
@@ -1059,12 +1326,12 @@ Reglas importantes:
     return null;
   }
 
-  function computeSupplierDiff(currentRows, extractedItems) {
+  function computeSupplierDiff(currentRows, extractedItems, profile) {
     const usedIndices = new Set();
     const rows = [];
 
     extractedItems.forEach((item, idx) => {
-      const existing = findBestExistingMatch(item, currentRows, usedIndices);
+      const existing = findBestExistingMatch(item, currentRows, usedIndices, profile);
       if (!existing) {
         rows.push({
           uid: 'new-' + idx,
@@ -1088,6 +1355,8 @@ Reglas importantes:
         const crateChanged = newC > 0 && Math.abs(oldC - newC) >= 2;
         const changeType = (unitChanged || crateChanged || wasPaused) ? 'changed' : 'unchanged';
         const pctDelta = (oldU > 0 && newU > 0) ? Math.round(((newU - oldU) / oldU) * 100) : null;
+        const existingHasSku = /sku:/i.test(existing.note || '');
+        const mergedNote = existingHasSku ? (existing.note || '') : (item.note || existing.note || '');
 
         rows.push({
           uid: 'upd-' + idx,
@@ -1099,7 +1368,7 @@ Reglas importantes:
           oldCratePrice: oldC,
           pctDelta,
           category: existing.category || item.category, // Conservar categoría curada en el Sheet
-          note: existing.note || item.note || '',
+          note: mergedNote,
           name: existing.name, // Mantener el nombre estable de la solapa para no romper referencias en ASIGNACION
           extractedName: item.name,
           producer: existing.producer || item.producer || '',
@@ -1108,6 +1377,7 @@ Reglas importantes:
           certification: existing.certification || item.certification || 'AGRO',
           unitPrice: newU || oldU,
           cratePrice: newC || oldC,
+          bulk6Price: Number(item.bulk6Price || existing.bulk6Price || 0),
           vigencia: item.vigencia || todayArStr(),
           status: 'Activo',
           isBulk: item.isBulk || existing.isBulk || 'No'
@@ -1151,16 +1421,16 @@ Reglas importantes:
         if (missingAction === 'delete') return;
         const st = missingAction === 'pause' ? 'Pausado' : 'Activo';
         if (schema === 'central_14') {
-          lines.push([r.category, r.note, r.name, r.producer, r.unit, r.qtyAprox, r.certification, r.unitPrice, r.cratePrice || '', '', r.vigencia, st, r.isBulk || 'No', ''].join('\t'));
+          lines.push([r.category, r.note, r.name, r.producer, r.unit, r.qtyAprox, r.certification, r.unitPrice, r.cratePrice || '', r.bulk6Price || '', r.vigencia, st, r.isBulk || 'No', ''].join('\t'));
         } else {
-          lines.push([r.category, r.note, r.name, r.producer, r.unit, r.qtyAprox, r.certification, r.unitPrice, r.cratePrice || '', '', r.vigencia, st].join('\t'));
+          lines.push([r.category, r.note, r.name, r.producer, r.unit, r.qtyAprox, r.certification, r.unitPrice, r.cratePrice || '', r.bulk6Price || '', r.vigencia, st].join('\t'));
         }
         return;
       }
       if (schema === 'central_14') {
-        lines.push([r.category, r.note, r.name, r.producer, r.unit, r.qtyAprox, r.certification, r.unitPrice, r.cratePrice || '', '', r.vigencia || todayArStr(), 'Activo', r.isBulk || 'No', ''].join('\t'));
+        lines.push([r.category, r.note, r.name, r.producer, r.unit, r.qtyAprox, r.certification, r.unitPrice, r.cratePrice || '', r.bulk6Price || '', r.vigencia || todayArStr(), 'Activo', r.isBulk || 'No', ''].join('\t'));
       } else {
-        lines.push([r.category, r.note, r.name, r.producer, r.unit, r.qtyAprox, r.certification, r.unitPrice, r.cratePrice || '', '', r.vigencia || todayArStr(), 'Activo'].join('\t'));
+        lines.push([r.category, r.note, r.name, r.producer, r.unit, r.qtyAprox, r.certification, r.unitPrice, r.cratePrice || '', r.bulk6Price || '', r.vigencia || todayArStr(), 'Activo'].join('\t'));
       }
     });
     return lines.join('\n');
@@ -1189,6 +1459,7 @@ Reglas importantes:
         certification: r.certification || profile.defaultCert || 'AGRO',
         unitPrice: Number(r.unitPrice || 0),
         cratePrice: Number(r.cratePrice || 0),
+        bulk6Price: Number(r.bulk6Price || 0),
         vigencia: r.vigencia || todayArStr(),
         status: 'Activo',
         isBulk: r.isBulk || (Number(r.cratePrice || 0) > Number(r.unitPrice || 0) ? 'Sí' : 'No')
@@ -1542,7 +1813,7 @@ Reglas importantes:
           return;
         }
         state.lastEngine = engine;
-        state.diffRows = computeSupplierDiff(state.currentSheetRows, items);
+        state.diffRows = computeSupplierDiff(state.currentSheetRows, items, profile);
         state.diffFilter = 'all';
         renderDiffSection();
         setStatus(`✅ Se extrajeron ${items.length} productos desde "${file.name}" (${engine}). Revisá los cambios y hacé clic en Aplicar.`, 'success');
@@ -1578,7 +1849,7 @@ Reglas importantes:
           return;
         }
         state.lastEngine = engine;
-        state.diffRows = computeSupplierDiff(state.currentSheetRows, items);
+        state.diffRows = computeSupplierDiff(state.currentSheetRows, items, profile);
         state.diffFilter = 'all';
         renderDiffSection();
         setStatus(`✅ Se extrajeron ${items.length} productos desde la imagen (${engine}). Revisá la tabla comparativa abajo.`, 'success');
@@ -1605,7 +1876,7 @@ Reglas importantes:
           return;
         }
         state.lastEngine = extractChasquiSlug(url) ? 'API Tiendas Chasqui En Vivo' : 'Extractor Web';
-        state.diffRows = computeSupplierDiff(state.currentSheetRows, items);
+        state.diffRows = computeSupplierDiff(state.currentSheetRows, items, profile);
         state.diffFilter = 'all';
         renderDiffSection();
         setStatus(`✅ ¡${items.length} productos descargados en vivo! Revisá las diferencias y aplicá los cambios en 1 clic.`, 'success');
@@ -1631,7 +1902,7 @@ Reglas importantes:
           return;
         }
         state.lastEngine = raw.startsWith('[') || raw.startsWith('{') ? 'JSON / Script Web' : 'Parser de Texto / WhatsApp';
-        state.diffRows = computeSupplierDiff(state.currentSheetRows, items);
+        state.diffRows = computeSupplierDiff(state.currentSheetRows, items, profile);
         state.diffFilter = 'all';
         renderDiffSection();
         setStatus(`✅ Se detectaron ${items.length} productos. Revisá el comparador abajo antes de aplicar.`, 'success');
@@ -1774,6 +2045,15 @@ Reglas importantes:
       }
     }
   });
+
+  // Helpers expuestos para pruebas unitarias y diagnóstico
+  ElementalesSupplierUpdater._internal = {
+    reconstructPdfPageLines,
+    parseStructuredTextPriceList,
+    computeSupplierDiff,
+    findBestExistingMatch,
+    DEFAULT_SUPPLIER_PROFILES
+  };
 
   root.ElementalesSupplierUpdater = ElementalesSupplierUpdater;
 })(typeof window !== 'undefined' ? window : globalThis);
